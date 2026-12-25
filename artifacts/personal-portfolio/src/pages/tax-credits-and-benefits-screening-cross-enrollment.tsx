@@ -5,7 +5,7 @@
 import { useEffect, useMemo } from 'react';
 import { SourceLink, money, toWholeDollars } from '@/components/tool-parts';
 import type { HouseholdEvaluation, HouseholdInput } from '@/tools/tax-credits-and-benefits-screening/household.js';
-import { crossEnrollment, summaryLead, type CrossEnrollmentId, type CrossEnrollmentOutcome, type CrossEnrollmentRow } from '@/tools/tax-credits-and-benefits-screening/cross-enrollment.js';
+import { crossEnrollment, needsNoApplication, planStep, summaryLead, type CrossEnrollmentId, type CrossEnrollmentOutcome } from '@/tools/tax-credits-and-benefits-screening/cross-enrollment.js';
 import { hasDependentUnderThree, stateEitc } from '@/tools/tax-credits-and-benefits-screening/state-eitc.js';
 
 /** The word over each answer, so the eye can run down the column. */
@@ -74,12 +74,15 @@ export function YearTotal(props: SummaryProps & {
   return (
     <section aria-labelledby="year-total" className="screener-year-total" data-testid="year-total">
       <h2 id="year-total" className="screener-answer">
-        In the year after this visit, about{' '}
-        <span className="screener-answer-figure" data-testid="text-year-total">{money(totalCents)}</span>
+        {totalCents === 0 ? 'No refund or benefit dollars to count for the year after this visit' : (
+          <>In the year after this visit, about{' '}<span className="screener-answer-figure" data-testid="text-year-total">{money(totalCents)}</span></>
+        )}
       </h2>
-      <dl className="screener-rows">
-        {lines.map((line) => <div key={line.id} data-testid={`year-row-${line.id}`}><dt>{line.label}</dt><dd>{money(line.cents)}</dd></div>)}
-      </dl>
+      {lines.length > 0 && (
+        <dl className="screener-rows">
+          {lines.map((line) => <div key={line.id} data-testid={`year-row-${line.id}`}><dt>{line.label}</dt><dd>{money(line.cents)}</dd></div>)}
+        </dl>
+      )}
       {others.length > 0 && (
         <p className="screener-year-others" data-testid="text-year-others">
           Also may qualify, not counted in dollars: {others.map((row) => `${row.program} (${row.answer})`).join('; ')}.
@@ -101,7 +104,7 @@ export function YearTotal(props: SummaryProps & {
 /** What each program asks the family to bring, from the federal rule where one names the documents. */
 const BRING: Record<CrossEnrollmentId, { words: string; ask?: boolean; source?: { label: string; url: string; detail: string } }> = {
   snap: {
-    words: 'Photo ID, the Social Security cards, the W-2 or recent pay stubs, and a lease or rent receipt. The SNAP agency must check identity, income, Social Security numbers, where the family lives and who lives in the home.',
+    words: 'Photo ID, the Social Security cards, the W-2 or recent pay stubs, and a lease or rent receipt. The SNAP agency must check identity, income, Social Security numbers, where you live and who lives in the home.',
     source: { label: '7 CFR 273.2(f)(1)', url: 'https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(f)(1)', detail: 'mandatory verification' },
   },
   medicaidAndChip: {
@@ -109,13 +112,13 @@ const BRING: Record<CrossEnrollmentId, { words: string; ask?: boolean; source?: 
     source: { label: '42 CFR 435.952(c)', url: 'https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-J/section-435.952#p-435.952(c)', detail: 'when the agency may ask for documents' },
   },
   wic: {
-    words: 'Proof of identity and of where the family lives, and proof of income. Proof that the family gets SNAP or Medicaid meets the income test.',
+    words: 'Proof of identity and of where you live, and proof of income. Proof that you get SNAP or Medicaid meets the income test.',
     source: { label: '7 CFR 246.7(c)(2), (d)(2)', url: 'https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-246/subpart-C/section-246.7', detail: 'residency, identity and income documents' },
   },
-  liheap: { words: 'Each LIHEAP agency sets its own list, so the family asks the agency what to bring.', ask: true },
-  schoolMeals: { words: 'The family asks the school district what to bring.', ask: true },
-  summerEbt: { words: 'The family asks the Summer EBT agency what to bring.', ask: true },
-  tanf: { words: 'The family asks the TANF agency what to bring.', ask: true },
+  liheap: { words: 'Ask what to bring. Each office sets its own list.', ask: true },
+  schoolMeals: { words: 'Ask what to bring.', ask: true },
+  summerEbt: { words: 'Ask what to bring.', ask: true },
+  tanf: { words: 'Ask what to bring.', ask: true },
 };
 
 /** Prints the family's plan on its own: the page hides everything else while this class is on the page. */
@@ -130,16 +133,15 @@ function usePrintPlanOnly() {
 
 /**
  * The family's plan to take home, in plain words: each program to follow up, where, what to bring, and which start
- * with no application once the family gets SNAP. It prints on its own page. refundWords is its line about the refund.
+ * with no application once the family gets SNAP. It prints on its own page, without the links to the law. refundWords is its line about the refund.
  */
 export function FamilyPlan(props: SummaryProps & { refundWords: string }) {
   const summary = useSummary(props);
   const printPlan = usePrintPlanOnly();
   const steps = summary.rows.filter((row) => row.outcome === 'likely' || row.outcome === 'cant_tell');
-  const nothingToBring = (row: CrossEnrollmentRow) => row.nextStep.includes('No application');
   return (
     <section aria-labelledby="family-plan" className="screener-family-plan" data-testid="family-plan">
-      <h2 id="family-plan">The family's plan to take home</h2>
+      <h2 id="family-plan">Your family's plan to take home</h2>
       {steps.length === 0 ? (
         <p data-testid="text-family-plan-empty">No benefits check found a program to follow up. The return goes ahead at this site.</p>
       ) : (
@@ -148,9 +150,9 @@ export function FamilyPlan(props: SummaryProps & { refundWords: string }) {
           <ol className="usa-list screener-plan-list">
             {steps.map((row) => (
               <li key={row.id} data-testid={`plan-${row.id}`}>
-                <span className="screener-strong">{row.program}.</span> {row.nextStep}{' '}
-                {nothingToBring(row) ? 'Nothing to bring for that.' : (
-                  <>{BRING[row.id].ask ? '' : 'Bring: '}{BRING[row.id].words}{BRING[row.id].source && <> (<SourceLink source={BRING[row.id].source!} />)</>}</>
+                <span className="screener-strong">{row.program}.</span> {planStep(row)}{' '}
+                {needsNoApplication(row) ? 'Nothing to bring for that.' : (
+                  <>{BRING[row.id].ask ? '' : 'Bring: '}{BRING[row.id].words}{BRING[row.id].source && <span className="screener-plan-source"> (<SourceLink source={BRING[row.id].source!} />)</span>}</>
                 )}
               </li>
             ))}

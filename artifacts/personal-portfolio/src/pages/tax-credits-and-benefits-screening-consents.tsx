@@ -239,14 +239,14 @@ function PartiesOnForm({ parties }: { parties: Parties }) {
   );
 }
 
-/** Both consent forms. The consent to disclose shows only when Part I says where the household lives. */
+/** Both consent forms. The consent to disclose shows only when the intake says where the household lives. */
 export function ConsentsScreen({ heading, consents, errors, fieldId, onChange, place, referralFields, today, tip }: {
   heading: ReactNode;
   consents: Consents;
   errors: ConsentErrors;
   fieldId: (key: string) => string;
   onChange: (next: Consents) => void;
-  /** Where the household lives, or null when Part I leaves it blank. */
+  /** Where the household lives, or null when the intake leaves it blank. */
   place: string | null;
   referralFields: ReferralField[];
   today: string;
@@ -312,7 +312,7 @@ export function ConsentsScreen({ heading, consents, errors, fieldId, onChange, p
           <div className="usa-alert usa-alert--info usa-alert--slim screener-alert">
             <div className="usa-alert__body">
               <p className="usa-alert__text">
-                Part I does not say where the household lives, so there is no agency to name and no referral to sign.
+                The intake does not say where the household lives, so there is no agency to name and no referral to sign.
               </p>
             </div>
           </div>

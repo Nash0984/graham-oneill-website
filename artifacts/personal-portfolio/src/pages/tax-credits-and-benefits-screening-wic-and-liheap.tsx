@@ -52,7 +52,7 @@ interface Props {
   who: HouseholdEvaluation;
   jurisdiction: string;
   wagesCents: number;
-  /** Part III: whether anyone in the household had income other than wages. */
+  /** Whether anyone in the household had income other than wages. */
   otherIncome: boolean;
   /** The SNAP check, when the taxpayer consented to it: whether it found the household likely to qualify and who is in it. Null when not consented. */
   snap: { likely: boolean; memberKeys: string[] } | null;

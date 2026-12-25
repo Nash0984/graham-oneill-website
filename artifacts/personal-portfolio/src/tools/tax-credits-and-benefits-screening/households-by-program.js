@@ -18,7 +18,7 @@ export const CHILD_RELATIONSHIPS = new Set(['child', 'descendant', 'sibling', 's
  */
 export const SCHOOL_QUESTIONS_UNDER_AGE = 21;
 /**
- * What a result says when Part III of the intake says someone in the household had income other than wages. The intake
+ * What a result says when the intake says someone in the household had income other than wages. The intake
  * asks only whether there was any, not how much, so an answer that wages alone would pass cannot be told.
  */
 export const OTHER_INCOME_NOT_ADDED = 'Someone in the household had income other than wages, which this screen does not add up.';

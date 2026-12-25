@@ -43,7 +43,7 @@ const SECTIONS = [
     id: 'notes',
     title: 'Notes on this site',
     count: NOTES.length,
-    intro: 'Short notes on AI, verification, payment accuracy and vendor contracts in SNAP and Medicaid.',
+    intro: 'Short notes on SNAP, Medicaid, tax credits, reentry and the AI tools agencies buy.',
     list: <NoteList />,
   },
 ];

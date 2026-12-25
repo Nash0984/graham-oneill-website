@@ -134,7 +134,7 @@ function largestGrant(code, size) {
 }
 
 /**
- * The TANF check for the family. `county` is the Pennsylvania county code from Part I, or '' when not given.
+ * The TANF check for the family. `county` is the Pennsylvania county code from the household step, or '' when not given.
  * Results: may_be_eligible, only_if_recent (passes only for a family that got TANF in the last 4 months), not_likely,
  * cant_tell (income the screen does not know), no_minor_child, needs_county and not_held (the shared rules hold no income figures for the jurisdiction).
  */
@@ -164,7 +164,7 @@ export function tanf(input, evaluation, jurisdictionCode, county) {
       return {
         ...base,
         result: 'needs_county',
-        reason: "Pennsylvania's grant and income limits differ by county, and Part I does not say which county the family lives in.",
+        reason: "Pennsylvania's grant and income limits differ by county, and the intake does not say which county the family lives in.",
         rules: [publishedRule],
       };
     }

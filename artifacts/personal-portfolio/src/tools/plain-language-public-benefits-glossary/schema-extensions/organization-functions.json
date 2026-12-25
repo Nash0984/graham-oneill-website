@@ -1,5 +1,5 @@
 {
-  "description": "Additive terms for organization functions (technology, procurement, budget and audit, data matching) and state eligibility systems. Federal terms cite eCFR sections read on 2026-12-04. State system names and agency sites come from the owner's jurisdiction data and were not independently re-verified.",
+  "description": "Additive terms for organization functions (technology, procurement, budget and audit, data matching) and jurisdiction eligibility systems. Federal terms cite eCFR sections read on 2026-12-04. Each eligibility system name was read on 2026-12-25 on the page its source link opens.",
   "jurisdictions": [
     {
       "jurisdiction_code": "US-AL",
@@ -22,6 +22,26 @@
       ]
     },
     {
+      "jurisdiction_code": "US-AZ",
+      "name": "Arizona (US-AZ)",
+      "select_label": "Arizona",
+      "kind": "state",
+      "poverty_guideline_region": "contiguous",
+      "default_languages": [
+        "en"
+      ]
+    },
+    {
+      "jurisdiction_code": "US-CO",
+      "name": "Colorado (US-CO)",
+      "select_label": "Colorado",
+      "kind": "state",
+      "poverty_guideline_region": "contiguous",
+      "default_languages": [
+        "en"
+      ]
+    },
+    {
       "jurisdiction_code": "US-CT",
       "name": "Connecticut (US-CT)",
       "select_label": "Connecticut",
@@ -32,9 +52,39 @@
       ]
     },
     {
+      "jurisdiction_code": "US-DE",
+      "name": "Delaware (US-DE)",
+      "select_label": "Delaware",
+      "kind": "state",
+      "poverty_guideline_region": "contiguous",
+      "default_languages": [
+        "en"
+      ]
+    },
+    {
       "jurisdiction_code": "US-FL",
       "name": "Florida (US-FL)",
       "select_label": "Florida",
+      "kind": "state",
+      "poverty_guideline_region": "contiguous",
+      "default_languages": [
+        "en"
+      ]
+    },
+    {
+      "jurisdiction_code": "US-GA",
+      "name": "Georgia (US-GA)",
+      "select_label": "Georgia",
+      "kind": "state",
+      "poverty_guideline_region": "contiguous",
+      "default_languages": [
+        "en"
+      ]
+    },
+    {
+      "jurisdiction_code": "US-IA",
+      "name": "Iowa (US-IA)",
+      "select_label": "Iowa",
       "kind": "state",
       "poverty_guideline_region": "contiguous",
       "default_languages": [
@@ -72,16 +122,6 @@
       ]
     },
     {
-      "jurisdiction_code": "US-IA",
-      "name": "Iowa (US-IA)",
-      "select_label": "Iowa",
-      "kind": "state",
-      "poverty_guideline_region": "contiguous",
-      "default_languages": [
-        "en"
-      ]
-    },
-    {
       "jurisdiction_code": "US-KS",
       "name": "Kansas (US-KS)",
       "select_label": "Kansas",
@@ -112,9 +152,9 @@
       ]
     },
     {
-      "jurisdiction_code": "US-ME",
-      "name": "Maine (US-ME)",
-      "select_label": "Maine",
+      "jurisdiction_code": "US-MA",
+      "name": "Massachusetts (US-MA)",
+      "select_label": "Massachusetts",
       "kind": "state",
       "poverty_guideline_region": "contiguous",
       "default_languages": [
@@ -132,9 +172,9 @@
       ]
     },
     {
-      "jurisdiction_code": "US-MN",
-      "name": "Minnesota (US-MN)",
-      "select_label": "Minnesota",
+      "jurisdiction_code": "US-ME",
+      "name": "Maine (US-ME)",
+      "select_label": "Maine",
       "kind": "state",
       "poverty_guideline_region": "contiguous",
       "default_languages": [
@@ -142,9 +182,9 @@
       ]
     },
     {
-      "jurisdiction_code": "US-MS",
-      "name": "Mississippi (US-MS)",
-      "select_label": "Mississippi",
+      "jurisdiction_code": "US-MN",
+      "name": "Minnesota (US-MN)",
+      "select_label": "Minnesota",
       "kind": "state",
       "poverty_guideline_region": "contiguous",
       "default_languages": [
@@ -162,9 +202,39 @@
       ]
     },
     {
+      "jurisdiction_code": "US-MS",
+      "name": "Mississippi (US-MS)",
+      "select_label": "Mississippi",
+      "kind": "state",
+      "poverty_guideline_region": "contiguous",
+      "default_languages": [
+        "en"
+      ]
+    },
+    {
       "jurisdiction_code": "US-MT",
       "name": "Montana (US-MT)",
       "select_label": "Montana",
+      "kind": "state",
+      "poverty_guideline_region": "contiguous",
+      "default_languages": [
+        "en"
+      ]
+    },
+    {
+      "jurisdiction_code": "US-NC",
+      "name": "North Carolina (US-NC)",
+      "select_label": "North Carolina",
+      "kind": "state",
+      "poverty_guideline_region": "contiguous",
+      "default_languages": [
+        "en"
+      ]
+    },
+    {
+      "jurisdiction_code": "US-ND",
+      "name": "North Dakota (US-ND)",
+      "select_label": "North Dakota",
       "kind": "state",
       "poverty_guideline_region": "contiguous",
       "default_languages": [
@@ -182,9 +252,9 @@
       ]
     },
     {
-      "jurisdiction_code": "US-NV",
-      "name": "Nevada (US-NV)",
-      "select_label": "Nevada",
+      "jurisdiction_code": "US-NH",
+      "name": "New Hampshire (US-NH)",
+      "select_label": "New Hampshire",
       "kind": "state",
       "poverty_guideline_region": "contiguous",
       "default_languages": [
@@ -192,9 +262,9 @@
       ]
     },
     {
-      "jurisdiction_code": "US-NH",
-      "name": "New Hampshire (US-NH)",
-      "select_label": "New Hampshire",
+      "jurisdiction_code": "US-NJ",
+      "name": "New Jersey (US-NJ)",
+      "select_label": "New Jersey",
       "kind": "state",
       "poverty_guideline_region": "contiguous",
       "default_languages": [
@@ -212,9 +282,9 @@
       ]
     },
     {
-      "jurisdiction_code": "US-NY",
-      "name": "New York (US-NY)",
-      "select_label": "New York",
+      "jurisdiction_code": "US-NV",
+      "name": "Nevada (US-NV)",
+      "select_label": "Nevada",
       "kind": "state",
       "poverty_guideline_region": "contiguous",
       "default_languages": [
@@ -222,9 +292,9 @@
       ]
     },
     {
-      "jurisdiction_code": "US-ND",
-      "name": "North Dakota (US-ND)",
-      "select_label": "North Dakota",
+      "jurisdiction_code": "US-NY",
+      "name": "New York (US-NY)",
+      "select_label": "New York",
       "kind": "state",
       "poverty_guideline_region": "contiguous",
       "default_languages": [
@@ -322,9 +392,9 @@
       ]
     },
     {
-      "jurisdiction_code": "US-WV",
-      "name": "West Virginia (US-WV)",
-      "select_label": "West Virginia",
+      "jurisdiction_code": "US-WA",
+      "name": "Washington (US-WA)",
+      "select_label": "Washington",
       "kind": "state",
       "poverty_guideline_region": "contiguous",
       "default_languages": [
@@ -335,6 +405,16 @@
       "jurisdiction_code": "US-WI",
       "name": "Wisconsin (US-WI)",
       "select_label": "Wisconsin",
+      "kind": "state",
+      "poverty_guideline_region": "contiguous",
+      "default_languages": [
+        "en"
+      ]
+    },
+    {
+      "jurisdiction_code": "US-WV",
+      "name": "West Virginia (US-WV)",
+      "select_label": "West Virginia",
       "kind": "state",
       "poverty_guideline_region": "contiguous",
       "default_languages": [
@@ -783,7 +863,7 @@
       "jurisdiction_code": "US-AL",
       "replaces_entry_id": null,
       "verification_status": "verified",
-      "term": "IES (Alabama benefits system)",
+      "term": "ACES (Alabama benefits system)",
       "term_lang": "en",
       "primary_layer": "Resident & Notice Copy",
       "canonical_domain": "State Benefit Systems",
@@ -792,24 +872,24 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Alabama's computer system for benefit cases",
-      "resident_definition": "IES is the computer system state staff use in Alabama to manage benefit cases. It is also described as: Alabama Integrated Eligibility System (AL DHR).",
-      "resident_example": "When you apply in Alabama, staff may record and check your case in IES.",
-      "ui_code_rule": "Keep 'IES' and explain it as 'Alabama's computer system for benefit cases'.",
+      "resident_definition": "ACES is the computer system staff use in Alabama for SNAP and other benefit cases. Its full name is Alabama Combined Eligibility System. It is new. A trial began in five counties in October 2026.",
+      "resident_example": "When you apply in Alabama, staff may record and check your case in ACES.",
+      "ui_code_rule": "Keep 'ACES' and explain it as 'Alabama's computer system for benefit cases'.",
       "banned_ui_patterns": [],
       "match_tokens": [],
       "search_aliases": [
-        "IES",
+        "ACES",
         "Alabama eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-ak",
       "jurisdiction_code": "US-AK",
       "replaces_entry_id": null,
       "verification_status": "verified",
-      "term": "ARIES (Alaska benefits system)",
+      "term": "EIS (Alaska benefits system)",
       "term_lang": "en",
       "primary_layer": "Resident & Notice Copy",
       "canonical_domain": "State Benefit Systems",
@@ -818,24 +898,51 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Alaska's computer system for benefit cases",
-      "resident_definition": "ARIES is the computer system state staff use in Alaska to manage benefit cases.",
-      "resident_example": "When you apply in Alaska, staff may record and check your case in ARIES.",
-      "ui_code_rule": "Keep 'ARIES' and explain it as 'Alaska's computer system for benefit cases'.",
+      "resident_definition": "EIS is the computer system staff use in Alaska for SNAP and other benefit cases. Its full name is Eligibility Information System. Most Medicaid cases for families and adults are in a second system, ARIES.",
+      "resident_example": "When you apply in Alaska, staff may record and check your case in EIS.",
+      "ui_code_rule": "Keep 'EIS' and explain it as 'Alaska's computer system for benefit cases'.",
       "banned_ui_patterns": [],
       "match_tokens": [],
       "search_aliases": [
+        "EIS",
         "ARIES",
         "Alaska eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
+    },
+    {
+      "entry_id": "org-system-az",
+      "jurisdiction_code": "US-AZ",
+      "replaces_entry_id": null,
+      "verification_status": "verified",
+      "term": "AZTECS (Arizona benefits system)",
+      "term_lang": "en",
+      "primary_layer": "Resident & Notice Copy",
+      "canonical_domain": "State Benefit Systems",
+      "audience": "resident",
+      "checker_action": "keep_and_explain",
+      "program_overview": false,
+      "not_used_in": [],
+      "resident_plain_term": "Arizona's computer system for benefit cases",
+      "resident_definition": "AZTECS is the computer system staff use in Arizona for SNAP and other benefit cases. Its full name is Arizona Technical Eligibility Computer System.",
+      "resident_example": "When you apply in Arizona, staff may record and check your case in AZTECS.",
+      "ui_code_rule": "Keep 'AZTECS' and explain it as 'Arizona's computer system for benefit cases'.",
+      "banned_ui_patterns": [],
+      "match_tokens": [],
+      "search_aliases": [
+        "AZTECS",
+        "Arizona eligibility system"
+      ],
+      "parameter_refs": [],
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-ar",
       "jurisdiction_code": "US-AR",
       "replaces_entry_id": null,
       "verification_status": "verified",
-      "term": "ANSWER (Arkansas benefits system)",
+      "term": "ARIES (Arkansas benefits system)",
       "term_lang": "en",
       "primary_layer": "Resident & Notice Copy",
       "canonical_domain": "State Benefit Systems",
@@ -844,17 +951,17 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Arkansas's computer system for benefit cases",
-      "resident_definition": "ANSWER is the computer system state staff use in Arkansas to manage benefit cases. It is also described as: Arkansas New Statewide Workforce and Eligibility Redesign (AR DCO).",
-      "resident_example": "When you apply in Arkansas, staff may record and check your case in ANSWER.",
-      "ui_code_rule": "Keep 'ANSWER' and explain it as 'Arkansas's computer system for benefit cases'.",
+      "resident_definition": "ARIES is the computer system staff use in Arkansas for SNAP and other benefit cases. Its full name is Arkansas Integrated Eligibility System.",
+      "resident_example": "When you apply in Arkansas, staff may record and check your case in ARIES.",
+      "ui_code_rule": "Keep 'ARIES' and explain it as 'Arkansas's computer system for benefit cases'.",
       "banned_ui_patterns": [],
       "match_tokens": [],
       "search_aliases": [
-        "ANSWER",
+        "ARIES",
         "Arkansas eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-ca",
@@ -870,7 +977,7 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "California's computer system for benefit cases",
-      "resident_definition": "CalSAWS is the computer system state staff use in California to manage benefit cases. It is also described as: California Statewide Automated Welfare System.",
+      "resident_definition": "CalSAWS is the computer system staff use in California for SNAP and other benefit cases. Its full name is California Statewide Automated Welfare System.",
       "resident_example": "When you apply in California, staff may record and check your case in CalSAWS.",
       "ui_code_rule": "Keep 'CalSAWS' and explain it as 'California's computer system for benefit cases'.",
       "banned_ui_patterns": [],
@@ -880,7 +987,33 @@
         "California eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
+    },
+    {
+      "entry_id": "org-system-co",
+      "jurisdiction_code": "US-CO",
+      "replaces_entry_id": null,
+      "verification_status": "verified",
+      "term": "CBMS (Colorado benefits system)",
+      "term_lang": "en",
+      "primary_layer": "Resident & Notice Copy",
+      "canonical_domain": "State Benefit Systems",
+      "audience": "resident",
+      "checker_action": "keep_and_explain",
+      "program_overview": false,
+      "not_used_in": [],
+      "resident_plain_term": "Colorado's computer system for benefit cases",
+      "resident_definition": "CBMS is the computer system staff use in Colorado for SNAP and other benefit cases. Its full name is Colorado Benefits Management System.",
+      "resident_example": "When you apply in Colorado, staff may record and check your case in CBMS.",
+      "ui_code_rule": "Keep 'CBMS' and explain it as 'Colorado's computer system for benefit cases'.",
+      "banned_ui_patterns": [],
+      "match_tokens": [],
+      "search_aliases": [
+        "CBMS",
+        "Colorado eligibility system"
+      ],
+      "parameter_refs": [],
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-ct",
@@ -896,7 +1029,7 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Connecticut's computer system for benefit cases",
-      "resident_definition": "ImpaCT is the computer system state staff use in Connecticut to manage benefit cases. It is also described as: Connecticut DSS Integrated Modern Program and Case Technology.",
+      "resident_definition": "ImpaCT is the computer system staff use in Connecticut for SNAP and other benefit cases. Its full name is Integrated Management Process and Accountability System for Connecticut.",
       "resident_example": "When you apply in Connecticut, staff may record and check your case in ImpaCT.",
       "ui_code_rule": "Keep 'ImpaCT' and explain it as 'Connecticut's computer system for benefit cases'.",
       "banned_ui_patterns": [],
@@ -906,7 +1039,34 @@
         "Connecticut eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
+    },
+    {
+      "entry_id": "org-system-de",
+      "jurisdiction_code": "US-DE",
+      "replaces_entry_id": null,
+      "verification_status": "verified",
+      "term": "ASSIST Worker Web (Delaware benefits system)",
+      "term_lang": "en",
+      "primary_layer": "Resident & Notice Copy",
+      "canonical_domain": "State Benefit Systems",
+      "audience": "resident",
+      "checker_action": "keep_and_explain",
+      "program_overview": false,
+      "not_used_in": [],
+      "resident_plain_term": "Delaware's computer system for benefit cases",
+      "resident_definition": "ASSIST Worker Web is the computer system staff use in Delaware for SNAP and other benefit cases. Staff also call it AWW.",
+      "resident_example": "When you apply in Delaware, staff may record and check your case in ASSIST Worker Web.",
+      "ui_code_rule": "Keep 'ASSIST Worker Web' and explain it as 'Delaware's computer system for benefit cases'.",
+      "banned_ui_patterns": [],
+      "match_tokens": [],
+      "search_aliases": [
+        "ASSIST Worker Web",
+        "AWW",
+        "Delaware eligibility system"
+      ],
+      "parameter_refs": [],
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-dc",
@@ -921,25 +1081,26 @@
       "checker_action": "keep_and_explain",
       "program_overview": false,
       "not_used_in": [],
-      "resident_plain_term": "District of Columbia's computer system for benefit cases",
-      "resident_definition": "DCAS is the computer system state staff use in District of Columbia to manage benefit cases. It is also described as: DC Automated System.",
-      "resident_example": "When you apply in District of Columbia, staff may record and check your case in DCAS.",
-      "ui_code_rule": "Keep 'DCAS' and explain it as 'District of Columbia's computer system for benefit cases'.",
+      "resident_plain_term": "the District of Columbia's computer system for benefit cases",
+      "resident_definition": "DCAS is the computer system staff use in the District of Columbia for SNAP and other benefit cases. Its full name is DC Access System.",
+      "resident_example": "When you apply in the District of Columbia, staff may record and check your case in DCAS.",
+      "ui_code_rule": "Keep 'DCAS' and explain it as 'the District of Columbia's computer system for benefit cases'.",
       "banned_ui_patterns": [],
       "match_tokens": [],
       "search_aliases": [
         "DCAS",
+        "District Direct",
         "District of Columbia eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-fl",
       "jurisdiction_code": "US-FL",
       "replaces_entry_id": null,
       "verification_status": "verified",
-      "term": "ACCESS Florida (Florida benefits system)",
+      "term": "FLORIDA System (Florida benefits system)",
       "term_lang": "en",
       "primary_layer": "Resident & Notice Copy",
       "canonical_domain": "State Benefit Systems",
@@ -948,24 +1109,52 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Florida's computer system for benefit cases",
-      "resident_definition": "ACCESS Florida is the computer system state staff use in Florida to manage benefit cases. It is also described as: Automated Community Connection to Economic Self Sufficiency (FL DCF).",
-      "resident_example": "When you apply in Florida, staff may record and check your case in ACCESS Florida.",
-      "ui_code_rule": "Keep 'ACCESS Florida' and explain it as 'Florida's computer system for benefit cases'.",
+      "resident_definition": "The FLORIDA System is the computer system staff use in Florida for SNAP and other benefit cases. Its full name is Florida Online Recipient Integrated Data Access System.",
+      "resident_example": "When you apply in Florida, staff may record and check your case in FLORIDA System.",
+      "ui_code_rule": "Keep 'FLORIDA System' and explain it as 'Florida's computer system for benefit cases'.",
       "banned_ui_patterns": [],
       "match_tokens": [],
       "search_aliases": [
+        "FLORIDA System",
         "ACCESS Florida",
         "Florida eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
+    },
+    {
+      "entry_id": "org-system-ga",
+      "jurisdiction_code": "US-GA",
+      "replaces_entry_id": null,
+      "verification_status": "verified",
+      "term": "Georgia Gateway (Georgia benefits system)",
+      "term_lang": "en",
+      "primary_layer": "Resident & Notice Copy",
+      "canonical_domain": "State Benefit Systems",
+      "audience": "resident",
+      "checker_action": "keep_and_explain",
+      "program_overview": false,
+      "not_used_in": [],
+      "resident_plain_term": "Georgia's computer system for benefit cases",
+      "resident_definition": "Georgia Gateway is the computer system staff use in Georgia for SNAP and other benefit cases.",
+      "resident_example": "When you apply in Georgia, staff may record and check your case in Georgia Gateway.",
+      "ui_code_rule": "Keep 'Georgia Gateway' and explain it as 'Georgia's computer system for benefit cases'.",
+      "banned_ui_patterns": [],
+      "match_tokens": [],
+      "search_aliases": [
+        "Georgia Gateway",
+        "Gateway",
+        "Georgia eligibility system"
+      ],
+      "parameter_refs": [],
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-hi",
       "jurisdiction_code": "US-HI",
       "replaces_entry_id": null,
       "verification_status": "verified",
-      "term": "HiQuES (Hawaii benefits system)",
+      "term": "HAWI (Hawaii benefits system)",
       "term_lang": "en",
       "primary_layer": "Resident & Notice Copy",
       "canonical_domain": "State Benefit Systems",
@@ -974,17 +1163,17 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Hawaii's computer system for benefit cases",
-      "resident_definition": "HiQuES is the computer system state staff use in Hawaii to manage benefit cases. It is also described as: Hawaii Qualified Eligibility System (HI DHS).",
-      "resident_example": "When you apply in Hawaii, staff may record and check your case in HiQuES.",
-      "ui_code_rule": "Keep 'HiQuES' and explain it as 'Hawaii's computer system for benefit cases'.",
+      "resident_definition": "HAWI is the computer system staff use in Hawaii for SNAP and other benefit cases. Its full name is Hawaii Automated Welfare Information system.",
+      "resident_example": "When you apply in Hawaii, staff may record and check your case in HAWI.",
+      "ui_code_rule": "Keep 'HAWI' and explain it as 'Hawaii's computer system for benefit cases'.",
       "banned_ui_patterns": [],
       "match_tokens": [],
       "search_aliases": [
-        "HiQuES",
+        "HAWI",
         "Hawaii eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-id",
@@ -1000,7 +1189,7 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Idaho's computer system for benefit cases",
-      "resident_definition": "IBES is the computer system state staff use in Idaho to manage benefit cases. It is also described as: Idaho Benefit Eligibility System (ID DHW).",
+      "resident_definition": "IBES is the computer system staff use in Idaho for SNAP and other benefit cases. Its full name is Idaho Benefits Eligibility System.",
       "resident_example": "When you apply in Idaho, staff may record and check your case in IBES.",
       "ui_code_rule": "Keep 'IBES' and explain it as 'Idaho's computer system for benefit cases'.",
       "banned_ui_patterns": [],
@@ -1010,14 +1199,14 @@
         "Idaho eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-il",
       "jurisdiction_code": "US-IL",
       "replaces_entry_id": null,
       "verification_status": "verified",
-      "term": "ABE (Illinois benefits system)",
+      "term": "IES (Illinois benefits system)",
       "term_lang": "en",
       "primary_layer": "Resident & Notice Copy",
       "canonical_domain": "State Benefit Systems",
@@ -1026,24 +1215,25 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Illinois's computer system for benefit cases",
-      "resident_definition": "ABE is the computer system state staff use in Illinois to manage benefit cases. It is also described as: Application for Benefits Eligibility (Illinois DHS).",
-      "resident_example": "When you apply in Illinois, staff may record and check your case in ABE.",
-      "ui_code_rule": "Keep 'ABE' and explain it as 'Illinois's computer system for benefit cases'.",
+      "resident_definition": "IES is the computer system staff use in Illinois for SNAP and other benefit cases. Its full name is Integrated Eligibility System. People apply through a different site, ABE.",
+      "resident_example": "When you apply in Illinois, staff may record and check your case in IES.",
+      "ui_code_rule": "Keep 'IES' and explain it as 'Illinois's computer system for benefit cases'.",
       "banned_ui_patterns": [],
       "match_tokens": [],
       "search_aliases": [
+        "IES",
         "ABE",
         "Illinois eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-in",
       "jurisdiction_code": "US-IN",
       "replaces_entry_id": null,
       "verification_status": "verified",
-      "term": "ICES (Indiana benefits system)",
+      "term": "IEDSS (Indiana benefits system)",
       "term_lang": "en",
       "primary_layer": "Resident & Notice Copy",
       "canonical_domain": "State Benefit Systems",
@@ -1052,24 +1242,25 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Indiana's computer system for benefit cases",
-      "resident_definition": "ICES is the computer system state staff use in Indiana to manage benefit cases. It is also described as: Indiana Client Eligibility System.",
-      "resident_example": "When you apply in Indiana, staff may record and check your case in ICES.",
-      "ui_code_rule": "Keep 'ICES' and explain it as 'Indiana's computer system for benefit cases'.",
+      "resident_definition": "IEDSS is the computer system staff use in Indiana for SNAP and other benefit cases. Its full name is Indiana Eligibility Determination Services System.",
+      "resident_example": "When you apply in Indiana, staff may record and check your case in IEDSS.",
+      "ui_code_rule": "Keep 'IEDSS' and explain it as 'Indiana's computer system for benefit cases'.",
       "banned_ui_patterns": [],
       "match_tokens": [],
       "search_aliases": [
+        "IEDSS",
         "ICES",
         "Indiana eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-ia",
       "jurisdiction_code": "US-IA",
       "replaces_entry_id": null,
       "verification_status": "verified",
-      "term": "Iowa HHS Eligibility System (Iowa benefits system)",
+      "term": "IABC (Iowa benefits system)",
       "term_lang": "en",
       "primary_layer": "Resident & Notice Copy",
       "canonical_domain": "State Benefit Systems",
@@ -1078,17 +1269,18 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Iowa's computer system for benefit cases",
-      "resident_definition": "Iowa HHS Eligibility System is the computer system state staff use in Iowa to manage benefit cases. It is also described as: Iowa HHS integrated eligibility and case management system.",
-      "resident_example": "When you apply in Iowa, staff may record and check your case in Iowa HHS Eligibility System.",
-      "ui_code_rule": "Keep 'Iowa HHS Eligibility System' and explain it as 'Iowa's computer system for benefit cases'.",
+      "resident_definition": "IABC is the computer system staff use in Iowa for SNAP and other benefit cases. Its full name is Iowa's Automated Benefit Calculation system.",
+      "resident_example": "When you apply in Iowa, staff may record and check your case in IABC.",
+      "ui_code_rule": "Keep 'IABC' and explain it as 'Iowa's computer system for benefit cases'.",
       "banned_ui_patterns": [],
       "match_tokens": [],
       "search_aliases": [
-        "Iowa HHS Eligibility System",
+        "IABC",
+        "ELIAS",
         "Iowa eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-ks",
@@ -1104,7 +1296,7 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Kansas's computer system for benefit cases",
-      "resident_definition": "KEES is the computer system state staff use in Kansas to manage benefit cases. It is also described as: Kansas Eligibility Enforcement System (Kansas DCF).",
+      "resident_definition": "KEES is the computer system staff use in Kansas for SNAP and other benefit cases. Its full name is Kansas Eligibility Enforcement System.",
       "resident_example": "When you apply in Kansas, staff may record and check your case in KEES.",
       "ui_code_rule": "Keep 'KEES' and explain it as 'Kansas's computer system for benefit cases'.",
       "banned_ui_patterns": [],
@@ -1114,14 +1306,14 @@
         "Kansas eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-ky",
       "jurisdiction_code": "US-KY",
       "replaces_entry_id": null,
       "verification_status": "verified",
-      "term": "KAMES (Kentucky benefits system)",
+      "term": "IEES (Kentucky benefits system)",
       "term_lang": "en",
       "primary_layer": "Resident & Notice Copy",
       "canonical_domain": "State Benefit Systems",
@@ -1130,24 +1322,27 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Kentucky's computer system for benefit cases",
-      "resident_definition": "KAMES is the computer system state staff use in Kentucky to manage benefit cases. It is also described as: Kentucky Automated Management and Eligibility System (KY CHFS).",
-      "resident_example": "When you apply in Kentucky, staff may record and check your case in KAMES.",
-      "ui_code_rule": "Keep 'KAMES' and explain it as 'Kentucky's computer system for benefit cases'.",
+      "resident_definition": "IEES is the computer system staff use in Kentucky for SNAP and other benefit cases. Its full name is Integrated Eligibility and Enrollment System.",
+      "resident_example": "When you apply in Kentucky, staff may record and check your case in IEES.",
+      "ui_code_rule": "Keep 'IEES' and explain it as 'Kentucky's computer system for benefit cases'.",
       "banned_ui_patterns": [],
       "match_tokens": [],
       "search_aliases": [
+        "IEES",
         "KAMES",
+        "benefind",
+        "kynect benefits",
         "Kentucky eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-la",
       "jurisdiction_code": "US-LA",
       "replaces_entry_id": null,
       "verification_status": "verified",
-      "term": "CAFE (Louisiana benefits system)",
+      "term": "LITE (Louisiana benefits system)",
       "term_lang": "en",
       "primary_layer": "Resident & Notice Copy",
       "canonical_domain": "State Benefit Systems",
@@ -1156,17 +1351,18 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Louisiana's computer system for benefit cases",
-      "resident_definition": "CAFE is the computer system state staff use in Louisiana to manage benefit cases. It is also described as: Common Access Front-End Louisiana Benefits Portal (LA DCFS).",
-      "resident_example": "When you apply in Louisiana, staff may record and check your case in CAFE.",
-      "ui_code_rule": "Keep 'CAFE' and explain it as 'Louisiana's computer system for benefit cases'.",
+      "resident_definition": "LITE is the computer system staff use in Louisiana for SNAP and other benefit cases. Its full name is Louisiana Integrated Technology for Eligibility.",
+      "resident_example": "When you apply in Louisiana, staff may record and check your case in LITE.",
+      "ui_code_rule": "Keep 'LITE' and explain it as 'Louisiana's computer system for benefit cases'.",
       "banned_ui_patterns": [],
       "match_tokens": [],
       "search_aliases": [
+        "LITE",
         "CAFE",
         "Louisiana eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-me",
@@ -1182,7 +1378,7 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Maine's computer system for benefit cases",
-      "resident_definition": "ACES is the computer system state staff use in Maine to manage benefit cases. It is also described as: Automated Client Eligibility System (ME DHHS).",
+      "resident_definition": "ACES is the computer system staff use in Maine for SNAP and other benefit cases. Its full name is Automated Client Eligibility System.",
       "resident_example": "When you apply in Maine, staff may record and check your case in ACES.",
       "ui_code_rule": "Keep 'ACES' and explain it as 'Maine's computer system for benefit cases'.",
       "banned_ui_patterns": [],
@@ -1192,14 +1388,14 @@
         "Maine eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-md",
       "jurisdiction_code": "US-MD",
       "replaces_entry_id": null,
       "verification_status": "verified",
-      "term": "MD THINK (Maryland benefits system)",
+      "term": "E&E (Maryland benefits system)",
       "term_lang": "en",
       "primary_layer": "Resident & Notice Copy",
       "canonical_domain": "State Benefit Systems",
@@ -1208,17 +1404,45 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Maryland's computer system for benefit cases",
-      "resident_definition": "MD THINK is the computer system state staff use in Maryland to manage benefit cases. It is also described as: Maryland Total Human-services Integrated NetworK.",
-      "resident_example": "When you apply in Maryland, staff may record and check your case in MD THINK.",
-      "ui_code_rule": "Keep 'MD THINK' and explain it as 'Maryland's computer system for benefit cases'.",
+      "resident_definition": "E&E is the computer system staff use in Maryland for SNAP and other benefit cases. Its full name is Eligibility and Enrollment system. It runs on Maryland Benefits, which was called MD THINK until 2025.",
+      "resident_example": "When you apply in Maryland, staff may record and check your case in E&E.",
+      "ui_code_rule": "Keep 'E&E' and explain it as 'Maryland's computer system for benefit cases'.",
       "banned_ui_patterns": [],
       "match_tokens": [],
       "search_aliases": [
+        "E&E",
         "MD THINK",
+        "Maryland Benefits",
         "Maryland eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
+    },
+    {
+      "entry_id": "org-system-ma",
+      "jurisdiction_code": "US-MA",
+      "replaces_entry_id": null,
+      "verification_status": "verified",
+      "term": "BEACON (Massachusetts benefits system)",
+      "term_lang": "en",
+      "primary_layer": "Resident & Notice Copy",
+      "canonical_domain": "State Benefit Systems",
+      "audience": "resident",
+      "checker_action": "keep_and_explain",
+      "program_overview": false,
+      "not_used_in": [],
+      "resident_plain_term": "Massachusetts's computer system for benefit cases",
+      "resident_definition": "BEACON is the computer system staff use in Massachusetts for SNAP and other benefit cases. Its full name is Benefit Eligibility and Control Online Network.",
+      "resident_example": "When you apply in Massachusetts, staff may record and check your case in BEACON.",
+      "ui_code_rule": "Keep 'BEACON' and explain it as 'Massachusetts's computer system for benefit cases'.",
+      "banned_ui_patterns": [],
+      "match_tokens": [],
+      "search_aliases": [
+        "BEACON",
+        "Massachusetts eligibility system"
+      ],
+      "parameter_refs": [],
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-mi",
@@ -1234,17 +1458,18 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Michigan's computer system for benefit cases",
-      "resident_definition": "Bridges is the computer system state staff use in Michigan to manage benefit cases. It is also described as: Michigan Bridges Eligibility System.",
+      "resident_definition": "Bridges is the computer system staff use in Michigan for SNAP and other benefit cases.",
       "resident_example": "When you apply in Michigan, staff may record and check your case in Bridges.",
       "ui_code_rule": "Keep 'Bridges' and explain it as 'Michigan's computer system for benefit cases'.",
       "banned_ui_patterns": [],
       "match_tokens": [],
       "search_aliases": [
         "Bridges",
+        "MI Bridges",
         "Michigan eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-mn",
@@ -1260,7 +1485,7 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Minnesota's computer system for benefit cases",
-      "resident_definition": "MAXIS is the computer system state staff use in Minnesota to manage benefit cases. It is also described as: Minnesota Automated Income and Eligibility System (MN DHS).",
+      "resident_definition": "MAXIS is the computer system staff use in Minnesota for SNAP and other benefit cases.",
       "resident_example": "When you apply in Minnesota, staff may record and check your case in MAXIS.",
       "ui_code_rule": "Keep 'MAXIS' and explain it as 'Minnesota's computer system for benefit cases'.",
       "banned_ui_patterns": [],
@@ -1270,7 +1495,7 @@
         "Minnesota eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-ms",
@@ -1286,7 +1511,7 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Mississippi's computer system for benefit cases",
-      "resident_definition": "MAVERICS is the computer system state staff use in Mississippi to manage benefit cases. It is also described as: Mississippi Automated Verification and Eligibility Review Information and Case System.",
+      "resident_definition": "MAVERICS is the computer system staff use in Mississippi for SNAP and other benefit cases. Its full name is Mississippi Application, Verification, Eligibility, Reporting, and Information Control System.",
       "resident_example": "When you apply in Mississippi, staff may record and check your case in MAVERICS.",
       "ui_code_rule": "Keep 'MAVERICS' and explain it as 'Mississippi's computer system for benefit cases'.",
       "banned_ui_patterns": [],
@@ -1296,7 +1521,7 @@
         "Mississippi eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-mo",
@@ -1312,7 +1537,7 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Missouri's computer system for benefit cases",
-      "resident_definition": "FAMIS is the computer system state staff use in Missouri to manage benefit cases. It is also described as: Family Assistance Management Information System (MO DSS).",
+      "resident_definition": "FAMIS is the computer system staff use in Missouri for SNAP and other benefit cases. Its full name is Family Assistance Management Information System.",
       "resident_example": "When you apply in Missouri, staff may record and check your case in FAMIS.",
       "ui_code_rule": "Keep 'FAMIS' and explain it as 'Missouri's computer system for benefit cases'.",
       "banned_ui_patterns": [],
@@ -1322,14 +1547,14 @@
         "Missouri eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-mt",
       "jurisdiction_code": "US-MT",
       "replaces_entry_id": null,
       "verification_status": "verified",
-      "term": "SAVERR (Montana benefits system)",
+      "term": "CHIMES (Montana benefits system)",
       "term_lang": "en",
       "primary_layer": "Resident & Notice Copy",
       "canonical_domain": "State Benefit Systems",
@@ -1338,24 +1563,24 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Montana's computer system for benefit cases",
-      "resident_definition": "SAVERR is the computer system state staff use in Montana to manage benefit cases. It is also described as: Statewide Automated Verification and Eligibility Reporting (MT DPHHS).",
-      "resident_example": "When you apply in Montana, staff may record and check your case in SAVERR.",
-      "ui_code_rule": "Keep 'SAVERR' and explain it as 'Montana's computer system for benefit cases'.",
+      "resident_definition": "CHIMES is the computer system staff use in Montana for SNAP and other benefit cases. Its full name is Combined Healthcare Information and Montana Eligibility System.",
+      "resident_example": "When you apply in Montana, staff may record and check your case in CHIMES.",
+      "ui_code_rule": "Keep 'CHIMES' and explain it as 'Montana's computer system for benefit cases'.",
       "banned_ui_patterns": [],
       "match_tokens": [],
       "search_aliases": [
-        "SAVERR",
+        "CHIMES",
         "Montana eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-ne",
       "jurisdiction_code": "US-NE",
       "replaces_entry_id": null,
       "verification_status": "verified",
-      "term": "ACCESSNebraska (Nebraska benefits system)",
+      "term": "N-FOCUS (Nebraska benefits system)",
       "term_lang": "en",
       "primary_layer": "Resident & Notice Copy",
       "canonical_domain": "State Benefit Systems",
@@ -1364,24 +1589,25 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Nebraska's computer system for benefit cases",
-      "resident_definition": "ACCESSNebraska is the computer system state staff use in Nebraska to manage benefit cases. It is also described as: Nebraska DHHS online benefits access and eligibility system.",
-      "resident_example": "When you apply in Nebraska, staff may record and check your case in ACCESSNebraska.",
-      "ui_code_rule": "Keep 'ACCESSNebraska' and explain it as 'Nebraska's computer system for benefit cases'.",
+      "resident_definition": "N-FOCUS is the computer system staff use in Nebraska for SNAP and other benefit cases. Its full name is Nebraska Family Online Client User System.",
+      "resident_example": "When you apply in Nebraska, staff may record and check your case in N-FOCUS.",
+      "ui_code_rule": "Keep 'N-FOCUS' and explain it as 'Nebraska's computer system for benefit cases'.",
       "banned_ui_patterns": [],
       "match_tokens": [],
       "search_aliases": [
+        "N-FOCUS",
         "ACCESSNebraska",
         "Nebraska eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-nv",
       "jurisdiction_code": "US-NV",
       "replaces_entry_id": null,
       "verification_status": "verified",
-      "term": "NOMADS (Nevada benefits system)",
+      "term": "NOMADS/AMPS (Nevada benefits system)",
       "term_lang": "en",
       "primary_layer": "Resident & Notice Copy",
       "canonical_domain": "State Benefit Systems",
@@ -1390,17 +1616,19 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Nevada's computer system for benefit cases",
-      "resident_definition": "NOMADS is the computer system state staff use in Nevada to manage benefit cases. It is also described as: Nevada Operations Modernization Automation for Data Systems (DWSS).",
-      "resident_example": "When you apply in Nevada, staff may record and check your case in NOMADS.",
-      "ui_code_rule": "Keep 'NOMADS' and explain it as 'Nevada's computer system for benefit cases'.",
+      "resident_definition": "NOMADS/AMPS is the computer system staff use in Nevada for SNAP and other benefit cases. NOMADS stands for Nevada Operations of Multi-Automated Data Systems.",
+      "resident_example": "When you apply in Nevada, staff may record and check your case in NOMADS/AMPS.",
+      "ui_code_rule": "Keep 'NOMADS/AMPS' and explain it as 'Nevada's computer system for benefit cases'.",
       "banned_ui_patterns": [],
       "match_tokens": [],
       "search_aliases": [
+        "NOMADS/AMPS",
         "NOMADS",
+        "AMPS",
         "Nevada eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-nh",
@@ -1416,7 +1644,7 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "New Hampshire's computer system for benefit cases",
-      "resident_definition": "New HEIGHTS is the computer system state staff use in New Hampshire to manage benefit cases. It is also described as: New Hampshire Integrated Eligibility and Grants Helping Innovative Technology System (NH DHHS).",
+      "resident_definition": "New HEIGHTS is the computer system staff use in New Hampshire for SNAP and other benefit cases. Its full name is New Hampshire Empowering Individuals to Get Help Transitioning to Self-sufficiency.",
       "resident_example": "When you apply in New Hampshire, staff may record and check your case in New HEIGHTS.",
       "ui_code_rule": "Keep 'New HEIGHTS' and explain it as 'New Hampshire's computer system for benefit cases'.",
       "banned_ui_patterns": [],
@@ -1426,7 +1654,33 @@
         "New Hampshire eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
+    },
+    {
+      "entry_id": "org-system-nj",
+      "jurisdiction_code": "US-NJ",
+      "replaces_entry_id": null,
+      "verification_status": "verified",
+      "term": "FAMIS (New Jersey benefits system)",
+      "term_lang": "en",
+      "primary_layer": "Resident & Notice Copy",
+      "canonical_domain": "State Benefit Systems",
+      "audience": "resident",
+      "checker_action": "keep_and_explain",
+      "program_overview": false,
+      "not_used_in": [],
+      "resident_plain_term": "New Jersey's computer system for benefit cases",
+      "resident_definition": "FAMIS is the computer system staff use in New Jersey for SNAP and other benefit cases. Its full name is Family Assistance Management Information System.",
+      "resident_example": "When you apply in New Jersey, staff may record and check your case in FAMIS.",
+      "ui_code_rule": "Keep 'FAMIS' and explain it as 'New Jersey's computer system for benefit cases'.",
+      "banned_ui_patterns": [],
+      "match_tokens": [],
+      "search_aliases": [
+        "FAMIS",
+        "New Jersey eligibility system"
+      ],
+      "parameter_refs": [],
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-nm",
@@ -1442,7 +1696,7 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "New Mexico's computer system for benefit cases",
-      "resident_definition": "ASPEN is the computer system state staff use in New Mexico to manage benefit cases. It is also described as: Automated System Program and Eligibility Network.",
+      "resident_definition": "ASPEN is the computer system staff use in New Mexico for SNAP and other benefit cases. Its full name is Automated System Program and Eligibility Network.",
       "resident_example": "When you apply in New Mexico, staff may record and check your case in ASPEN.",
       "ui_code_rule": "Keep 'ASPEN' and explain it as 'New Mexico's computer system for benefit cases'.",
       "banned_ui_patterns": [],
@@ -1452,7 +1706,7 @@
         "New Mexico eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-ny",
@@ -1468,7 +1722,7 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "New York's computer system for benefit cases",
-      "resident_definition": "WMS is the computer system state staff use in New York to manage benefit cases. It is also described as: Welfare Management System (NY OTDA).",
+      "resident_definition": "WMS is the computer system staff use in New York for SNAP and other benefit cases. Its full name is Welfare Management System.",
       "resident_example": "When you apply in New York, staff may record and check your case in WMS.",
       "ui_code_rule": "Keep 'WMS' and explain it as 'New York's computer system for benefit cases'.",
       "banned_ui_patterns": [],
@@ -1478,14 +1732,40 @@
         "New York eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
+    },
+    {
+      "entry_id": "org-system-nc",
+      "jurisdiction_code": "US-NC",
+      "replaces_entry_id": null,
+      "verification_status": "verified",
+      "term": "NC FAST (North Carolina benefits system)",
+      "term_lang": "en",
+      "primary_layer": "Resident & Notice Copy",
+      "canonical_domain": "State Benefit Systems",
+      "audience": "resident",
+      "checker_action": "keep_and_explain",
+      "program_overview": false,
+      "not_used_in": [],
+      "resident_plain_term": "North Carolina's computer system for benefit cases",
+      "resident_definition": "NC FAST is the computer system staff use in North Carolina for SNAP and other benefit cases. Its full name is North Carolina Families Accessing Services through Technology.",
+      "resident_example": "When you apply in North Carolina, staff may record and check your case in NC FAST.",
+      "ui_code_rule": "Keep 'NC FAST' and explain it as 'North Carolina's computer system for benefit cases'.",
+      "banned_ui_patterns": [],
+      "match_tokens": [],
+      "search_aliases": [
+        "NC FAST",
+        "North Carolina eligibility system"
+      ],
+      "parameter_refs": [],
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-nd",
       "jurisdiction_code": "US-ND",
       "replaces_entry_id": null,
       "verification_status": "verified",
-      "term": "iERM (North Dakota benefits system)",
+      "term": "SPACES (North Dakota benefits system)",
       "term_lang": "en",
       "primary_layer": "Resident & Notice Copy",
       "canonical_domain": "State Benefit Systems",
@@ -1494,17 +1774,17 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "North Dakota's computer system for benefit cases",
-      "resident_definition": "iERM is the computer system state staff use in North Dakota to manage benefit cases. It is also described as: integrated Eligibility Resource Management (ND HHS).",
-      "resident_example": "When you apply in North Dakota, staff may record and check your case in iERM.",
-      "ui_code_rule": "Keep 'iERM' and explain it as 'North Dakota's computer system for benefit cases'.",
+      "resident_definition": "SPACES is the computer system staff use in North Dakota for SNAP and other benefit cases. Its full name is Self-Service Portal and Combined Eligibility System.",
+      "resident_example": "When you apply in North Dakota, staff may record and check your case in SPACES.",
+      "ui_code_rule": "Keep 'SPACES' and explain it as 'North Dakota's computer system for benefit cases'.",
       "banned_ui_patterns": [],
       "match_tokens": [],
       "search_aliases": [
-        "iERM",
+        "SPACES",
         "North Dakota eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-oh",
@@ -1520,17 +1800,18 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Ohio's computer system for benefit cases",
-      "resident_definition": "Ohio Benefits is the computer system state staff use in Ohio to manage benefit cases. It is also described as: Ohio Benefits integrated eligibility system (OH DJFS).",
+      "resident_definition": "Ohio Benefits is the computer system staff use in Ohio for SNAP and other benefit cases.",
       "resident_example": "When you apply in Ohio, staff may record and check your case in Ohio Benefits.",
       "ui_code_rule": "Keep 'Ohio Benefits' and explain it as 'Ohio's computer system for benefit cases'.",
       "banned_ui_patterns": [],
       "match_tokens": [],
       "search_aliases": [
         "Ohio Benefits",
+        "Ohio Benefits Worker Portal",
         "Ohio eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-ok",
@@ -1546,7 +1827,7 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Oklahoma's computer system for benefit cases",
-      "resident_definition": "FACS is the computer system state staff use in Oklahoma to manage benefit cases. It is also described as: Family Assistance Case System (Oklahoma DHS).",
+      "resident_definition": "FACS is the computer system staff use in Oklahoma for SNAP and other benefit cases. Its full name is Family Assistance/Client Services.",
       "resident_example": "When you apply in Oklahoma, staff may record and check your case in FACS.",
       "ui_code_rule": "Keep 'FACS' and explain it as 'Oklahoma's computer system for benefit cases'.",
       "banned_ui_patterns": [],
@@ -1556,7 +1837,7 @@
         "Oklahoma eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-or",
@@ -1572,17 +1853,18 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Oregon's computer system for benefit cases",
-      "resident_definition": "ONE is the computer system state staff use in Oregon to manage benefit cases. It is also described as: Oregon Eligibility System (OR DHS).",
+      "resident_definition": "ONE is the computer system staff use in Oregon for SNAP and other benefit cases. People use the same system to apply online.",
       "resident_example": "When you apply in Oregon, staff may record and check your case in ONE.",
       "ui_code_rule": "Keep 'ONE' and explain it as 'Oregon's computer system for benefit cases'.",
       "banned_ui_patterns": [],
       "match_tokens": [],
       "search_aliases": [
         "ONE",
+        "ONE Eligibility",
         "Oregon eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-pa",
@@ -1598,7 +1880,7 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Pennsylvania's computer system for benefit cases",
-      "resident_definition": "eCIS is the computer system state staff use in Pennsylvania to manage benefit cases. It is also described as: Electronic Client Information System.",
+      "resident_definition": "eCIS is the computer system staff use in Pennsylvania for SNAP and other benefit cases. Its full name is electronic Client Information System.",
       "resident_example": "When you apply in Pennsylvania, staff may record and check your case in eCIS.",
       "ui_code_rule": "Keep 'eCIS' and explain it as 'Pennsylvania's computer system for benefit cases'.",
       "banned_ui_patterns": [],
@@ -1608,14 +1890,14 @@
         "Pennsylvania eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-ri",
       "jurisdiction_code": "US-RI",
       "replaces_entry_id": null,
       "verification_status": "verified",
-      "term": "UHIP (Rhode Island benefits system)",
+      "term": "RIBridges (Rhode Island benefits system)",
       "term_lang": "en",
       "primary_layer": "Resident & Notice Copy",
       "canonical_domain": "State Benefit Systems",
@@ -1624,24 +1906,25 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Rhode Island's computer system for benefit cases",
-      "resident_definition": "UHIP is the computer system state staff use in Rhode Island to manage benefit cases. It is also described as: Unified Health Infrastructure Project (RI DHS).",
-      "resident_example": "When you apply in Rhode Island, staff may record and check your case in UHIP.",
-      "ui_code_rule": "Keep 'UHIP' and explain it as 'Rhode Island's computer system for benefit cases'.",
+      "resident_definition": "RIBridges is the computer system staff use in Rhode Island for SNAP and other benefit cases.",
+      "resident_example": "When you apply in Rhode Island, staff may record and check your case in RIBridges.",
+      "ui_code_rule": "Keep 'RIBridges' and explain it as 'Rhode Island's computer system for benefit cases'.",
       "banned_ui_patterns": [],
       "match_tokens": [],
       "search_aliases": [
+        "RIBridges",
         "UHIP",
         "Rhode Island eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-sc",
       "jurisdiction_code": "US-SC",
       "replaces_entry_id": null,
       "verification_status": "verified",
-      "term": "SC BRIDGES (South Carolina benefits system)",
+      "term": "CHIP (South Carolina benefits system)",
       "term_lang": "en",
       "primary_layer": "Resident & Notice Copy",
       "canonical_domain": "State Benefit Systems",
@@ -1650,24 +1933,24 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "South Carolina's computer system for benefit cases",
-      "resident_definition": "SC BRIDGES is the computer system state staff use in South Carolina to manage benefit cases. It is also described as: South Carolina Benefits Resource Integrated Decision-making for Government and Economic Support (SC DSS).",
-      "resident_example": "When you apply in South Carolina, staff may record and check your case in SC BRIDGES.",
-      "ui_code_rule": "Keep 'SC BRIDGES' and explain it as 'South Carolina's computer system for benefit cases'.",
+      "resident_definition": "CHIP is the computer system staff use in South Carolina for SNAP and other benefit cases. Its full name is Client History and Information Profile. Here CHIP does not mean the health plan for children.",
+      "resident_example": "When you apply in South Carolina, staff may record and check your case in CHIP.",
+      "ui_code_rule": "Keep 'CHIP' and explain it as 'South Carolina's computer system for benefit cases'.",
       "banned_ui_patterns": [],
       "match_tokens": [],
       "search_aliases": [
-        "SC BRIDGES",
+        "CHIP",
         "South Carolina eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-sd",
       "jurisdiction_code": "US-SD",
       "replaces_entry_id": null,
       "verification_status": "verified",
-      "term": "SDWORKS (South Dakota benefits system)",
+      "term": "ACCESS (South Dakota benefits system)",
       "term_lang": "en",
       "primary_layer": "Resident & Notice Copy",
       "canonical_domain": "State Benefit Systems",
@@ -1676,24 +1959,24 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "South Dakota's computer system for benefit cases",
-      "resident_definition": "SDWORKS is the computer system state staff use in South Dakota to manage benefit cases. It is also described as: South Dakota online benefits and eligibility system (SD DSS).",
-      "resident_example": "When you apply in South Dakota, staff may record and check your case in SDWORKS.",
-      "ui_code_rule": "Keep 'SDWORKS' and explain it as 'South Dakota's computer system for benefit cases'.",
+      "resident_definition": "ACCESS is the computer system staff use in South Dakota for SNAP and other benefit cases.",
+      "resident_example": "When you apply in South Dakota, staff may record and check your case in ACCESS.",
+      "ui_code_rule": "Keep 'ACCESS' and explain it as 'South Dakota's computer system for benefit cases'.",
       "banned_ui_patterns": [],
       "match_tokens": [],
       "search_aliases": [
-        "SDWORKS",
+        "ACCESS",
         "South Dakota eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-tn",
       "jurisdiction_code": "US-TN",
       "replaces_entry_id": null,
       "verification_status": "verified",
-      "term": "ACCENT (Tennessee benefits system)",
+      "term": "EBMS (Tennessee benefits system)",
       "term_lang": "en",
       "primary_layer": "Resident & Notice Copy",
       "canonical_domain": "State Benefit Systems",
@@ -1702,17 +1985,18 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Tennessee's computer system for benefit cases",
-      "resident_definition": "ACCENT is the computer system state staff use in Tennessee to manage benefit cases. It is also described as: Automated Case Capture Entry Network of Tennessee (TN DHS).",
-      "resident_example": "When you apply in Tennessee, staff may record and check your case in ACCENT.",
-      "ui_code_rule": "Keep 'ACCENT' and explain it as 'Tennessee's computer system for benefit cases'.",
+      "resident_definition": "EBMS is the computer system staff use in Tennessee for SNAP and other benefit cases. Its full name is Eligibility and Benefits Management System. It took over from ACCENT.",
+      "resident_example": "When you apply in Tennessee, staff may record and check your case in EBMS.",
+      "ui_code_rule": "Keep 'EBMS' and explain it as 'Tennessee's computer system for benefit cases'.",
       "banned_ui_patterns": [],
       "match_tokens": [],
       "search_aliases": [
+        "EBMS",
         "ACCENT",
         "Tennessee eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-tx",
@@ -1728,7 +2012,7 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Texas's computer system for benefit cases",
-      "resident_definition": "TIERS is the computer system state staff use in Texas to manage benefit cases. It is also described as: Texas Integrated Eligibility Redesign System (TX HHSC).",
+      "resident_definition": "TIERS is the computer system staff use in Texas for SNAP and other benefit cases. Its full name is Texas Integrated Eligibility Redesign System.",
       "resident_example": "When you apply in Texas, staff may record and check your case in TIERS.",
       "ui_code_rule": "Keep 'TIERS' and explain it as 'Texas's computer system for benefit cases'.",
       "banned_ui_patterns": [],
@@ -1738,7 +2022,7 @@
         "Texas eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-ut",
@@ -1754,7 +2038,7 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Utah's computer system for benefit cases",
-      "resident_definition": "eREP is the computer system state staff use in Utah to manage benefit cases. It is also described as: Electronic Resource and Eligibility Product.",
+      "resident_definition": "eREP is the computer system staff use in Utah for SNAP and other benefit cases. Its full name is Electronic Resource and Eligibility Product.",
       "resident_example": "When you apply in Utah, staff may record and check your case in eREP.",
       "ui_code_rule": "Keep 'eREP' and explain it as 'Utah's computer system for benefit cases'.",
       "banned_ui_patterns": [],
@@ -1764,14 +2048,14 @@
         "Utah eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-vt",
       "jurisdiction_code": "US-VT",
       "replaces_entry_id": null,
       "verification_status": "verified",
-      "term": "BEACON (Vermont benefits system)",
+      "term": "ACCESS (Vermont benefits system)",
       "term_lang": "en",
       "primary_layer": "Resident & Notice Copy",
       "canonical_domain": "State Benefit Systems",
@@ -1780,17 +2064,18 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Vermont's computer system for benefit cases",
-      "resident_definition": "BEACON is the computer system state staff use in Vermont to manage benefit cases. It is also described as: Benefits and Eligibility Access for Children and Nonapplicants (VT DCF).",
-      "resident_example": "When you apply in Vermont, staff may record and check your case in BEACON.",
-      "ui_code_rule": "Keep 'BEACON' and explain it as 'Vermont's computer system for benefit cases'.",
+      "resident_definition": "ACCESS is the computer system staff use in Vermont for SNAP and other benefit cases.",
+      "resident_example": "When you apply in Vermont, staff may record and check your case in ACCESS.",
+      "ui_code_rule": "Keep 'ACCESS' and explain it as 'Vermont's computer system for benefit cases'.",
       "banned_ui_patterns": [],
       "match_tokens": [],
       "search_aliases": [
-        "BEACON",
+        "ACCESS",
+        "VT-IES",
         "Vermont eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-va",
@@ -1806,7 +2091,7 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Virginia's computer system for benefit cases",
-      "resident_definition": "VaCMS is the computer system state staff use in Virginia to manage benefit cases. It is also described as: Virginia Case Management System.",
+      "resident_definition": "VaCMS is the computer system staff use in Virginia for SNAP and other benefit cases. Its full name is Virginia Case Management System.",
       "resident_example": "When you apply in Virginia, staff may record and check your case in VaCMS.",
       "ui_code_rule": "Keep 'VaCMS' and explain it as 'Virginia's computer system for benefit cases'.",
       "banned_ui_patterns": [],
@@ -1816,14 +2101,40 @@
         "Virginia eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
+    },
+    {
+      "entry_id": "org-system-wa",
+      "jurisdiction_code": "US-WA",
+      "replaces_entry_id": null,
+      "verification_status": "verified",
+      "term": "ACES (Washington benefits system)",
+      "term_lang": "en",
+      "primary_layer": "Resident & Notice Copy",
+      "canonical_domain": "State Benefit Systems",
+      "audience": "resident",
+      "checker_action": "keep_and_explain",
+      "program_overview": false,
+      "not_used_in": [],
+      "resident_plain_term": "Washington's computer system for benefit cases",
+      "resident_definition": "ACES is the computer system staff use in Washington for SNAP and other benefit cases. Its full name is Automated Client Eligibility System.",
+      "resident_example": "When you apply in Washington, staff may record and check your case in ACES.",
+      "ui_code_rule": "Keep 'ACES' and explain it as 'Washington's computer system for benefit cases'.",
+      "banned_ui_patterns": [],
+      "match_tokens": [],
+      "search_aliases": [
+        "ACES",
+        "Washington eligibility system"
+      ],
+      "parameter_refs": [],
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-wv",
       "jurisdiction_code": "US-WV",
       "replaces_entry_id": null,
       "verification_status": "verified",
-      "term": "WV NAVIGATOR (West Virginia benefits system)",
+      "term": "WV PATH (West Virginia benefits system)",
       "term_lang": "en",
       "primary_layer": "Resident & Notice Copy",
       "canonical_domain": "State Benefit Systems",
@@ -1832,17 +2143,18 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "West Virginia's computer system for benefit cases",
-      "resident_definition": "WV NAVIGATOR is the computer system state staff use in West Virginia to manage benefit cases. It is also described as: West Virginia integrated case management and eligibility system (WV DHS).",
-      "resident_example": "When you apply in West Virginia, staff may record and check your case in WV NAVIGATOR.",
-      "ui_code_rule": "Keep 'WV NAVIGATOR' and explain it as 'West Virginia's computer system for benefit cases'.",
+      "resident_definition": "WV PATH is the computer system staff use in West Virginia for SNAP and other benefit cases. Its full name is West Virginia People's Access to Help. It replaces RAPIDS.",
+      "resident_example": "When you apply in West Virginia, staff may record and check your case in WV PATH.",
+      "ui_code_rule": "Keep 'WV PATH' and explain it as 'West Virginia's computer system for benefit cases'.",
       "banned_ui_patterns": [],
       "match_tokens": [],
       "search_aliases": [
-        "WV NAVIGATOR",
+        "WV PATH",
+        "RAPIDS",
         "West Virginia eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-wi",
@@ -1858,24 +2170,25 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Wisconsin's computer system for benefit cases",
-      "resident_definition": "CWW is the computer system state staff use in Wisconsin to manage benefit cases. It is also described as: Client Assistance for Re-employment and Economic Support Wisconsin system (WI DHS).",
+      "resident_definition": "CWW is the computer system staff use in Wisconsin for SNAP and other benefit cases. Its full name is CARES Worker Web.",
       "resident_example": "When you apply in Wisconsin, staff may record and check your case in CWW.",
       "ui_code_rule": "Keep 'CWW' and explain it as 'Wisconsin's computer system for benefit cases'.",
       "banned_ui_patterns": [],
       "match_tokens": [],
       "search_aliases": [
         "CWW",
+        "CARES",
         "Wisconsin eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     },
     {
       "entry_id": "org-system-wy",
       "jurisdiction_code": "US-WY",
       "replaces_entry_id": null,
       "verification_status": "verified",
-      "term": "WyACCESS (Wyoming benefits system)",
+      "term": "EPICS (Wyoming benefits system)",
       "term_lang": "en",
       "primary_layer": "Resident & Notice Copy",
       "canonical_domain": "State Benefit Systems",
@@ -1884,17 +2197,17 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "Wyoming's computer system for benefit cases",
-      "resident_definition": "WyACCESS is the computer system state staff use in Wyoming to manage benefit cases.",
-      "resident_example": "When you apply in Wyoming, staff may record and check your case in WyACCESS.",
-      "ui_code_rule": "Keep 'WyACCESS' and explain it as 'Wyoming's computer system for benefit cases'.",
+      "resident_definition": "EPICS is the computer system staff use in Wyoming for SNAP and other benefit cases. Its full name is Eligibility Payment Information Computer System.",
+      "resident_example": "When you apply in Wyoming, staff may record and check your case in EPICS.",
+      "ui_code_rule": "Keep 'EPICS' and explain it as 'Wyoming's computer system for benefit cases'.",
       "banned_ui_patterns": [],
       "match_tokens": [],
       "search_aliases": [
-        "WyACCESS",
+        "EPICS",
         "Wyoming eligibility system"
       ],
       "parameter_refs": [],
-      "last_verified_date": "2026-12-04"
+      "last_verified_date": "2026-12-25"
     }
   ],
   "bindings": [
@@ -2267,10 +2580,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Alabama Department of Human Resources (DHR)",
-      "authority_url": "https://www.dhr.alabama.gov",
-      "staff_qc_operational_note": "Alabama Integrated Eligibility System (AL DHR). Agency: Alabama Department of Human Resources. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "Alabama Department of Human Resources, About ACES",
+      "authority_url": "https://dhr.alabama.gov/aces/",
+      "staff_qc_operational_note": "Agency: Alabama Department of Human Resources. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-al-federal",
@@ -2301,14 +2614,48 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Alaska Division of Public Assistance (DPA)",
-      "authority_url": "https://health.alaska.gov/en/division-of-public-assistance/",
-      "staff_qc_operational_note": "Agency: Alaska Division of Public Assistance. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-19"
+      "citation_label": "Alaska Division of Public Assistance, SNAP employment and training plan for fiscal year 2026",
+      "authority_url": "https://fns-prod.azureedge.us/sites/default/files/resource-files/ak-snapet-stateplanFY26.pdf",
+      "staff_qc_operational_note": "Agency: Alaska Division of Public Assistance. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-ak-federal",
       "entry_id": "org-system-ak",
+      "binding_role": "federal_enabling",
+      "program_code": "ORG_FUNCTIONS",
+      "program_context": "State Benefit Systems",
+      "authority_type": "cfr",
+      "cfr_title": 7,
+      "cfr_part": 277,
+      "cfr_section": "277.18",
+      "usc_title": null,
+      "usc_section": null,
+      "citation_label": "7 CFR 277.18",
+      "authority_url": "https://www.ecfr.gov/current/title-7/section-277.18",
+      "staff_qc_operational_note": "State eligibility systems for SNAP follow the APD process in 7 CFR 277.18.",
+      "last_verified_date": "2026-12-04"
+    },
+    {
+      "binding_id": "bind-org-system-az-agency",
+      "entry_id": "org-system-az",
+      "binding_role": "jurisdiction_agency",
+      "program_code": "ORG_FUNCTIONS",
+      "program_context": "State Benefit Systems",
+      "authority_type": "jurisdiction_agency",
+      "cfr_title": null,
+      "cfr_part": null,
+      "cfr_section": null,
+      "usc_title": null,
+      "usc_section": null,
+      "citation_label": "Arizona Department of Economic Security, SNAP employment and training plan for fiscal year 2025",
+      "authority_url": "https://des.az.gov/sites/default/files/media/SNAP-Employment-and-Training-State-Plan-FFY25.pdf",
+      "staff_qc_operational_note": "Agency: Arizona Department of Economic Security. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
+    },
+    {
+      "binding_id": "bind-org-system-az-federal",
+      "entry_id": "org-system-az",
       "binding_role": "federal_enabling",
       "program_code": "ORG_FUNCTIONS",
       "program_context": "State Benefit Systems",
@@ -2335,10 +2682,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Arkansas Division of County Operations (DCO)",
-      "authority_url": "https://humanservices.arkansas.gov",
-      "staff_qc_operational_note": "Arkansas New Statewide Workforce and Eligibility Redesign (AR DCO). Agency: Arkansas Division of County Operations. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "Arkansas Department of Human Services, ARIES overview",
+      "authority_url": "https://humanservices.arkansas.gov/wp-content/uploads/ARIES-and-EMCI-Overview.pdf",
+      "staff_qc_operational_note": "Agency: Arkansas Division of County Operations. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-ar-federal",
@@ -2369,14 +2716,48 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Department of Social Services (CDSS)",
-      "authority_url": "https://www.cdss.ca.gov",
-      "staff_qc_operational_note": "California Statewide Automated Welfare System. Agency: Department of Social Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "California Department of Social Services, CalSAWS",
+      "authority_url": "https://cdss.ca.gov/inforesources/saws",
+      "staff_qc_operational_note": "Agency: California Department of Social Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-ca-federal",
       "entry_id": "org-system-ca",
+      "binding_role": "federal_enabling",
+      "program_code": "ORG_FUNCTIONS",
+      "program_context": "State Benefit Systems",
+      "authority_type": "cfr",
+      "cfr_title": 7,
+      "cfr_part": 277,
+      "cfr_section": "277.18",
+      "usc_title": null,
+      "usc_section": null,
+      "citation_label": "7 CFR 277.18",
+      "authority_url": "https://www.ecfr.gov/current/title-7/section-277.18",
+      "staff_qc_operational_note": "State eligibility systems for SNAP follow the APD process in 7 CFR 277.18.",
+      "last_verified_date": "2026-12-04"
+    },
+    {
+      "binding_id": "bind-org-system-co-agency",
+      "entry_id": "org-system-co",
+      "binding_role": "jurisdiction_agency",
+      "program_code": "ORG_FUNCTIONS",
+      "program_context": "State Benefit Systems",
+      "authority_type": "jurisdiction_agency",
+      "cfr_title": null,
+      "cfr_part": null,
+      "cfr_section": null,
+      "usc_title": null,
+      "usc_section": null,
+      "citation_label": "Colorado Department of Human Services, offices and divisions",
+      "authority_url": "https://cdhs.colorado.gov/cp-offices-and-divisions",
+      "staff_qc_operational_note": "Agency: Colorado Department of Human Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
+    },
+    {
+      "binding_id": "bind-org-system-co-federal",
+      "entry_id": "org-system-co",
       "binding_role": "federal_enabling",
       "program_code": "ORG_FUNCTIONS",
       "program_context": "State Benefit Systems",
@@ -2403,14 +2784,48 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Department of Social Services (DSS)",
-      "authority_url": "https://portal.ct.gov/dss",
-      "staff_qc_operational_note": "Connecticut DSS Integrated Modern Program and Case Technology. Agency: Department of Social Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "Connecticut Department of Social Services, ImpaCT presentation, June 10, 2014",
+      "authority_url": "https://portal.ct.gov/-/media/ohs/healthcare-cabinet/2014-meetings/impactpresentation061014.pdf",
+      "staff_qc_operational_note": "Agency: Connecticut Department of Social Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-ct-federal",
       "entry_id": "org-system-ct",
+      "binding_role": "federal_enabling",
+      "program_code": "ORG_FUNCTIONS",
+      "program_context": "State Benefit Systems",
+      "authority_type": "cfr",
+      "cfr_title": 7,
+      "cfr_part": 277,
+      "cfr_section": "277.18",
+      "usc_title": null,
+      "usc_section": null,
+      "citation_label": "7 CFR 277.18",
+      "authority_url": "https://www.ecfr.gov/current/title-7/section-277.18",
+      "staff_qc_operational_note": "State eligibility systems for SNAP follow the APD process in 7 CFR 277.18.",
+      "last_verified_date": "2026-12-04"
+    },
+    {
+      "binding_id": "bind-org-system-de-agency",
+      "entry_id": "org-system-de",
+      "binding_role": "jurisdiction_agency",
+      "program_code": "ORG_FUNCTIONS",
+      "program_context": "State Benefit Systems",
+      "authority_type": "jurisdiction_agency",
+      "cfr_title": null,
+      "cfr_part": null,
+      "cfr_section": null,
+      "usc_title": null,
+      "usc_section": null,
+      "citation_label": "Delaware Division of Social Services, SNAP employment and training plan for fiscal year 2025",
+      "authority_url": "https://dhss.delaware.gov/wp-content/uploads/sites/2/2026/06/SNAP-Employment-and-Training-State-Plan-FFY2025.pdf",
+      "staff_qc_operational_note": "Agency: Delaware Division of Social Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
+    },
+    {
+      "binding_id": "bind-org-system-de-federal",
+      "entry_id": "org-system-de",
       "binding_role": "federal_enabling",
       "program_code": "ORG_FUNCTIONS",
       "program_context": "State Benefit Systems",
@@ -2437,10 +2852,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Department of Human Services (DHS)",
-      "authority_url": "https://dhs.dc.gov",
-      "staff_qc_operational_note": "DC Automated System. Agency: Department of Human Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "DC Department of Human Services, 2022 Economic Security Administration report",
+      "authority_url": "https://dhs.dc.gov/sites/default/files/dc/sites/dhs/publication/attachments/ESA%20Annual%20Report_2022.pdf",
+      "staff_qc_operational_note": "Agency: District of Columbia Department of Human Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-dc-federal",
@@ -2471,14 +2886,48 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Florida Department of Children and Families (DCF)",
-      "authority_url": "https://www.myflfamilies.com/services/public-assistance",
-      "staff_qc_operational_note": "Automated Community Connection to Economic Self Sufficiency (FL DCF). Agency: Florida Department of Children and Families. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-12"
+      "citation_label": "Florida Auditor General, report 2019-022 on the FLORIDA System",
+      "authority_url": "https://www.flauditor.gov/pages/pdf_files/2019-022.pdf",
+      "staff_qc_operational_note": "Agency: Florida Department of Children and Families. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-fl-federal",
       "entry_id": "org-system-fl",
+      "binding_role": "federal_enabling",
+      "program_code": "ORG_FUNCTIONS",
+      "program_context": "State Benefit Systems",
+      "authority_type": "cfr",
+      "cfr_title": 7,
+      "cfr_part": 277,
+      "cfr_section": "277.18",
+      "usc_title": null,
+      "usc_section": null,
+      "citation_label": "7 CFR 277.18",
+      "authority_url": "https://www.ecfr.gov/current/title-7/section-277.18",
+      "staff_qc_operational_note": "State eligibility systems for SNAP follow the APD process in 7 CFR 277.18.",
+      "last_verified_date": "2026-12-04"
+    },
+    {
+      "binding_id": "bind-org-system-ga-agency",
+      "entry_id": "org-system-ga",
+      "binding_role": "jurisdiction_agency",
+      "program_code": "ORG_FUNCTIONS",
+      "program_context": "State Benefit Systems",
+      "authority_type": "jurisdiction_agency",
+      "cfr_title": null,
+      "cfr_part": null,
+      "cfr_section": null,
+      "usc_title": null,
+      "usc_section": null,
+      "citation_label": "Georgia Department of Human Services, Georgia Gateway",
+      "authority_url": "https://dhs.georgia.gov/georgia-gateway",
+      "staff_qc_operational_note": "Agency: Georgia Division of Family and Children Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
+    },
+    {
+      "binding_id": "bind-org-system-ga-federal",
+      "entry_id": "org-system-ga",
       "binding_role": "federal_enabling",
       "program_code": "ORG_FUNCTIONS",
       "program_context": "State Benefit Systems",
@@ -2505,10 +2954,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Hawaii Department of Human Services (DHS)",
-      "authority_url": "https://humanservices.hawaii.gov",
-      "staff_qc_operational_note": "Hawaii Qualified Eligibility System (HI DHS). Agency: Hawaii Department of Human Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "Hawaii Department of Human Services, SNAP employment and training plan for fiscal year 2025",
+      "authority_url": "https://humanservices.hawaii.gov/bessd/files/2024/12/Final-ET-State-Plan-FY25.pdf",
+      "staff_qc_operational_note": "Agency: Hawaii Department of Human Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-hi-federal",
@@ -2539,10 +2988,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Idaho Department of Health and Welfare (DHW)",
-      "authority_url": "https://healthandwelfare.idaho.gov",
-      "staff_qc_operational_note": "Idaho Benefit Eligibility System (ID DHW). Agency: Idaho Department of Health and Welfare. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "MACPAC, Idaho eligibility case study, 2018",
+      "authority_url": "https://www.macpac.gov/wp-content/uploads/2018/11/Idaho-Summary-Report.pdf",
+      "staff_qc_operational_note": "Agency: Idaho Department of Health and Welfare. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-id-federal",
@@ -2573,10 +3022,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Illinois Department of Human Services (DHS)",
-      "authority_url": "https://www.dhs.state.il.us/",
-      "staff_qc_operational_note": "Application for Benefits Eligibility (Illinois DHS). Agency: Illinois Department of Human Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-19"
+      "citation_label": "Illinois Department of Human Services, IES support center",
+      "authority_url": "https://www.dhs.state.il.us/page.aspx?item=76603",
+      "staff_qc_operational_note": "Agency: Illinois Department of Human Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-il-federal",
@@ -2607,10 +3056,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Family and Social Services Administration (FSSA)",
-      "authority_url": "https://www.in.gov/fssa",
-      "staff_qc_operational_note": "Indiana Client Eligibility System. Agency: Family and Social Services Administration. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "Indiana Family and Social Services Administration, IEDSS",
+      "authority_url": "https://www.in.gov/fssa/thehub/more-hot-topics/iedss-to-launch-in-april",
+      "staff_qc_operational_note": "Agency: Indiana Family and Social Services Administration. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-in-federal",
@@ -2641,10 +3090,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Department of Health and Human Services (HHS)",
-      "authority_url": "https://hhs.iowa.gov",
-      "staff_qc_operational_note": "Iowa HHS integrated eligibility and case management system. Agency: Department of Health and Human Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "Iowa Department of Health and Human Services, eligibility verification by program",
+      "authority_url": "https://hhs.iowa.gov/media/11813/download",
+      "staff_qc_operational_note": "Agency: Iowa Department of Health and Human Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-ia-federal",
@@ -2675,10 +3124,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Department for Children and Families (DCF)",
-      "authority_url": "https://www.dcf.ks.gov",
-      "staff_qc_operational_note": "Kansas Eligibility Enforcement System (Kansas DCF). Agency: Department for Children and Families. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "Kansas Department for Children and Families, testimony on eligibility verification, January 30, 2025",
+      "authority_url": "https://www.dcf.ks.gov/Agency/Testimony/Documents/2025/1.30%20HWR%20DCF%20EES%20Elgibility%20Verification.pdf",
+      "staff_qc_operational_note": "Agency: Kansas Department for Children and Families. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-ks-federal",
@@ -2709,10 +3158,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Kentucky Cabinet for Health and Family Services (CHFS)",
-      "authority_url": "https://chfs.ky.gov",
-      "staff_qc_operational_note": "Kentucky Automated Management and Eligibility System (KY CHFS). Agency: Kentucky Cabinet for Health and Family Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "Kentucky Division of Family Support, Operation Manual, Volume 1",
+      "authority_url": "https://www.chfs.ky.gov/agencies/dcbs/dfs/Documents/OMVOL1.pdf",
+      "staff_qc_operational_note": "Agency: Kentucky Cabinet for Health and Family Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-ky-federal",
@@ -2743,10 +3192,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Louisiana Department of Children and Family Services (DCFS)",
-      "authority_url": "https://www.dcfs.la.gov",
-      "staff_qc_operational_note": "Common Access Front-End Louisiana Benefits Portal (LA DCFS). Agency: Louisiana Department of Children and Family Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "Louisiana Department of Health, SNAP employment and training plan for fiscal year 2026",
+      "authority_url": "https://ldh.la.gov/assets/SNAP/SNAP_E-T_State_Plan_Louisiana_2026.pdf",
+      "staff_qc_operational_note": "Agency: Louisiana Department of Health. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-la-federal",
@@ -2777,10 +3226,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Maine Department of Health and Human Services (DHHS)",
-      "authority_url": "https://www.maine.gov/dhhs",
-      "staff_qc_operational_note": "Automated Client Eligibility System (ME DHHS). Agency: Maine Department of Health and Human Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "Maine Department of Health and Human Services, technology update, October 18, 2022",
+      "authority_url": "https://www.maine.gov/dhhs/blog/leveraging-technology-improve-dhhs-services-2022-10-18",
+      "staff_qc_operational_note": "Agency: Maine Department of Health and Human Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-me-federal",
@@ -2811,14 +3260,48 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Department of Human Services (DHS)",
-      "authority_url": "https://dhs.maryland.gov",
-      "staff_qc_operational_note": "Maryland Total Human-services Integrated NetworK. Agency: Department of Human Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "Maryland Department of Human Services, fiscal year 2027 budget testimony",
+      "authority_url": "https://dbm.maryland.gov/budget/FY2027Testimony/N00A01.pdf",
+      "staff_qc_operational_note": "Agency: Maryland Department of Human Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-md-federal",
       "entry_id": "org-system-md",
+      "binding_role": "federal_enabling",
+      "program_code": "ORG_FUNCTIONS",
+      "program_context": "State Benefit Systems",
+      "authority_type": "cfr",
+      "cfr_title": 7,
+      "cfr_part": 277,
+      "cfr_section": "277.18",
+      "usc_title": null,
+      "usc_section": null,
+      "citation_label": "7 CFR 277.18",
+      "authority_url": "https://www.ecfr.gov/current/title-7/section-277.18",
+      "staff_qc_operational_note": "State eligibility systems for SNAP follow the APD process in 7 CFR 277.18.",
+      "last_verified_date": "2026-12-04"
+    },
+    {
+      "binding_id": "bind-org-system-ma-agency",
+      "entry_id": "org-system-ma",
+      "binding_role": "jurisdiction_agency",
+      "program_code": "ORG_FUNCTIONS",
+      "program_context": "State Benefit Systems",
+      "authority_type": "jurisdiction_agency",
+      "cfr_title": null,
+      "cfr_part": null,
+      "cfr_section": null,
+      "usc_title": null,
+      "usc_section": null,
+      "citation_label": "Massachusetts State Auditor, Department of Transitional Assistance overview",
+      "authority_url": "https://www.mass.gov/info-details/audit-of-the-department-of-transitional-assistance-overview-of-audited-entity",
+      "staff_qc_operational_note": "Agency: Massachusetts Department of Transitional Assistance. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
+    },
+    {
+      "binding_id": "bind-org-system-ma-federal",
+      "entry_id": "org-system-ma",
       "binding_role": "federal_enabling",
       "program_code": "ORG_FUNCTIONS",
       "program_context": "State Benefit Systems",
@@ -2845,10 +3328,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Department of Health and Human Services (MDHHS)",
-      "authority_url": "https://www.michigan.gov/mdhhs",
-      "staff_qc_operational_note": "Michigan Bridges Eligibility System. Agency: Department of Health and Human Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "Michigan Department of Health and Human Services, Bridges Eligibility Manual, item 100",
+      "authority_url": "https://mdhhs-pres-prod.michigan.gov/olmweb/ex/bp/public/bem/100.pdf",
+      "staff_qc_operational_note": "Agency: Michigan Department of Health and Human Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-mi-federal",
@@ -2879,10 +3362,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Minnesota Department of Human Services (DHS)",
-      "authority_url": "https://mn.gov/dhs/",
-      "staff_qc_operational_note": "Minnesota Automated Income and Eligibility System (MN DHS). Agency: Minnesota Department of Human Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "Minnesota Department of Human Services, MAXIS",
+      "authority_url": "https://www.dhs.state.mn.us/id_000398/",
+      "staff_qc_operational_note": "Agency: Minnesota Department of Human Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-mn-federal",
@@ -2913,10 +3396,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Department of Human Services (MDHS)",
-      "authority_url": "https://www.mdhs.ms.gov",
-      "staff_qc_operational_note": "Mississippi Automated Verification and Eligibility Review Information and Case System. Agency: Department of Human Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "Mississippi Department of Human Services, acronyms and glossary",
+      "authority_url": "https://www.mdhs.ms.gov/acronyms-and-glossary/",
+      "staff_qc_operational_note": "Agency: Mississippi Department of Human Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-ms-federal",
@@ -2947,10 +3430,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Missouri Department of Social Services (DSS)",
-      "authority_url": "https://dss.mo.gov",
-      "staff_qc_operational_note": "Family Assistance Management Information System (MO DSS). Agency: Missouri Department of Social Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "Missouri Department of Social Services, FAMIS program description",
+      "authority_url": "https://oa.mo.gov/sites/default/files/dss_famis24.pdf",
+      "staff_qc_operational_note": "Agency: Missouri Department of Social Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-mo-federal",
@@ -2981,10 +3464,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Montana Department of Public Health and Human Services (DPHHS)",
-      "authority_url": "https://dphhs.mt.gov",
-      "staff_qc_operational_note": "Statewide Automated Verification and Eligibility Reporting (MT DPHHS). Agency: Montana Department of Public Health and Human Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "Montana Department of Public Health and Human Services, SNAP manual glossary",
+      "authority_url": "https://www.dphhs.mt.gov/assets/hcsd/snapmanual/SNAP04.pdf",
+      "staff_qc_operational_note": "Agency: Montana Department of Public Health and Human Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-mt-federal",
@@ -3015,10 +3498,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Department of Health and Human Services (DHHS)",
-      "authority_url": "https://dhhs.ne.gov",
-      "staff_qc_operational_note": "Nebraska DHHS online benefits access and eligibility system. Agency: Department of Health and Human Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "Nebraska Department of Health and Human Services, N-FOCUS overview",
+      "authority_url": "https://dhhs.ne.gov/Grants%20and%20Contract%20Opportunity%20Docs/Appendix%20A%20final%20clean.pdf",
+      "staff_qc_operational_note": "Agency: Nebraska Department of Health and Human Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-ne-federal",
@@ -3049,10 +3532,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Division of Welfare and Supportive Services (DWSS)",
-      "authority_url": "https://www.dss.nv.gov/",
-      "staff_qc_operational_note": "Nevada Operations Modernization Automation for Data Systems (DWSS). Agency: Division of Welfare and Supportive Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-19"
+      "citation_label": "Nevada Division of Welfare and Supportive Services, SNAP employment and training plan for fiscal year 2024",
+      "authority_url": "https://www.dss.nv.gov/siteassets/dwss.nv.gov/content/snap/SNAP_ET_State_Plan_FFY_2024.pdf",
+      "staff_qc_operational_note": "Agency: Nevada Division of Social Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-nv-federal",
@@ -3072,6 +3555,23 @@
       "last_verified_date": "2026-12-04"
     },
     {
+      "binding_id": "bind-org-system-nv-name",
+      "entry_id": "org-system-nv",
+      "binding_role": "jurisdiction_agency",
+      "program_code": "ORG_FUNCTIONS",
+      "program_context": "State Benefit Systems",
+      "authority_type": "jurisdiction_agency",
+      "cfr_title": null,
+      "cfr_part": null,
+      "cfr_section": null,
+      "usc_title": null,
+      "usc_section": null,
+      "citation_label": "Nevada State Library, Archives and Public Records, Welfare Division",
+      "authority_url": "https://nsla.nv.gov/archives-welfare",
+      "staff_qc_operational_note": "Agency: Nevada Division of Social Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
+    },
+    {
       "binding_id": "bind-org-system-nh-agency",
       "entry_id": "org-system-nh",
       "binding_role": "jurisdiction_agency",
@@ -3083,14 +3583,48 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "New Hampshire Department of Health and Human Services (DHHS)",
-      "authority_url": "https://www.dhhs.nh.gov",
-      "staff_qc_operational_note": "New Hampshire Integrated Eligibility and Grants Helping Innovative Technology System (NH DHHS). Agency: New Hampshire Department of Health and Human Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "New Hampshire Department of Health and Human Services, policy release SR 98-51",
+      "authority_url": "https://www.dhhs.nh.gov/sr_htm/html/sr_98-51_dated_12_98.htm",
+      "staff_qc_operational_note": "Agency: New Hampshire Department of Health and Human Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-nh-federal",
       "entry_id": "org-system-nh",
+      "binding_role": "federal_enabling",
+      "program_code": "ORG_FUNCTIONS",
+      "program_context": "State Benefit Systems",
+      "authority_type": "cfr",
+      "cfr_title": 7,
+      "cfr_part": 277,
+      "cfr_section": "277.18",
+      "usc_title": null,
+      "usc_section": null,
+      "citation_label": "7 CFR 277.18",
+      "authority_url": "https://www.ecfr.gov/current/title-7/section-277.18",
+      "staff_qc_operational_note": "State eligibility systems for SNAP follow the APD process in 7 CFR 277.18.",
+      "last_verified_date": "2026-12-04"
+    },
+    {
+      "binding_id": "bind-org-system-nj-agency",
+      "entry_id": "org-system-nj",
+      "binding_role": "jurisdiction_agency",
+      "program_code": "ORG_FUNCTIONS",
+      "program_context": "State Benefit Systems",
+      "authority_type": "jurisdiction_agency",
+      "cfr_title": null,
+      "cfr_part": null,
+      "cfr_section": null,
+      "usc_title": null,
+      "usc_section": null,
+      "citation_label": "New Jersey Department of Human Services, SNAP employment and training plan for fiscal year 2027",
+      "authority_url": "https://www.nj.gov/humanservices/njsnap/library/documents/StatePlan_NJ_2027_Original%20Submission_Approved.pdf",
+      "staff_qc_operational_note": "Agency: New Jersey Division of Family Development. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
+    },
+    {
+      "binding_id": "bind-org-system-nj-federal",
+      "entry_id": "org-system-nj",
       "binding_role": "federal_enabling",
       "program_code": "ORG_FUNCTIONS",
       "program_context": "State Benefit Systems",
@@ -3117,10 +3651,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Health Care Authority (HCA), formerly the Human Services Department",
-      "authority_url": "https://www.hca.nm.gov/",
-      "staff_qc_operational_note": "Automated System Program and Eligibility Network. Agency: Health Care Authority, which the Human Services Department became on July 1, 2024 (New Mexico Register, Vol. XXXV, Issue 9). Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-19"
+      "citation_label": "New Mexico Health Care Authority, systems contract PSC 25-630-8000-0068",
+      "authority_url": "https://www.hca.nm.gov/wp-content/uploads/FY25-Conduent-exempt-signed.pdf",
+      "staff_qc_operational_note": "Agency: New Mexico Health Care Authority. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-nm-federal",
@@ -3151,14 +3685,48 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "New York Office of Temporary and Disability Assistance (OTDA)",
-      "authority_url": "https://otda.ny.gov",
-      "staff_qc_operational_note": "Welfare Management System (NY OTDA). Agency: New York Office of Temporary and Disability Assistance. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "New York Office of Temporary and Disability Assistance, Fiscal Reference Manual, Volume 1",
+      "authority_url": "https://otda.ny.gov/resources/fiscal-reference/FRM-1.pdf",
+      "staff_qc_operational_note": "Agency: New York Office of Temporary and Disability Assistance. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-ny-federal",
       "entry_id": "org-system-ny",
+      "binding_role": "federal_enabling",
+      "program_code": "ORG_FUNCTIONS",
+      "program_context": "State Benefit Systems",
+      "authority_type": "cfr",
+      "cfr_title": 7,
+      "cfr_part": 277,
+      "cfr_section": "277.18",
+      "usc_title": null,
+      "usc_section": null,
+      "citation_label": "7 CFR 277.18",
+      "authority_url": "https://www.ecfr.gov/current/title-7/section-277.18",
+      "staff_qc_operational_note": "State eligibility systems for SNAP follow the APD process in 7 CFR 277.18.",
+      "last_verified_date": "2026-12-04"
+    },
+    {
+      "binding_id": "bind-org-system-nc-agency",
+      "entry_id": "org-system-nc",
+      "binding_role": "jurisdiction_agency",
+      "program_code": "ORG_FUNCTIONS",
+      "program_context": "State Benefit Systems",
+      "authority_type": "jurisdiction_agency",
+      "cfr_title": null,
+      "cfr_part": null,
+      "cfr_section": null,
+      "usc_title": null,
+      "usc_section": null,
+      "citation_label": "North Carolina Department of Health and Human Services, glossary of terms",
+      "authority_url": "https://www.ncdhhs.gov/divisions/social-services/child-support-services/glossary-terms",
+      "staff_qc_operational_note": "Agency: North Carolina Department of Health and Human Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
+    },
+    {
+      "binding_id": "bind-org-system-nc-federal",
+      "entry_id": "org-system-nc",
       "binding_role": "federal_enabling",
       "program_code": "ORG_FUNCTIONS",
       "program_context": "State Benefit Systems",
@@ -3185,10 +3753,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "North Dakota Department of Health and Human Services (HHS)",
-      "authority_url": "https://www.hhs.nd.gov",
-      "staff_qc_operational_note": "integrated Eligibility Resource Management (ND HHS). Agency: North Dakota Department of Health and Human Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "North Dakota Department of Human Services, SPACES update, September 30, 2020",
+      "authority_url": "https://www.nd.gov/DHS/info/testimony/2019-2020-interim/info-tech/2020-9-30-spaces-update.pdf",
+      "staff_qc_operational_note": "Agency: North Dakota Department of Health and Human Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-nd-federal",
@@ -3219,10 +3787,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Ohio Department of Job and Family Services (DJFS)",
-      "authority_url": "https://benefits.ohio.gov",
-      "staff_qc_operational_note": "Ohio Benefits integrated eligibility system (OH DJFS). Agency: Ohio Department of Job and Family Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "Ohio Administrative Code 5101:4-1-03",
+      "authority_url": "https://codes.ohio.gov/ohio-administrative-code/rule-5101:4-1-03",
+      "staff_qc_operational_note": "Agency: Ohio Department of Job and Family Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-oh-federal",
@@ -3253,10 +3821,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Department of Human Services (OKDHS)",
-      "authority_url": "https://oklahoma.gov/okdhs",
-      "staff_qc_operational_note": "Family Assistance Case System (Oklahoma DHS). Agency: Department of Human Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "Oklahoma Human Services, SNAP rules with instructions to staff",
+      "authority_url": "https://oklahoma.gov/content/dam/ok/en/okdhs/documents/okdhs-pdf-library/policy/proposed-policy/2024-perms/24-50%20snap%20circulation.pdf",
+      "staff_qc_operational_note": "Agency: Oklahoma Department of Human Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-ok-federal",
@@ -3287,10 +3855,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Oregon Department of Human Services (DHS)",
-      "authority_url": "https://www.oregon.gov/dhs",
-      "staff_qc_operational_note": "Oregon Eligibility System (OR DHS). Agency: Oregon Department of Human Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "Oregon Department of Human Services, ONE Eligibility system",
+      "authority_url": "https://www.oregon.gov/odhs/agency/Pages/oep-one-system.aspx",
+      "staff_qc_operational_note": "Agency: Oregon Department of Human Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-or-federal",
@@ -3321,10 +3889,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Department of Human Services (DHS)",
-      "authority_url": "https://www.dhs.pa.gov",
-      "staff_qc_operational_note": "Electronic Client Information System. Agency: Department of Human Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "Pennsylvania Department of Human Services, SNAP employment and training plan for fiscal year 2025",
+      "authority_url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/snap-supplemental-nutrition-assistance-program/pa-snap-et-state-plan-narratives-fy2025.pdf",
+      "staff_qc_operational_note": "Agency: Pennsylvania Department of Human Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-pa-federal",
@@ -3355,10 +3923,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Rhode Island Department of Human Services (DHS)",
-      "authority_url": "https://dhs.ri.gov",
-      "staff_qc_operational_note": "Unified Health Infrastructure Project (RI DHS). Agency: Rhode Island Department of Human Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "Rhode Island Department of Administration, RIBridges",
+      "authority_url": "https://admin.ri.gov/ribridges-alert",
+      "staff_qc_operational_note": "Agency: Rhode Island Department of Human Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-ri-federal",
@@ -3389,10 +3957,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "South Carolina Department of Social Services (DSS)",
-      "authority_url": "https://www.scdhhs.gov",
-      "staff_qc_operational_note": "South Carolina Benefits Resource Integrated Decision-making for Government and Economic Support (SC DSS). Agency: South Carolina Department of Social Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "South Carolina Department of Social Services, SNAP Policy Manual, Volume 73",
+      "authority_url": "https://dss.sc.gov/media/llodk0kb/snap-manual-volume-73.pdf",
+      "staff_qc_operational_note": "Agency: South Carolina Department of Social Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-sc-federal",
@@ -3423,10 +3991,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "South Dakota Department of Social Services (DSS)",
-      "authority_url": "https://dss.sd.gov",
-      "staff_qc_operational_note": "South Dakota online benefits and eligibility system (SD DSS). Agency: South Dakota Department of Social Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "South Dakota Department of Social Services, SNAP Policy and Procedure Manual, December 2026",
+      "authority_url": "https://dss.sd.gov/docs/economicassistance/snap/snapmanual.pdf",
+      "staff_qc_operational_note": "Agency: South Dakota Department of Social Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-sd-federal",
@@ -3457,10 +4025,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Tennessee Department of Human Services (DHS)",
-      "authority_url": "https://www.tn.gov/humanservices",
-      "staff_qc_operational_note": "Automated Case Capture Entry Network of Tennessee (TN DHS). Agency: Tennessee Department of Human Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "Tennessee Department of Human Services, SNAP employment and training plan for fiscal year 2024",
+      "authority_url": "https://www.tn.gov/content/dam/tn/human-services/documents/TN_snap_et_state_plan.pdf",
+      "staff_qc_operational_note": "Agency: Tennessee Department of Human Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-tn-federal",
@@ -3491,10 +4059,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Texas Health and Human Services Commission (HHSC)",
-      "authority_url": "https://www.hhs.texas.gov",
-      "staff_qc_operational_note": "Texas Integrated Eligibility Redesign System (TX HHSC). Agency: Texas Health and Human Services Commission. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "Texas Health and Human Services, Texas Works Handbook glossary",
+      "authority_url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/twh-glossary",
+      "staff_qc_operational_note": "Agency: Texas Health and Human Services Commission. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-tx-federal",
@@ -3525,10 +4093,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Department of Workforce Services (DWS)",
-      "authority_url": "https://jobs.utah.gov",
-      "staff_qc_operational_note": "Electronic Resource and Eligibility Product. Agency: Department of Workforce Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "Utah Department of Workforce Services, SNAP employment and training plan for fiscal year 2026",
+      "authority_url": "https://fns-prod.azureedge.us/sites/default/files/resource-files/ut-snapet-stateplanFY26.pdf",
+      "staff_qc_operational_note": "Agency: Utah Department of Workforce Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-ut-federal",
@@ -3559,10 +4127,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Vermont Department for Children and Families (DCF)",
-      "authority_url": "https://dcf.vermont.gov",
-      "staff_qc_operational_note": "Benefits and Eligibility Access for Children and Nonapplicants (VT DCF). Agency: Vermont Department for Children and Families. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "Vermont Agency of Human Services, eligibility system update, November 12, 2025",
+      "authority_url": "https://legislature.vermont.gov/Documents/2026/Workgroups/JITOC/Tech%20Updates/W~Garth%20Walker~VT-IES%20Modernization%20Overview~11-12-2025.pdf",
+      "staff_qc_operational_note": "Agency: Vermont Department for Children and Families. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-vt-federal",
@@ -3593,14 +4161,48 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Department of Social Services (VDSS)",
-      "authority_url": "https://www.dss.virginia.gov",
-      "staff_qc_operational_note": "Virginia Case Management System. Agency: Department of Social Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "Virginia Department of Social Services, SNAP manual abbreviations",
+      "authority_url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/Abbreviations_and_Acronyms.pdf",
+      "staff_qc_operational_note": "Agency: Virginia Department of Social Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-va-federal",
       "entry_id": "org-system-va",
+      "binding_role": "federal_enabling",
+      "program_code": "ORG_FUNCTIONS",
+      "program_context": "State Benefit Systems",
+      "authority_type": "cfr",
+      "cfr_title": 7,
+      "cfr_part": 277,
+      "cfr_section": "277.18",
+      "usc_title": null,
+      "usc_section": null,
+      "citation_label": "7 CFR 277.18",
+      "authority_url": "https://www.ecfr.gov/current/title-7/section-277.18",
+      "staff_qc_operational_note": "State eligibility systems for SNAP follow the APD process in 7 CFR 277.18.",
+      "last_verified_date": "2026-12-04"
+    },
+    {
+      "binding_id": "bind-org-system-wa-agency",
+      "entry_id": "org-system-wa",
+      "binding_role": "jurisdiction_agency",
+      "program_code": "ORG_FUNCTIONS",
+      "program_context": "State Benefit Systems",
+      "authority_type": "jurisdiction_agency",
+      "cfr_title": null,
+      "cfr_part": null,
+      "cfr_section": null,
+      "usc_title": null,
+      "usc_section": null,
+      "citation_label": "Washington Department of Social and Health Services, ACES",
+      "authority_url": "https://www.dshs.wa.gov/automated-client-eligibility-system-aces",
+      "staff_qc_operational_note": "Agency: Washington Department of Social and Health Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
+    },
+    {
+      "binding_id": "bind-org-system-wa-federal",
+      "entry_id": "org-system-wa",
       "binding_role": "federal_enabling",
       "program_code": "ORG_FUNCTIONS",
       "program_context": "State Benefit Systems",
@@ -3627,10 +4229,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "West Virginia Department of Human Services (DHS)",
-      "authority_url": "https://dhhr.wv.gov",
-      "staff_qc_operational_note": "West Virginia integrated case management and eligibility system (WV DHS). Agency: West Virginia Department of Human Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "West Virginia Department of Human Services, WV PATH",
+      "authority_url": "https://dohs.wv.gov/article/dhhr-begins-transition-family-assistance-programs-eligibility-system-west-virginia-peoples",
+      "staff_qc_operational_note": "Agency: West Virginia Department of Human Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-wv-federal",
@@ -3661,10 +4263,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Wisconsin Department of Health Services (DHS)",
-      "authority_url": "https://www.dhs.wisconsin.gov",
-      "staff_qc_operational_note": "Client Assistance for Re-employment and Economic Support Wisconsin system (WI DHS). Agency: Wisconsin Department of Health Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "Wisconsin Department of Children and Families, Wisconsin Shares Handbook glossary",
+      "authority_url": "https://dcf.wisconsin.gov/wisconsin-shares/wisconsin-shares-handbook-glossary",
+      "staff_qc_operational_note": "Agency: Wisconsin Department of Health Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-wi-federal",
@@ -3695,10 +4297,10 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "Wyoming Department of Family Services (DFS)",
-      "authority_url": "https://dfs.wyo.gov",
-      "staff_qc_operational_note": "Agency: Wyoming Department of Family Services. Check the agency site before relying on the system name for a notice.",
-      "last_verified_date": "2026-12-04"
+      "citation_label": "Wyoming Department of Family Services, SNAP and POWER manual resources",
+      "authority_url": "https://dfs.wyo.gov/about/policy-manuals/snap-and-power-policy-manual/forms",
+      "staff_qc_operational_note": "Agency: Wyoming Department of Family Services. Agencies replace these systems, so check the agency site before you name one in a notice.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-org-system-wy-federal",

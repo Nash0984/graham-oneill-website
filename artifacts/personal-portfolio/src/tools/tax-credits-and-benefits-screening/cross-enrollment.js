@@ -50,7 +50,7 @@ function streamlinedWords(streamlined, snapKeys) {
 }
 
 /** The reason for a "can't tell" in the summary; the program's own section below gives the exact one. */
-const CANT_TELL = 'the screen cannot tell from the intake';
+const CANT_TELL = 'see the check below for what is missing';
 
 /** A row for a program that was not checked, and why. */
 function unchecked(id, outcome, answer, nextStep) {
@@ -58,7 +58,7 @@ function unchecked(id, outcome, answer, nextStep) {
 }
 
 /**
- * The people a result names, by name when it is one or two people from Part II, such as "Maya, age 4", or else the
+ * The people a result names, by name when it is one or two people from the household step, such as "Maya, age 4", or else the
  * counted words. The taxpayer and spouse keep the counted words, since their labels read "The filer".
  */
 const namedOr = (people, counted) => (people.length > 0 && people.length <= 2 && people.every((person) => person.label && person.key?.startsWith('person-'))
@@ -93,14 +93,14 @@ export function crossEnrollment({ input, who, jurisdiction, county, uses, snap, 
 
   const rows = PROGRAMS.map(({ id, program }) => {
     if (!consented(id)) return { program, ...unchecked(id, 'not_consented', 'the taxpayer did not sign for this check', 'The taxpayer can sign a consent to use for this check.') };
-    if (id !== 'snap' && !placed) return { program, ...unchecked(id, 'needs_place', 'Part I does not say where the household lives', 'Add where the household lives in Part I.') };
+    if (id !== 'snap' && !placed) return { program, ...unchecked(id, 'needs_place', 'the intake does not say where the household lives', 'Add where the household lives on the household step.') };
     return { program, ...rowFor(id) };
   });
 
   function rowFor(id) {
     if (id === 'snap') {
       if (snap.noncitizen) return { id, outcome: 'cant_tell', answer: 'a member may not be an eligible non-citizen, which changes who and what SNAP counts', nextStep: referred('SNAP'), opensFrom: null };
-      if (!snap.likely) return unchecked(id, 'not_likely', 'wages are over the SNAP limits', 'The household can still apply. The SNAP agency decides.');
+      if (!snap.likely) return unchecked(id, 'not_likely', 'wages are over the federal SNAP limit, but many jurisdictions use a higher one', 'Apply anyway: the limit where the family lives may be higher. The SNAP agency decides.');
       const amount = `${snap.otherIncome ? 'on wages alone, about' : 'about'} ${dollars(snap.benefitCents)} a month`;
       const fast = snap.expeditedDays ? `, possibly within ${snap.expeditedDays} days` : '';
       return { id, outcome: snap.otherIncome ? 'cant_tell' : 'likely', answer: `${amount}${fast}`, nextStep: referred('SNAP'), opensFrom: null };
@@ -109,7 +109,7 @@ export function crossEnrollment({ input, who, jurisdiction, county, uses, snap, 
       const likely = medicaidPeople.filter((person) => person.result === 'medicaid' || person.result === 'chip').length;
       const cantTell = medicaidPeople.filter((person) => person.result === 'cant_tell').length;
       if (likely > 0) return { id, outcome: 'likely', answer: `${someOf(likely, medicaidPeople.length, plural(medicaidPeople.length, 'person', 'people'))}`, nextStep: referred('Medicaid'), opensFrom: null };
-      return unchecked(id, cantTell > 0 ? 'cant_tell' : 'not_likely', cantTell > 0 ? CANT_TELL : 'no one is under the income limits', 'The Medicaid agency decides.');
+      return unchecked(id, cantTell > 0 ? 'cant_tell' : 'not_likely', cantTell > 0 ? CANT_TELL : 'no one fits a group with income under its limit', 'The Medicaid agency decides.');
     }
     if (id === 'wic') {
       const medicaidKeys = medicaidPeople ? medicaidPeople.filter((person) => person.result === 'medicaid').map((person) => person.key) : null;
@@ -121,7 +121,7 @@ export function crossEnrollment({ input, who, jurisdiction, county, uses, snap, 
         const cantTell = result.people.some((person) => person.result === 'cant_tell');
         return unchecked(id, cantTell ? 'cant_tell' : 'not_likely', cantTell ? CANT_TELL : 'family income is over the WIC limit', 'The WIC clinic decides.');
       }
-      const programs = [...new Set(through.map((person) => (snapKnown.snapKeys?.includes(person.key) ? 'SNAP' : 'Medicaid')))].join(' and ');
+      const programs = [...new Set(through.map((person) => (snapKnown.snapKeys?.includes(person.key) ? 'SNAP' : 'Medicaid')))].join(' or ');
       return {
         id,
         outcome: 'likely',
@@ -136,7 +136,7 @@ export function crossEnrollment({ input, who, jurisdiction, county, uses, snap, 
       const outcome = { within: 'likely', through_snap: 'likely', not_likely: 'not_likely', cant_tell: 'cant_tell' }[result.result];
       return {
         id, outcome, answer: answers[result.result],
-        nextStep: 'The household applies with the LIHEAP agency where they live, which sets its own limits.',
+        nextStep: outcome === 'not_likely' ? 'The LIHEAP agency decides.' : 'The household applies with the LIHEAP agency where they live, which sets its own limits.',
         opensFrom: result.result === 'through_snap' ? 'Once someone gets SNAP, the household meets the federal LIHEAP limits.' : null,
       };
     }
@@ -177,7 +177,7 @@ export function crossEnrollment({ input, who, jurisdiction, county, uses, snap, 
     const result = tanf(input, who, jurisdiction, county);
     const answers = {
       may_be_eligible: 'within the limits', only_if_recent: 'only if the family got TANF in the last 4 months', not_likely: 'family income is over the limits',
-      cant_tell: CANT_TELL, no_minor_child: 'no child or pregnant woman in the family', needs_county: 'Part I gives no county', not_held: 'the shared rules hold no TANF income limits here yet',
+      cant_tell: CANT_TELL, no_minor_child: 'no child or pregnant woman in the family', needs_county: 'the intake gives no county', not_held: 'this tool does not have the TANF income limits for this jurisdiction yet',
     };
     const outcome = { may_be_eligible: 'likely', only_if_recent: 'cant_tell', not_likely: 'not_likely', no_minor_child: 'not_likely', not_held: 'not_held' }[result.result] ?? 'cant_tell';
     const grant = result.result === 'may_be_eligible' && result.maximumGrantCents !== null ? `, a grant of up to ${dollars(result.maximumGrantCents)} a month` : '';
@@ -196,6 +196,24 @@ export function crossEnrollment({ input, who, jurisdiction, county, uses, snap, 
     links: rows.filter((row) => row.opensFrom !== null).map((row) => ({ id: row.id, program: row.program, words: row.opensFrom, source: LINK_SOURCES[row.id] })),
   };
 }
+
+/** What the family's plan tells the family to do for each program, in words for the family to read at home. */
+const PLAN_STEPS = {
+  snap: 'Apply at the SNAP office where you live.',
+  medicaidAndChip: 'Apply at the Medicaid office where you live or at HealthCare.gov.',
+  wic: 'Call the WIC clinic where you live and ask for a visit.',
+  liheap: 'Apply at the LIHEAP (energy help) office where you live.',
+  schoolMeals: "Fill out the school meals form from your child's school.",
+  summerEbt: 'If Summer EBT runs where you live, apply with the office that runs it.',
+  tanf: 'Apply at the TANF (cash help) office where you live.',
+};
+/** The same step when another program's result does the work, so the family fills out no application. */
+const PLAN_STEPS_WITH_NO_APPLICATION = {
+  schoolMeals: 'Once you get SNAP, your child gets free school meals. You do not need to apply.',
+  summerEbt: 'If Summer EBT runs where you live, your child is signed up once you get SNAP or free or reduced price school meals.',
+};
+export const needsNoApplication = (row) => row.nextStep.includes('No application');
+export const planStep = (row) => (needsNoApplication(row) && PLAN_STEPS_WITH_NO_APPLICATION[row.id]) || PLAN_STEPS[row.id];
 
 /** The line over the summary: how many programs the one visit checked and how many the family may get. */
 export function summaryLead({ checked, consented, likely, cantTell }, total = PROGRAMS.length) {

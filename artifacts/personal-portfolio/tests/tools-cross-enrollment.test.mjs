@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { crossEnrollment, summaryLead, PROGRAMS } from '../src/tools/tax-credits-and-benefits-screening/cross-enrollment.js';
+import { crossEnrollment, planStep, summaryLead, PROGRAMS } from '../src/tools/tax-credits-and-benefits-screening/cross-enrollment.js';
 import { evaluateHousehold } from '../src/tools/tax-credits-and-benefits-screening/household.js';
 import { snapHousehold } from '../src/tools/tax-credits-and-benefits-screening/households-by-program.js';
 
@@ -61,7 +61,7 @@ test('no consent to use: nothing is checked, and the lead says so', () => {
   assert.equal(summaryLead(summary), 'No benefits checks ran because the taxpayer did not consent to the site using return information for them. The tax return still goes ahead.');
 });
 
-test('no State in Part I: SNAP still runs on federal figures, and the State programs wait for the place', () => {
+test('no State in the intake: SNAP still runs on federal figures, and the State programs wait for the place', () => {
   const summary = crossEnrollment(visit({ jurisdiction: '' }));
   assert.equal(row(summary, 'snap').outcome, 'likely');
   assert.ok(summary.rows.filter((entry) => entry.id !== 'snap').every((entry) => entry.outcome === 'needs_place'));
@@ -78,6 +78,23 @@ test('a signed consent to disclose makes the referral the next step for SNAP and
   const summary = crossEnrollment(visit({ referralAgency: agency }));
   assert.equal(row(summary, 'snap').nextStep, `Referral ready for ${agency}, on the signed consent to disclose.`);
   assert.equal(row(summary, 'medicaidAndChip').nextStep, `Referral ready for ${agency}, on the signed consent to disclose.`);
+});
+
+test('the family\'s plan tells the family what to do for each program, with no application where SNAP or the school does the work', () => {
+  const plan = Object.fromEntries(crossEnrollment(visit({ referralAgency: 'the agency' })).rows.map((entry) => [entry.id, planStep(entry)]));
+  assert.equal(plan.snap, 'Apply at the SNAP office where you live.');
+  assert.equal(plan.schoolMeals, 'Once you get SNAP, your child gets free school meals. You do not need to apply.');
+  assert.match(plan.summerEbt, /your child is signed up once you get SNAP/);
+  assert.ok(Object.values(plan).every((words) => !/consent|referral|the family|the household/i.test(words)));
+  const noSnap = crossEnrollment(visit({ uses: { ...ALL, snap: false } }));
+  assert.equal(planStep(row(noSnap, 'schoolMeals')), "Fill out the school meals form from your child's school.");
+});
+
+test('pay over the federal SNAP limit says many jurisdictions use a higher one', () => {
+  const over = row(crossEnrollment(visit({ snap: { ...snapLikely, likely: false, benefitCents: 0 } })), 'snap');
+  assert.equal(over.outcome, 'not_likely');
+  assert.match(over.answer, /federal SNAP limit, but many jurisdictions use a higher one/);
+  assert.match(over.nextStep, /^Apply anyway/);
 });
 
 test('where the rules hold no TANF income limit yet, TANF is not checked, and the lead does not count it as can\'t tell', () => {

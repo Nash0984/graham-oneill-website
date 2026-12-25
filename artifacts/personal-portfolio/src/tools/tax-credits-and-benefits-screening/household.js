@@ -43,6 +43,11 @@ export const asksStatus = (evaluation) => evaluation.earnedCreditOpen || evaluat
 /** Whether the answer leaves open that the filer and a spouse may not be eligible non-citizens for a benefits program. */
 export const statusLeftOpen = (input) => input.statusAtFiling === 'no' || input.statusAtFiling === 'not_sure';
 
+/** The age at which the return gets extra deductions this estimate leaves out: 65 by the end of the tax year. */
+const EXTRA_DEDUCTION_AGE = 65;
+/** Whether the taxpayer or a spouse is 65 or older, so the real tax may be lower than this estimate. */
+export const filerOrSpouse65 = (input) => [input.taxpayer, input.spouse].some((adult) => adult && adult.age >= EXTRA_DEDUCTION_AGE);
+
 export const LIMITS = { maximumPeople: 5, maximumMonths: 12 };
 
 const MONTHS_IN_YEAR = 12;

@@ -9,7 +9,7 @@ import { MAXIMUM_MONTHLY_COST_CENTS, SAMPLE_FAMILY, SAMPLE_HOUSEHOLD } from '@/t
 import type { FilingStatus, Household, NewYorkArea, UtilityKind } from '@/tools/tax-credits-and-benefits-screening/run-screening.js';
 import { NEW_YORK, isUtilityKind, newYorkAreaWords, utilityKindWords } from '@/tools/tax-credits-and-benefits-screening/snap-answers.js';
 import {
-  BLANK_HOUSEHOLD, HouseholdScreen, MEDICAL_QUESTION_WORDS, PART_III_QUESTION_WORDS, asksPregnancy, SAMPLE_HOUSEHOLD_ANSWERS, SITE_QUESTION_WORDS, VolunteerPanel, evaluationFrom, householdInput, householdProblems,
+  BLANK_HOUSEHOLD, HouseholdScreen, MEDICAL_QUESTION_WORDS, INCOME_QUESTION_WORDS, asksPregnancy, SAMPLE_HOUSEHOLD_ANSWERS, SITE_QUESTION_WORDS, VolunteerPanel, evaluationFrom, householdInput, householdProblems,
   countyName, householdSummary, inTaxpayerWords, jurisdictionName, relationshipName, restoredHousehold, type HouseholdAnswers,
 } from './tax-credits-and-benefits-screening-household';
 import {
@@ -44,15 +44,15 @@ const FILING_NAMES: Record<FilingStatus, string> = {
   married_filing_jointly: 'Married filing jointly',
 };
 
-// The screens of one site visit, in the order of Form 13614-C: the household (Parts I and II), the filing status a
+// The screens of one site visit, in the order of Form 13614-C: the household, the filing status a
 // certified volunteer settles, income, expenses, the two consents and the quality review. The screen is kept in the
 // address (?step=income), so the browser's Back button walks back through the visit.
 type Question = 'household' | 'filing' | 'income' | 'expenses' | 'consents' | 'review';
 type Screen = 'start' | Question | 'results';
 const QUESTIONS: { id: Question; label: string; title: string }[] = [
-  { id: 'household', label: 'Household', title: 'Parts I and II: the taxpayer and the household' },
+  { id: 'household', label: 'Household', title: 'The taxpayer and the household' },
   { id: 'filing', label: 'Filing status', title: `Filing status for the ${TAX_YEAR} return` },
-  { id: 'income', label: 'Income', title: `Part III: income in ${TAX_YEAR}` },
+  { id: 'income', label: 'Income', title: `Income in ${TAX_YEAR}` },
   { id: 'expenses', label: 'Expenses', title: 'Expenses, cash and bank accounts' },
   { id: 'consents', label: 'Consents', title: 'Consents for the benefits checks' },
   { id: 'review', label: 'Quality review', title: 'Quality review' },
@@ -65,7 +65,7 @@ export type AmountKey = 'wagesCents' | 'withheldCents' | 'rentCents' | 'childCar
 export type Errors = Partial<Record<string, string>>;
 type Texts = Record<AmountKey, string>;
 /**
- * otherIncome, disabilityBenefits and destituteFarmworker: Part III's yes or no answers, or null before they are
+ * otherIncome, disabilityBenefits and destituteFarmworker: the income step's yes or no answers, or null before they are
  * answered. utilityKind: the utilities the household pays apart from rent, and newYorkArea where in New York it lives,
  * which New York's utility allowance reads; each null before it is answered.
  */
@@ -146,7 +146,7 @@ export function readAmount(field: AmountKey, text: string) {
   return cents <= maximumCents ? cents : null;
 }
 
-/** Whether Part I names where the household lives, which a referral needs. */
+/** Whether the intake names where the household lives, which a referral needs. */
 const canRefer = (answers: Answers) => jurisdictionName(answers.household.jurisdiction) !== null;
 /** What a consent to disclose signed now would cover: the agency and the kinds of information in the referral. */
 const coversOf = (answers: Answers) => referralCovers(jurisdictionName(answers.household.jurisdiction), referralFieldsFrom(answers));
@@ -169,7 +169,7 @@ function problemsOn(question: Question, answers: Answers): Errors {
   if (question === 'consents') Object.assign(errors, consentProblems(answers.consents, canRefer(answers)));
   (FIELDS_ON[question] ?? [])
     .filter((field) => readAmount(field, answers.texts[field]) === null)
-    .forEach((field) => { errors[field] = `Enter an amount from $0 to ${money(AMOUNT_FIELDS[field].maximumCents)}, in dollars and cents, such as 38500.75.`; });
+    .forEach((field) => { errors[field] = `Enter an amount from $0 to ${money(AMOUNT_FIELDS[field].maximumCents)}, in dollars and cents, such as 1200.50.`; });
   if (question === 'income' && answers.otherIncome === null) errors.otherIncome = 'Select whether anyone in the household had income other than wages.';
   if (question === 'income' && answers.disabilityBenefits === null) errors.disabilityBenefits = 'Select whether anyone in the household gets disability benefits.';
   if (question === 'income' && answers.destituteFarmworker === null) errors.destituteFarmworker = 'Select whether the household is a destitute migrant or seasonal farmworker household.';
@@ -481,7 +481,7 @@ const OTHER_INCOME_WORDS: Record<string, string> = { true: 'Yes, someone in the 
 const YES_NO_WORDS: Record<string, string> = { true: 'Yes', false: 'No', null: '' };
 
 /**
- * A yes or no question the site adds to the intake, such as Part III's other income question. The intake asks only
+ * A yes or no question the site adds to the intake, such as the other income question. The intake asks only
  * whether there is any: the screen does not add other income up, and each result says where it leaves the answer unknown.
  */
 export function YesNoQuestion({ id, legend, hint, value, error, onChange, testId, formWords = SITE_QUESTION_WORDS }: {
@@ -526,7 +526,7 @@ const MONEY_TIPS: Partial<Record<Question, { summary: string; body: ReactNode }>
           Add up every W-2. This screen covers wages up to $100,000.
         </p>
         <p>
-          Part III of Form 13614-C lists other kinds of income, such as unemployment, Social Security and self-employment.
+          Page 2 of Form 13614-C lists other kinds of income, such as unemployment, Social Security and self-employment.
           This site also asks about anyone else in the household and about child support, which the benefits checks count.
           The screen does not add that income up: where it could change an answer, the results say they cannot tell.
         </p>
@@ -817,7 +817,7 @@ export default function TaxCreditsAndBenefitsScreening() {
                           id={fieldId('otherIncome')} testId="other-income" value={answers.otherIncome} error={errors.otherIncome}
                           legend={`Did anyone in the household have income other than wages in ${TAX_YEAR}?`}
                           hint="For example Social Security, SSI, unemployment, child support, self-employment, a pension or disability payments."
-                          formWords={PART_III_QUESTION_WORDS}
+                          formWords={INCOME_QUESTION_WORDS}
                           onChange={(otherIncome) => { setAnswers((current) => ({ ...current, otherIncome })); }}
                         />
                         <Suspense fallback={<p className="screener-loading" role="status">Loading the SNAP questions...</p>}>
@@ -921,7 +921,7 @@ export default function TaxCreditsAndBenefitsScreening() {
               { term: 'Rules', detail: `Federal tax year ${TAX_YEAR}. SNAP for the 48 States and DC, ${SAMPLE_FAMILY.filedMonthName}, with each jurisdiction's standard utility allowance where the shared rules hold it, and the 7-day expedited service tests. Medicaid and CHIP income limits for the 50 States and DC, with the 2026 poverty guidelines. WIC and school meals income guidelines for July 2026 to June 2027, and Summer EBT for summer 2027 with the summer 2026 amount. Federal LIHEAP limits for fiscal year 2027. TANF income limits in 27 jurisdictions, by county in Pennsylvania, and the largest TANF grant in each jurisdiction where the shared rules hold it. State earned income credits for tax year 2026 in the 26 jurisdictions the shared rules hold.` },
               { term: 'Covers', detail: 'W-2 wages up to $100,000, the taxpayer, a spouse and up to 5 other people' },
               { term: 'Consents', detail: 'A consent to use for each benefits check and a consent to disclose for a referral, each signed with a PIN the taxpayer types' },
-              { term: 'Leaves out', detail: 'The child care credit, qualifying relatives, the amount of income other than wages, State income taxes other than the earned income credit, SNAP utility allowances the shared rules do not hold yet, SNAP resource limits, a SNAP member\'s immigration status, Medicaid for people 65 or older, the WIC nutrition risk check, LIHEAP limits a jurisdiction sets below the federal maximum, whether a State takes part in Summer EBT, TANF income limits in the other 24 jurisdictions, until the shared rules hold their figures, TANF deductions from earnings outside Pennsylvania, and TANF resources, work rules and time limits' },
+              { term: 'Leaves out', detail: 'The extra deductions for people 65 or older or blind, the deductions for tips and overtime, married filing separately, the child care credit, qualifying relatives, the amount of income other than wages, State income taxes other than the earned income credit, SNAP utility allowances the shared rules do not hold yet, the higher SNAP income limits many jurisdictions use, SNAP work and student rules, SNAP resource limits, a SNAP member\'s immigration status, Medicaid for people 65 or older, the Medicaid work rule, the WIC nutrition risk check, LIHEAP limits a jurisdiction sets below the federal maximum, whether a State takes part in Summer EBT, TANF income limits in the other 24 jurisdictions, until the shared rules hold their figures, TANF deductions from earnings outside Pennsylvania, and TANF resources, work rules and time limits' },
               { term: 'Your entries', detail: 'Stay in this browser tab. The tool loads program rules online, but sends no answers or referral.' },
             ]}
           />
@@ -995,7 +995,7 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
           <li>Every Form W-2 from {TAX_YEAR}</li>
           <li>Social Security cards or ITIN letters for everyone on the return</li>
           <li>Picture ID</li>
-          <li>The monthly rent, utilities and child care, for the benefits checks</li>
+          <li>The monthly rent, utilities, child care and medical costs, and what is in cash and bank accounts, for the benefits checks</li>
         </ul>
         <h2 className="screener-start-title">How one visit connects tax and benefits</h2>
         <ol className="usa-list screener-bring" data-testid="list-one-visit">

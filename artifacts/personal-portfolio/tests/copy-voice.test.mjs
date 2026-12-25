@@ -205,13 +205,12 @@ test('Tools lists the Tax and Benefits Policy Navigator at its public address an
   // Old links to /tools#tool-policy-system and /tools#tool-policy-manual still land on the renamed row.
   assert.match(tools, /id: 'tool-policy-navigator',\n\s+formerIds: \['tool-policy-system', 'tool-policy-manual'\],/);
   assert.match(tools, /tool\.formerIds\?\.map\(\(formerId\) => <span key=\{formerId\} id=\{formerId\} \/>\)/);
-  assert.match(tools, /Results are estimates; each agency decides eligibility\./);
+  assert.match(tools, /Each agency decides eligibility\./);
   // Dec 11, 2026: the "read-only" and "10 jurisdictions" claims came out. The navigator's README names staff
-  // sign-in and rule-change drafting, and its jurisdiction count was not verified, so the note says "the jurisdictions it covers".
+  // sign-in and rule-change drafting, and its jurisdiction count was not verified, so the row gives the count its own screener shows.
   assert.doesNotMatch(tools, /read-only|10 jurisdictions/);
-  assert.match(tools, /for federal rules and the jurisdictions it covers/);
   // Dec 19, 2026: the navigator runs on a paid Railway plan, so the note no longer calls it a free host.
-  assert.match(tools, /The first load may take a\s+moment\./);
+  assert.match(tools, /The first\s+page can take a moment to load\./);
   assert.doesNotMatch(tools, /free host/);
   assert.doesNotMatch(tools, /\bdemos?\b|synthetic|Maryland/i);
   // Dec 12, 2026: version 5.0 combined 2.0.0 and 4.4.0. Its code loads 61 jurisdictions and a
@@ -245,26 +244,28 @@ test('Tools lists partner change reporting at its public address and names no JA
   assert.match(tools, /action: 'Open the partner reporting system',/);
   assert.doesNotMatch(tools, /Partner change reporting|Open partner change reporting/);
   assert.match(tools, /testId: 'link-tool-partner-change-reporting-run'/);
-  assert.match(tools, /Staff\s+screens require an account/);
+  assert.match(tools, /Staff sign in to work reports/);
   // Dec 11, 2026: the app runs on its own domain, so its row says "Opens on its own site." with no free-host line.
   // The Navigator runs on a free host; QC has no configured public address right now.
-  assert.match(tools, /const OWN_SITE_PARTNER = 'Opens on its own site\.';/);
+  assert.match(tools, /const OWN_SITE = 'Opens on its own site\.';/);
   const partnerRow = tools.slice(tools.indexOf("id: 'tool-partner-change-reporting'"), tools.indexOf("id: 'tool-qc-review'"));
-  assert.match(partnerRow, /where: OWN_SITE_PARTNER,/);
+  assert.match(partnerRow, /where: OWN_SITE,/);
+  // Dec 25, 2026: "Just describe the software. Don't hedge about stuff is what I meant" (Graham).
+  assert.doesNotMatch(partnerRow, /designed to|not ready to file|nothing is filed|\bwould\b/);
   assert.doesNotMatch(partnerRow, /free host|quiet spell|may take a minute/);
   // Dec 19, 2026: the note uses the app's own link names (Apply for benefits, API directory) and spells out VITA.
-  assert.match(partnerRow, /volunteer tax help \(VITA\) screens show return previews,\s+and nothing is filed/);
+  assert.match(partnerRow, /volunteer tax help \(VITA\), from preparing a return through quality review to a preview/);
   assert.match(partnerRow, /do not enter real personal or taxpayer information on the public version/);
   // Dec 12, 2026: the app has a public Apply for benefits page (one screening into one application, no sign-in; which
   // programs it offers depends on where the person lives), a public API directory, and staff ex parte renewals that
   // default to Medicaid. The row names all three (Graham's Dec 6 rule that copy about a tool stays current with it).
-  assert.match(partnerRow, /single application for covered benefits and tax credits available where a household lives, including Philadelphia city programs/);
+  assert.match(partnerRow, /Households apply for several benefits and tax credits in one place, including Philadelphia city programs/);
   assert.doesNotMatch(partnerRow, /\b41\b/);
-  assert.match(partnerRow, /Apply for benefits and the API directory are open to anyone/);
+  assert.match(partnerRow, /The program list and the API directory are open to anyone/);
   assert.match(partnerRow, /review Medicaid records before asking for more/);
   assert.doesNotMatch(partnerRow, /Maryland|\bfiled with\b/);
   const ownSiteRows = tools.match(/where: OWN_SITE,/g) ?? [];
-  assert.equal(ownSiteRows.length, 1, 'only the Navigator uses the shared own-site line');
+  assert.equal(ownSiteRows.length, 3, 'the three systems with an address share one own-site line');
   // Both retired Vercel copies are gone; no vercel.app addresses remain in tool-links.ts.
   assert.doesNotMatch(tools, /github\.com\/Nash0984\/partner-change-reporting|partner-change-reporting[\w-]*\.vercel\.app/);
   assert.doesNotMatch(links, /https:\/\/[\w.-]+\.vercel\.app/);
@@ -282,7 +283,7 @@ test('Tools gives every tool a plain purpose line, and the form checker centers 
   const purposes = tools.match(/^ {4}purpose: '(?:[^'\\]|\\.)+',$/gm) ?? [];
   assert.equal(purposes.length, rows.length, 'one purpose line for each tool');
   assert.match(tools, /<p className="tools-purpose">\{tool\.purpose\}<\/p>/);
-  assert.match(tools, /any earned income tax credit its jurisdiction offers where the rules support it/);
+  assert.match(tools, /any earned income tax credit where they live/);
   assert.match(tools, /Agency quality control reviewers, supervisors and payment accuracy teams/);
   assert.match(tools, /Shows the federal minimum and offers a model form and short letter/);
   assert.match(META.medicalExemptionFormChecker.description, /needs a SNAP or Medicaid medical exemption form/);
@@ -299,8 +300,7 @@ test('Tools states the limits of the screening and immigration rows from their r
   assert.equal(rules.jurisdictions.length, 9);
   assert.match(rules.about, /for Medicaid and CHIP, SNAP and TANF only/);
   // Dec 19, 2026: 7 of the 9 hold rules of their own; New York City and Philadelphia only follow their state.
-  assert.match(tools, /Checks an immigration-document code against rules for 18 federal programs after H\.R\. 1 \(July 4, 2025\) and T\.D\. 10064 \(December 23, 2026\)\. Seven jurisdictions add their own rules for Medicaid and CHIP, SNAP and TANF; New York City follows New York rules, and Philadelphia follows Pennsylvania rules\./);
-  assert.match(tools, /SNAP estimates include standard utility allowances where the shared rules support them/);
+  assert.match(tools, /against rules for 18 federal programs after H\.R\. 1 \(July 4, 2025\) and T\.D\. 10064 \(December 23, 2026\), Treasury\\'s tax credit rule\. Seven jurisdictions add their own Medicaid and CHIP rules, and some add SNAP or TANF rules\. New York City follows New York rules, and Philadelphia follows Pennsylvania rules\./);
   assert.match(screening, /SNAP utility allowances the shared rules do not hold yet/);
   assert.doesNotMatch(tools, /leaves out utility allowances/);
 });
@@ -322,7 +322,7 @@ test('Tools links QC Platform and describes example records and authorized sign-
   assert.doesNotMatch(tools, /action: 'Open QC Platform'/);
   assert.match(tools, /create a practice account or sign in with an\s+authorized staff account/);
   const qcRow = tools.slice(tools.indexOf("id: 'tool-qc-review'"));
-  assert.match(qcRow, /where: OWN_SITE_PARTNER,/);
+  assert.match(qcRow, /where: OWN_SITE,/);
   assert.doesNotMatch(tools, /Sign in as a QC reviewer|Example State/);
   assert.doesNotMatch(tools, /\bJAWN\b|synthetic|Maryland/i);
 });

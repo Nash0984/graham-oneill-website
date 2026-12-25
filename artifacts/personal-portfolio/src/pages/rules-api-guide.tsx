@@ -94,7 +94,7 @@ export default function RulesApiGuide() {
 
       <h2 id="coverage">What it covers</h2>
       <p>
-        On {RULES_API.checkedOn.words}, the API held {RULES_API.rules} rules on food, health, cash, housing, child care and
+        The release checked for this guide held {RULES_API.rules} rules on food, health, cash, housing, child care and
         energy help, tax credits and more. They come from {RULES_API.jurisdictions} jurisdictions: the federal government, the
         50 states, the District of Columbia, 5 territories, and Chicago, Cook County, New York City and Philadelphia.
       </p>

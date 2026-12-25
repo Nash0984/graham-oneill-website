@@ -15,7 +15,7 @@ export const SAMPLE_FAMILY = {
   /** Rent a month, with the utilities included in it, so the household pays none apart from rent. */
   rentCents: 100000,
   childCareCents: 0,
-  /** Part III: no one in the household had income other than wages, and no one gets disability benefits. */
+  /** No one in the household had income other than wages, and no one gets disability benefits. */
   otherIncome: false,
   disabilityBenefits: false,
   /** Not a destitute migrant or seasonal farmworker household. */
@@ -51,7 +51,7 @@ export const WAGE_CHOICES = [
   { cents: 2220000, label: '$22,200', note: 'The sample family' },
   { cents: 900000, label: '$9,000', note: 'Part of the year' },
   { cents: 3000000, label: '$30,000', note: 'The credit gets smaller' },
-  { cents: 4500000, label: '$45,000', note: 'Over the SNAP limit for 3' },
+  { cents: 4500000, label: '$45,000', note: 'No SNAP at this pay' },
 ];
 
 /** Highest monthly rent, child care, medical costs or utilities a visitor can enter. */

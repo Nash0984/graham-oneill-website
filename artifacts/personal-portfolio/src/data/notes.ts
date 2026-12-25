@@ -27,7 +27,7 @@ export interface Note {
 export const NOTES = [
   {
     slug: 'where-ai-touches-a-benefits-case',
-    title: 'Where AI touches a benefits case',
+    title: 'AI Use Across the Stages of a SNAP or Medicaid Case',
     kind: 'Service blueprint',
     summary: 'One SNAP or Medicaid case from application to quality control: where AI can help at each stage, and the rule that protects access.',
     // The three rules come from the AI Policy Accuracy Standard (drafts dated December 17, 2025, in Drive).
@@ -35,16 +35,16 @@ export const NOTES = [
   },
   {
     slug: 'five-questions-before-an-ai-tool-touches-a-benefits-case',
-    title: 'Five questions before an AI tool touches a benefits case',
+    title: 'Evaluation Criteria for AI Tools in Eligibility Work',
     kind: 'Essay',
-    summary: 'The five questions I ask about any AI tool before it goes near an eligibility decision.',
+    summary: 'Five criteria I use to judge any AI tool before it goes near an eligibility decision.',
     // The questions come from the five requirements in my October 2026 city AI standard, collected in Drive on
     // November 5, 2026 ("Government AI standards master document").
     basedOn: { date: 'October 2026', material: 'my notes on what a city AI standard should require' },
   },
   {
     slug: 'missing-is-not-no',
-    title: 'Missing is not no',
+    title: 'Treatment of Missing Data in Medicaid and SNAP Eligibility',
     kind: 'Explainer',
     summary: 'Why a missing record says nothing about whether someone qualifies, and the design rule I build to.',
     // The design rule (no adverse action on a tool's say alone; no answer without a source) is from the AI Policy
@@ -53,7 +53,7 @@ export const NOTES = [
   },
   {
     slug: 'did-the-error-rate-move-or-did-the-ruler',
-    title: 'Did the error rate move, or did the ruler?',
+    title: 'Comparing SNAP Payment Error Rates Across Years',
     kind: 'Essay',
     summary: 'Why SNAP payment error rates are hard to compare across years, and how I read them now.',
     // My research on SNAP verification and payment error rates, in Drive since May 8, 2026 ("The SNAP Verification
@@ -62,28 +62,28 @@ export const NOTES = [
   },
   {
     slug: 'filing-season-2027-and-td-10064',
-    title: 'Filing season 2027 and T.D. 10064 operational readiness',
-    kind: 'Policy brief',
-    summary: 'Why Treasury\'s final PRWORA tax-credit rule creates immediate schema, withholding, and intake risks for agencies and preparers.',
-    basedOn: { date: 'December 2026', material: 'my operational readiness analysis of T.D. 10064 for state agencies and VITA' },
+    title: 'Immigration Status and Tax Credit Refunds in 2027',
+    kind: 'Explainer',
+    summary: 'Who can lose part of a tax refund under Treasury\'s December 2026 rule, and what free tax sites and agencies should tell people.',
+    basedOn: { date: 'December 2026', material: 'my reading of the final rule, T.D. 10064' },
   },
   {
     slug: 'pre-release-tax-and-benefits-continuity',
-    title: 'Pre-release tax filing and benefits continuity',
-    kind: 'Policy brief',
-    summary: 'How correctional VITA filing, Section 1115 Medicaid waivers, and SNAP pre-release intake fit together behind separate privacy walls.',
-    basedOn: { date: 'December 2026', material: 'my pre-release tax filing and benefits continuity architecture' },
+    title: 'Taxes and Benefits Before Release From Jail or Prison',
+    kind: 'Explainer',
+    summary: 'What someone in jail or prison can file before release, when each program can start, and why tax papers need their own consent.',
+    basedOn: { date: 'December 2026', material: 'my work on tax filing and benefits for people leaving jail and prison' },
   },
   {
     slug: 'electronic-tax-administration-and-fed-state-data',
-    title: 'Fed-state data sharing and electronic tax readiness',
-    kind: 'Policy brief',
-    summary: 'Why 20 years of ETAAC recommendations keep pointing back to state-federal data exchange, reject remediation, and identity resolution.',
-    basedOn: { date: 'December 2026', material: 'my 20-year review of ETAAC recommendations and 2027 operational priorities' },
+    title: 'E-File Rejections and State Access to Federal Tax Data',
+    kind: 'Essay',
+    summary: 'Why rejected returns and late data for state tax agencies keep coming back in IRS advisory reports, and what I would fix first.',
+    basedOn: { date: 'December 2026', material: 'my review of 20 years of public ETAAC reports' },
   },
   {
     slug: 'checks-to-write-into-a-vendor-contract',
-    title: 'Checks to write into a vendor contract',
+    title: 'Vendor Contract Checks for SNAP and Medicaid Systems',
     kind: 'Checklist',
     summary: 'Eight checks to run before an agency accepts an eligibility system or call center, each with its SNAP and Medicaid rule, and a checklist that prints on one page.',
     // The eight controls come from my agency requirements brief, in Drive, dated December 2026.
@@ -107,7 +107,7 @@ export const APS_GUIDE = {
   guardrails: { label: 'Guardrails that protect access', href: `${APS_GUIDES}/guardrails-that-protect-access` },
   accessMetrics: { label: 'Access metrics for AI tools', href: `${APS_GUIDES}/access-metrics-for-ai-tools` },
   vendorQuestions: { label: 'Questions to ask an AI vendor', href: `${APS_GUIDES}/questions-to-ask-an-ai-vendor` },
-  verifyFromData: { label: 'Check a rule against its source', href: `${APS_GUIDES}/verify-what-the-rules-require` },
+  verifyFromData: { label: 'Verify what the rules require', href: `${APS_GUIDES}/verify-what-the-rules-require` },
   prworaReadiness: {
     label: 'PRWORA final rule readiness for agencies',
     href: `${APS_GUIDES}/prwora-final-rule-operational-readiness`,
@@ -144,14 +144,25 @@ export const SOURCES = {
   td10064:
     'https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the',
   formW42027: 'https://www.irs.gov/pub/irs-pdf/fw4.pdf',
-  formW42026: 'https://www.irs.gov/pub/irs-prior/fw4--2026.pdf',
   irc6103: 'https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section6103&num=0&edition=prelim',
   cfr26_301_7216_3: 'https://www.ecfr.gov/current/title-26/chapter-I/subchapter-F/part-301/section-301.7216-3',
   cmsReentrySmd: 'https://www.medicaid.gov/federal-policy-guidance/downloads/smd23003.pdf',
   cfr7_273_11: 'https://www.ecfr.gov/current/title-7/section-273.11',
   irsEtaac: 'https://www.irs.gov/tax-professionals/electronic-tax-administration-advisory-committee-etaac',
   etaacPub3415: 'https://www.irs.gov/pub/irs-pdf/p3415.pdf',
-  pl119139: 'https://www.congress.gov/119/plaws/publ139/PLAW-119publ139.htm',
+  schedule3aDraft: 'https://www.irs.gov/pub/irs-dft/f1040s3a--dft.pdf',
+  usc26Section6409: 'https://www.govinfo.gov/link/uscode/26/6409',
+  cmsIncarcerationBulletin: 'https://www.medicaid.gov/federal-policy-guidance/downloads/cib122325.pdf',
+  cmsReentryFaq: 'https://www.medicaid.gov/federal-policy-guidance/downloads/reentry-faqs-090920264015.pdf',
+  snapCertificationWaivers: 'https://www.fna.usda.gov/sites/default/files/resource-files/SNAP-CertificationWaivers-Oct2026.xlsx',
+  irsPub4299: 'https://www.irs.gov/pub/irs-pdf/p4299.pdf',
+  reentryBill: 'https://mgaleg.maryland.gov/2026RS/bills/hb/hb0224f.pdf',
+  etaac2007: 'https://www.irs.gov/pub/irs-prior/p3415--2007.pdf',
+  etaac2009: 'https://www.irs.gov/pub/irs-prior/p3415--2009.pdf',
+  etaac2021: 'https://www.irs.gov/pub/irs-prior/p3415--2021.pdf',
+  etaac2023: 'https://www.irs.gov/pub/irs-prior/p3415--2023.pdf',
+  hr11373Text: 'https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm',
+  hr11373Actions: 'https://www.congress.gov/bill/119th-congress/house-bill/11373/all-actions',
 } as const;
 
 /** The CFR titles the pieces cite: SNAP rules, Medicaid rules and the federal employee selection guidelines. */

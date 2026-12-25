@@ -17,11 +17,11 @@ export default function DidTheErrorRateMoveOrDidTheRuler() {
   return (
     <NotePage
       slug="did-the-error-rate-move-or-did-the-ruler"
+      checkedOn="December 25, 2026"
       lede={
         <>
-          The SNAP payment error rate is hard to compare across years because the ruler kept changing. It went from
-          3.20% in fiscal year 2013 to 11.68% in fiscal year 2023. That looks like a program that fell apart. But did
-          the error rate change, or did the ruler?
+          The SNAP payment error rate is hard to compare across years because the way it is measured keeps changing. It went from
+          3.20% in fiscal year 2013 to 11.68% in fiscal year 2023. That looks like a program that fell apart. Part of the change is in the measuring.
         </>
       }
       reading={[
@@ -51,7 +51,7 @@ export default function DidTheErrorRateMoveOrDidTheRuler() {
         Thresholds are from the <Cite href={SOURCES.snapErrorTolerance}>FNS error tolerance threshold history</Cite>.
       </p>
 
-      <h2 id="the-ruler-kept-changing">The ruler kept changing</h2>
+      <h2 id="the-ruler-kept-changing">Changes in how errors are counted</h2>
       <p>
         Quality control only counts an error above a dollar threshold
         (<Cite href={SOURCES.usc7Section2025}>7 U.S.C. 2025(c)(1)(A)(ii)</Cite>). That threshold was $5 through fiscal
@@ -60,8 +60,9 @@ export default function DidTheErrorRateMoveOrDidTheRuler() {
         produce a different rate depending on the year.
       </p>
       <p>
-        Some years have no reading at all. In 2014 and 2015, USDA reviews found data quality problems in 42 of 53 state agencies'
-        reviews and couldn't calculate a national rate (<Cite href={SOURCES.snapFy2015Measurement}>FNS</Cite>).
+        Some years have no reading at all. USDA reviews that began in 2014 found data quality problems in 42 of 53 state agencies, so there is no
+        national rate for fiscal year 2015 (<Cite href={SOURCES.snapFy2015Measurement}>FNS</Cite>) or 2016
+        (<Cite href={SOURCES.snapQcAnnualReports}>FNS</Cite>).
         Congress removed the quality control requirement for fiscal years 2020 and 2021
         (<Cite href={SOURCES.snapFy2022Release}>FNS</Cite>), so there are no national rates for those years either.
         When reviews came back in 2022, FNS pointed to staff vacancy rates as high as 25 percent at state agencies
@@ -69,10 +70,10 @@ export default function DidTheErrorRateMoveOrDidTheRuler() {
       </p>
       <p>
         The 2015 finding raises a question I can't answer from public data: how much of the low rates before it were
-        real? Comparing 2013 with 2023 treats both numbers as if they came off the same ruler. They didn't.
+        real? Comparing 2013 with 2023 treats both numbers as if they were measured the same way. They weren't.
       </p>
 
-      <h2 id="what-doesnt-follow">What doesn't follow</h2>
+      <h2 id="what-doesnt-follow">Limits of tighter verification</h2>
       <p>
         The common response to a high error rate is tighter verification: more documents, more checks, more proof. I
         haven't seen evidence that this lowers the payment error rate; most of what's cited is correlation. SNAP rules
@@ -80,8 +81,10 @@ export default function DidTheErrorRateMoveOrDidTheRuler() {
         never to selected households (<Cite href={cfr7('273.2', '(f)(3)')}>7 CFR 273.2(f)(3)</Cite>).
       </p>
       <p>
-        Tighter verification has a cost that the payment error rate doesn't capture. When an eligible family is
-        denied for missing paperwork, that shows up in a separate measure, the case and procedural error rate.
+        Tighter verification has a cost that the payment error rate doesn't capture. When an agency denies
+        or closes a case wrongly, that shows up in a separate measure, the case and procedural error rate
+        (<Cite href={cfr7('275.13')}>7 CFR 275.13</Cite>). A denial that followed the paperwork rules may not show up in
+        either one.
         Nationally it was 38.34% in fiscal year 2025 (<Cite href={SOURCES.snapFy2025Caper}>FNS</Cite>). Starting in
         fiscal year 2030, the share of SNAP benefit costs a State pays will depend on its payment error rate alone,
         using the rate from three years before, so fiscal year 2027 sets the first year's share (<Cite href={SOURCES.pl11921}>P.L. 119-21,
@@ -89,7 +92,7 @@ export default function DidTheErrorRateMoveOrDidTheRuler() {
         signed December 23, 2026). That gives States a reason to push errors from one column into the other.
       </p>
 
-      <h2 id="how-i-read-the-numbers-now">How I read the numbers now</h2>
+      <h2 id="how-i-read-the-numbers-now">How to read the rates together</h2>
       <p>
         Comparisons across years hold only within the same threshold and the same review rules. The payment error
         rate and the case and procedural error rate get read together. Before calling anything a trend, I check what

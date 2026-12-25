@@ -1,5 +1,5 @@
 // The SNAP questions the site adds to the intake, on the income and expenses screens: disability benefits and the
-// destitute farmworker test (Part III), and medical costs, utilities and where in New York (expenses). They read the
+// destitute farmworker test (the income step), and medical costs, utilities and where in New York (expenses). They read the
 // shared SNAP rules through snap-rules.js, so they load on their own, beside the results screen: who counts as elderly
 // decides whether medical costs are asked, the farmworker test's figures come from the rules, and the utility
 // allowance rule decides whether the screen can use the jurisdiction's allowance or asks what the household pays.
@@ -12,14 +12,14 @@ import {
 } from '@/tools/tax-credits-and-benefits-screening/snap-rules.js';
 import type { NewYorkArea, UtilityKind } from '@/tools/tax-credits-and-benefits-screening/run-screening.js';
 import { FieldError, MoneyField, YesNoQuestion, type AmountKey, type Answers, type Errors } from './tax-credits-and-benefits-screening';
-import { PART_III_QUESTION_WORDS, SITE_QUESTION_WORDS, evaluationFrom, householdInput, jurisdictionName } from './tax-credits-and-benefits-screening-household';
+import { INCOME_QUESTION_WORDS, SITE_QUESTION_WORDS, evaluationFrom, householdInput, jurisdictionName } from './tax-credits-and-benefits-screening-household';
 
 type Change = Partial<Pick<Answers, 'disabilityBenefits' | 'destituteFarmworker' | 'utilityKind' | 'newYorkArea'>>;
 
 const DESTITUTE_SOURCE = { label: '7 CFR 273.10(e)(3)', url: 'https://www.ecfr.gov/current/title-7/section-273.10#p-273.10(e)(3)' };
 const MEDICAL_SOURCE = { label: '7 CFR 273.9(d)(3)', url: 'https://www.ecfr.gov/current/title-7/section-273.9#p-273.9(d)(3)' };
 
-/** Part III: whether anyone gets disability benefits, and whether the household is a destitute farmworker household. */
+/** Whether anyone gets disability benefits, and whether the household is a destitute farmworker household. */
 export function SnapIncomeQuestions({ answers, errors, fieldId, onChange }: { answers: Answers; errors: Errors; fieldId: (key: string) => string; onChange: (change: Change) => void }) {
   const newSource = farmworkerNewSource();
   return (
@@ -28,7 +28,7 @@ export function SnapIncomeQuestions({ answers, errors, fieldId, onChange }: { an
         id={fieldId('disabilityBenefits')} testId="disability-benefits" value={answers.disabilityBenefits} error={errors.disabilityBenefits}
         legend="Does anyone in the household get disability benefits?"
         hint="For example SSI, Social Security disability, veterans disability, or disability retirement from a government job. SNAP gives such a household its medical deduction and no cap on the shelter deduction."
-        formWords={PART_III_QUESTION_WORDS}
+        formWords={INCOME_QUESTION_WORDS}
         onChange={(disabilityBenefits) => { onChange({ disabilityBenefits }); }}
       />
       <YesNoQuestion
@@ -160,7 +160,7 @@ export function SnapCostQuestions({ answers, errors, fieldId, onChange, onText }
               <p className="usa-alert__text">
                 {place
                   ? `This screen cannot tell ${place}'s standard utility allowance for ${SAMPLE_FAMILY.filedMonthName}: the shared rules hold no figure for it.`
-                  : 'Part I does not say where the household lives, so this screen cannot tell the standard utility allowance.'}
+                  : 'The intake does not say where the household lives, so this screen cannot tell the standard utility allowance.'}
                 {' '}Enter what the household pays instead. The agency uses its own allowance.
               </p>
             </div>

@@ -3,129 +3,165 @@
   "changes": [
     {
       "date": "2026-12-25",
-      "tool": "Benefits by immigration status",
-      "change": "In California, Afghan and Ukrainian parolees again show full Medi-Cal through June 30, 2027, and the answer turns to some people on July 1, 2027. The SNAP answers cite the October 31, 2025 USDA memo at its current address on usda.gov. The Medicaid note says an Amerasian needs a green card to qualify.",
-      "reason": "Cal. Welf. & Inst. Code 14007.5(c)(1) and (d)(2) pay for full Medi-Cal for these parolees now, and the shared rules had marked them as some people on every date. The memo's old address on fns.usda.gov no longer loads. CMS SHO 26-001 says green card holders admitted as Amerasians have no five-year wait."
+      "tool": "Plain Language Benefits Glossary",
+      "change": "The names, full names and links of the computer systems used for benefit cases are corrected, and eight more jurisdictions are listed. The glossary now has 259 terms.",
+      "reason": "Some names were old, or belonged to the site where people apply. Each one now links to an official page that uses the name."
     },
     {
       "date": "2026-12-25",
-      "tool": "Benefits by immigration status",
-      "change": "The answers now come from the shared rules' version of the final IRS refund rule (T.D. 10064, 91 FR 85190), in place of a copy written by hand on this site. For credit refunds, VAWA self-petitioners change from yes to some people, and protection under the Convention Against Torture changes from no to not settled. That protection also changes from no to not settled for TANF, SSI, LIHEAP and housing. Afghan and Iraqi special immigrants change from a five-year wait to yes for Medicaid. In California, Medi-Cal for people with withholding of removal and conditional entrants now shows its June 30, 2027 end date, and for Afghan and Ukrainian parolees what follows depends on the length of the parole. On January 1, 2027, the Marketplace tax credit turns to no for each status that loses it.",
-      "reason": "8 U.S.C. 1641(c) sets conditions for abuse survivors, and the final rule keeps them. The qualified alien list names only withholding under section 241(b)(3), and the final rule does not mention the Convention. Public Laws 110-181 and 111-8 give special immigrants the same benefits as refugees. Cal. Welf. & Inst. Code 14007.5(c), as amended September 18, 2026, ends full Medi-Cal for these groups. 26 U.S.C. 36B(e)(2) limits the credit from 2027."
+      "tool": "Plain Language Benefits Glossary",
+      "change": "IRS letter help gives the current IRS addresses: irs.gov/dut to send papers and irs.gov/verifyreturn to show you filed a return.",
+      "reason": "The address it gave for sending papers opens a different IRS service."
+    },
+    {
+      "date": "2026-12-25",
+      "tool": "Plain Language Benefits Glossary",
+      "change": "If a child is already on another tax return, the steps now say you can e-file with an IP PIN or mail a paper return.",
+      "reason": "The IRS takes these returns by e-file when the main filer has an IP PIN. The steps had said to use paper."
+    },
+    {
+      "date": "2026-12-25",
+      "tool": "Plain Language Benefits Glossary",
+      "change": "Puerto Rico's term for losing cash help over work rules now cites 45 CFR 261.56.",
+      "reason": "45 CFR 261.15 is no longer in force."
+    },
+    {
+      "date": "2026-12-25",
+      "tool": "Plain Language Benefits Glossary",
+      "change": "The text message check now flags texts that ask for a card number or say a card or account is locked. If a text looks like a scam, the page says what to do.",
+      "reason": "USDA and the Federal Trade Commission warn about texts like these."
+    },
+    {
+      "date": "2026-12-25",
+      "tool": "Benefits by Immigration Status",
+      "change": "Tax credit refunds now follow the final IRS rule. Abuse survivors show \"some people\", and people protected under the Convention Against Torture show \"not settled\".",
+      "reason": "Treasury published the rule, T.D. 10064, on December 23, 2026."
+    },
+    {
+      "date": "2026-12-25",
+      "tool": "Benefits by Immigration Status",
+      "change": "People protected under the Convention Against Torture also show \"not settled\" for TANF, SSI, LIHEAP and housing.",
+      "reason": "The federal list of qualified aliens (8 U.S.C. 1641) does not name this protection."
+    },
+    {
+      "date": "2026-12-25",
+      "tool": "Benefits by Immigration Status",
+      "change": "California's Medi-Cal answers show that full coverage ends June 30, 2027 for people with withholding of removal and conditional entrants. For Afghan and Ukrainian parolees, the answer turns to \"some people\" the next day.",
+      "reason": "California changed the law on September 18, 2026 (Cal. Welf. & Inst. Code 14007.5)."
+    },
+    {
+      "date": "2026-12-25",
+      "tool": "Benefits by Immigration Status",
+      "change": "Afghan and Iraqi special immigrants now show \"yes\" for Medicaid, with no five-year wait. A note says Amerasians need a green card to qualify.",
+      "reason": "Public Laws 110-181 and 111-8 give special immigrants the same benefits as refugees. CMS letter SHO 26-001 covers Amerasians."
+    },
+    {
+      "date": "2026-12-25",
+      "tool": "Benefits by Immigration Status",
+      "change": "The Marketplace tax credit turns to \"no\" on January 1, 2027 for each status that loses it.",
+      "reason": "26 U.S.C. 36B(e)(2) limits the credit from 2027."
+    },
+    {
+      "date": "2026-12-25",
+      "tool": "Benefits by Immigration Status",
+      "change": "The I-94 step now takes the class codes for refugees, asylees and Amerasians. The SNAP note says green card holders under 18 have no five-year wait.",
+      "reason": "The tool had turned those codes away, and it left out the under-18 rule (8 U.S.C. 1612(a)(2)(J))."
     },
     {
       "date": "2026-12-25",
       "tool": "Medical Exemption Form Checker",
-      "change": "A source for the option to hold off on Medicaid denials and closures under the work rule, for applications and renewals that start through June 30, 2027: CMS letter SMD 26-006 (November 13, 2026). The page and its word list now name it beside the good faith effort exemption.",
-      "reason": "CMS lets a State use this option with its approval. The work rule still starts by January 1, 2027, and the State still checks who meets it."
+      "change": "\"Do I need a form?\" now lists all ten groups that Medicaid leaves out of its work rule. It had listed seven.",
+      "reason": "The other three are in 42 CFR 435.554(c)(6), (7) and (9)."
     },
     {
       "date": "2026-12-25",
       "tool": "Medical Exemption Form Checker",
-      "change": "\"Do I need a form?\" adds three groups that Medicaid leaves out of its work rule: people who meet the State's TANF work rules, people in a SNAP household who are not exempt from SNAP's work rules, and inmates of a public institution, from 42 CFR 435.554(c)(6), (7) and (9). The who-can-sign and diagnosis parts now say what the Medicaid rule allows, from 42 CFR 435.557(f)(1)(i) and 435.554(c)(5)(ii).",
-      "reason": "The list had seven of the ten groups in 42 CFR 435.554(c), and those two parts gave only the SNAP rule when a form covers both programs."
+      "change": "The parts on who can sign and on the diagnosis now say what the Medicaid rule allows.",
+      "reason": "They gave only the SNAP rule when a form covers both programs. The Medicaid rule is in 42 CFR 435.557(f)(1)(i) and 435.554(c)(5)(ii)."
     },
     {
       "date": "2026-12-25",
-      "tool": "Benefits by immigration status",
-      "change": "The I-94 step takes refugee classes RE1 to RE5 and V93, asylee classes AS1 to AS3 and V92, and Amerasian classes AM1 to AM3, from the Office of Refugee Resettlement's status and documentation guide. The SNAP note says green card holders under 18 have no five-year wait (8 U.S.C. 1612(a)(2)(J)). The October 31, 2025 USDA memo link now points to its current address on usda.gov.",
-      "reason": "Those I-94 classes were turned away as unknown, the under-18 rule was missing, and the memo's old address on fns.usda.gov no longer loads."
-    },
-    {
-      "date": "2026-12-25",
-      "tool": "Plain Language Public Benefits Glossary",
-      "change": "The text message check adds a check for texts that say a card or account is locked, has a problem or shows suspicious activity, from USDA's SNAP scam alerts and the Federal Trade Commission's page on spam texts. A program name alone no longer counts as saying who sent a text. For a text that looks like a scam, the page says what to do if you got it.",
-      "reason": "The scam alerts describe texts that say an EBT card is locked and that name SNAP, and the check passed such a text on most of its checks."
+      "tool": "Medical Exemption Form Checker",
+      "change": "The page names a new option. With CMS approval, a State can hold off on work rule denials and closures for applications and renewals that start through June 30, 2027.",
+      "reason": "CMS announced it in letter SMD 26-006 on November 13, 2026. The work rule still starts by January 1, 2027."
     },
     {
       "date": "2026-12-25",
       "tool": "Tax Help and Benefits in One Visit",
-      "change": "The refund follows the final IRS rule on the refunded portion of the Earned Income Tax Credit and the Child Tax Credit (T.D. 10064, 91 FR 85190). The intake asks the question on Schedule 3-A: whether the taxpayer, or either spouse on a joint return, will be a U.S. citizen, a U.S. national or a qualified alien when the return is filed. On a no, the refund leaves that portion out.",
-      "reason": "The rule was published December 23, 2026 and applies to tax years ending on or after that day, so it covers 2026 returns. Before this change the tool showed the full refund to every family."
+      "change": "The intake now asks the citizenship and status question from Schedule 3-A. If the answer is no, the refund leaves out the cash-back part of the EITC and Child Tax Credit.",
+      "reason": "The final IRS rule, T.D. 10064, covers 2026 tax returns."
     },
     {
       "date": "2026-12-25",
       "tool": "Tax Help and Benefits in One Visit",
-      "change": "Arkansas TANF shows the maximum payments in 20 CAR 502-519: $204 a month for a family of 3, where the tool showed $455.",
-      "reason": "The shared rules corrected the 8 Arkansas amounts to match the Code of Arkansas Rules, and the tool now reads that release."
+      "change": "Arkansas TANF now shows the right maximum payments: $204 a month for a family of 3, not $455.",
+      "reason": "The amounts now match the Code of Arkansas Rules (20 CAR 502-519)."
+    },
+    {
+      "date": "2026-12-25",
+      "tool": "All tools",
+      "change": "Links updated: the October 31, 2025 USDA memo on SNAP and immigration status opens at its current address.",
+      "reason": "The old address no longer loads."
     },
     {
       "date": "2026-12-19",
-      "tool": "Benefits by immigration status",
-      "change": "Pennsylvania's Medicaid answer for green card holders in the five-year wait names the groups that keep federal Medical Assistance: people under 21, and people who are pregnant or in the 12 months after a pregnancy. Virginia's Medicaid answer covers green card holders, conditional entrants and lawful temporary residents under 19 and pregnant people.",
-      "reason": "Pennsylvania Operations Memorandum 26-09-01 counts green card holders as lawfully present, and Virginia's manual section M0220.314 counts these groups as lawfully residing."
+      "tool": "Benefits by Immigration Status",
+      "change": "Pennsylvania's and Virginia's Medicaid answers now name who can get coverage without the five-year wait. In Pennsylvania it is people under 21, people who are pregnant and people in the 12 months after a pregnancy. In Virginia it is people under 19 and pregnant people.",
+      "reason": "Pennsylvania Operations Memorandum 26-09-01 and Virginia manual section M0220.314 say so."
     },
     {
       "date": "2026-12-19",
-      "tool": "Benefits by immigration status",
-      "change": "California's CFAP rule adds CDSS ACIN I-29-26E (September 30, 2026): Afghan and Ukrainian humanitarian parolees who lost CalFresh under H.R. 1 cannot get CFAP, even with a new period of parole. All 51 quoted state, city and federal option sources show December 19, 2026.",
-      "reason": "Each quoted passage was found on its official page on December 19, 2026. The erratum adds the parolee exclusion to the June notice."
+      "tool": "Benefits by Immigration Status",
+      "change": "The California answers now say that Afghan and Ukrainian parolees who lost CalFresh under H.R. 1 cannot get the State's own food program, CFAP.",
+      "reason": "California said so in notice ACIN I-29-26E on September 30, 2026."
     },
     {
       "date": "2026-12-19",
-      "tool": "Benefits by immigration status",
-      "change": "The federal table adds the lawful temporary resident status (work permit code A02) with 8 U.S.C. 1255a(h), the CMS final rule of November 9, 2026 for Medicare, and HHS's December 11, 2026 proposed Head Start rule.",
-      "reason": "Medicare turns to Yes for Cuban and Haitian entrants and COFA citizens on January 1, 2027 under that rule, and the Head Start rule proposes status checks through SAVE."
+      "tool": "Benefits by Immigration Status",
+      "change": "The tool now covers lawful temporary residents. Medicare turns to \"yes\" for Cuban and Haitian entrants and COFA citizens on January 1, 2027.",
+      "reason": "8 U.S.C. 1255a(h) sets the rules for temporary residents. CMS published the Medicare rule on November 9, 2026."
+    },
+    {
+      "date": "2026-12-19",
+      "tool": "Benefits by Immigration Status",
+      "change": "The Head Start answer now cites the rule HHS proposed on December 11, 2026.",
+      "reason": "The proposal would check immigration status through SAVE. It is not final."
     },
     {
       "date": "2026-12-19",
       "tool": "All tools",
       "change": "Each source now shows the day it was last checked, and a link that opens an archived copy says so.",
-      "reason": "So a reader can see how current each source is without opening it."
+      "reason": "You can see how current a source is before you open it."
     },
     {
       "date": "2026-12-19",
-      "tool": "Plain language benefits glossary",
-      "change": "Each of the 11 rule values a term card shows, such as the poverty guidelines and the Medicaid work hours, now shows the day it was last checked.",
-      "reason": "Each value and its start date were read in its primary source on December 19, 2026, and all 11 match."
+      "tool": "Plain Language Benefits Glossary",
+      "change": "The 11 rule values on term cards, such as the poverty guidelines, now show the day they were last checked.",
+      "reason": "Each value was read in its official source that day, and all 11 match."
     },
     {
       "date": "2026-12-19",
-      "tool": "Plain language benefits glossary",
-      "change": "The TANF sanction term now cites 45 CFR 261.56, and its note follows that section's words.",
-      "reason": "45 CFR 261.15 is reserved and no longer in force. 45 CFR 261.56 holds the same protection for a single parent of a child under 6 who cannot get child care."
+      "tool": "Plain Language Benefits Glossary",
+      "change": "The TANF sanction term now cites 45 CFR 261.56.",
+      "reason": "45 CFR 261.15 is no longer in force. Section 261.56 protects a single parent of a child under 6 who cannot get child care."
     },
     {
       "date": "2026-12-19",
-      "tool": "Plain language benefits glossary",
-      "change": "21 citations of digital.gov's \"Familiar terms\" page now open an archived copy of that page.",
-      "reason": "digital.gov took the page down."
+      "tool": "Plain Language Benefits Glossary",
+      "change": "New Mexico's benefit agency is now named as the Health Care Authority.",
+      "reason": "It took over from the Human Services Department on July 1, 2024."
     },
     {
       "date": "2026-12-19",
-      "tool": "Plain language benefits glossary",
-      "change": "Utah's Home Energy Assistance Target (HEAT) program links to its current page.",
-      "reason": "The old address stopped loading."
+      "tool": "All tools",
+      "change": "Links updated: digital.gov's list of plain words and California's July 2025 immigration status table open archived copies.",
+      "reason": "The government took both pages down."
     },
     {
       "date": "2026-12-19",
-      "tool": "Plain language benefits glossary",
-      "change": "The Alaska, Nevada, New Mexico and Illinois benefit agencies link to each agency's current site. New Mexico's entry names the Health Care Authority.",
-      "reason": "The old addresses moved, and Illinois's no longer loads. New Mexico's Human Services Department became the Health Care Authority on July 1, 2024."
-    },
-    {
-      "date": "2026-12-19",
-      "tool": "Plain language benefits glossary",
-      "change": "Florida's benefit system links to the Department of Children and Families' public benefits page.",
-      "reason": "The department lists its public benefits on that page now."
-    },
-    {
-      "date": "2026-12-19",
-      "tool": "Benefits by immigration status",
-      "change": "California's July 2025 immigration status table from the Department of Health Care Services now opens an archived copy.",
-      "reason": "The department took the table down."
-    },
-    {
-      "date": "2026-12-19",
-      "tool": "Benefits by immigration status",
-      "change": "42 U.S.C. 1395mmm and 42 U.S.C. 1436a link to their current pages on the U.S. Code site, and the USCIS SAVE list links to its current address.",
-      "reason": "The old U.S. Code addresses stopped working. USCIS moved the SAVE list."
-    },
-    {
-      "date": "2026-12-19",
-      "tool": "Tax help and benefits in one visit",
-      "change": "The SNAP rule file behind the screening's second check links to the fiscal year 2026 SNAP cost-of-living memo at the address Alaska serves it at now.",
-      "reason": "The old address stopped working. The memo is the same."
+      "tool": "All tools",
+      "change": "Links updated: benefit agencies in Alaska, Florida, Illinois, Nevada and New Mexico, Utah's energy program, two U.S. Code sections, the USCIS SAVE list and the 2026 SNAP cost-of-living memo.",
+      "reason": "The pages moved, and some old addresses stopped loading."
     }
   ]
 }

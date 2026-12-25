@@ -133,10 +133,10 @@ export default function ChecksToWriteIntoAVendorContract() {
         are my own recommendations and no rule requires them, so I've marked those as good practice.
       </p>
       <p>
-        Short on time? <a href="#one-page-checklist">Go to the one-page checklist</a>.
+        The <a href="#one-page-checklist">one-page checklist</a> has all eight and prints on one sheet.
       </p>
 
-      <h2 id="checks-on-the-handoff">Four checks on the handoff</h2>
+      <h2 id="checks-on-the-handoff">Checks on the handoff to the agency</h2>
       <Check
         name="1. Every reported change opens a task"
         test="Report a new job through the call center screen. An agency worker should have a task that day, with a due date."
@@ -221,7 +221,7 @@ export default function ChecksToWriteIntoAVendorContract() {
         </Rule>
       </Check>
 
-      <h2 id="checks-on-the-math">Four checks on the math</h2>
+      <h2 id="checks-on-the-math">Checks on the calculations</h2>
       <Check
         name="5. Pay becomes a monthly amount the same way every time"
         test="Enter $400 a week. At 4.3, SNAP counts $1,720 a month. A system that multiplies by 4 gets $1,600 and leaves out $120."
@@ -300,7 +300,7 @@ export default function ChecksToWriteIntoAVendorContract() {
         </GoodPractice>
       </Check>
 
-      <h2 id="dates-to-plan-around">Dates to plan around</h2>
+      <h2 id="dates-to-plan-around">Dates a contract must cover</h2>
       <p>A contract signed now has to cover every date below. Ask the vendor how the system will handle each one.</p>
       <NoteTable
         caption="SNAP and Medicaid dates for a system contract"
@@ -317,10 +317,10 @@ export default function ChecksToWriteIntoAVendorContract() {
       <h2 id="one-page-checklist">One-page checklist</h2>
       <PrintableChecklist />
 
-      <h2 id="if-the-tool-uses-ai">If the tool uses AI</h2>
+      <h2 id="if-the-tool-uses-ai">Added checks for AI tools</h2>
       <p>
         These checks apply whether or not the vendor uses AI. If the tool does use it, ask
-        my <Link href={notePath('five-questions-before-an-ai-tool-touches-a-benefits-case')}>five questions</Link> first,
+        my <Link href={notePath('five-questions-before-an-ai-tool-touches-a-benefits-case')}>five evaluation criteria</Link> first,
         then my firm's <a href={APS_GUIDE.vendorQuestions.href}>14 questions for an AI vendor</a>.
       </p>
     </NotePage>

@@ -298,10 +298,10 @@
 .screener-screen .screener-year-others { margin-top: 1rem; }
 .screener-screen .screener-sample-outcome { font-weight: 600; }
 .screener-plan-list li { margin-bottom: .75rem; }
-/* Print the family's plan alone: everything else on the page hides while the plan prints. */
+/* Print the family's plan alone: everything else is taken off the page, so no blank sheets follow. */
 @media print {
-  body.screener-print-plan * { visibility: hidden; }
-  body.screener-print-plan .screener-family-plan, body.screener-print-plan .screener-family-plan * { visibility: visible; }
-  body.screener-print-plan .screener-family-plan { position: absolute; inset: 0 auto auto 0; width: 100%; }
-  body.screener-print-plan .screener-family-plan .no-print { display: none; }
+  body.screener-print-plan :not(:has(.screener-family-plan), .screener-family-plan, .screener-family-plan *) { display: none !important; }
+  body.screener-print-plan, body.screener-print-plan :has(.screener-family-plan) { display: block; min-height: 0 !important; margin: 0; padding: 0; border: 0; }
+  body.screener-print-plan .screener-family-plan { margin: 0; }
+  body.screener-print-plan .screener-plan-source { display: none; }
 }

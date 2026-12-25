@@ -82,7 +82,7 @@ export const video = {
     await r.check(statusYes);
     const wages = page.getByRole('textbox', { name: 'Wages' });
     const farmworker = page.getByRole('group', { name: /^Is this a migrant or seasonal farmworker household/u });
-    await r.click(continueButton, 'Part III: $9,000 in W-2 wages', wages);
+    await r.click(continueButton, 'Income: $9,000 in W-2 wages', wages);
     await r.type(wages, '9000');
     const disability = page.getByRole('group', { name: /^Does anyone in the household get disability benefits/u });
     await r.check(page.getByTestId('button-other-income-no'));

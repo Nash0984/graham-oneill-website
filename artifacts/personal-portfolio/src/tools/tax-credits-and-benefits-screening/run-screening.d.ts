@@ -22,7 +22,7 @@ export interface Household {
   /** People in the SNAP household from the household table (rule snap.household.same-household). Left out, the filer, a spouse and the children. */
   snapHouseholdSize?: number;
   /**
-   * Part III: whether anyone in the household had income other than wages. The return and the SNAP screen still use
+   * Whether anyone in the household had income other than wages. The return and the SNAP screen still use
    * wages only; the results say what that leaves unknown. Left out, no one did.
    */
   otherIncome?: boolean;
@@ -30,9 +30,9 @@ export interface Household {
   jurisdiction?: string;
   /** Where in New York the household lives, read only for New York's utility allowance. */
   newYorkArea?: NewYorkArea | null;
-  /** The ages of the people in the SNAP household, from Part II. Left out, no one is counted as elderly. */
+  /** The ages of the people in the SNAP household, from the household step. Left out, no one is counted as elderly. */
   snapMemberAges?: number[];
-  /** Part III: whether anyone in the household gets disability benefits. */
+  /** Whether anyone in the household gets disability benefits. */
   disabilityBenefits?: boolean;
   /** Monthly out-of-pocket medical costs of the members 60 or older or with disability benefits. */
   medicalCents?: number;

@@ -132,14 +132,14 @@ export default function WhereAiTouchesABenefitsCase() {
         <li>Quality control: the Benefits Quality Control System</li>
       </ul>
 
-      <h2 id="the-blueprint">The blueprint</h2>
+      <h2 id="the-blueprint">Seven stages of a case</h2>
       <NoteTable
         caption="Seven stages of a SNAP or Medicaid case, with where AI can help and the guardrail at each"
         headers={['Stage', 'Client', 'Caseworker', 'System', 'Where AI can help', 'Guardrail that protects access']}
         rows={STAGES}
       />
 
-      <h2 id="three-rules-that-hold-at-every-stage">Three rules that hold at every stage</h2>
+      <h2 id="three-rules-that-hold-at-every-stage">Rules for every stage</h2>
       <ol>
         <li>
           AI supports a decision; a merit system employee makes it. SNAP agencies must get FNS approval before using

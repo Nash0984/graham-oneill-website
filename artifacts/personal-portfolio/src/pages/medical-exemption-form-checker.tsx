@@ -178,7 +178,7 @@ function SharedRuleLine({ check }: { check: Check }) {
   const records = rulesForCheck(check.id, todayIso());
   if (records.length === 0) return null;
   const named = records.map(({ rule, version }) => `${rule.title}${version ? `, in force since ${longDate(version.effective.from)}` : ''}`);
-  return <p className="checker-rule-record" data-testid={`text-shared-rule-${check.id}`}>Shared rule: {named.join('; ')}.</p>;
+  return <p className="checker-rule-record" data-testid={`text-shared-rule-${check.id}`}>Rule record this check uses: {named.join('; ')}.</p>;
 }
 
 /** A closed tip beside the part it explains: the rule in plain words, in its own words, and its source. */
@@ -591,6 +591,7 @@ export default function MedicalExemptionFormChecker() {
         <article className="letter" aria-label="The letter" data-testid="letter">
           {lines.map((line) => <p key={line}>{line}</p>)}
           <p className="letter-sign">
+            Signature: ______________________<br />
             {letter.signer || '______________________'}<br />
             {letter.title || '______________________'}<br />
             {letter.phone || '______________________'}<br />
@@ -608,7 +609,7 @@ export default function MedicalExemptionFormChecker() {
     screen = (
       <div className={`${screenClass} model-form-step`} key={MODEL}>
         <BackLink to={START} onBack={() => { goBack(START); }} />
-        <h1 ref={headingRef} tabIndex={-1}>A model form that follows the rule</h1>
+        <h1 ref={headingRef} tabIndex={-1}>A model form that follows the rules</h1>
         <p className="checker-intro">Agencies decide which forms they take, so ask the worker first. Fill it in here or print it blank.</p>
         <form className="model-form" aria-labelledby="model-form-title" onSubmit={(event) => { event.preventDefault(); }}>
           <h2 id="model-form-title">{MODEL_FORM.title}</h2>

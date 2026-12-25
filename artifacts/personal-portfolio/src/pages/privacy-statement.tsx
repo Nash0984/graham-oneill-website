@@ -34,8 +34,8 @@ export default function PrivacyStatement() {
         on your own device. Your answers, and any form or photo you ask the form checker to read, aren't uploaded.
       </p>
       <p>
-        The first two tools download current rules from my <Link href="/tools/rules-api-guide">rules API</Link>. That request
-        names the rules the tool needs. It includes none of your answers.
+        The first two tools download a fixed release of the rules from my <Link href="/tools/rules-api-guide">rules API</Link>. That request
+        names the release and the rules the tool needs. It includes none of your answers.
       </p>
       <p>
         The site's security settings also tell your browser to block its pages from sending data anywhere except this site,

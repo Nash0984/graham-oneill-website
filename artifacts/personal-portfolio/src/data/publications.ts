@@ -27,12 +27,12 @@ export const PUBLICATIONS: Entry[] = [
     title: 'Innovations to Improve Access & Build a More Equitable Tax System',
     href: 'https://www.taxequityfunders.org/wp-content/uploads/2023/09/Innovation-Briefs-FINAL-Sept-2023.pdf',
     meta: 'Tax Equity Funders Network and Prosperity Now, September 2023. Conceived the series, chose six ideas and recruited the authors',
-    idea: 'Six practical fixes, each written by the group that runs it, so funders can back ideas already working in the field.',
+    idea: 'Six ideas for easier, cheaper tax filing, some ready soon and some further off, so funders can see what to back next.',
   },
   {
     title: 'Examining Outreach Strategies for VITA Programs',
     href: getClaim('publication.vita-outreach-credit').sources[0].url,
-    meta: `Prosperity Now, February 2023. ${claimText('publication.vita-outreach-credit')}`,
+    meta: `Prosperity Now, January 2023. ${claimText('publication.vita-outreach-credit')}`,
   },
   {
     title: 'Alternative Tax-Refund Products: A VITA Program Opportunity?',

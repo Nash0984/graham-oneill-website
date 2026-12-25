@@ -817,9 +817,9 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     assert.match(await row('year-row-snap'), /SNAP, \$539 a month for 12 months\s*\$6,468/);
     assert.match(await row('text-year-others'), /Medicaid and CHIP health coverage \(all 3 people\)[\s\S]*WIC nutrition help \(Maya, age 4\)/);
     // The family's plan names each program to follow up, what to bring and where no application is needed.
-    assert.match(await row('plan-snap'), /^SNAP food benefits\. Referral ready[\s\S]*Bring: Photo ID[\s\S]*7 CFR 273\.2\(f\)\(1\)/);
-    assert.match(await row('plan-schoolMeals'), /No application once the family gets SNAP[\s\S]*Nothing to bring for that\.$/);
-    assert.match(await row('plan-liheap'), /asks the agency what to bring\.$/);
+    assert.match(await row('plan-snap'), /^SNAP food benefits\. Apply at the SNAP office where you live\.[\s\S]*Bring: Photo ID[\s\S]*7 CFR 273\.2\(f\)\(1\)/);
+    assert.match(await row('plan-schoolMeals'), /Once you get SNAP, your child gets free school meals\. You do not need to apply\. Nothing to bring for that\.$/);
+    assert.match(await row('plan-liheap'), /Ask what to bring\. Each office sets its own list\.$/);
     assert.equal(await page.getByTestId('plan-tanf').count(), 0, 'a program not likely is not in the plan');
     await page.getByTestId('button-print-plan').waitFor();
     // How the results were checked: both cross-checks agree, the consent rule, and nothing sent.
@@ -890,8 +890,8 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     await page.getByRole('button', { name: 'Start again' }).click();
     assert.equal(await page.getByTestId('button-sample-signed').innerText(), 'Open it with both consents signed', 'the sample offers its consents as a button, not a box that starts checked');
     await page.getByRole('button', { name: 'Start the intake', exact: true }).click();
-    assert.equal(await heading(), 'Parts I and II: the taxpayer and the household');
-    assert.equal(await page.getByRole('heading', { level: 1 }).innerText(), 'Parts I and II: the taxpayer and the household', 'the screen title is the page heading');
+    assert.equal(await heading(), 'The taxpayer and the household');
+    assert.equal(await page.getByRole('heading', { level: 1 }).innerText(), 'The taxpayer and the household', 'the screen title is the page heading');
     await page.getByText('Step 1 of 6').waitFor();
     // The step names stay on screen at phone width.
     assert.equal(await page.locator('.usa-step-indicator__segment-label').first().isVisible(), true, 'step names show at 390px');
@@ -925,14 +925,14 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     await page.getByTestId('button-status-yes').check();
     await next();
     await page.getByText('Step 3 of 6').waitFor();
-    assert.equal(await heading(), 'Part III: income in 2026');
+    assert.equal(await heading(), 'Income in 2026');
     await page.getByTestId('input-wages').fill('39000');
     await next();
-    // Part III asks whether anyone in the household had other income: yes or no, with nothing chosen ahead of time.
+    // The income step asks whether anyone in the household had other income: yes or no, with nothing chosen ahead of time.
     await page.getByRole('alert').filter({ hasText: 'Select whether anyone in the household had income other than wages.' }).waitFor();
     assert.match(await page.locator('.screener-other-income').first().innerText(), /Asked for the benefits checks\. Form 13614-C asks only whether the taxpayer or spouse received this kind of money; this question covers everyone in the household\./);
     await page.getByTestId('button-other-income-no').check();
-    // The SNAP questions in Part III: disability benefits, and the farmworker test explained with the rule's figures.
+    // The SNAP questions on the income step: disability benefits, and the farmworker test explained with the rule's figures.
     await page.getByRole('alert').filter({ hasText: 'Select whether anyone in the household gets disability benefits.' }).waitFor();
     assert.match(await page.locator('.screener-other-income', { has: page.getByTestId('button-destitute-farmworker-no') }).innerText(), /will not pay more than \$25 by the 10th day after it applies/);
     await page.getByTestId('button-disability-benefits-no').check();
@@ -1024,7 +1024,7 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     await seeResults();
     await page.getByTestId('medicaid-and-chip').waitFor();
 
-    // With other income in Part III, the return and SNAP say they count wages only, and Medicaid can't tell.
+    // With other income on the intake, the return and SNAP say they count wages only, and Medicaid can't tell.
     await page.getByRole('button', { name: 'Change answers' }).click();
     await changeAnswer('income other than wages');
     await page.getByTestId('button-other-income-yes').check();
@@ -1048,7 +1048,7 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     await changeAnswer('wages from jobs');
     await page.getByTestId('input-wages').fill('abc');
     await next();
-    await page.getByRole('alert').filter({ hasText: 'Enter an amount from $0 to $100,000, in dollars and cents, such as 38500.75.' }).waitFor();
+    await page.getByRole('alert').filter({ hasText: 'Enter an amount from $0 to $100,000, in dollars and cents, such as 1200.50.' }).waitFor();
     assert.equal(await page.getByTestId('input-wages').getAttribute('aria-invalid'), 'true');
     assert.equal(await page.getByTestId('input-wages').inputValue(), 'abc', 'the field keeps what was typed');
     assert.match(await page.title(), /^Error: /);
@@ -1384,9 +1384,9 @@ test('the screening opens answers saved before the consents screen, with the con
     await page.getByRole('heading', { level: 1, name: 'Filing status for the 2026 return' }).waitFor();
     assert.equal(await page.getByTestId('button-filing-status-head_of_household').isChecked(), true);
     await page.getByTestId('button-status-yes').check();
-    // Part III's other income question and the SNAP questions came after this save too.
+    // The other income question and the SNAP questions came after this save too.
     await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=check`);
-    await page.getByRole('heading', { level: 1, name: 'Part III: income in 2026' }).waitFor();
+    await page.getByRole('heading', { level: 1, name: 'Income in 2026' }).waitFor();
     assert.match(page.url(), /\?step=income$/);
     await page.getByTestId('button-other-income-no').check();
     await page.getByTestId('button-disability-benefits-no').check();
@@ -1404,7 +1404,7 @@ test('the screening opens answers saved before the consents screen, with the con
     await page.getByRole('button', { name: 'See the results' }).click();
     await page.getByTestId('text-screen-refund').waitFor();
     await page.getByTestId('text-snap-not-checked').waitFor();
-    assert.match(await page.getByTestId('text-no-referral').innerText(), /Part I does not say where the household lives/);
+    assert.match(await page.getByTestId('text-no-referral').innerText(), /the intake does not say where the household lives/);
     assert.deepEqual(errors, []);
   } finally {
     await page.close();
@@ -1659,7 +1659,7 @@ test('the Plain Language Benefits Glossary looks up a term and checks a notice b
     assert.match(reminderText, /Schedule 3-A/i);
     assert.match(reminderText, /Anexo 3-A/i);
     const cureLinks = await page.locator('[data-testid="cure-packet-sheet"] a[href^="https://"]').evaluateAll((els) => els.map((el) => el.getAttribute('href')));
-    assert.ok(cureLinks.length > 0 && cureLinks.every((href) => /^https:\/\/[^/]*\.gov(\/|$)/.test(href)), 'Cure packet links point to HTTPS .gov sources');
+    assert.ok(cureLinks.length > 0 && cureLinks.every((href) => /^https:\/\/[^/]*\.gov(\/|$)/.test(href)), 'IRS letter help links point to HTTPS .gov sources');
     const offline = await page.request.get(`${baseURL}/downloads/plain-language-public-benefits-glossary.html`);
     assert.equal(offline.status(), 200);
     assert.deepEqual(errors, []);
@@ -1683,7 +1683,7 @@ test('an AI and benefits piece reads on a phone and Work and Tools link to it', 
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   try {
     await page.goto(`${baseURL}/notes/where-ai-touches-a-benefits-case`);
-    await page.getByRole('heading', { level: 1, name: 'Where AI touches a benefits case' }).waitFor();
+    await page.getByRole('heading', { level: 1, name: 'AI Use Across the Stages of a SNAP or Medicaid Case' }).waitFor();
     // The seven-stage table stacks into labeled blocks, so nothing scrolls sideways.
     assert.equal(await page.locator('.article-table tbody tr').count(), 7);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no sideways scroll');
@@ -1692,15 +1692,15 @@ test('an AI and benefits piece reads on a phone and Work and Tools link to it', 
 
     await page.goto(`${baseURL}/work`);
     await page.getByTestId('details-case-ai-rules').locator('summary').click();
-    await page.getByTestId('reading-ai-rules').getByRole('link', { name: 'Missing is not no' }).click();
-    await page.getByRole('heading', { level: 1, name: 'Missing is not no' }).waitFor();
+    await page.getByTestId('reading-ai-rules').getByRole('link', { name: 'Treatment of Missing Data in Medicaid and SNAP Eligibility' }).click();
+    await page.getByRole('heading', { level: 1, name: 'Treatment of Missing Data in Medicaid and SNAP Eligibility' }).waitFor();
     assert.equal(new URL(page.url()).pathname, '/notes/missing-is-not-no');
 
     await page.goto(`${baseURL}/tools`);
     await page.getByTestId('reading-tool-qc-review').waitFor();
     assert.equal(await page.getByTestId('reading-tool-qc-review').getByRole('link').count(), 5);
     await page.getByTestId('link-tools-blueprint').click();
-    await page.getByRole('heading', { level: 1, name: 'Where AI touches a benefits case' }).waitFor();
+    await page.getByRole('heading', { level: 1, name: 'AI Use Across the Stages of a SNAP or Medicaid Case' }).waitFor();
   } finally {
     await page.close();
   }
@@ -1722,7 +1722,7 @@ test('old Writing and Articles addresses lead to Publications and each note, and
     assert.equal(here(), '/publications');
     for (const old of ['articles', 'writing']) {
       await page.goto(`${baseURL}/${old}/missing-is-not-no`);
-      await page.getByRole('heading', { level: 1, name: 'Missing is not no' }).waitFor();
+      await page.getByRole('heading', { level: 1, name: 'Treatment of Missing Data in Medicaid and SNAP Eligibility' }).waitFor();
       assert.equal(here(), '/notes/missing-is-not-no');
     }
     await page.locator('main .eyebrow a').click();

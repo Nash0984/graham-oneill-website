@@ -116,7 +116,7 @@ test('LIHEAP cannot tell when the household includes someone whose income is not
   assert.equal(liheapFor(roster([person({ relationship: 'not_related', age: 40 })]), 'PA').result, 'cant_tell');
 });
 
-test('WIC with income other than wages in Part III: under the limit on wages alone is "can\'t tell", over it is not likely', () => {
+test('WIC with income other than wages on the intake: under the limit on wages alone is "can\'t tell", over it is not likely', () => {
   const sample = wicFor(roster([person({ age: 4 }), person({ age: 7 })], { otherIncome: true }), 'PA');
   const child = byKey(sample, 'person-0');
   assert.equal(child.result, 'cant_tell');
@@ -134,7 +134,7 @@ test('WIC with income other than wages in Part III: under the limit on wages alo
   assert.equal(throughMedicaid.result, 'wic');
 });
 
-test('LIHEAP with income other than wages in Part III: within on wages alone is "can\'t tell", over is not likely', () => {
+test('LIHEAP with income other than wages on the intake: within on wages alone is "can\'t tell", over is not likely', () => {
   const sample = liheapFor(roster([person({ age: 4 }), person({ age: 7 })], { otherIncome: true }), 'PA');
   assert.equal(sample.result, 'cant_tell');
   assert.match(sample.reason, /^Wages alone are within the federal maximum\. Someone in the household had income other than wages/u);

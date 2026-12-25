@@ -42,7 +42,7 @@ interface Props {
   roster: HouseholdInput;
   who: HouseholdEvaluation;
   jurisdiction: string;
-  /** The Pennsylvania county code from Part I, or ''. */
+  /** The Pennsylvania county code from the household step, or ''. */
   county: string;
   wagesCents: number;
   otherIncome: boolean;

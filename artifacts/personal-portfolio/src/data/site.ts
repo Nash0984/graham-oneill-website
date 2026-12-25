@@ -54,7 +54,7 @@ export const META = {
   plainLanguagePublicBenefitsGlossary: {
     title: 'Plain Language Benefits Glossary',
     description:
-      'Find plain words for 251 benefit and tax terms, check a notice or text message, or build an IRS notice and e-file reject cure packet with no personal details.',
+      'Find plain words for 259 benefit and tax terms, check a notice or text message, or print a checklist for an IRS letter or a rejected e-file.',
   },
   sourceChanges: {
     title: 'Source changes',
@@ -69,7 +69,7 @@ export const META = {
   publications: {
     title: 'Publications',
     description:
-      'Reports and papers I wrote, edited or contributed to, my talks and interviews, and notes I wrote here on AI in benefits casework.',
+      'Reports and papers I wrote, edited or contributed to, my talks and interviews, and notes I wrote here on benefits, taxes and AI.',
   },
   whereAiTouchesABenefitsCase: {
     title: note('where-ai-touches-a-benefits-case').title,
@@ -79,7 +79,7 @@ export const META = {
   fiveQuestionsBeforeAnAiTool: {
     title: note('five-questions-before-an-ai-tool-touches-a-benefits-case').title,
     description:
-      'The five questions I ask about any AI tool before it goes near an eligibility decision, each tied to the rule behind it.',
+      'Five criteria I use to judge any AI tool before it goes near an eligibility decision, each tied to the rule behind it.',
   },
   missingIsNotNo: {
     title: note('missing-is-not-no').title,
@@ -94,17 +94,17 @@ export const META = {
   filingSeason2027AndTd10064: {
     title: note('filing-season-2027-and-td-10064').title,
     description:
-      'Why Treasury\'s T.D. 10064 rule creates immediate filing, schema, withholding, and intake risks across the IRS, state agencies, and VITA sites in 2027.',
+      'A December 2026 Treasury rule limits who gets the refunded part of four tax credits. What to tell filers, and what agencies should put in writing.',
   },
   preReleaseTaxAndBenefitsContinuity: {
     title: note('pre-release-tax-and-benefits-continuity').title,
     description:
-      'How pre-release VITA tax filing, Section 1115 Medicaid waivers, and SNAP continuity fit together under IRC 6103 and 7216 consent rules.',
+      'What someone in jail or prison can file before release, when Medicaid and SNAP can start, and why tax papers need their own signed consent.',
   },
   electronicTaxAdministrationAndFedStateData: {
     title: note('electronic-tax-administration-and-fed-state-data').title,
     description:
-      'Why state-federal 6103(d) data exchange, e-file reject remediation, and identity-theft resolution sit at the center of 2027 tax readiness.',
+      'Rejected e-file returns and late data for state tax agencies keep coming back in IRS advisory reports. Who pays, and what I would fix first.',
   },
   checksToWriteIntoAVendorContract: {
     title: note('checks-to-write-into-a-vendor-contract').title,

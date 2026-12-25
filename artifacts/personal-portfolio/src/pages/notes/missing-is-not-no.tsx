@@ -9,7 +9,7 @@ export default function MissingIsNotNo() {
       lede={
         <>
           A missing record tells you nothing about whether someone qualifies. CMS wrote that idea into the new Medicaid
-          work requirement rule for one exemption. It serves as a design rule for every eligibility system and AI tool I
+          work requirement rule for one exemption. I use it as a design rule for every eligibility system and AI tool I
           work on.
         </>
       }
@@ -27,7 +27,7 @@ export default function MissingIsNotNo() {
         <Cite href={cfr7('273.2')}>7 CFR 273.2</Cite>,
       ]}
     >
-      <h2 id="what-cms-said">What CMS said</h2>
+      <h2 id="what-cms-said">The CMS rule on medical frailty</h2>
       <p>
         In June 2026 CMS issued its interim final rule on Medicaid community engagement, the work requirement in
         P.L. 119-21 (<Cite href={SOURCES.cmsCommunityEngagement}>CMS-2454-IFC, 91 Fed. Reg. 33348, June 3, 2026</Cite>).
@@ -38,7 +38,7 @@ export default function MissingIsNotNo() {
       <p>The preamble then draws a line:</p>
       <blockquote>
         <p>
-          "The absence of adjudicated claims or encounter data altogether, as well as the absence of particular claims
+          "[T]he absence of adjudicated claims or encounter data altogether, as well as the absence of particular claims
           or types of claims in available adjudicated claims data, may not be used to determine ineligibility for the
           exclusion based on medical frailty or other special medical needs."
         </p>
@@ -49,7 +49,7 @@ export default function MissingIsNotNo() {
         itself. Everything past this point is my design rule, not a CMS requirement.
       </p>
 
-      <h2 id="why-absence-is-weak-evidence">Why absence is weak evidence</h2>
+      <h2 id="why-absence-is-weak-evidence">Why missing records are weak evidence</h2>
       <ul>
         <li>A person who just enrolled has no claims history yet.</li>
         <li>Some care never produces a claim the agency can see.</li>
@@ -60,7 +60,7 @@ export default function MissingIsNotNo() {
         a data gap into a lost benefit.
       </p>
 
-      <h2 id="the-rule-i-design-to">The rule I design to</h2>
+      <h2 id="the-rule-i-design-to">A design rule with three outcomes</h2>
       <p>Every check has three outcomes. Only one of them moves straight ahead.</p>
       <NoteTable
         caption="What a system does with each of the three things the data can show"
@@ -78,7 +78,7 @@ export default function MissingIsNotNo() {
         shows whether its form asks for more than the federal rules require.
       </p>
 
-      <h2 id="the-same-idea-elsewhere-in-the-rules">The same idea elsewhere in the rules</h2>
+      <h2 id="the-same-idea-elsewhere-in-the-rules">Related Medicaid and SNAP rules</h2>
       <p>Other rules point the same way without these words:</p>
       <ul>
         <li>

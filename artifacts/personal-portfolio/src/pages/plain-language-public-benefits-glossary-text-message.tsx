@@ -15,7 +15,7 @@ const ALPHABET_WORDS: Record<TextMessageReport['encoding'], string> = { 'GSM-7':
 
 /** One plain sentence on a text message: how many of the checks it misses, or that it passes them all. */
 function textVerdict(report: TextMessageReport): { tone: string; text: string } {
-  if (report.passed) return { tone: 'pass', text: `It passes all ${report.checks.length} checks.` };
+  if (report.passed) return { tone: 'pass', text: `It passes all ${report.checks.length} checks. That does not prove a text is real. If you got it, call the number on your letter or card to check.` };
   if (report.looksLikeScam) return { tone: 'error', text: `This looks like a scam text. It misses ${plural(report.failed, 'check', 'checks')} of ${report.checks.length}.` };
   return { tone: 'error', text: `It misses ${plural(report.failed, 'check', 'checks')} of ${report.checks.length}. Fix them before you send it.` };
 }

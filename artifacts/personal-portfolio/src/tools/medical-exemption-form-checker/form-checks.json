@@ -831,6 +831,6 @@
     "duration": "I expect this to last: {duration}.",
     "note": "Condition or limits (a diagnosis is not required): {note}",
     "closing": "Signed,",
-    "blankName": "the person named above"
+    "blankName": "______________________"
   }
 }

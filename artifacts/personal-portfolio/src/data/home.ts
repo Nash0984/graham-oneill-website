@@ -15,7 +15,7 @@ export const HOW_I_LEAD = [
   },
   {
     title: 'Working across partners',
-    body: 'I bridge agency leaders and product teams—including Code for America six years running, on GetYourRefund, the IRS Direct File briefing, renewals and payment accuracy.',
+    body: 'I connect agency leaders and product teams, including Code for America six years running, on GetYourRefund, the IRS Direct File briefing, renewals and payment accuracy.',
   },
   {
     title: 'Writing the rules',
