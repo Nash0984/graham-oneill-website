@@ -547,7 +547,7 @@ export default function PlainLanguagePublicBenefitsGlossary() {
       <header className="page-head glossary-head">
         <p className="eyebrow"><Link href="/tools">Tools</Link></p>
         <h1>{TOOL_NAME}</h1>
-        <p className="lede">Find the plain words for 251 benefit and tax terms, check a notice or text message, or build a zero-PII IRS notice and e-file reject cure packet.</p>
+        <p className="lede">Find the plain words for 251 benefit and tax terms, check a notice or text message, or build an IRS notice and e-file reject cure packet with no personal details.</p>
       </header>
       <div className="glossary-tabs">
         <ul role="tablist" aria-label={TOOL_NAME}>

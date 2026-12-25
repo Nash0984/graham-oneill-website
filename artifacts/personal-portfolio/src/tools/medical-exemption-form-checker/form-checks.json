@@ -29,6 +29,11 @@
       "label": "42 CFR 435.560",
       "url": "https://www.ecfr.gov/current/title-42/section-435.560"
     },
+    "holdHarmless": {
+      "label": "CMS letter SMD 26-006 (Nov. 13, 2026)",
+      "url": "https://www.medicaid.gov/Federal-Policy-Guidance/Downloads/smd26006.pdf",
+      "checkedOn": "2026-12-25"
+    },
     "excludedRule": {
       "label": "42 CFR 435.554",
       "url": "https://www.ecfr.gov/current/title-42/section-435.554"
@@ -110,7 +115,13 @@
       },
       "programs": [
         "snap"
-      ]
+      ],
+      "medicaid": {
+        "paragraph": "(f)(1)(i)",
+        "source": "medicaidVerify",
+        "rule": "When the State has no reliable information, it \"may require documentation or accept a statement or other information under penalty of perjury that provides sufficient information, as determined by the State.\" The rule names no list of who must sign.",
+        "plain": "For Medicaid, the federal rule does not list who can sign. The State decides what papers it takes, and it may take the person's own signed statement. This part of the check uses the SNAP rule only."
+      }
     },
     {
       "id": "diagnosis",
@@ -152,7 +163,13 @@
       },
       "programs": [
         "snap"
-      ]
+      ],
+      "medicaid": {
+        "paragraph": "(f)(1)(i)",
+        "source": "medicaidVerify",
+        "rule": "The State \"must develop a list of diseases, diagnoses, disorders, or other health conditions\" (42 CFR 435.554(c)(5)(ii)), and \"may require documentation ... that provides sufficient information, as determined by the State.\"",
+        "plain": "For Medicaid, the State's list of conditions is built from diagnoses, so a Medicaid form may ask for one. This part of the check uses the SNAP rule only."
+      }
     },
     {
       "id": "question",
@@ -569,6 +586,11 @@
       "source": "goodFaith"
     },
     {
+      "term": "Hold harmless period",
+      "meaning": "Time when a State, with CMS's approval, does not deny or end Medicaid because a person did not show they meet the work rule. It covers applications and renewals that start through June 30, 2027, or an earlier day the State picks. The State still checks who meets the rule. The rule's start date does not change.",
+      "source": "holdHarmless"
+    },
+    {
       "term": "Specified excluded individual",
       "meaning": "Medicaid's words for a person who does not have to meet the work rule, such as someone who is medically frail.",
       "source": "frailRule"
@@ -729,6 +751,34 @@
         ]
       },
       {
+        "id": "mc-tanf",
+        "programs": [
+          "medicaid"
+        ],
+        "label": "The person meets the work rules of the State's cash assistance program (TANF)",
+        "note": "Medicaid leaves this person out of its work rule. The rule says the person \"is compliant with any requirements imposed by the State, in accordance with section 407 of the Act.\"",
+        "cites": [
+          {
+            "source": "excludedRule",
+            "detail": "(c)(6)"
+          }
+        ]
+      },
+      {
+        "id": "mc-snap-household",
+        "programs": [
+          "medicaid"
+        ],
+        "label": "The person is in a household that gets SNAP and is not exempt from SNAP's work rules",
+        "note": "Medicaid leaves this person out of its work rule, since SNAP's own work rules already apply to them.",
+        "cites": [
+          {
+            "source": "excludedRule",
+            "detail": "(c)(7)"
+          }
+        ]
+      },
+      {
         "id": "mc-pregnant",
         "programs": [
           "medicaid"
@@ -753,6 +803,20 @@
           {
             "source": "excludedRule",
             "detail": "(c)(8)"
+          }
+        ]
+      },
+      {
+        "id": "mc-inmate",
+        "programs": [
+          "medicaid"
+        ],
+        "label": "The person is an inmate of a public institution, such as a jail or prison",
+        "note": "Medicaid leaves this person out of its work rule. The rule uses the meaning in 42 CFR 435.1010.",
+        "cites": [
+          {
+            "source": "excludedRule",
+            "detail": "(c)(9)"
           }
         ]
       }

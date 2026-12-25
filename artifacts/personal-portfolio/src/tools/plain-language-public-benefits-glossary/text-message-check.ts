@@ -10,7 +10,7 @@ import { JURISDICTIONS, checkText, jurisdictionName, todayIso, type Citation } f
 
 export type Language = 'en' | 'es';
 export type Encoding = 'GSM-7' | 'UCS-2';
-export type CheckId = 'fits' | 'alphabet' | 'sender' | 'action' | 'no-short-link' | 'no-pin' | 'not-a-notice' | 'official-site';
+export type CheckId = 'fits' | 'alphabet' | 'sender' | 'action' | 'no-short-link' | 'no-pin' | 'no-account-alarm' | 'not-a-notice' | 'official-site';
 
 export interface TextMessageCheck {
   id: CheckId;
@@ -44,7 +44,14 @@ export interface TextMessageReport extends MessageCount {
   checks: TextMessageCheck[];
   failed: number;
   passed: boolean;
+  /** The failed checks that scam texts also fail, by name. For someone who got the text, these are reasons not to act on it. */
+  scamSigns: string[];
+  /** True when the text does something scam texts do: a short link, a PIN request, a card or account alarm, a claim to be a notice, or a link that is not official. A missing sender alone does not count. */
+  looksLikeScam: boolean;
 }
+
+/** The checks whose failure is a sign of a scam to someone who got the text, as the scam alerts and the FTC describe. */
+const SCAM_SIGN_CHECKS: readonly CheckId[] = ['sender', 'no-short-link', 'no-pin', 'no-account-alarm', 'not-a-notice', 'official-site'];
 
 export const MAX_MESSAGES = 2;
 export const CHECKED_ON = TEXT_SOURCES_CHECKED_ON;
@@ -62,6 +69,7 @@ const EXTENSION = new Set(Array.from(RULES.gsm7Extension));
 const compile = (pattern: string) => new RegExp(pattern, 'i');
 const AGENCY_CUE = compile(RULES.agencyCue);
 const ACTION_CUE = compile(RULES.actionCue);
+const ACCOUNT_ALARM = compile(RULES.accountAlarmCue);
 const DATE_PATTERN = compile(LINT_SPEC.preservation_patterns.date);
 const NUMBER_PATTERN = compile(LINT_SPEC.preservation_patterns.number);
 const PROGRAM_CONTEXTS = Object.entries(LINT_SPEC.program_contexts as Record<string, string>).map(([name, pattern]) => ({ name, pattern: compile(pattern) }));
@@ -231,15 +239,17 @@ export function checkTextMessage(input: string, language: Language): TextMessage
   const programs = PROGRAM_CONTEXTS.filter((context) => context.pattern.test(text)).map((context) => PROGRAM_NAMES[context.name] ?? context.name);
   const place = PLACES.find((name) => text.toLowerCase().includes(name.toLowerCase()));
   const officialSite = websites.length > 0 && unofficialWebsites.length === 0;
+  // A program name alone does not say who sent the text: scam texts name SNAP too (USDA's SNAP scam alerts).
   const senderClues = [
-    programs.length ? `names ${listOf(programs)}` : '',
     AGENCY_CUE.test(text) ? 'names an agency' : '',
     place ? `names ${place}` : '',
     officialSite ? 'links an official site' : '',
   ].filter(Boolean);
+  const programOnly = programs.length > 0 ? ` It names ${listOf(programs)}, but anyone can type a program name.` : '';
   const hasAction = ACTION_CUE.test(text) || DATE_PATTERN.test(text) || NUMBER_PATTERN.test(text) || officialSite;
   const shortLink = shortLinks.length > 0 || matchesRule(text, SHORT_LINK);
   const asksForPin = PIN_RULES.some((rule) => matchesRule(text, rule));
+  const accountAlarm = ACCOUNT_ALARM.test(text);
   const findings = checkText(text, 'resident', language, null, 'ALL', todayIso()).findings as { category?: string }[];
   const callsItANotice = findings.some((finding) => finding.category === 'legal_conflation');
   // Spanish needs letters, such as an a or o with an acute accent, that the standard alphabet lacks, so for Spanish the alphabet is a note.
@@ -267,7 +277,7 @@ export function checkTextMessage(input: string, language: Language): TextMessage
       id: 'sender',
       name: 'Says who it is from',
       passed: senderClues.length > 0,
-      detail: senderClues.length ? `It ${listOf(senderClues)}.` : 'It names no program, agency, place or official site.',
+      detail: senderClues.length ? `It ${listOf(senderClues)}.` : `It names no agency, place or official site.${programOnly}`,
       fix: 'Start with the agency or program name, such as "County Assistance Office:" or "SNAP:".',
       sources: cite('scams'),
     },
@@ -296,6 +306,14 @@ export function checkTextMessage(input: string, language: Language): TextMessage
       sources: cite('scams'),
     },
     {
+      id: 'no-account-alarm',
+      name: 'Does not say a card or account has a problem',
+      passed: !accountAlarm,
+      detail: accountAlarm ? 'It says a card or account is locked, has a problem or shows suspicious activity, or that the person was chosen for benefits. Scam texts say these things to get a reply.' : 'It does not say a card or account has a problem.',
+      fix: 'Say what the person needs to do and where to check, such as their benefits account or the number on their letter.',
+      sources: cite('scams', 'ftcSpam'),
+    },
+    {
       id: 'not-a-notice',
       name: 'Does not call itself a notice',
       passed: !callsItANotice,
@@ -313,7 +331,9 @@ export function checkTextMessage(input: string, language: Language): TextMessage
     },
   ];
   const failed = checks.filter((check) => !check.passed).length;
-  return { empty: text.length === 0, characters: Array.from(text).length, ...count, programs, websites, unofficialWebsites, checks, failed, passed: failed === 0 };
+  const scamSigns = checks.filter((check) => !check.passed && SCAM_SIGN_CHECKS.includes(check.id)).map((check) => check.name);
+  const looksLikeScam = checks.some((check) => !check.passed && check.id !== 'sender' && SCAM_SIGN_CHECKS.includes(check.id));
+  return { empty: text.length === 0, characters: Array.from(text).length, ...count, programs, websites, unofficialWebsites, checks, failed, passed: failed === 0, scamSigns, looksLikeScam };
 }
 
 export const TEXT_SAMPLES = {

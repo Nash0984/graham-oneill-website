@@ -14,8 +14,8 @@ const RULES_BY_ID = new Map(SHARED_RULES.map((rule) => [rule.id, rule]));
 
 /** The rule, or rules, behind each check, as the Dec 11 design for the checker sets them out. */
 export const RULES_FOR_CHECK: Record<string, string[]> = {
-  signers: ['snap-abawd-medical-statement-signers'],
-  diagnosis: ['snap-abawd-medical-statement-signers'],
+  signers: ['snap-abawd-medical-statement-signers', 'medicaid-community-engagement-frailty-verification'],
+  diagnosis: ['snap-abawd-medical-statement-signers', 'medicaid-community-engagement-frailty-verification', 'medicaid-community-engagement-frailty-list-and-request-route'],
   release: ['snap-abawd-medical-statement-signers'],
   question: ['snap-abawd-medically-unfit-exception'],
   obvious: ['snap-abawd-medically-unfit-exception'],

@@ -85,7 +85,7 @@ test('the codes a visitor can type are the ones each status tells them to look f
   for (const status of crosswalk.statuses) {
     for (const code of [...status.codes, ...status.codeFamilies]) {
       // A run of I-94 classes such as U1 to U5 is written as a range.
-      const range = /^([A-Z])\d$/.exec(code);
+      const range = /^([A-Z]+)\d$/.exec(code);
       assert.ok(status.documents.includes(code) || (range && status.documents.includes(`${range[1]}1 to ${range[1]}`)), `${status.id} lists ${code} in what to look for`);
     }
   }

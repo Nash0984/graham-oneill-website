@@ -57,6 +57,14 @@ export default function CurePacketBuilder() {
 
   const showEn = lang === 'en' || lang === 'bilingual';
   const showEs = lang === 'es' || lang === 'bilingual';
+  /** A label on the packet in the packet's language: English, Spanish, or both. */
+  const say = (en: string, es: string) => (
+    <>
+      {showEn && <span>{en}</span>}
+      {showEn && showEs && ' / '}
+      {showEs && <span lang="es">{es}</span>}
+    </>
+  );
 
   return (
     <div className="cure-builder" data-testid="panel-cure-builder">
@@ -90,8 +98,8 @@ export default function CurePacketBuilder() {
             data-testid="select-cure-language"
           >
             <option value="en">English</option>
-            <option value="es">Espanol</option>
-            <option value="bilingual">Bilingual (English and Espanol)</option>
+            <option value="es" lang="es">Español</option>
+            <option value="bilingual">Bilingual (English and Español)</option>
           </select>
         </div>
       </div>
@@ -164,7 +172,9 @@ export default function CurePacketBuilder() {
       </div>
 
       <article className="cure-sheet" data-testid="cure-packet-sheet" aria-labelledby="cure-sheet-title">
-        <p className="glossary-meta">{packet.scenario.code} — Zero-PII Cure Packet (enter no SSNs or names on this sheet)</p>
+        <p className="glossary-meta">
+          {packet.scenario.code} — {say('Cure packet. Write no Social Security numbers or names on this sheet.', 'Paquete de corrección. No escriba números de Seguro Social ni nombres en esta hoja.')}
+        </p>
         <h2 id="cure-sheet-title">
           {showEn && <span>{packet.scenario.titleEn}</span>}
           {showEn && showEs && <br />}
@@ -172,7 +182,7 @@ export default function CurePacketBuilder() {
         </h2>
 
         <div className="cure-deadline">
-          <strong>Deadline / Plazo: </strong>
+          <strong>{say('Time limit or next step', 'Plazo o próximo paso')}: </strong>
           {showEn && <span>{packet.scenario.deadlineEn}</span>}
           {showEn && showEs && ' / '}
           {showEs && <span lang="es">{packet.scenario.deadlineEs}</span>}
@@ -181,7 +191,7 @@ export default function CurePacketBuilder() {
         {showEn && <p>{packet.scenario.summaryEn}</p>}
         {showEs && <p lang="es">{packet.scenario.summaryEs}</p>}
 
-        <h3>Document and action checklist</h3>
+        <h3>{say('Documents and steps', 'Documentos y pasos')}</h3>
         <ul className="cure-checklist">
           {packet.steps.map((step) => (
             <li key={step.id}>
@@ -201,7 +211,7 @@ export default function CurePacketBuilder() {
           ))}
         </ul>
 
-        <h3>Client reminder</h3>
+        <h3>{say('Client reminder', 'Recordatorio para el cliente')}</h3>
         <p className="cure-reminder" data-testid="cure-reminder-text">
           {showEn && <span>{packet.scenario.reminderEn}</span>}
           {showEn && showEs && <br />}

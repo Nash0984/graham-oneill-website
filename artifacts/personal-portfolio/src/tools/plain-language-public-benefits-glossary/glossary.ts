@@ -284,6 +284,9 @@ const NO_MATCH = 0;
 const STARTS_WORDS = 1;
 const WHOLE_WORDS = 2;
 
+/** Lower case with accent marks dropped, so "notificacion" finds "Notificación" and "año" finds "ano". */
+const fold = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/gu, '').toLowerCase();
+
 // A word that starts after the start of the field or a non-letter: "come" starts "income"? No; it starts "come in".
 // Tester: https://regex101.com/?regex=(%3F%3A%5E%7C%5B%5Ea-z0-9%5D)come&testString=come%20in%20%7C%20income
 const startsWord = (form: string) => new RegExp(`(?:^|[^a-z0-9])${escapeRegex(form)}`);
@@ -293,7 +296,7 @@ const wholeWord = (form: string) => new RegExp(`(?:^|[^a-z0-9])${escapeRegex(for
 
 /** WHOLE_WORDS when every word matches a whole word in the field, STARTS_WORDS when each starts a word. */
 function fieldMatch(field: string, tokens: string[]) {
-  const text = field.toLowerCase();
+  const text = fold(field);
   const forms = tokens.map(wordForms);
   if (!forms.every((list) => list.some((form) => startsWord(form).test(text)))) return NO_MATCH;
   return forms.every((list) => list.some((form) => wholeWord(form).test(text))) ? WHOLE_WORDS : STARTS_WORDS;
@@ -314,7 +317,7 @@ const RANK = {
 
 function matchRank(term: Term, tokens: string[]): number {
   if (tokens.length === 0) return RANK.nameStart;
-  const name = term.name.toLowerCase();
+  const name = fold(term.name);
   const phrase = escapeRegex(tokens.join(' '));
   // The search as the short form in brackets: "ipv" matches "Intentional Program Violation (IPV)".
   // Tester: https://regex101.com/?regex=%5C(ipv%5C)&testString=intentional%20program%20violation%20(ipv)
@@ -382,7 +385,7 @@ function rank(tokens: string[], jurisdiction: string, program: string): Ranked[]
 
 /** The terms that match a search, best first. With no search words, every term in program order. */
 export function lookUp(query: string, jurisdiction = 'ALL', program = 'ALL'): { terms: Term[]; searched: boolean } {
-  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const words = fold(query.trim()).split(/\s+/).filter(Boolean);
   const kept = words.filter((word) => !FILLER_WORDS.has(word));
   const ranked = rank(words, jurisdiction, program);
   const retried = ranked.length === 0 && kept.length > 0 && kept.length !== words.length ? rank(kept, jurisdiction, program) : ranked;
