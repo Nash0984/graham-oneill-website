@@ -35,19 +35,18 @@ Shown together on `/tools` through `QcPlatformVideos` (`src/pages/qc-platform-vi
 
 Each has `.jpg` (poster), `.vtt` and `.txt` files. The page links the `.txt`. `videos.json` lists the clips for the browser test.
 
-## Narrated product videos (5), December 25, 2026
+## Narrated product videos (4), December 25, 2026
 
-These five follow one shared standard: 1920 by 1080 at 30 frames per second, a computer-generated voice (Kokoro, voice `af_heart`) at -16 LUFS, one-line captions burned into a navy band under the page, a zoom on each figure, an opening that names the problem and a closing card with the result. They are built from close-up pictures of the live sites taken on December 25, 2026, with the pointer, typing and camera added in the edit. The player gets no text track, because the words are already in the picture.
+These four follow one shared standard: 1920 by 1080 at 30 frames per second, a computer-generated voice (Kokoro, voice `af_heart`) at -16 LUFS, one-line captions burned into a navy band under the page, a zoom on each figure, an opening that names the problem and a closing card with the result. They are built from close-up pictures of the live sites taken on December 25, 2026, with the pointer, typing and camera added in the edit. The player gets no text track, because the words are already in the picture.
 
 | File | Shown on | Seconds | Filmed from |
 | --- | --- | --- | --- |
-| `benefits-by-immigration-status` | its tool page and Tools | 48 | grahamoneill.com after pull request 275 |
 | `medical-exemption-form-checker` | its tool page and Tools | 42 | grahamoneill.com before and after pull request 275; the changed heading was filmed again |
 | `plain-language-public-benefits-glossary` | its tool page and Tools | 44 | grahamoneill.com after pull request 275 |
 | `partner-change-reporting/01-apply-once-for-six-programs` | Tools | 52 | verify.appliedpolicysystems.com, partner-change-reporting main `2db45b7` |
 | `benefit-and-tax-rules-catalog` | Rules API guide | 42 | rules.appliedpolicysystems.com, catalog dated 2026-12-25 |
 
-The recording scripts for the first three in `scripts/record-tool-videos` make the older silent versions. Do not run them for these tools.
+The recording scripts for the first two in `scripts/record-tool-videos` make the older silent versions. Do not run them for these two tools. The immigration tool still shows its silent video until the tool's answers are checked and it is filmed again.
 
 The three older partner clips came off the page. They ended on a local test address, used the old product name and showed the old sign-in screen.
 

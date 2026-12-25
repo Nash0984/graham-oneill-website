@@ -15,9 +15,8 @@ export const TOOL_VIDEOS = {
   'benefits-by-immigration-status': {
     file: 'benefits-by-immigration-status',
     seconds: 48,
-    narrated: true,
     shows:
-      'A client in Pennsylvania got a green card last year. The code IR1 brings back 13 of 18 programs open now under federal rules, and 14 in Pennsylvania. SNAP still has a five-year wait. Pennsylvania pays for cash assistance during the wait, and its own policy is quoted and linked. Medicaid is open now for children under 21, pregnant people and some adults.',
+      'A benefits navigator helps a green card holder in Pennsylvania, starting from the Tools page. The category code IR1 is typed from USCIS\'s sample card, and 13 of 18 federal programs come back. Picking Pennsylvania adds its own rules, for 14 of 18. The SNAP row opens to show the rule and its primary sources.',
   },
   'medical-exemption-form-checker': {
     file: 'medical-exemption-form-checker',
