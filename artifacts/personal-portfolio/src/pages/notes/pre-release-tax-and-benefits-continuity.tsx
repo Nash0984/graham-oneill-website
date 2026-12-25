@@ -45,7 +45,7 @@ export default function PreReleaseTaxAndBenefitsContinuity() {
     <NotePage
       slug="pre-release-tax-and-benefits-continuity"
       checkedOn="December 25, 2026"
-      lede="People leave jail and prison without ID, health coverage or food money, and sometimes with a tax refund they never claimed. Much of that paperwork can start before release. Each program has its own clock, and tax papers have their own privacy rule."
+      lede="People leave jail and prison without ID, health coverage or food money, and sometimes with a tax refund they never claimed. Much of that paperwork can start before release. Each program has its own timeline, and tax papers have their own privacy rule."
       sources={[
         <Cite href={SOURCES.cmsReentrySmd}>CMS, SMD 23-003, section 1115 reentry demonstrations (April 17, 2023)</Cite>,
         <Cite href={SOURCES.cmsReentryFaq}>CMS, Frequently Asked Questions for Reentry Section 1115 Demonstrations (September 2026)</Cite>,

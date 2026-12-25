@@ -46,7 +46,7 @@ export default function ElectronicTaxAdministrationAndFedStateData() {
         (<Cite href={SOURCES.etaacPub3415}>2026 report, pp. 32-33</Cite>).
       </p>
       <p>
-        The fix is plain writing. Say what didn't match, which line it's on and what to do next. A volunteer at a free
+        Write the message in plain language. Say what didn't match, which line it's on and what to do next. A volunteer at a free
         tax site should be able to read the message aloud and have the person understand it.
       </p>
 
