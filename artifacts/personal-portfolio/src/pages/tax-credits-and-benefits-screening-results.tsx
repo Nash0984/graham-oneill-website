@@ -544,7 +544,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
         <p>
           {snapShown
             ? "The chart adds up the tax credits and a year of SNAP at every level of pay from $0 to $100,000, for this family's size and costs. It shows where the credits level off and where SNAP stops, so a raise can be weighed before it comes."
-            : "The chart shows the tax credits at every level of pay from $0 to $100,000, for this family's size. It shows where the credits level off, so a raise can be weighed before it comes."}
+            : "This is how the tax credits change at every level of pay from $0 to $100,000, for this family's size, so a raise can be weighed before it comes."}
         </p>
         {isSample && (
           <div className="screener-samples" role="group" aria-labelledby="pay-goes-up">
