@@ -120,8 +120,10 @@ test('the immigration status start page says when the federal answers and the st
     await page.goto(`${site.baseURL}/tools/benefits-by-immigration-status`);
     await page.getByRole('heading', { level: 1, name: 'Benefits by Immigration Status' }).waitFor();
     const byline = await page.locator('.status-byline').textContent();
-    assert.match(byline, /each federal answer here comes from its law, rule or\s+court order, as of December 25, 2026\./u);
-    assert.match(byline, /State and city rules are as of December 25, 2026\. Pennsylvania's list of its newest operations memos could not be read/u);
+    assert.match(byline, /Each answer comes from its law, rule or court order, as of December 25, 2026\./u);
+    // Dec 25, 2026: the start page keeps one line; the note on Pennsylvania's memos sits under How this tool works.
+    assert.doesNotMatch(byline, /Pennsylvania/u);
+    assert.match(await page.locator('main').textContent(), /State and city rules are as of December 25, 2026\. Pennsylvania's list of its newest operations memos could not be read/u);
   } finally {
     await context.close();
   }
