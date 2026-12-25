@@ -43,7 +43,8 @@ export default function PrivacyStatement() {
       </p>
 
       <h2 id="what-your-browser-keeps">What your browser keeps</h2>
-      <p>These stay on your device so a tool still works after you reload the page. I can't see them.</p>
+      <p>These stay on your device so a tool still works after you reload the page. I can't see them. The glossary
+        keeps nothing.</p>
       <NoteTable
         caption="Information this site stores in your browser"
         headers={['Where', 'What is kept', 'Until']}
@@ -82,7 +83,8 @@ export default function PrivacyStatement() {
       <p>
         The <Link href="/tools">Tools page</Link> also links to systems that open at their own addresses. This statement
         doesn't cover them, and they can save what you enter. The Community Partner Reporting System, for example, saves
-        names, answers and contact details, so don't enter a real person's information there.
+        names, answers and contact details, so don't enter a real person's information there. My firm's{' '}
+        <a href="https://appliedpolicysystems.com/privacy">privacy page</a> says what each of those systems keeps.
       </p>
       <p>
         Software that sends facts to the rules API to get an answer does send them off the device.
