@@ -35,13 +35,6 @@ export default function AccessibilityStatement() {
       <h2 id="known-problems">Known problems</h2>
       <ul>
         <li>
-          On most pages, links inside a sentence differ from the text around them only by color. Moving to a link with
-          the Tab key puts an outline around it.
-        </li>
-        <li>
-          In the dark bar at the top of each tool, the outline that shows which link you're on is hard to see.
-        </li>
-        <li>
           The PDF of my resume has no tags for screen readers. The <Link href="/resume">Resume page</Link> has the same
           content, and it also offers a Word file.
         </li>

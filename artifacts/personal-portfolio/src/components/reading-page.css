@@ -1,6 +1,4 @@
-/* Statements and guides. Links inside sentences are underlined, so color is never the only sign of a link (WCAG 1.4.1). */
-.reading-page .lede a, .reading-page .article-body a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-.reading-page .article-body a:hover { text-decoration-thickness: 2px; }
+/* Statements and guides. */
 .reading-page .article-body h3 { margin: 1.6rem 0 .5rem; font-size: 1.2rem; }
 /* Code wraps instead of scrolling sideways, so it needs no scroll box a keyboard could miss. */
 .reading-page pre { margin: 0 0 1.2rem; padding: 1rem 1.2rem; border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: var(--radius); background: var(--surface); font-size: var(--text-sm); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
