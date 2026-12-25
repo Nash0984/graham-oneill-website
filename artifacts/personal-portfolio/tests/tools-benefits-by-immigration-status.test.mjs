@@ -109,7 +109,7 @@ const HTTP_ONLY_AGENCY_HOSTS = new Set(['services.dpw.state.pa.us']);
 const ruleSources = (place) => [...place.rules.flatMap((rule) => rule.sources), ...(place.matchesFederal ?? []).flatMap((entry) => entry.sources)];
 
 test('every jurisdiction answer quotes a government source with the day it was read', () => {
-  assert.equal(jurisdictionRules.asOf, '2026-12-22');
+  assert.equal(jurisdictionRules.asOf, '2026-12-25');
   const sources = [...jurisdictionRules.federalOptions, ...jurisdictionRules.jurisdictions.filter((place) => place.rules).flatMap(ruleSources)];
   assert.ok(sources.length > 20);
   for (const source of sources) {
@@ -175,8 +175,7 @@ test('jurisdiction answers that rest on 2025 and 2026 notices stay as read on De
     return { ...live, ...text };
   };
   assert.equal(rule('ca', 'mcd', 'ref').answer, 'E', 'California pays for refugees\' Medi-Cal until June 30, 2027');
-  for (const id of ['asy', 'par', 't', 'vawa', 'wh', 'ce']) assert.equal(rule('ca', 'mcd', id).answer, 'E', `Cal. Welf. & Inst. Code 14007.5(c): California pays for ${id} Medi-Cal until June 30, 2027`);
-  assert.equal(rule('ca', 'mcd', 'hp').answer, 'S', '14007.5(c)(2) reaches parole of a year or more only');
+  for (const id of ['asy', 'par', 't', 'vawa', 'wh', 'ce', 'hp']) assert.equal(rule('ca', 'mcd', id).answer, 'E', `Cal. Welf. & Inst. Code 14007.5(c): California pays for ${id} Medi-Cal until June 30, 2027`);
   for (const id of ['wh', 'hp']) assert.match(rule('ca', 'mcd', id).word, /^Full Medi-Cal until June 30, 2027/, `${id} words hold before and after the day California's law changes`);
   assert.match(rule('ca', 'mcd', 'wh').rule, /chart says .* pay a premium; this page follows the law/);
   assert.equal(rule('ca', 'snap', 'lpr').answer, 'Y', 'CFAP covers green card holders in the five-year wait');
@@ -216,7 +215,7 @@ test('work permit code A02 belongs to the lawful temporary resident status only,
   }
 });
 
-test('the federal table is as of December 25, 2026 and the state and city rules are as of December 22, 2026', () => {
+test('the federal table is as of December 25, 2026 and the state and city rules are as of December 25, 2026', () => {
   assert.equal(crosswalk.asOf, '2026-12-25');
   assert.equal(crosswalk.sourcesCheckedOn, '2026-12-23');
   for (const source of crosswalk.programs.flatMap((program) => program.sources)) {
@@ -258,15 +257,17 @@ test('the Medicare, Marketplace credit, T.D. 10064 and California Medi-Cal rules
   const l8 = IMMIGRATION_RULES.find((rule) => rule.id === 'immigration.l8.status-answer');
   assert.deepEqual(l8.versions.map((version) => [version.effective.from, version.effective.to]), [['2026-12-23', undefined]], 'the August 2026 proposal is gone');
   const dated = IMMIGRATION_RULES.filter((rule) => rule.versions.length > 1).map((rule) => rule.id);
-  assert.deepEqual(dated, ['immigration.mcd.status-answer-ref-and-6-more.ca', 'immigration.mcr.status-answer', 'immigration.ptc.status-answer']);
-  const california = (date) => tablesOn(date).places.get('ca').find((rule) => rule.id === dated[0]).answer;
-  assert.equal(california('2027-06-30'), 'E');
-  assert.equal(california('2027-07-01'), 'S', 'SSI, CalWORKs and foster care keep full Medi-Cal');
+  assert.deepEqual(dated, ['immigration.mcd.status-answer-hp.ca', 'immigration.mcd.status-answer-ref-and-6-more.ca', 'immigration.mcr.status-answer', 'immigration.ptc.status-answer']);
+  for (const id of dated.slice(0, 2)) {
+    const california = (date) => tablesOn(date).places.get('ca').find((rule) => rule.id === id).answer;
+    assert.equal(california('2027-06-30'), 'E', id);
+    assert.equal(california('2027-07-01'), 'S', `${id}: people on SSI keep full Medi-Cal`);
+  }
 });
 
 test('the tool loads the rules of the pinned release: 51 rules, each with the SHA-256 the pin records', () => {
-  assert.equal(release.commit, 'af1c1bf82c626afa51530cedc676ad805f0c06b2');
-  assert.equal(release.manifestSha256, 'd39a4f68089230b52844a712477af318cfca0c2c05e4ef9d5a93de8f0fca86ef');
+  assert.equal(release.commit, 'a11ad5ae88b2de2e093e61d72f6d468911721caa');
+  assert.equal(release.manifestSha256, '315dd4f80d03be54643d9c822c4789644a1ecc8f56a39819303a4ec7032533d5');
   assert.deepEqual(release.prefixes, ['immigration']);
   assert.equal(RULES_SOURCE, 'bundled copy', 'the tests read the bundled copy');
   assert.doesNotMatch(readFileSync(new URL('../src/tools/benefits-by-immigration-status/rules.json', import.meta.url), 'utf8'), /[^\x00-\x7f]/u, 'the bundled file is plain ASCII, its marks written as escapes that parse back to the pinned text');
