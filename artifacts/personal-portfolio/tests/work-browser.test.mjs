@@ -912,6 +912,8 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     await page.getByRole('alert').getByRole('link', { name: 'Select yes, no or not sure for the citizenship and status question.' }).click();
     assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-testid')), 'button-status-yes', 'the summary links to the first answer');
     await openTip('tip-qualified-alien');
+    // The panel shows once the browser reports the tip open, a moment after the click.
+    await page.getByTestId('tip-qualified-alien').getByText(/green card holders/).waitFor();
     assert.match(await row('tip-qualified-alien'), /green card holders[\s\S]*A work permit or a Social Security number does not settle it[\s\S]*T\.D\. 10064[\s\S]*8 U\.S\.C\. 1641/);
     await page.getByTestId('button-status-yes').check();
     await next();
