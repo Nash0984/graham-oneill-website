@@ -1,0 +1,19 @@
+/* The vendor contract note: a rule or a piece of my own advice beside its label, and a checklist that prints alone. */
+.contract-check h3 { margin: 1.8rem 0 .5rem; font-size: 1.2rem; }
+.contract-check > p { margin: 0 0 .8rem; }
+.contract-rule { padding: .1rem 0 .1rem 1rem; border-left: 4px solid var(--accent); }
+.contract-rule-practice { border-left-color: var(--rule); }
+.contract-checklist-note { color: var(--muted); font-size: var(--text-sm); }
+.contract-checklist .article-table th:last-child, .contract-checklist .article-table td:last-child { min-width: 7rem; }
+
+/* Print the checklist puts print-contract-checklist on the body. Print then keeps the checklist and the elements around
+   it, so it fits on one Letter or A4 page. */
+@media print {
+  .contract-checklist .article-table { margin: 0; font-size: 9pt; line-height: 1.25; }
+  .contract-checklist .article-table :is(th, td) { padding: 4pt 5pt; }
+  .contract-checklist .article-table tr { break-inside: avoid; }
+  body.print-contract-checklist :not(:has(.contract-checklist), .contract-checklist, .contract-checklist *) { display: none !important; }
+  body.print-contract-checklist, body.print-contract-checklist :has(.contract-checklist) { display: block; min-height: 0 !important; margin: 0; padding: 0; border: 0; }
+  body.print-contract-checklist .article-table caption { padding: 0 0 6pt; color: inherit; font-size: 13pt; font-weight: 700; }
+  body.print-contract-checklist .contract-checklist-note { max-width: none; margin: 8pt 0 0; font-size: 8.5pt; }
+}

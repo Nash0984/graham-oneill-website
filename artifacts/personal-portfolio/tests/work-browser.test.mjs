@@ -402,6 +402,7 @@ const INDEXED_PAGES = [
   { path: '/notes/filing-season-2027-and-td-10064', index: 'nav-note-index', sections: '.article-body > h2' },
   { path: '/notes/pre-release-tax-and-benefits-continuity', index: 'nav-note-index', sections: '.article-body > h2' },
   { path: '/notes/electronic-tax-administration-and-fed-state-data', index: 'nav-note-index', sections: '.article-body > h2' },
+  { path: '/notes/checks-to-write-into-a-vendor-contract', index: 'nav-note-index', sections: '.article-body > h2' },
 ];
 
 for (const viewport of [
@@ -514,6 +515,7 @@ test('every page names its menu tab, marks it current, and titles the browser ta
     ['/notes/filing-season-2027-and-td-10064', 'Publications'],
     ['/notes/pre-release-tax-and-benefits-continuity', 'Publications'],
     ['/notes/electronic-tax-administration-and-fed-state-data', 'Publications'],
+    ['/notes/checks-to-write-into-a-vendor-contract', 'Publications'],
     ['/resume', 'Resume'],
     ['/contact', 'Contact'],
   ];
@@ -1694,7 +1696,7 @@ test('an AI and benefits piece reads on a phone and Work and Tools link to it', 
 
     await page.goto(`${baseURL}/tools`);
     await page.getByTestId('reading-tool-qc-review').waitFor();
-    assert.equal(await page.getByTestId('reading-tool-qc-review').getByRole('link').count(), 4);
+    assert.equal(await page.getByTestId('reading-tool-qc-review').getByRole('link').count(), 5);
     await page.getByTestId('link-tools-blueprint').click();
     await page.getByRole('heading', { level: 1, name: 'Where AI touches a benefits case' }).waitFor();
   } finally {
@@ -1712,7 +1714,7 @@ test('old Writing and Articles addresses lead to Publications and each note, and
     await page.getByRole('heading', { level: 2, name: 'Notes on this site' }).waitFor();
     assert.equal(here(), '/publications#notes');
     assert.equal(await page.locator('#site-nav a[aria-current="page"]').textContent(), 'Publications');
-    assert.equal(await page.locator('#notes ~ ul > li').count(), 7);
+    assert.equal(await page.locator('#notes ~ ul > li').count(), 8);
     await page.goto(`${baseURL}/writing`);
     await page.getByRole('heading', { level: 1, name: 'Publications' }).waitFor();
     assert.equal(here(), '/publications');

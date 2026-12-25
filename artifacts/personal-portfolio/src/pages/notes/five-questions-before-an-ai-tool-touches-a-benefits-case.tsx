@@ -1,5 +1,5 @@
 import { claimText } from '@workspace/website-claims';
-import { APS_GUIDE, SOURCES, cfr7, cfr29, cfr42 } from '@/data/notes';
+import { APS_GUIDE, SOURCES, cfr7, cfr29, cfr42, readingFor } from '@/data/notes';
 import { Cite, NotePage } from './note-parts';
 
 export default function FiveQuestionsBeforeAnAiToolTouchesABenefitsCase() {
@@ -8,6 +8,7 @@ export default function FiveQuestionsBeforeAnAiToolTouchesABenefitsCase() {
       slug="five-questions-before-an-ai-tool-touches-a-benefits-case"
       lede={<>Before an AI tool touches a benefits case, five questions have to have clear answers.</>}
       reading={[
+        readingFor('checks-to-write-into-a-vendor-contract'),
         APS_GUIDE.guardrails,
         APS_GUIDE.vendorQuestions,
       ]}
