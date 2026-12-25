@@ -202,18 +202,19 @@ export default function ChecksToWriteIntoAVendorContract() {
       </Check>
       <Check
         name="4. Shared data follows each program's own rules"
-        test="Send a Medicaid wage match showing higher pay to a SNAP household on simplified reporting. The result should match the option your SNAP agency chose."
+        test="Send a Medicaid wage match showing higher pay to a SNAP household on simplified reporting. The result should match the SNAP rule and the method your agency chose."
       >
         <p>
           Many agencies run SNAP and Medicaid on one system. When a data match comes in for one program, the system should
           check the other program's reporting rules before it touches that case.
         </p>
         <Rule>
-          For SNAP households on simplified reporting, an agency picks one of two options for changes reported between
-          periodic reports. It acts on every change, or it "must not act on changes that would result in a decrease in the
-          household's benefits" unless an exception applies, such as information "considered verified upon receipt."
-          Either way, it must act when a household reports income over the gross income limit. It may leave alone a change
-          the household reported to another assistance program, if that program doesn't act on it and it would lower SNAP
+          For SNAP households on simplified reporting, an agency must act when a household reports income over the gross
+          income limit. It "need not act if the household reports a change for another public assistance program in which it
+          is participating" when that program takes no action and the change would lower SNAP. For any other change reported
+          between periodic reports, the agency picks one of two methods. It acts on all of them, or it "must not act on
+          changes that would result in a decrease in the household's benefits" unless an exception applies, such as
+          information "considered verified upon receipt"
           (<Cite href={cfr7('273.12', '(a)(5)(vi)')}>7 CFR 273.12(a)(5)(vi)</Cite>). When Medicaid reviews a change for
           most families and adults, it can ask only for "information relating to such change in circumstance"
           (<Cite href={cfr42('435.916', '(d)(1)(i)')}>42 CFR 435.916(d)(1)(i)</Cite>).

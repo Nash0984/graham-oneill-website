@@ -140,6 +140,7 @@ test('the vendor contract note has eight checks, a matching checklist, and marks
   assert.ok(prose.includes('Only in a new SNAP pilot: ') && prose.includes('pilots in up to 5 States'));
   assert.ok(prose.includes('leave its terms out of the contract'));
   assert.ok(prose.includes("cfr42('435.559', '(a)')") && prose.includes('through December 31, 2028 at the latest'));
+  assert.ok(prose.includes('"need not act if the household reports a change for another public assistance program in which it is participating"'));
   assert.ok(400 * 4.3 === 1720 && 1720 - 400 * 4 === 120, 'the pay example adds up');
   // Left out on purpose: the federal rules do not support these multipliers or a step that blocks wage checks.
   assert.doesNotMatch(source, /4\.333|2\.167/);
