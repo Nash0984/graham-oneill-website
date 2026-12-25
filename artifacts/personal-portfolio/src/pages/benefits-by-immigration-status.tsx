@@ -1157,6 +1157,16 @@ function StatusTool() {
               The law signed July 4, 2025, <a href={HR1}>Public Law 119-21</a>. It changed who can get SNAP, Medicaid, Medicare and some tax
               credits.
             </dd>
+            <dt>T.D. 10064</dt>
+            <dd>
+              The Treasury and IRS final rule published December 23, 2026 (
+              <a href="https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the">
+                91 FR 85190-85212
+              </a>
+              ), effective February 22, 2027 for tax year 2026 returns. It limits the refunded portion of the EITC, Child Tax Credit,
+              American Opportunity Tax Credit, and Adoption Credit to U.S. citizens, nationals, and PRWORA qualified aliens (or one
+              qualifying spouse on a joint return), attested on Schedule 3-A (Form 1040).
+            </dd>
           </dl>
         </details>
       </ToolAbout>
@@ -1176,7 +1186,7 @@ function HowSure({ status }: { status?: Status }) {
       </p>
       <p>
         General information on federal rules as of {AS_OF}, not legal advice or a benefits decision.
-        The tax credit refunds row was drafted from the August 2026 proposed IRS rule; Treasury and the IRS finalized it on December 21, 2026 (<a href="https://public-inspection.federalregister.gov/2026-26208.pdf">T.D. 10064</a>, applicable starting tax year 2026), classifying the refunded portion of the EITC, Child Tax Credit, American Opportunity Tax Credit and Adoption Tax Credit as a federal public benefit under 8 U.S.C. 1641 and adding 8 U.S.C. 1641(c) abuse survivors.
+        The tax credit refunds row reflects final IRS rule <a href="https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the">T.D. 10064 (91 FR 85190-85212)</a>, published December 23, 2026 and effective February 22, 2027 for tax year 2026 returns, classifying the refunded portion of the EITC, Child Tax Credit, American Opportunity Tax Credit and Adoption Credit as a federal public benefit under 8 U.S.C. 1641 (including 8 U.S.C. 1641(c) abuse survivors); nonrefundable portions remain unaffected.
         Where the person lives can change {PLACE_PROGRAMS}; pick it on the answer.
       </p>
     </Tip>
