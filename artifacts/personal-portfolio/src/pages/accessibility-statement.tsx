@@ -39,6 +39,9 @@ export default function AccessibilityStatement() {
           the Tab key puts an outline around it.
         </li>
         <li>
+          In the dark bar at the top of each tool, the outline that shows which link you're on is hard to see.
+        </li>
+        <li>
           The PDF of my resume has no tags for screen readers. The <Link href="/resume">Resume page</Link> has the same
           content, and it also offers a Word file.
         </li>
