@@ -1,6 +1,8 @@
 import AblePlayer from 'ableplayer';
 import { useEffect, useRef, type ReactNode } from 'react';
 
+import { clearOldDescriptionPause } from './video-player-settings';
+
 import 'ableplayer/styles/ableplayer.css';
 
 export interface WalkthroughVideoProps {
@@ -53,6 +55,7 @@ export function WalkthroughVideo({
     const video = videoRef.current;
     if (!video) return;
 
+    clearOldDescriptionPause();
     const player = new AblePlayer(video);
     return () => player.dispose();
   }, []);
