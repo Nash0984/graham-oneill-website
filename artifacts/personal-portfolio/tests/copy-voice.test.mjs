@@ -223,7 +223,8 @@ test('Tools lists the Tax and Benefits Policy Navigator at its public address an
   assert.doesNotMatch(tools, /44 programs/);
   assert.doesNotMatch(tools, /14 programs/);
   assert.match(tools, /REST API and MCP server let other software and\s+AI assistants ask the same questions/);
-  assert.match(tools, /only when you choose\s+that option and agree/);
+  // Dec 25, 2026: its home page says no outside AI model is set up and answers come from the stored rule text.
+  assert.match(tools, /Every answer comes from\s+the stored rule text/);
   assert.match(META.tools.description, /help people navigate public programs/);
 });
 
@@ -255,7 +256,7 @@ test('Tools lists partner change reporting at its public address and names no JA
   assert.doesNotMatch(partnerRow, /free host|quiet spell|may take a minute/);
   // Dec 19, 2026: the note uses the app's own link names (Apply for benefits, API directory) and spells out VITA.
   assert.match(partnerRow, /volunteer tax help \(VITA\), from preparing a return through quality review to a preview/);
-  assert.match(partnerRow, /do not enter real personal or taxpayer information on the public version/);
+  assert.match(partnerRow, /never real personal or taxpayer information/);
   // Dec 12, 2026: the app has a public Apply for benefits page (one screening into one application, no sign-in; which
   // programs it offers depends on where the person lives), a public API directory, and staff ex parte renewals that
   // default to Medicaid. The row names all three (Graham's Dec 6 rule that copy about a tool stays current with it).

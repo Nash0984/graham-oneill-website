@@ -110,9 +110,8 @@ const TOOLS: Tool[] = [
         <details className="tools-tip">
           <summary>Before you open it</summary>
           <p id="tool-policy-navigator-note">
-            Its REST API and MCP server let other software and AI assistants ask the same questions. Chat sends a question to
-            an outside AI provider only when you choose that option and agree. Each agency decides eligibility. The first
-            page can take a moment to load.
+            Its REST API and MCP server let other software and AI assistants ask the same questions. Every answer comes from
+            the stored rule text. Each agency decides eligibility. The first page can take a moment to load.
           </p>
         </details>
         <ToolRowVideo video={TOOL_VIDEOS['tax-and-benefits-policy-navigator']} name="Tax and Benefits Policy Navigator" />
@@ -137,8 +136,7 @@ const TOOLS: Tool[] = [
           <p id="tool-partner-change-reporting-note">
             The program list and the API directory are open to anyone. Staff sign in to work reports and to
             review Medicaid records before asking for more. Organizations send reports through the signed API, and a person
-            gives consent with a one-time code. The public version saves the names, answers and contact details you enter, so
-            do not enter real personal or taxpayer information on the public version.
+            gives consent with a one-time code. Use made-up details, never real personal or taxpayer information.
           </p>
         </details>
         <PartnerChangeReportingVideos />

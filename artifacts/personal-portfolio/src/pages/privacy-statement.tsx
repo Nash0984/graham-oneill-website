@@ -82,8 +82,7 @@ export default function PrivacyStatement() {
       <h2 id="other-sites">Tools on other addresses</h2>
       <p>
         The <Link href="/tools">Tools page</Link> also links to systems that open at their own addresses. This statement
-        doesn't cover them, and they can save what you enter. The Community Partner Reporting System, for example, saves
-        names, answers and contact details, so don't enter a real person's information there. My firm's{' '}
+        doesn't cover them, and they can save what you enter, so don't enter a real person's information there. My firm's{' '}
         <a href="https://appliedpolicysystems.com/privacy">privacy page</a> says what each of those systems keeps.
       </p>
       <p>
