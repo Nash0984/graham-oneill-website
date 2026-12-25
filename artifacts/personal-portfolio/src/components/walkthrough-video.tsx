@@ -81,7 +81,7 @@ export function WalkthroughVideo({
       >
         <source src={src} type="video/mp4" />
         {descriptionsSrc && <track kind="descriptions" src={descriptionsSrc} srcLang="en" label="Scene descriptions" />}
-        <a href={src}>{downloadLabel}</a>
+        <p><a href={src}>{downloadLabel}</a></p>
       </video>
       <figcaption id={captionId} className="tool-video-note">{caption}</figcaption>
       <p><a href={transcriptSrc} aria-label={transcriptLabel}>Read the scene descriptions</a></p>
