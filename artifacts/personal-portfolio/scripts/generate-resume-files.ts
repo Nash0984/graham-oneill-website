@@ -318,6 +318,9 @@ function makeDocx(data: Omit<ResumeData, "spacing">, spacing: ResumeSpacing) {
   }
 
   return new Document({
+    title: "Graham O'Neill, Resume",
+    creator: "Graham O'Neill",
+    lastModifiedBy: "Graham O'Neill",
     sections: [
       {
         properties: {
@@ -391,6 +394,8 @@ async function main() {
   if (finalY > TARGET_Y || pdf.getNumberOfPages() !== 1) {
     throw new Error("Resume did not fit on exactly one US Letter page.");
   }
+
+  pdf.setProperties({ title: "Graham O'Neill, Resume", author: "Graham O'Neill" });
 
   const outputDir = path.resolve(import.meta.dirname, "../public/downloads");
   const evidencePath = path.resolve(import.meta.dirname, "../src/data/resume-evidence.json");
