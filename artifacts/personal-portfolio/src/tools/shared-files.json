@@ -46,7 +46,8 @@
     "medical-exemption-form-checker/read-form-file.ts": "6490cd343ec31903e7796dcc1e89f813f7a37753d90f255b5dbc65d65a0f4cfd",
     "medical-exemption-form-checker/shared-rules.json": "4338f383249556c4fbeb58fa393b111d01b12f26d484eaf5efeab15bed0c91c7",
     "medical-exemption-form-checker/shared-rules.ts": "3bc8f3c808a0112b2b9ea212b789c88837e45e9c2df555e73b779951682880d1",
-    "plain-language-public-benefits-glossary/glossary.ts": "ac610b31069c0112eca81d1f587f2b2d0c222187efd137cfc73d381bac9896af",
+    "plain-language-public-benefits-glossary/cure-packets.ts": "3765f4360ed03d4afd293f1e95a5b4bc6dc710e558333f7f920ed895f164eb77",
+    "plain-language-public-benefits-glossary/glossary.ts": "eeeee12317a1084d247745df382ca1898f8d9f0cead6af802909734a4e759a88",
     "plain-language-public-benefits-glossary/lint_engine.js": "ab8d5f258dc23c4bcde577f1445ab2b1177da2a075df02fff9f556724be14965",
     "plain-language-public-benefits-glossary/schema-extensions/organization-functions.json": "cb08f7310f8c1d83a492a4710d948868bde832f04b533800b5e004d9b69f764c",
     "plain-language-public-benefits-glossary/schema/bindings.json": "092e985120f1e3ad2c45d1903369c5f888269e6e5d752f6f526e3ae9fcf8a908",
@@ -242,6 +243,7 @@
     "tax-credits-and-benefits-screening/tanf.d.ts": "a091866715e8ef56b50785ee9a7578676b298261875cb4d889143056464a5174",
     "tax-credits-and-benefits-screening/tanf.js": "007c04d3223106b03f6e9acdb9a07da884760ee4e6f9c2993c630532c762afd0",
     "tax-credits-and-benefits-screening/wic-and-liheap.d.ts": "9d42ef56c07351f0e11d4952ba366669e309a939545750a8ef40d168d74da175",
-    "tax-credits-and-benefits-screening/wic-and-liheap.js": "47b5884a40df8bcb571a157f3fb9d226fc72b0e32dee62325cddce3cab8d8ceb"
+    "tax-credits-and-benefits-screening/wic-and-liheap.js": "47b5884a40df8bcb571a157f3fb9d226fc72b0e32dee62325cddce3cab8d8ceb",
+    "plain-language-public-benefits-glossary/schema-extensions/vita-tax-and-hearings.json": "fed1ed305c0b3c24bf696fcd4e9674edd0a5b001caa154ce8da38f992f5c0c7c"
   }
 }

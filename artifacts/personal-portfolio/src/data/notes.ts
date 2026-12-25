@@ -66,6 +66,20 @@ export const NOTES = [
     summary: 'Why Treasury\'s final PRWORA tax-credit rule creates immediate schema, withholding, and intake risks for agencies and preparers.',
     basedOn: { date: 'December 2026', material: 'my operational readiness analysis of T.D. 10064 for state agencies and VITA' },
   },
+  {
+    slug: 'pre-release-tax-and-benefits-continuity',
+    title: 'Pre-release tax filing and benefits continuity',
+    kind: 'Policy brief',
+    summary: 'How correctional VITA filing, Section 1115 Medicaid waivers, and SNAP pre-release intake fit together behind separate privacy walls.',
+    basedOn: { date: 'December 2026', material: 'my pre-release tax filing and benefits continuity architecture' },
+  },
+  {
+    slug: 'electronic-tax-administration-and-fed-state-data',
+    title: 'Fed-state data sharing and electronic tax readiness',
+    kind: 'Policy brief',
+    summary: 'Why 20 years of ETAAC recommendations keep pointing back to state-federal data exchange, reject remediation, and identity resolution.',
+    basedOn: { date: 'December 2026', material: 'my 20-year review of ETAAC recommendations and 2027 operational priorities' },
+  },
 ] as const satisfies readonly Note[];
 
 export type NoteSlug = (typeof NOTES)[number]['slug'];
@@ -119,6 +133,13 @@ export const SOURCES = {
     'https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the',
   formW42027: 'https://www.irs.gov/pub/irs-pdf/fw4.pdf',
   formW42026: 'https://www.irs.gov/pub/irs-prior/fw4--2026.pdf',
+  irc6103: 'https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section6103&num=0&edition=prelim',
+  cfr26_301_7216_3: 'https://www.ecfr.gov/current/title-26/chapter-I/subchapter-F/part-301/section-301.7216-3',
+  cmsReentrySmd: 'https://www.medicaid.gov/federal-policy-guidance/downloads/smd23003.pdf',
+  cfr7_273_11: 'https://www.ecfr.gov/current/title-7/section-273.11',
+  irsEtaac: 'https://www.irs.gov/tax-professionals/electronic-tax-administration-advisory-committee-etaac',
+  etaacPub3415: 'https://www.irs.gov/pub/irs-pdf/p3415.pdf',
+  pl119139: 'https://www.congress.gov/119/plaws/publ139/PLAW-119publ139.htm',
 } as const;
 
 /** The CFR titles the pieces cite: SNAP rules, Medicaid rules and the federal employee selection guidelines. */

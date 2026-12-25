@@ -400,6 +400,8 @@ const INDEXED_PAGES = [
   { path: '/notes/missing-is-not-no', index: 'nav-note-index', sections: '.article-body > h2' },
   { path: '/notes/did-the-error-rate-move-or-did-the-ruler', index: 'nav-note-index', sections: '.article-body > h2' },
   { path: '/notes/filing-season-2027-and-td-10064', index: 'nav-note-index', sections: '.article-body > h2' },
+  { path: '/notes/pre-release-tax-and-benefits-continuity', index: 'nav-note-index', sections: '.article-body > h2' },
+  { path: '/notes/electronic-tax-administration-and-fed-state-data', index: 'nav-note-index', sections: '.article-body > h2' },
 ];
 
 for (const viewport of [
@@ -509,6 +511,8 @@ test('every page names its menu tab, marks it current, and titles the browser ta
     ['/notes/missing-is-not-no', 'Publications'],
     ['/notes/did-the-error-rate-move-or-did-the-ruler', 'Publications'],
     ['/notes/filing-season-2027-and-td-10064', 'Publications'],
+    ['/notes/pre-release-tax-and-benefits-continuity', 'Publications'],
+    ['/notes/electronic-tax-administration-and-fed-state-data', 'Publications'],
     ['/resume', 'Resume'],
     ['/contact', 'Contact'],
   ];
@@ -1538,6 +1542,20 @@ test('the Plain Language Benefits Glossary looks up a term and checks a notice b
     assert.match(await page.getByTestId('input-check-text').inputValue(), /^Pursuant to 7 CFR 273\.13/);
     await page.goBack();
     await page.getByTestId('input-lookup-search').waitFor();
+    await page.getByTestId('tab-cure').click();
+    await page.waitForURL(/\?view=cure$/);
+    await page.getByTestId('panel-cure-builder').waitFor();
+    await page.getByTestId('select-cure-scenario').selectOption('schedule-3a');
+    await page.getByTestId('select-cure-language').selectOption('bilingual');
+    await page.locator('label[for="cure-flag-hardship"]').click();
+    const sheetText = await page.getByTestId('cure-packet-sheet').textContent();
+    assert.match(sheetText, /T\.D\. 10064/);
+    assert.match(sheetText, /Form 911/);
+    const reminderText = await page.getByTestId('cure-reminder-text').textContent();
+    assert.match(reminderText, /Schedule 3-A/i);
+    assert.match(reminderText, /Anexo 3-A/i);
+    const cureLinks = await page.locator('[data-testid="cure-packet-sheet"] a[href^="https://"]').evaluateAll((els) => els.map((el) => el.getAttribute('href')));
+    assert.ok(cureLinks.length > 0 && cureLinks.every((href) => /^https:\/\/[^/]*\.gov(\/|$)/.test(href)), 'Cure packet links point to HTTPS .gov sources');
     const offline = await page.request.get(`${baseURL}/downloads/plain-language-public-benefits-glossary.html`);
     assert.equal(offline.status(), 200);
     assert.deepEqual(errors, []);
@@ -1594,7 +1612,7 @@ test('old Writing and Articles addresses lead to Publications and each note, and
     await page.getByRole('heading', { level: 2, name: 'Notes on this site' }).waitFor();
     assert.equal(here(), '/publications#notes');
     assert.equal(await page.locator('#site-nav a[aria-current="page"]').textContent(), 'Publications');
-    assert.equal(await page.locator('#notes ~ ul > li').count(), 5);
+    assert.equal(await page.locator('#notes ~ ul > li').count(), 7);
     await page.goto(`${baseURL}/writing`);
     await page.getByRole('heading', { level: 1, name: 'Publications' }).waitFor();
     assert.equal(here(), '/publications');

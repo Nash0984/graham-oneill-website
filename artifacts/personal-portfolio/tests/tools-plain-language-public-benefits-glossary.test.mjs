@@ -10,8 +10,10 @@ import { test } from 'node:test';
 const TOOL_DIR = new URL('../src/tools/plain-language-public-benefits-glossary/', import.meta.url);
 const glossary = await import('../src/tools/plain-language-public-benefits-glossary/glossary.ts');
 const { REPO, TERMS, JURISDICTIONS, BUNDLE_FINGERPRINT, OFFLINE_FILE, SAMPLES, checkText, lookUp, notCoveredHint, plainWordFixes, ruleValues } = glossary;
+const { CURE_SCENARIOS, buildCurePacket } = await import('../src/tools/plain-language-public-benefits-glossary/cure-packets.ts');
 
 const extension = JSON.parse(readFileSync(new URL('schema-extensions/organization-functions.json', TOOL_DIR), 'utf8'));
+const vitaTaxExtension = JSON.parse(readFileSync(new URL('schema-extensions/vita-tax-and-hearings.json', TOOL_DIR), 'utf8'));
 const manifest = JSON.parse(readFileSync(new URL('schema/manifest.json', TOOL_DIR), 'utf8'));
 const vectors = JSON.parse(readFileSync(new URL('schema/golden_lint_vectors.json', TOOL_DIR), 'utf8'));
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -61,10 +63,10 @@ test('the engine here gives every result in the 58 v3 test cases', () => {
 });
 
 test('the lookup shows every term written for residents, each with an https source', () => {
-  // The 150 v3 entries (142 written for residents) plus the additive organization-functions entries.
-  assert.equal(REPO.entries.length, 150 + extension.entries.length);
-  assert.equal(TERMS.length, 142 + extension.entries.length);
-  assert.equal(JURISDICTIONS.length, 10 + extension.jurisdictions.length);
+  // The 150 v3 entries (142 written for residents) plus the additive organization-functions and VITA/tax/hearings entries.
+  assert.equal(REPO.entries.length, 150 + extension.entries.length + vitaTaxExtension.entries.length);
+  assert.equal(TERMS.length, 142 + extension.entries.length + vitaTaxExtension.entries.length);
+  assert.equal(JURISDICTIONS.length, 10 + extension.jurisdictions.length + vitaTaxExtension.jurisdictions.length);
   TERMS.forEach((term) => {
     const links = [...term.citations, ...term.statuteCitations, ...term.federalCitations];
     assert.ok(links.length > 0, term.id);
@@ -88,7 +90,7 @@ test('search finds terms by everyday words, short forms and citations, local pro
   assert.equal(names('eitc', 'US')[0], 'tax-eitc');
   assert.deepEqual(names('medicare'), []);
   assert.match(notCoveredHint('medicare'), /Medicaid and CHIP, not Medicare/);
-  assert.equal(lookUp('').terms.length, 142 + extension.entries.length);
+  assert.equal(lookUp('').terms.length, 142 + extension.entries.length + vitaTaxExtension.entries.length);
 });
 
 test('the Medicaid work hours card works out $580 a month from the federal minimum wage', () => {
@@ -244,3 +246,30 @@ test('the text message check has an https source on each check and sends nothing
   const code = readFileSync(new URL('text-message-check.ts', TOOL_DIR), 'utf8');
   ['fetch(', 'XMLHttpRequest', 'sendBeacon', 'WebSocket', 'EventSource', 'import('].forEach((call) => assert.ok(!code.includes(call), call));
 });
+
+test('cure packet builder covers all eight scenarios with .gov HTTPS sources, flags, and bilingual reminders', () => {
+  const expectedIds = ['schedule-3a', 'cp75', '5071c', 'cp12', 'cp79', 'ind-181-01', 'ind-031-04', 'seic-501-02'];
+  assert.deepEqual(CURE_SCENARIOS.map((s) => s.id), expectedIds);
+  for (const scenario of CURE_SCENARIOS) {
+    assert.ok(scenario.sources.length > 0, `${scenario.id} has sources`);
+    for (const source of scenario.sources) {
+      assert.match(source.url, /^https:\/\/[^/]*\.gov(\/|$)/, `${scenario.id} source ${source.url} is HTTPS .gov`);
+    }
+  }
+
+  const en = buildCurePacket('schedule-3a', { softwareOptOut: false, naturalizedNumident: false, hardship: false }, 'en');
+  const es = buildCurePacket('schedule-3a', { softwareOptOut: false, naturalizedNumident: false, hardship: false }, 'es');
+  const bi = buildCurePacket('schedule-3a', { softwareOptOut: true, naturalizedNumident: true, hardship: true }, 'bilingual');
+
+  assert.match(en.reminderText, /Schedule 3-A|IRS/i);
+  assert.ok(en.reminderText.length > 20);
+  assert.ok(es.reminderText.length > 20 && es.reminderText !== en.reminderText);
+  assert.equal(bi.reminderText, `${en.reminderText}\n\n${es.reminderText}`);
+  assert.ok(bi.steps.some((step) => step.id === 'flag-optout' && /opt out/i.test(step.en)), 'softwareOptOut adds opt-out step');
+  assert.ok(bi.steps.some((step) => step.id === 'flag-numident' && /Form SS-5/i.test(step.en)), 'naturalizedNumident adds Form SS-5 step');
+  assert.ok(bi.steps.some((step) => step.id === 'flag-tas-911' && /Form 911/i.test(step.en)), 'hardship adds TAS Form 911 step');
+
+  const cureCode = readFileSync(new URL('cure-packets.ts', TOOL_DIR), 'utf8');
+  ['fetch(', 'XMLHttpRequest', 'sendBeacon', 'WebSocket', 'EventSource', 'import('].forEach((call) => assert.ok(!cureCode.includes(call), call));
+});
+

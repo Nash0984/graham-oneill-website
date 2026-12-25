@@ -97,8 +97,20 @@
 .glossary-findings li.is-pass .glossary-severity { color: var(--green); }
 .glossary-finding-head q { font-weight: 700; }
 
+.cure-flags { margin-top: 1rem; border: 0; padding: 0; }
+.cure-flags legend { font-weight: 700; margin-bottom: .25rem; }
+.cure-sheet { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 4px solid var(--ink); }
+.cure-sheet h2 { margin: .25rem 0 .75rem; font-size: 1.5rem; }
+.cure-sheet h3 { margin: 1.25rem 0 .5rem; font-size: 1.15rem; }
+.cure-deadline { padding: .75rem 1rem; margin: 0 0 1rem; border-left: 4px solid var(--accent); background: var(--bg-subtle, #f7f7f7); }
+.cure-checklist { list-style: none; padding: 0; margin: 0 0 1rem; }
+.cure-checklist li { border-top: 1px solid var(--rule); padding: .6rem 0; }
+.cure-step-label { display: flex; align-items: flex-start; gap: .75rem; cursor: pointer; min-height: 44px; }
+.cure-step-label input[type="checkbox"] { width: 20px; height: 20px; margin-top: .2rem; flex: none; }
+.cure-reminder { padding: .75rem 1rem; border: 1px solid var(--rule); background: var(--bg-subtle, #f7f7f7); }
+
 @media print {
-  .glossary-tabs > ul, .glossary-controls, .glossary-actions, .glossary-copy, .glossary-jump { display: none; }
+  .glossary-tabs > ul, .glossary-controls, .glossary-actions, .glossary-copy, .glossary-jump, .cure-flags { display: none; }
 }
 
 .plain-glossary.uswds-tool .usa-form-group.glossary-field { margin-top: 0; }
