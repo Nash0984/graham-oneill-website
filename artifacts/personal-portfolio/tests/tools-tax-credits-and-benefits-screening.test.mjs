@@ -8,14 +8,14 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-const { SNAP_RULES_DAY, checkHousehold, earnedIncomeCredit, payCurve, snapScreen, taxFromTable, taxReturn } = await import('../src/tools/tax-credits-and-benefits-screening/run-screening.js');
+const { SNAP_RULES_DAY, checkHousehold, earnedIncomeCredit, payCurve, refundedPortion, snapScreen, taxFromTable, taxReturn } = await import('../src/tools/tax-credits-and-benefits-screening/run-screening.js');
 const { SAMPLE_HOUSEHOLD, WAGE_CHOICES } = await import('../src/tools/tax-credits-and-benefits-screening/sample-family.js');
 const EXPECTED = JSON.parse(readFileSync(new URL('../src/tools/tax-credits-and-benefits-screening/expected-results.json', import.meta.url), 'utf8'));
 
 test('each household gives the hand-worked return and SNAP screen', () => {
   for (const expected of EXPECTED.families) {
     const result = taxReturn(expected.household);
-    for (const key of ['taxableCents', 'taxCents', 'eitcCents', 'childCreditUsedCents', 'refundableChildCreditCents', 'refundCents']) {
+    for (const key of ['taxableCents', 'taxCents', 'eitcCents', 'childCreditUsedCents', 'refundableChildCreditCents', 'refundedPortionCents', 'refundCents']) {
       assert.equal(result[key], expected[key], `${key}: ${expected.work}`);
     }
     const snap = snapScreen(expected.household);
@@ -25,9 +25,69 @@ test('each household gives the hand-worked return and SNAP screen', () => {
 });
 
 test('every wage quick pick is a hand-worked case for the sample family', () => {
-  const fields = ['filingStatus', 'children', 'withheldCents', 'rentCents', 'childCareCents'];
+  const fields = ['filingStatus', 'statusAtFiling', 'children', 'withheldCents', 'rentCents', 'childCareCents'];
   const sampleCases = EXPECTED.families.filter((family) => fields.every((field) => family.household[field] === SAMPLE_HOUSEHOLD[field]));
   assert.deepEqual(WAGE_CHOICES.map((choice) => choice.cents).sort(), sampleCases.map((family) => family.household.wagesCents).sort());
+});
+
+// T.D. 10064 (91 FR 85190, December 23, 2026): the refunded portion of the credits and who the IRS pays it to.
+test('the refunded portion matches the examples in 26 CFR 1.24-3(f) and 1.32-4(f)', () => {
+  // Each example gives the refundable amount under section 24(d) and the tax left after the rest of that credit. The screen
+  // follows Schedule 8812, which uses the whole Child Tax Credit against the tax first, so the inputs are the same facts in
+  // that order: tax before the credit = tax left + the part of the $2,200 credit that is not refundable.
+  const examples = [
+    ['1.24-3 Example 6: $2,200 credit, $955 refundable, $706 of tax left', { taxCents: 195100, childCreditUsedCents: 195100, refundableChildCreditCents: 24900, eitcCents: 0 }, 24900],
+    ['1.24-3 Example 7: the same with a $2,272 Earned Income Credit', { taxCents: 195100, childCreditUsedCents: 195100, refundableChildCreditCents: 24900, eitcCents: 227200 }, 252100],
+    ['1.32-4 Example 6: $2,272 credit, $1,451 of tax', { taxCents: 145100, childCreditUsedCents: 0, refundableChildCreditCents: 0, eitcCents: 227200 }, 82100],
+    ['1.32-4 Example 7: the same with a $2,200 child credit, $1,455 refundable, $706 of tax left', { taxCents: 145100, childCreditUsedCents: 145100, refundableChildCreditCents: 74900, eitcCents: 227200 }, 302100],
+  ];
+  for (const [what, amounts, portion] of examples) assert.equal(refundedPortion(amounts), portion, what);
+  assert.equal(refundedPortion({ taxCents: 300000, childCreditUsedCents: 0, refundableChildCreditCents: 0, eitcCents: 10000 }), 0, 'credits under the tax owed bring no refunded portion');
+});
+
+test('the status question decides the refunded portion and nothing else on the return', () => {
+  const sample = { ...SAMPLE_HOUSEHOLD, withheldCents: 25000 };
+  const [yes, no, open] = ['yes', 'no', 'not_sure'].map((statusAtFiling) => taxReturn({ ...sample, statusAtFiling }));
+  assert.equal(yes.refundCents, 1027100 + 25000);
+  assert.equal(yes.notPaidCents, 0);
+  // Example 8 of 26 CFR 1.32-4(f): tax withheld from pay is not part of it and still comes back.
+  assert.equal(no.refundCents, 25000);
+  assert.equal(no.notPaidCents, 1027100);
+  assert.equal(open.refundCents, 25000);
+  assert.equal(open.refundIfPaidCents, yes.refundCents);
+  for (const key of ['taxCents', 'eitcCents', 'refundableChildCreditCents', 'childCreditUsedCents', 'refundedPortionCents']) assert.ok(no[key] === yes[key] && open[key] === yes[key], key);
+  assert.ok(no.lines.some((line) => line.label === 'Refunded portion the IRS does not pay' && line.cents === 1027100));
+  assert.ok(open.lines.some((line) => /left out until the status question is answered/.test(line.label)));
+  assert.ok(!yes.lines.some((line) => /does not pay|left out/.test(line.label)));
+  // The lines add up to the refund on every answer: credits and withholding, less the tax owed and the part not paid.
+  for (const tax of [yes, no, open]) assert.equal(tax.eitcCents + tax.refundableChildCreditCents + tax.withheldCents - tax.taxOwedCents - tax.notPaidCents, tax.refundCents);
+});
+
+test('a return with a refunded portion cannot be worked without an answer to the status question', () => {
+  const { statusAtFiling, ...unanswered } = SAMPLE_HOUSEHOLD;
+  assert.equal(statusAtFiling, 'yes');
+  assert.throws(() => taxReturn(unanswered), /U\.S\. citizen, U\.S\. national or qualified alien/);
+  assert.throws(() => taxReturn({ ...SAMPLE_HOUSEHOLD, statusAtFiling: 'maybe' }), /yes, no or not sure/);
+});
+
+test('on a no, no level of pay, filing status or number of children gives back more than the tax withheld', () => {
+  for (const filingStatus of ['single', 'head_of_household', 'married_filing_jointly']) {
+    for (let children = filingStatus === 'head_of_household' ? 1 : 0; children <= 5; children += 1) {
+      for (let wagesCents = 0; wagesCents <= 10_000_000; wagesCents += 250_000) {
+        const withheldCents = Math.min(wagesCents, 100_000);
+        const tax = taxReturn({ ...SAMPLE_HOUSEHOLD, statusAtFiling: 'no', filingStatus, children, wagesCents, withheldCents });
+        assert.ok(tax.refundCents <= withheldCents, `${filingStatus}, ${children} children, ${wagesCents} cents`);
+        assert.equal(tax.crossCheck.agrees, true);
+      }
+    }
+  }
+});
+
+test('the pay curve counts the credits only up to the tax they pay off on a no', () => {
+  const single = { ...SAMPLE_HOUSEHOLD, filingStatus: 'single', children: 0, statusAtFiling: 'no' };
+  const at17k = payCurve(single).find((point) => point.wagesCents === 1700000);
+  assert.equal(at17k.eitcCents, 9100, 'the $192 credit pays the $91 of tax');
+  assert.ok(payCurve({ ...SAMPLE_HOUSEHOLD, statusAtFiling: 'no' }).every((point) => point.refundableChildCreditCents === 0));
 });
 
 test('a household that owes tax shows the amount owed', () => {
@@ -111,7 +171,10 @@ test('the shared rules and the IRS tables give the same return at every pay leve
 
 test('each line of the return names the shared rule it reads and that rule version', () => {
   const tax = taxReturn(SAMPLE_HOUSEHOLD);
-  for (const line of tax.lines.filter((entry) => entry.sources.length > 0)) {
+  // The refunded portion comes from the final IRS rule itself, not from a shared rule.
+  const own = tax.lines.filter((entry) => entry.sources.length > 0 && !entry.rule).map((entry) => entry.label);
+  assert.deepEqual(own, ['Refunded portion of these two credits (Schedule 3-A, line 6)']);
+  for (const line of tax.lines.filter((entry) => entry.rule)) {
     assert.match(line.rule.id, /^federal\./u, line.label);
     assert.equal(line.rule.versionFrom, '2026-01-01', line.label);
   }

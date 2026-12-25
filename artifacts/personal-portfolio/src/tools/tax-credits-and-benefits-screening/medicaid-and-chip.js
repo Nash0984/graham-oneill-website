@@ -306,7 +306,7 @@ export function medicaidAndChip(input, evaluation, jurisdictionCode) {
 
     let result; let reason;
     if (!magiMethods) { result = 'cant_tell'; reason = 'Medicaid for people 65 or older uses other income and savings rules, which this screen does not cover.'; }
-    else if (!member.citizenOrResident) { result = 'cant_tell'; reason = 'Medicaid and CHIP depend on immigration status, which this screen does not ask.'; }
+    else if (!member.citizenOrResident) { result = 'cant_tell'; reason = 'Medicaid and CHIP depend on which immigration status a person has, and this screen does not ask that.'; }
     else if (unknownIncome.includes(member)) { result = 'cant_tell'; reason = 'This screen asks only the filer\'s wages, not this person\'s own income.'; }
     else if (unknownIncome.length > 0) { result = 'cant_tell'; reason = `Their Medicaid household includes ${unknownIncome.map((other) => other.label).join(' and ')}, whose income this screen does not ask.`; }
     else if (otherIncome && groups.some((group) => group.wagesPass)) { result = 'cant_tell'; reason = `Wages alone are at or under a limit they could use. ${OTHER_INCOME_FOR_MAGI}`; }

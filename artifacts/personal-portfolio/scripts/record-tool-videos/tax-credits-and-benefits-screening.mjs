@@ -76,6 +76,10 @@ export const video = {
     const headOfHousehold = page.getByRole('radio', { name: /^Head of household/ });
     await r.click(continueButton, 'Filing status: head of household', headOfHousehold);
     await r.check(headOfHousehold);
+    // Schedule 3-A's question about citizenship and status, which the refund rests on from tax year 2026.
+    const statusYes = page.getByTestId('button-status-yes');
+    await r.show(statusYes);
+    await r.check(statusYes);
     const wages = page.getByRole('textbox', { name: 'Wages' });
     const farmworker = page.getByRole('group', { name: /^Is this a migrant or seasonal farmworker household/u });
     await r.click(continueButton, 'Part III: $9,000 in W-2 wages', wages);

@@ -16,7 +16,9 @@ import {
   BLANK_CONSENTS, ConsentSources, ConsentsScreen, SAMPLE_PARTIES, SAMPLE_PIN, USES, agencyFor, consentProblems, longDate, namesMissing, referralInEffect, restoredConsents,
   referralCovers, sampleConsents, signConsents, todayIso, useInEffect, type Consents, type ReferralField,
 } from './tax-credits-and-benefits-screening-consents';
+import { QualifiedAlienWords, StatusQuestion, statusAnswerWords } from './tax-credits-and-benefits-screening-status-question';
 import { LIMITS } from './tax-credits-and-benefits-screening-questions.js';
+import { asksStatus } from '@/tools/tax-credits-and-benefits-screening/household.js';
 import { RULES_LOADED } from '@/tools/benefit-and-tax-rules/rule-files.js';
 
 // The results screen carries the tax return, the shared SNAP rules, the copied SNAP rules engine that checks them and the pay chart. It loads in the
@@ -149,6 +151,12 @@ const canRefer = (answers: Answers) => jurisdictionName(answers.household.jurisd
 /** What a consent to disclose signed now would cover: the agency and the kinds of information in the referral. */
 const coversOf = (answers: Answers) => referralCovers(jurisdictionName(answers.household.jurisdiction), referralFieldsFrom(answers));
 
+/** Whether the return can have the Earned Income Tax Credit or the Child Tax Credit, so Schedule 3-A's status question matters. */
+function statusAsked(answers: Answers) {
+  const evaluation = evaluationFrom(answers.household);
+  return evaluation !== null && asksStatus(evaluation);
+}
+
 /** The problems on one question screen, each with the message the screen shows. */
 function problemsOn(question: Question, answers: Answers): Errors {
   const errors: Errors = {};
@@ -156,6 +164,7 @@ function problemsOn(question: Question, answers: Answers): Errors {
   if (question === 'filing') {
     const open = evaluationFrom(answers.household)?.filingStatuses.find((entry) => entry.id === answers.filingStatus);
     if (answers.filingStatus === null || !open?.allowed) errors.filingStatus = 'Select the filing status that fits.';
+    if (statusAsked(answers) && answers.household.statusAtFiling === null) errors.statusAtFiling = 'Select yes, no or not sure for the citizenship and status question.';
   }
   if (question === 'consents') Object.assign(errors, consentProblems(answers.consents, canRefer(answers)));
   (FIELDS_ON[question] ?? [])
@@ -191,6 +200,8 @@ function householdFrom(answers: Answers): Household | null {
     ctcChildren: evaluation.ctcChildren,
     otherDependents: evaluation.otherDependents,
     earnedCreditOpen: evaluation.earnedCreditOpen,
+    // Null when the return can have neither credit the question is about.
+    statusAtFiling: householdInput(answers.household)?.statusAtFiling ?? null,
     wagesCents: amount('wagesCents'),
     withheldCents: amount('withheldCents'),
     rentCents: amount('rentCents'),
@@ -284,8 +295,8 @@ function saved(): Saved | null {
         newYorkArea: answers.newYorkArea ?? null,
         consents: restoredConsents(answers.consents),
       },
-      // Results saved before the intake asked about other income or the SNAP questions are worked out again once those are answered.
-      results: typeof raw?.results?.otherIncome === 'boolean' && raw.results.liquidResourcesCents !== undefined ? raw.results : null,
+      // Results saved before the intake asked about other income, the SNAP questions or the status question are worked out again once those are answered.
+      results: typeof raw?.results?.otherIncome === 'boolean' && raw.results.liquidResourcesCents !== undefined && raw.results.statusAtFiling !== undefined ? raw.results : null,
     };
   } catch {
     return null;
@@ -749,6 +760,7 @@ export default function TaxCreditsAndBenefitsScreening() {
                 />
               )}
               {question.id === 'filing' && (
+                <>
                 <VolunteerPanel id={fieldId('filing-panel')}>
                   <Radios<FilingStatus>
                     title={question.title}
@@ -778,6 +790,18 @@ export default function TaxCreditsAndBenefitsScreening() {
                     )}
                   />
                 </VolunteerPanel>
+                {statusAsked(answers) && (
+                  <StatusQuestion
+                    id={fieldId('statusAtFiling')} joint={answers.household.maritalStatus === 'married'} value={answers.household.statusAtFiling} error={errors.statusAtFiling}
+                    onChange={(statusAtFiling) => {
+                      // Results worked with the old answer are cleared, so the browser's Back button cannot show the old refund.
+                      setResults(null);
+                      setAnswers((current) => ({ ...current, household: { ...current.household, statusAtFiling } }));
+                    }}
+                    tip={<Tip summary="Who is a qualified alien?" testId="tip-qualified-alien"><QualifiedAlienWords /></Tip>}
+                  />
+                )}
+                </>
               )}
               {(question.id === 'income' || question.id === 'expenses') && (
                 <div className="screener-group">
@@ -868,7 +892,7 @@ export default function TaxCreditsAndBenefitsScreening() {
               jurisdiction={answers.household.jurisdiction ?? ''}
               county={answers.household.jurisdiction === 'PA' ? answers.household.pennsylvaniaCounty ?? '' : ''}
               headingRef={headingRef}
-              isSample={(['filingStatus', 'children', 'withheldCents', 'rentCents', 'childCareCents', 'otherIncome', 'jurisdiction', 'disabilityBenefits', 'destituteFarmworker', 'utilityKind', 'liquidResourcesCents'] as const)
+              isSample={(['filingStatus', 'statusAtFiling', 'children', 'withheldCents', 'rentCents', 'childCareCents', 'otherIncome', 'jurisdiction', 'disabilityBenefits', 'destituteFarmworker', 'utilityKind', 'liquidResourcesCents'] as const)
                 .every((key) => results[key] === sample[key]) && !results.medicalCents && !results.utilityCostsCents}
               consentToUse={useInEffect(answers.consents)}
               referral={referralInEffect(answers.consents, where !== null, coversOf(answers))}
@@ -921,10 +945,10 @@ export default function TaxCreditsAndBenefitsScreening() {
             <li>Who is in each SNAP and Medicaid household, each Medicaid and CHIP income test, each WIC group and income test, the federal LIHEAP limits, each child's school meals and Summer EBT result, multi-state TANF income tests and maximum grants (including Pennsylvania's county schedules), and the State earned income credit come from the shared rules, run by the rules repository's own engine, with the law behind each one.</li>
             <li>Where the intake does not know a fact a rule reads, such as income other than wages or whether a child is of compulsory school age, the screen runs the rule both ways and says "can't tell" when the answers differ.</li>
             <li>A household member with only an ITIN, or a Social Security number not valid for work, may be an ineligible non-citizen. SNAP then leaves that member out and counts part of their income (7 CFR 273.4 and 273.11(c)), which the shared rules do not hold in a form the screen can run, so the SNAP check says "can't tell". On a joint return the same number closes the Earned Income Tax Credit, and the results say why (26 U.S.C. 32(c)(1)(E) and 32(m)).</li>
-            <li>Under Treasury and IRS final rule <a href="https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the">T.D. 10064 (91 FR 85190-85212)</a> (published December 23, 2026, effective February 22, 2027, applicable starting tax year {TAX_YEAR}), the refunded portion of the Earned Income Tax Credit, Child Tax Credit, American Opportunity Tax Credit and Adoption Tax Credit is a federal public benefit under PRWORA. A filer with a work-authorized Social Security number who is not a U.S. citizen, U.S. national or qualified alien under 8 U.S.C. 1641 (including 1641(c) abuse survivors) can still use nonrefundable credit amounts against tax owed, but cannot receive the refunded portion; on a joint return, only one spouse must qualify. This intake does not ask for immigration status, so volunteers should confirm Schedule 3-A eligibility during filing.</li>
+            <li>From tax year {TAX_YEAR}, the refunded portion of the Earned Income Tax Credit and the Child Tax Credit is a federal public benefit under <a href="https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the">T.D. 10064 (91 FR 85190-85212)</a>, published December 23, 2026. The filing status screen asks the question on Schedule 3-A: whether the taxpayer, or one spouse on a joint return, will be a U.S. citizen, a U.S. national or a qualified alien (8 U.S.C. 1641) on the day the return is filed. On a no, the credits still pay off tax owed and the refund leaves out the rest. When the taxpayer is not sure or prefers not to say, the results show the refund both ways. The rule also covers the American Opportunity Tax Credit and the Adoption Tax Credit, which this screen does not work out. The tests check the figures against the rule's own examples.</li>
             <li>The results put every program side by side and name where one result opens another, with the law. Each link holds once the family gets the first program: with SNAP, a child gets free school meals with no application (42 U.S.C. 1758(b)(4)); with SNAP or a school meals certification, a child is enrolled in Summer EBT (7 CFR 292.2); SNAP or Medicaid meets WIC's income test (7 CFR 246.7(d)(2)(vi)); and SNAP meets the federal LIHEAP limits (42 U.S.C. 8624(b)(2)(A)).</li>
             <li>A program counts another program's result only when the taxpayer consented to that check too.</li>
-            <li>Tests check the page's figures against answers worked by hand for 11 households.</li>
+            <li>Tests check the page's figures against answers worked by hand for 14 households.</li>
             <li>The filled-in intake describes no real family. Nothing you type is sent. It stays in this browser tab until the tab is closed.</li>
           </ul>
         </ToolAbout>
@@ -983,7 +1007,7 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
       </div>
       <aside className="screener-layout-aside screener-sample" aria-labelledby="screener-sample-title">
         <h2 id="screener-sample-title" className="screener-start-title">Or open a filled-in intake</h2>
-        <p>A single parent in Philadelphia County, Pennsylvania, with two children, Maya, 4, and Leo, 7, and $22,200 in wages. Leo goes to a school that serves school meals.</p>
+        <p>A single parent, a U.S. citizen, in Philadelphia County, Pennsylvania, with two children, Maya, 4, and Leo, 7, and $22,200 in wages. Leo goes to a school that serves school meals.</p>
         <p className="screener-sample-outcome" data-testid="text-sample-outcome">
           With both consents signed: about $10,271 back from the federal return, about $539 a month in SNAP, and 5 more
           programs the family may qualify for.
@@ -1066,6 +1090,7 @@ function QualityReview({ headingRef, answers, onChange }: { headingRef: RefObjec
   const rows: { key: string; value: string; screen: Question }[] = [
     ...householdSummary(answers.household).map((row) => ({ ...row, screen: 'household' as Question })),
     { key: 'Filing status', value: answers.filingStatus ? FILING_NAMES[answers.filingStatus] : '', screen: 'filing' },
+    ...(statusAsked(answers) ? [{ key: 'U.S. citizen, national or qualified alien at filing', value: statusAnswerWords(answers.household.statusAtFiling), screen: 'filing' as Question }] : []),
     ...(['wagesCents', 'withheldCents'] as AmountKey[]).map((field) => ({ key: AMOUNT_FIELDS[field].summary, value: money(readAmount(field, answers.texts[field]) ?? 0), screen: 'income' as Question })),
     { key: 'Income other than wages', value: OTHER_INCOME_WORDS[String(answers.otherIncome)], screen: 'income' },
     { key: 'Disability benefits', value: OTHER_INCOME_WORDS[String(answers.disabilityBenefits)], screen: 'income' },

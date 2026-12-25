@@ -12,7 +12,10 @@
     "maritalStatusStatute": { "label": "26 U.S.C. 7703", "url": "https://www.law.cornell.edu/uscode/text/26/7703" },
     "jointReturnStatute": { "label": "26 U.S.C. 6013", "url": "https://www.law.cornell.edu/uscode/text/26/6013" },
     "refundNotCounted": { "label": "26 U.S.C. 6409", "url": "https://www.law.cornell.edu/uscode/text/26/6409" },
-    "consentToShare": { "label": "26 CFR 301.7216-3", "url": "https://www.ecfr.gov/current/title-26/section-301.7216-3" }
+    "consentToShare": { "label": "26 CFR 301.7216-3", "url": "https://www.ecfr.gov/current/title-26/section-301.7216-3" },
+    "creditRefundRule": { "label": "T.D. 10064, 26 CFR 1.24-3 and 1.32-4", "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the" },
+    "qualifiedAlienStatute": { "label": "8 U.S.C. 1641", "url": "https://www.law.cornell.edu/uscode/text/8/1641" },
+    "scheduleThreeA": { "label": "Draft Schedule 3-A (Form 1040)", "url": "https://www.irs.gov/pub/irs-dft/f1040s3a--dft.pdf" }
   },
   "filingStatuses": {
     "single": {
@@ -91,6 +94,12 @@
     "otherDependentCitation": "24(h)(4): $500 for each dependent who is not a qualifying child for this credit",
     "citation": "section 4.05: $2,200 a child under 17, up to $1,700 of it refundable",
     "statuteCitation": "24(d)(1)(B)(i): the refundable part is up to 15% of earned income over $2,500"
+  },
+  "creditRefund": {
+    "checkedOn": "2026-12-25",
+    "ruleCitation": "the credits over the tax owed are the refunded portion, paid only when the filer, or one spouse on a joint return, is a U.S. citizen, U.S. national or qualified alien on the day the return is filed; tax years ending on or after December 23, 2026",
+    "qualifiedAlienCitation": "who is a qualified alien",
+    "scheduleCitation": "line 6 is the refunded portion and line 8 asks the status question"
   },
   "refundNotCounted": {
     "months": 12,

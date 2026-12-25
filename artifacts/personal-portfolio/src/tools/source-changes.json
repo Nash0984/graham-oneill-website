@@ -26,6 +26,18 @@
       "reason": "The scam alerts describe texts that say an EBT card is locked and that name SNAP, and the check passed such a text on most of its checks."
     },
     {
+      "date": "2026-12-25",
+      "tool": "Tax Help and Benefits in One Visit",
+      "change": "The refund follows the final IRS rule on the refunded portion of the Earned Income Tax Credit and the Child Tax Credit (T.D. 10064, 91 FR 85190). The intake asks the question on Schedule 3-A: whether the taxpayer, or either spouse on a joint return, will be a U.S. citizen, a U.S. national or a qualified alien when the return is filed. On a no, the refund leaves that portion out.",
+      "reason": "The rule was published December 23, 2026 and applies to tax years ending on or after that day, so it covers 2026 returns. Before this change the tool showed the full refund to every family."
+    },
+    {
+      "date": "2026-12-25",
+      "tool": "Tax Help and Benefits in One Visit",
+      "change": "Arkansas TANF shows the maximum payments in 20 CAR 502-519: $204 a month for a family of 3, where the tool showed $455.",
+      "reason": "The shared rules corrected the 8 Arkansas amounts to match the Code of Arkansas Rules, and the tool now reads that release."
+    },
+    {
       "date": "2026-12-19",
       "tool": "Benefits by immigration status",
       "change": "Pennsylvania's Medicaid answer for green card holders in the five-year wait names the groups that keep federal Medical Assistance: people under 21, and people who are pregnant or in the 12 months after a pregnancy. Virginia's Medicaid answer covers green card holders, conditional entrants and lawful temporary residents under 19 and pregnant people.",

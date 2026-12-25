@@ -5,8 +5,8 @@
 // shows what each person means for the credits with the statute behind every test.
 import { useEffect, useRef, useState, type ChangeEvent, type ReactNode } from 'react';
 import {
-  LIMITS as HOUSEHOLD_LIMITS, NUMBER_TYPES, RELATIONSHIPS, evaluateHousehold,
-  type HouseholdEvaluation, type HouseholdInput, type NumberTypeId, type RelationshipId,
+  LIMITS as HOUSEHOLD_LIMITS, NUMBER_TYPES, RELATIONSHIPS, asksStatus, evaluateHousehold, isStatusAnswer,
+  type HouseholdEvaluation, type HouseholdInput, type NumberTypeId, type RelationshipId, type StatusAnswer,
 } from '@/tools/tax-credits-and-benefits-screening/household.js';
 import { SourceRecord } from '@/components/tool-parts';
 import { JURISDICTIONS } from '@/tools/tax-credits-and-benefits-screening/jurisdictions.js';
@@ -73,6 +73,11 @@ export interface HouseholdAnswers {
   spouseNumber: NumberTypeId | '';
   keepsUpHome: boolean;
   claimedByOther: boolean;
+  /**
+   * Schedule 3-A's status question, asked on the filing status screen when the return can have the Earned Income Tax
+   * Credit or the Child Tax Credit, or null before it is answered.
+   */
+  statusAtFiling: StatusAnswer | null;
   people: PersonAnswers[];
 }
 export type HouseholdErrors = Partial<Record<string, string>>;
@@ -83,7 +88,7 @@ export const BLANK_PERSON: PersonAnswers = {
   inSchoolWithMeals: false, fosterChild: false, homelessChild: false, migrantChild: false, runawayChild: false, headStart: false,
 };
 export const BLANK_HOUSEHOLD: HouseholdAnswers = {
-  jurisdiction: '', pennsylvaniaCounty: '', filerPregnant: false, spousePregnant: false, filerBreastfeeding: false, filerPostpartum: false, filerInPostpartumPeriod: false, spouseBreastfeeding: false, spousePostpartum: false, spouseInPostpartumPeriod: false, maritalStatus: null, filerAge: '', filerNumber: '', spouseAge: '', spouseNumber: '', keepsUpHome: false, claimedByOther: false, people: [],
+  jurisdiction: '', pennsylvaniaCounty: '', filerPregnant: false, spousePregnant: false, filerBreastfeeding: false, filerPostpartum: false, filerInPostpartumPeriod: false, spouseBreastfeeding: false, spousePostpartum: false, spouseInPostpartumPeriod: false, maritalStatus: null, filerAge: '', filerNumber: '', spouseAge: '', spouseNumber: '', keepsUpHome: false, claimedByOther: false, statusAtFiling: null, people: [],
 };
 
 /**
@@ -91,7 +96,7 @@ export const BLANK_HOUSEHOLD: HouseholdAnswers = {
  * 7-year-old goes to a school that serves school meals; the 4-year-old is not in school.
  */
 export const SAMPLE_HOUSEHOLD_ANSWERS: HouseholdAnswers = {
-  jurisdiction: 'PA', pennsylvaniaCounty: 'philadelphia', filerPregnant: false, spousePregnant: false, filerBreastfeeding: false, filerPostpartum: false, filerInPostpartumPeriod: false, spouseBreastfeeding: false, spousePostpartum: false, spouseInPostpartumPeriod: false, maritalStatus: 'single', filerAge: '34', filerNumber: 'ssn_work', spouseAge: '', spouseNumber: '', keepsUpHome: true, claimedByOther: false,
+  jurisdiction: 'PA', pennsylvaniaCounty: 'philadelphia', filerPregnant: false, spousePregnant: false, filerBreastfeeding: false, filerPostpartum: false, filerInPostpartumPeriod: false, spouseBreastfeeding: false, spousePostpartum: false, spouseInPostpartumPeriod: false, maritalStatus: 'single', filerAge: '34', filerNumber: 'ssn_work', spouseAge: '', spouseNumber: '', keepsUpHome: true, claimedByOther: false, statusAtFiling: 'yes',
   people: [
     { ...BLANK_PERSON, name: 'Maya', relationship: 'child', age: '4', number: 'ssn_work' },
     { ...BLANK_PERSON, name: 'Leo', relationship: 'child', age: '7', number: 'ssn_work', inSchoolWithMeals: true },
@@ -140,7 +145,7 @@ export function householdProblems(answers: HouseholdAnswers): HouseholdErrors {
 export function householdInput(answers: HouseholdAnswers): HouseholdInput | null {
   if (Object.keys(householdProblems(answers)).length > 0 || answers.maritalStatus === null) return null;
   const filerAge = readAge(answers.filerAge, MAXIMUM_AGE, MINIMUM_ADULT_AGE) ?? 0;
-  return {
+  const input: HouseholdInput = {
     maritalStatus: answers.maritalStatus,
     taxpayer: {
       age: filerAge, number: answers.filerNumber as NumberTypeId, pregnant: Boolean(answers.filerPregnant),
@@ -178,7 +183,17 @@ export function householdInput(answers: HouseholdAnswers): HouseholdInput | null
       } : {}),
     })),
   };
+  // An answer given before the household changed no longer counts when the return cannot have these credits.
+  return { ...input, statusAtFiling: asksStatus(evaluateHousehold(input)) ? answers.statusAtFiling : null };
 }
+
+/**
+ * The status answer after the marital status changes. A yes for the taxpayer covers a joint return, so it stays when a
+ * spouse is added. Any other answer, and any answer given for a couple, is asked again.
+ */
+export const statusAfterMaritalChange = (answers: HouseholdAnswers, maritalStatus: 'single' | 'married') => (
+  answers.maritalStatus === maritalStatus || (maritalStatus === 'married' && answers.statusAtFiling === 'yes') ? answers.statusAtFiling : null
+);
 
 /**
  * Whether the intake asks a person about pregnancy and breastfeeding, which the WIC and Medicaid pregnancy rules read
@@ -209,7 +224,7 @@ export function restoredHousehold(saved: unknown): HouseholdAnswers {
   if (!saved || typeof saved !== 'object') return BLANK_HOUSEHOLD;
   const household = saved as Partial<HouseholdAnswers>;
   const people = Array.isArray(household.people) ? household.people : [];
-  return { ...BLANK_HOUSEHOLD, ...household, people: people.map((person) => ({ ...BLANK_PERSON, ...person })) };
+  return { ...BLANK_HOUSEHOLD, ...household, statusAtFiling: isStatusAnswer(household.statusAtFiling) ? household.statusAtFiling : null, people: people.map((person) => ({ ...BLANK_PERSON, ...person })) };
 }
 
 // "the filer" and "a filer" in the rules' own sentences, so they read as the intake does: "the taxpayer".
@@ -420,7 +435,7 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
               <input
                 className="usa-radio__input usa-radio__input--tile"
                 type="radio" id={index === 0 ? fieldId('maritalStatus') : `${fieldId('maritalStatus')}-${value}`} name="marital-status"
-                checked={answers.maritalStatus === value} onChange={() => { set({ maritalStatus: value }); }} data-testid={`button-marital-${value}`}
+                checked={answers.maritalStatus === value} onChange={() => { set({ maritalStatus: value, statusAtFiling: statusAfterMaritalChange(answers, value) }); }} data-testid={`button-marital-${value}`}
               />
               <label className="usa-radio__label" htmlFor={index === 0 ? fieldId('maritalStatus') : `${fieldId('maritalStatus')}-${value}`}>
                 {value === 'single' ? 'Not married' : 'Married'}
