@@ -141,6 +141,14 @@ function PayLevels({ household, householdSize, creditCents, snapCents, earnedCre
       .map((point) => (showSnap ? point : { ...point, snapYearCents: 0, totalCents: point.totalCents - point.snapYearCents })),
     [filingStatus, children, rentCents, childCareCents, eicChildren, ctcChildren, otherDependents, earnedCreditOpen, statusAtFiling, showSnap],
   );
+  // On a no, a family whose income tax the Child Tax Credit already covers gets no credit dollars at any pay.
+  if (points.every((point) => point.totalCents === 0)) {
+    return (
+      <p data-testid="text-no-pay-chart">
+        There is no chart: at every level of pay, the credits only pay off income tax, and these results give no SNAP amount.
+      </p>
+    );
+  }
   const lastWithSnap = points.filter((point) => point.snapYearCents > 0).at(-1);
   const anyEitc = points.some((point) => point.eitcCents > 0);
   return (
@@ -157,7 +165,7 @@ function PayLevels({ household, householdSize, creditCents, snapCents, earnedCre
         <p>
           The line marks {money(wagesCents)}.{' '}
           {anyEitc && statusAtFiling !== 'no' && 'The Earned Income Tax Credit rises with pay, levels off, then falls.'}
-          {!anyEitc && earnedCreditReason && `No Earned Income Tax Credit at any level of pay. ${inTaxpayerWords(earnedCreditReason)}`}
+          {!anyEitc && earnedCreditOpen === false && `No Earned Income Tax Credit at any level of pay. ${inTaxpayerWords(earnedCreditReason)}`}
           {statusAtFiling === 'no' && ' The credits count only up to the income tax they pay off, because the IRS does not pay the rest as a refund.'}
           {statusAtFiling === 'not_sure' && ' The credits are shown in full, as if the taxpayer can answer yes to the citizenship and status question.'}
           {!showSnap && ' SNAP is not in the chart, because these results give no SNAP amount.'}
@@ -173,6 +181,8 @@ const NONCITIZEN_SOURCES = [
   { label: '7 CFR 273.4', url: 'https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-A/section-273.4', detail: 'citizenship and non-citizen status' },
   { label: '7 CFR 273.11(c)', url: 'https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-D/section-273.11#p-273.11(c)', detail: 'income and size when a member is ineligible' },
 ];
+/** The SNAP law on which non-citizens may get SNAP, as amended July 4, 2025. */
+const SNAP_STATUS_SOURCE = { label: '7 U.S.C. 2015(f)', url: 'https://www.law.cornell.edu/uscode/text/7/2015', detail: 'as amended by Public Law 119-21, section 10108' };
 /** The IRS rule that a tax site may use or disclose return information for another purpose only on the taxpayer's signed consent. */
 const CONSENT_RULE = { label: '26 CFR 301.7216-3', url: 'https://www.ecfr.gov/current/title-26/section-301.7216-3', detail: 'consent before any use or disclosure' };
 /** The number kinds that say a person is not a citizen and may not be an eligible non-citizen for SNAP: an ITIN, or a Social Security number not valid for work. */
@@ -200,7 +210,7 @@ function statusOpenMembers(roster: HouseholdInput | null, memberKeys: string[] |
 
 /** The refund line of the family's plan, in words that fit a page they carry: it never says how the status question was answered. */
 function refundPlanWords(tax: TaxReturn) {
-  if (tax.statusAtFiling === 'not_sure' && tax.notPaidCents > 0) return 'The refund: the taxpayer answers the question on Schedule 3-A before the tax site files the return. The answer changes the refund.';
+  if (tax.statusAtFiling === 'not_sure' && tax.notPaidCents > 0) return 'The return: the tax site files it, and the IRS sends any refund.';
   if (tax.refundCents < 0) return `The return: the tax site files it. The family may owe about ${money(Math.abs(tax.refundCents))}.`;
   if (tax.refundCents === 0) return 'The return: the tax site files it. No federal refund is expected.';
   return 'The refund: the tax site files the return, and the IRS sends it.';
@@ -565,8 +575,8 @@ export default function Results({ household: input, who, roster, jurisdiction, c
         {roster && statusLeftOpen(roster) && consentToUse && (
           <p data-testid="text-status-and-benefits">
             Each program has its own rules on immigration status, apart from the tax rule. Here the answer to the status question
-            changes only the SNAP, Medicaid and CHIP checks. The LIHEAP and TANF checks below look at income and household alone,
-            so those agencies may decide otherwise. The <Link href="/tools/benefits-by-immigration-status">Benefits by Immigration
+            changes the SNAP, Medicaid and CHIP checks, and with them any WIC, school meals or Summer EBT step that rests on SNAP or
+            Medicaid. The LIHEAP and TANF checks below do not read immigration status, so those agencies may decide otherwise. The <Link href="/tools/benefits-by-immigration-status">Benefits by Immigration
             Status</Link> tool covers each program by status.
           </p>
         )}
@@ -612,6 +622,12 @@ export default function Results({ household: input, who, roster, jurisdiction, c
               <p data-testid="text-snap-other-income">
                 {OTHER_INCOME_NOT_ADDED} SNAP counts most income, such as Social Security, unemployment and child support, so
                 the amount would be lower, or none.
+              </p>
+            )}
+            {!snapCantTell && snap.eligible && household.statusAtFiling === 'yes' && (
+              <p data-testid="text-snap-status-list">
+                SNAP covers fewer immigration statuses than the tax rule. A refugee or a person granted asylum who has no green card
+                is a qualified alien for the refund but not eligible for SNAP by that status (<SourceLink source={SNAP_STATUS_SOURCE} />).
               </p>
             )}
             {!snapCantTell && <ExpeditedAnswer snap={snap} />}

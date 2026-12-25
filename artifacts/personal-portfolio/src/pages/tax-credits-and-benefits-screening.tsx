@@ -793,7 +793,11 @@ export default function TaxCreditsAndBenefitsScreening() {
                 {statusAsked(answers) && (
                   <StatusQuestion
                     id={fieldId('statusAtFiling')} joint={answers.household.maritalStatus === 'married'} value={answers.household.statusAtFiling} error={errors.statusAtFiling}
-                    onChange={(statusAtFiling) => { setAnswers((current) => ({ ...current, household: { ...current.household, statusAtFiling } })); }}
+                    onChange={(statusAtFiling) => {
+                      // Results worked with the old answer are cleared, so the browser's Back button cannot show the old refund.
+                      setResults(null);
+                      setAnswers((current) => ({ ...current, household: { ...current.household, statusAtFiling } }));
+                    }}
                     tip={<Tip summary="Who is a qualified alien?" testId="tip-qualified-alien"><QualifiedAlienWords /></Tip>}
                   />
                 )}

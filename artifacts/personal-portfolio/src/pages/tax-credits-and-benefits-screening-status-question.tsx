@@ -98,8 +98,8 @@ export function QualifiedAlienWords() {
         shows the answer for the code on a card.
       </p>
       <p>
-        The day the return is filed is the day that counts. A person whose status changes after a return first claims these
-        credits does not get the refunded part for that year. A volunteer does not decide or check anyone's status. A taxpayer
+        The day the return is filed is the day that counts. A person who had none of these statuses when a return first
+        claimed the credits does not get the refunded part for that year, even if their status changes later. A volunteer does not decide or check anyone's status. A taxpayer
         who is not sure can ask an immigration lawyer or accredited representative before filing.
       </p>
       <p>Sources: <Sources sources={[RULE, STATUTE, INSTRUCTIONS]} />.</p>
@@ -127,8 +127,8 @@ export function RefundedPartNote({ tax }: { tax: TaxReturn }) {
         </p>
       )}
       <p>
-        If that may change soon, the taxpayer can get advice before filing: a later change does not bring back this part for a
-        return that already claimed the credits. The federal rule does not decide State credits. The State tax agency does.
+        If their status may change soon, the taxpayer can get advice before filing: a later change does not bring back this
+        part for a return that already claimed the credits. The federal rule does not decide State credits. The State tax agency does.
       </p>
     </div>
   );

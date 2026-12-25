@@ -1248,6 +1248,8 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
       assert.equal(await page.getByTestId('text-refunded-part').count(), 0, 'a yes leaves nothing out');
       assert.match(await text('text-schedule-three-a'), /needs Schedule 3-A[\s\S]*under penalty of perjury/);
 
+      assert.match(await text('text-snap-status-list'), /SNAP covers fewer immigration statuses than the tax rule/);
+
       assert.match(await answer('no'), /U\.S\. citizen, national or qualified alien at filing\s*No/);
       await page.getByTestId('text-screen-refund').filter({ hasText: /^\$0$/ }).waitFor();
       assert.match(await text('row-credits-not-paid'), /Part of these credits the IRS does not pay\s*-\$10,271/);
@@ -1265,13 +1267,14 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
       assert.equal(await text('plan-refund'), 'The return: the tax site files it. No federal refund is expected.');
       assert.doesNotMatch(await text('family-plan'), /citizen|alien|status/i);
       assert.doesNotMatch(await text('referral'), /citizen|alien/i);
-      assert.match(await text('pay-goes-up'), /count only up to the income tax they pay off[\s\S]*SNAP is not in the chart/);
+      assert.match(await text('pay-goes-up'), /There is no chart: at every level of pay, the credits only pay off income tax/);
+      assert.equal(await page.getByTestId('pay-goes-up').getByRole('img').count(), 0);
 
       await answer('not_sure');
       await page.getByTestId('text-screen-refund').filter({ hasText: '$0 to $10,271' }).waitFor();
       assert.match(await text('text-refunded-part'), /decides \$10,271 of this/);
       assert.match(await text('text-year-open-credits'), /Not counted: \$10,271 of federal credits/);
-      assert.match(await text('plan-refund'), /answers the question on Schedule 3-A before the tax site files the return/);
+      assert.equal(await text('plan-refund'), 'The return: the tax site files it, and the IRS sends any refund.', 'the plan does not say the question is open');
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `the results overflow at ${width}px`);
 
       await answer('yes');
