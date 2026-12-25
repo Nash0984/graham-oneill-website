@@ -1409,6 +1409,820 @@
    "expect": 3795000
   }
  ],
+ "fr-al-tanf-income-20fpl": [
+  {
+   "name": "Unit of 3 ($344), countable $334: due exactly $10, passes",
+   "on": "2026-12-25",
+   "facts": {
+    "countable_income": 33400,
+    "tanfPaymentStandard": 34400
+   },
+   "expect": true
+  },
+  {
+   "name": "Unit of 3 ($344), countable $334.01: due under $10, fails",
+   "on": "2026-12-25",
+   "facts": {
+    "countable_income": 33401,
+    "tanfPaymentStandard": 34400
+   },
+   "expect": false
+  }
+ ],
+ "fr-az-tanf-income-46fpl": [
+  {
+   "name": "Family of 3, countable $2,277, 100 percent limit: passes",
+   "on": "2026-12-25",
+   "facts": {
+    "countable_income": 227700,
+    "federal_poverty_level": 227700,
+    "tanf_nonparent_relative_child_only_request": false
+   },
+   "expect": true
+  },
+  {
+   "name": "Family of 3, countable $2,277.01: fails",
+   "on": "2026-12-25",
+   "facts": {
+    "countable_income": 227701,
+    "federal_poverty_level": 227700,
+    "tanf_nonparent_relative_child_only_request": false
+   },
+   "expect": false
+  },
+  {
+   "name": "Grandparent asks only for the child, countable $2,960: passes at 130 percent",
+   "on": "2026-12-25",
+   "facts": {
+    "countable_income": 296000,
+    "federal_poverty_level": 227700,
+    "tanf_nonparent_relative_child_only_request": true
+   },
+   "expect": true
+  }
+ ],
+ "fr-az-tanf-income-gross": [
+  {
+   "name": "Unit of 3 with a shelter cost, countable $347: passes",
+   "on": "2026-12-25",
+   "facts": {
+    "countable_income": 34700,
+    "tanfPaymentStandard": 34700
+   },
+   "expect": true
+  },
+  {
+   "name": "Unit of 3 with a shelter cost, countable $347.01: fails",
+   "on": "2026-12-25",
+   "facts": {
+    "countable_income": 34701,
+    "tanfPaymentStandard": 34700
+   },
+   "expect": false
+  }
+ ],
+ "fr-ca-tanf-income-gross": [
+  {
+   "name": "Unit of 3, Region 1, one worker earning $2,409.99: under $1,960 after $450, passes",
+   "on": "2026-12-25",
+   "facts": {
+    "gross_monthly_income": 240999,
+    "monthlyEarnedIncome": 240999,
+    "tanf_employed_members": 1,
+    "tanf_need_standard": 196000,
+    "countable_income": 90500,
+    "tanfPaymentStandard": 119600
+   },
+   "expect": true
+  },
+  {
+   "name": "Same unit earning $2,410: equals the MBSAC after $450, fails",
+   "on": "2026-12-25",
+   "facts": {
+    "gross_monthly_income": 241000,
+    "monthlyEarnedIncome": 241000,
+    "tanf_employed_members": 1,
+    "tanf_need_standard": 196000,
+    "countable_income": 90500,
+    "tanfPaymentStandard": 119600
+   },
+   "expect": false
+  }
+ ],
+ "fr-ct-tanf-income-30fpl": [
+  {
+   "name": "Family of 3, one worker earning $1,342.34: $1,252.34 after $90 is under $1,252.35, passes",
+   "on": "2026-12-25",
+   "facts": {
+    "tanf_monthly_gross_earned_income": 134234,
+    "tanf_employed_members": 1,
+    "tanf_monthly_unearned_income": 0,
+    "federal_poverty_level": 227700,
+    "tanfPaymentStandard": 91500
+   },
+   "expect": true
+  },
+  {
+   "name": "Same worker earning $1,342.35: equals 55 percent after $90, fails",
+   "on": "2026-12-25",
+   "facts": {
+    "tanf_monthly_gross_earned_income": 134235,
+    "tanf_employed_members": 1,
+    "tanf_monthly_unearned_income": 0,
+    "federal_poverty_level": 227700,
+    "tanfPaymentStandard": 91500
+   },
+   "expect": false
+  },
+  {
+   "name": "No earnings, unearned income of $915 equals the payment standard: fails",
+   "on": "2026-12-25",
+   "facts": {
+    "tanf_monthly_gross_earned_income": 0,
+    "tanf_employed_members": 1,
+    "tanf_monthly_unearned_income": 91500,
+    "federal_poverty_level": 227700,
+    "tanfPaymentStandard": 91500
+   },
+   "expect": false
+  }
+ ],
+ "fr-de-tanf-income-gross": [
+  {
+   "name": "Applicant family of 3, gross $3,160 and net $405: passes at both limits",
+   "on": "2026-12-25",
+   "facts": {
+    "gross_monthly_income": 316000,
+    "countable_income": 40500,
+    "tanf_received_in_last_4_months": false,
+    "federal_poverty_level": 227667,
+    "tanfPaymentStandard": 40500
+   },
+   "expect": true
+  },
+  {
+   "name": "Applicant family of 3, net $405.01: fails",
+   "on": "2026-12-25",
+   "facts": {
+    "gross_monthly_income": 100000,
+    "countable_income": 40501,
+    "tanf_received_in_last_4_months": false,
+    "federal_poverty_level": 227667,
+    "tanfPaymentStandard": 40500
+   },
+   "expect": false
+  },
+  {
+   "name": "Recipient family of 3, net $1,708: passes",
+   "on": "2026-12-25",
+   "facts": {
+    "gross_monthly_income": 300000,
+    "countable_income": 170800,
+    "tanf_received_in_last_4_months": true,
+    "federal_poverty_level": 227667,
+    "tanfPaymentStandard": 40500
+   },
+   "expect": true
+  },
+  {
+   "name": "Recipient family of 3, net $1,708.01: fails",
+   "on": "2026-12-25",
+   "facts": {
+    "gross_monthly_income": 300000,
+    "countable_income": 170801,
+    "tanf_received_in_last_4_months": true,
+    "federal_poverty_level": 227667,
+    "tanfPaymentStandard": 40500
+   },
+   "expect": false
+  }
+ ],
+ "fr-fl-tanf-income-gross": [
+  {
+   "name": "Family of 3, gross $4,212.45, net $302.99: passes",
+   "on": "2026-12-25",
+   "facts": {
+    "gross_monthly_income": 421245,
+    "federal_poverty_level": 227700,
+    "countable_income": 30299,
+    "tanfPaymentStandard": 30300
+   },
+   "expect": true
+  },
+  {
+   "name": "Gross one cent over 185 percent: fails",
+   "on": "2026-12-25",
+   "facts": {
+    "gross_monthly_income": 421246,
+    "federal_poverty_level": 227700,
+    "countable_income": 30299,
+    "tanfPaymentStandard": 30300
+   },
+   "expect": false
+  },
+  {
+   "name": "Net equal to the $303 payment standard: fails",
+   "on": "2026-12-25",
+   "facts": {
+    "gross_monthly_income": 100000,
+    "federal_poverty_level": 227700,
+    "countable_income": 30300,
+    "tanfPaymentStandard": 30300
+   },
+   "expect": false
+  }
+ ],
+ "fr-ga-tanf-income-gross": [
+  {
+   "name": "Unit of 3 with $784 passes",
+   "on": "2025-10-01",
+   "facts": {
+    "gross_monthly_income": 78400,
+    "household_size": 3
+   },
+   "expect": true
+  },
+  {
+   "name": "Unit of 3 with $784.01 fails",
+   "on": "2025-10-01",
+   "facts": {
+    "gross_monthly_income": 78401,
+    "household_size": 3
+   },
+   "expect": false
+  },
+  {
+   "name": "Unit of 12 with $1,635 passes",
+   "on": "2026-12-25",
+   "facts": {
+    "gross_monthly_income": 163500,
+    "household_size": 12
+   },
+   "expect": true
+  }
+ ],
+ "fr-hi-tanf-income-gross": [
+  {
+   "name": "Household of 1, $1,737.00 gross a month: passes (limit $1,737)",
+   "on": "2026-12-19",
+   "facts": {
+    "gross_monthly_income": 173700,
+    "household_size": 1
+   },
+   "expect": true
+  },
+  {
+   "name": "Household of 1, $1,737.01 gross a month: fails (limit $1,737)",
+   "on": "2026-12-19",
+   "facts": {
+    "gross_monthly_income": 173701,
+    "household_size": 1
+   },
+   "expect": false
+  },
+  {
+   "name": "Household of 2, $2,340.00 gross a month: passes (limit $2,340)",
+   "on": "2026-12-19",
+   "facts": {
+    "gross_monthly_income": 234000,
+    "household_size": 2
+   },
+   "expect": true
+  },
+  {
+   "name": "Household of 2, $2,340.01 gross a month: fails (limit $2,340)",
+   "on": "2026-12-19",
+   "facts": {
+    "gross_monthly_income": 234001,
+    "household_size": 2
+   },
+   "expect": false
+  },
+  {
+   "name": "Household of 3, $2,941.00 gross a month: passes (limit $2,941)",
+   "on": "2026-12-19",
+   "facts": {
+    "gross_monthly_income": 294100,
+    "household_size": 3
+   },
+   "expect": true
+  },
+  {
+   "name": "Household of 3, $2,941.01 gross a month: fails (limit $2,941)",
+   "on": "2026-12-19",
+   "facts": {
+    "gross_monthly_income": 294101,
+    "household_size": 3
+   },
+   "expect": false
+  },
+  {
+   "name": "Household of 3, $2,943.00 gross a month: fails (limit $2,941)",
+   "on": "2026-12-19",
+   "facts": {
+    "gross_monthly_income": 294300,
+    "household_size": 3
+   },
+   "expect": false
+  },
+  {
+   "name": "Household of 4, $3,544.00 gross a month: passes (limit $3,544)",
+   "on": "2026-12-19",
+   "facts": {
+    "gross_monthly_income": 354400,
+    "household_size": 4
+   },
+   "expect": true
+  },
+  {
+   "name": "Household of 4, $3,544.01 gross a month: fails (limit $3,544)",
+   "on": "2026-12-19",
+   "facts": {
+    "gross_monthly_income": 354401,
+    "household_size": 4
+   },
+   "expect": false
+  },
+  {
+   "name": "Household of 8, $5,957.00 gross a month: passes (limit $5,957)",
+   "on": "2026-12-19",
+   "facts": {
+    "gross_monthly_income": 595700,
+    "household_size": 8
+   },
+   "expect": true
+  },
+  {
+   "name": "Household of 8, $5,957.01 gross a month: fails (limit $5,957)",
+   "on": "2026-12-19",
+   "facts": {
+    "gross_monthly_income": 595701,
+    "household_size": 8
+   },
+   "expect": false
+  },
+  {
+   "name": "Household of 9, $6,558.00 gross a month: passes (limit $6,558)",
+   "on": "2026-12-19",
+   "facts": {
+    "gross_monthly_income": 655800,
+    "household_size": 9
+   },
+   "expect": true
+  },
+  {
+   "name": "Household of 9, $6,558.01 gross a month: fails (limit $6,558)",
+   "on": "2026-12-19",
+   "facts": {
+    "gross_monthly_income": 655801,
+    "household_size": 9
+   },
+   "expect": false
+  }
+ ],
+ "fr-ia-tanf-income-21fpl": [
+  {
+   "name": "Group of 3 with $1,570.65 passes",
+   "on": "2025-10-01",
+   "facts": {
+    "gross_monthly_income": 157065,
+    "household_size": 3
+   },
+   "expect": true
+  },
+  {
+   "name": "Group of 3 with $1,570.66 fails",
+   "on": "2025-10-01",
+   "facts": {
+    "gross_monthly_income": 157066,
+    "household_size": 3
+   },
+   "expect": false
+  },
+  {
+   "name": "Group of 11 with $3,509.45 passes",
+   "on": "2026-12-25",
+   "facts": {
+    "gross_monthly_income": 350945,
+    "household_size": 11
+   },
+   "expect": true
+  }
+ ],
+ "fr-id-tanf-income-gross": [
+  {
+   "name": "Household of 3 with $389 passes",
+   "on": "2025-10-01",
+   "facts": {
+    "countable_income": 38900,
+    "household_size": 3
+   },
+   "expect": true
+  },
+  {
+   "name": "Household of 3 with $389.01 fails",
+   "on": "2025-10-01",
+   "facts": {
+    "countable_income": 38901,
+    "household_size": 3
+   },
+   "expect": false
+  }
+ ],
+ "fr-il-tanf-income-gross": [
+  {
+   "name": "Three people, all income earned, at the limit",
+   "on": "2025-10-01",
+   "facts": {
+    "gross_monthly_income": 111041,
+    "monthlyEarnedIncome": 111041,
+    "tanfPaymentStandard": 77700,
+    "federal_poverty_level": 222083
+   },
+   "expect": true
+  },
+  {
+   "name": "Three people, all income earned, one cent over",
+   "on": "2025-10-01",
+   "facts": {
+    "gross_monthly_income": 111042,
+    "monthlyEarnedIncome": 111042,
+    "tanfPaymentStandard": 77700,
+    "federal_poverty_level": 222083
+   },
+   "expect": false
+  },
+  {
+   "name": "Three people, unearned income one cent over the payment level",
+   "on": "2025-10-01",
+   "facts": {
+    "gross_monthly_income": 77701,
+    "monthlyEarnedIncome": 0,
+    "tanfPaymentStandard": 77700,
+    "federal_poverty_level": 222083
+   },
+   "expect": false
+  }
+ ],
+ "fr-in-tanf-income-gross": [
+  {
+   "name": "35 percent of a $2,220 poverty level passes",
+   "on": "2025-10-01",
+   "facts": {
+    "gross_monthly_income": 77700,
+    "federal_poverty_level": 222000
+   },
+   "expect": true
+  },
+  {
+   "name": "One cent over 35 percent fails",
+   "on": "2025-10-01",
+   "facts": {
+    "gross_monthly_income": 77701,
+    "federal_poverty_level": 222000
+   },
+   "expect": false
+  },
+  {
+   "name": "50 percent passes from July 2027",
+   "on": "2027-07-01",
+   "facts": {
+    "gross_monthly_income": 111000,
+    "federal_poverty_level": 222000
+   },
+   "expect": true
+  }
+ ],
+ "fr-ks-tanf-income-38fpl": [
+  {
+   "name": "One cent under 30 percent passes",
+   "on": "2025-10-01",
+   "facts": {
+    "gross_monthly_income": 66599,
+    "federal_poverty_level": 222000
+   },
+   "expect": true
+  },
+  {
+   "name": "Exactly 30 percent fails",
+   "on": "2025-10-01",
+   "facts": {
+    "gross_monthly_income": 66600,
+    "federal_poverty_level": 222000
+   },
+   "expect": false
+  }
+ ],
+ "fr-ky-tanf-income-56fpl": [
+  {
+   "name": "Family of 3 with $1,169 passes",
+   "on": "2025-10-01",
+   "facts": {
+    "gross_monthly_income": 116900,
+    "household_size": 3
+   },
+   "expect": true
+  },
+  {
+   "name": "Family of 3 with $1,169.01 fails",
+   "on": "2025-10-01",
+   "facts": {
+    "gross_monthly_income": 116901,
+    "household_size": 3
+   },
+   "expect": false
+  },
+  {
+   "name": "Family of 9 with $1,754 passes",
+   "on": "2026-12-25",
+   "facts": {
+    "gross_monthly_income": 175400,
+    "household_size": 9
+   },
+   "expect": true
+  }
+ ],
+ "fr-la-tanf-income-15fpl": [
+  {
+   "name": "Unit of 3 with $483.99 countable passes",
+   "on": "2025-10-01",
+   "facts": {
+    "countable_income": 48399,
+    "household_size": 3
+   },
+   "expect": true
+  },
+  {
+   "name": "Unit of 3 with $484 countable fails",
+   "on": "2025-10-01",
+   "facts": {
+    "countable_income": 48400,
+    "household_size": 3
+   },
+   "expect": false
+  },
+  {
+   "name": "Unit of 19 with $1,821.99 countable passes",
+   "on": "2026-12-25",
+   "facts": {
+    "countable_income": 182199,
+    "household_size": 19
+   },
+   "expect": true
+  },
+  {
+   "name": "Unit of 19 with $1,822 countable fails",
+   "on": "2026-12-25",
+   "facts": {
+    "countable_income": 182200,
+    "household_size": 19
+   },
+   "expect": false
+  }
+ ],
+ "fr-nj-tanf-income-gross": [
+  {
+   "name": "Three people with countable income of $839 pass",
+   "on": "2026-12-01",
+   "facts": {
+    "countable_income": 83900,
+    "household_size": 3
+   },
+   "expect": true
+  },
+  {
+   "name": "Three people one cent over $839 fail",
+   "on": "2026-12-01",
+   "facts": {
+    "countable_income": 83901,
+    "household_size": 3
+   },
+   "expect": false
+  },
+  {
+   "name": "Nine people with $1,541 pass ($1,442 plus $99)",
+   "on": "2026-12-01",
+   "facts": {
+    "countable_income": 154100,
+    "household_size": 9
+   },
+   "expect": true
+  }
+ ],
+ "fr-nv-tanf-income-37fpl": [
+  {
+   "name": "Exactly 130 percent passes",
+   "on": "2026-12-01",
+   "facts": {
+    "gross_monthly_income": 130000,
+    "federal_poverty_level": 100000
+   },
+   "expect": true
+  },
+  {
+   "name": "One cent over 130 percent fails",
+   "on": "2026-12-01",
+   "facts": {
+    "gross_monthly_income": 130001,
+    "federal_poverty_level": 100000
+   },
+   "expect": false
+  }
+ ],
+ "fr-oh-tanf-income-gross": [
+  {
+   "name": "Gross exactly 50 percent and countable below the standard passes",
+   "on": "2026-12-01",
+   "facts": {
+    "gross_monthly_income": 113850,
+    "federal_poverty_level": 227700,
+    "countable_income": 63999,
+    "tanfPaymentStandard": 64000
+   },
+   "expect": true
+  },
+  {
+   "name": "Gross one cent over 50 percent fails",
+   "on": "2026-12-01",
+   "facts": {
+    "gross_monthly_income": 113851,
+    "federal_poverty_level": 227700,
+    "countable_income": 0,
+    "tanfPaymentStandard": 64000
+   },
+   "expect": false
+  },
+  {
+   "name": "Countable income equal to the standard fails",
+   "on": "2026-12-01",
+   "facts": {
+    "gross_monthly_income": 100000,
+    "federal_poverty_level": 227700,
+    "countable_income": 64000,
+    "tanfPaymentStandard": 64000
+   },
+   "expect": false
+  }
+ ],
+ "fr-ok-tanf-income-17fpl": [
+  {
+   "name": "Three people one cent under $1,193 passes",
+   "on": "2026-12-01",
+   "facts": {
+    "gross_monthly_income": 119299,
+    "household_size": 3
+   },
+   "expect": true
+  },
+  {
+   "name": "Three people at $1,193 fails",
+   "on": "2026-12-01",
+   "facts": {
+    "gross_monthly_income": 119300,
+    "household_size": 3
+   },
+   "expect": false
+  }
+ ],
+ "fr-or-tanf-income-60fpl": [
+  {
+   "name": "Three people, $615.99 countable and $484.99 adjusted, passes",
+   "on": "2026-12-01",
+   "facts": {
+    "oregon_exit_limit_increase_applies": false,
+    "countable_income": 61599,
+    "adjusted_income": 48499,
+    "household_size": 3
+   },
+   "expect": true
+  },
+  {
+   "name": "Three people at $616 countable fails",
+   "on": "2026-12-01",
+   "facts": {
+    "oregon_exit_limit_increase_applies": false,
+    "countable_income": 61600,
+    "adjusted_income": 30800,
+    "household_size": 3
+   },
+   "expect": false
+  },
+  {
+   "name": "Working family of three already receiving, $1,000 countable, passes",
+   "on": "2026-12-01",
+   "facts": {
+    "oregon_exit_limit_increase_applies": true,
+    "countable_income": 100000,
+    "adjusted_income": 50000,
+    "household_size": 3
+   },
+   "expect": true
+  }
+ ],
+ "fr-sc-tanf-income-28fpl": [
+  {
+   "name": "Three people at the $2,105 gross limit passes",
+   "on": "2026-12-01",
+   "facts": {
+    "gross_monthly_income": 210500,
+    "countable_income": 105250,
+    "household_size": 3
+   },
+   "expect": true
+  },
+  {
+   "name": "Three people one cent over the gross limit fails",
+   "on": "2026-12-01",
+   "facts": {
+    "gross_monthly_income": 210501,
+    "countable_income": 105250,
+    "household_size": 3
+   },
+   "expect": false
+  },
+  {
+   "name": "In September 2026 the limit was $2,053",
+   "on": "2026-09-30",
+   "facts": {
+    "gross_monthly_income": 205301,
+    "countable_income": 0,
+    "household_size": 3
+   },
+   "expect": false
+  }
+ ],
+ "fr-tn-tanf-income-17fpl": [
+  {
+   "name": "Three people at $2,866 gross and $1,548 net passes",
+   "on": "2026-12-01",
+   "facts": {
+    "gross_monthly_income": 286600,
+    "countable_income": 154800,
+    "household_size": 3
+   },
+   "expect": true
+  },
+  {
+   "name": "Three people one cent over $2,866 fails",
+   "on": "2026-12-01",
+   "facts": {
+    "gross_monthly_income": 286601,
+    "countable_income": 0,
+    "household_size": 3
+   },
+   "expect": false
+  },
+  {
+   "name": "Net income equal to the need standard fails",
+   "on": "2026-12-01",
+   "facts": {
+    "gross_monthly_income": 180000,
+    "countable_income": 154900,
+    "household_size": 3
+   },
+   "expect": false
+  }
+ ],
+ "fr-wa-tanf-income-gross": [
+  {
+   "name": "family of three one cent below the limit",
+   "on": "2026-01-15",
+   "facts": {
+    "household_size": 3,
+    "tanf_monthly_gross_earned_income": 191199
+   },
+   "expect": true
+  },
+  {
+   "name": "family of three at the limit",
+   "on": "2026-01-15",
+   "facts": {
+    "household_size": 3,
+    "tanf_monthly_gross_earned_income": 191200
+   },
+   "expect": false
+  }
+ ],
+ "fr-wv-tanf-income-35fpl": [
+  {
+   "name": "three people at $991",
+   "on": "2026-01-15",
+   "facts": {
+    "gross_monthly_income": 99100,
+    "household_size": 3
+   },
+   "expect": true
+  },
+  {
+   "name": "three people one cent over $991",
+   "on": "2026-01-15",
+   "facts": {
+    "gross_monthly_income": 99101,
+    "household_size": 3
+   },
+   "expect": false
+  }
+ ],
  "free-and-reduced-price-meals.categorically-eligible": [
   {
    "name": "No program and no special status: not categorically eligible",
@@ -4706,6 +5520,76 @@
    "expect": 4125000
   }
  ],
+ "ontology.md-tanf-tca-income": [
+  {
+   "name": "Net income equal to the $773 payment is income eligible",
+   "on": "2026-06-01",
+   "facts": {
+    "countable_income": 77300,
+    "tanfPaymentStandard": 77300,
+    "tanf_md_income_eligible": true
+   },
+   "expect": true
+  },
+  {
+   "name": "Net income equal to the payment cannot be marked ineligible",
+   "on": "2026-06-01",
+   "facts": {
+    "countable_income": 77300,
+    "tanfPaymentStandard": 77300,
+    "tanf_md_income_eligible": false
+   },
+   "expect": false
+  },
+  {
+   "name": "Net income one cent over the payment may be marked ineligible",
+   "on": "2026-06-01",
+   "facts": {
+    "countable_income": 77301,
+    "tanfPaymentStandard": 77300,
+    "tanf_md_income_eligible": false
+   },
+   "expect": true
+  }
+ ],
+ "ontology.nm-tanf-income": [
+  {
+   "name": "Gross exactly 85 percent and net below the standard must be income eligible",
+   "on": "2026-12-01",
+   "facts": {
+    "gross_income": 193545,
+    "federal_poverty_level": 227700,
+    "countable_income": 54900,
+    "tanfPaymentStandard": 55000,
+    "tanf_nm_income_eligible": false
+   },
+   "expect": false
+  },
+  {
+   "name": "Same family marked eligible",
+   "on": "2026-12-01",
+   "facts": {
+    "gross_income": 193545,
+    "federal_poverty_level": 227700,
+    "countable_income": 54900,
+    "tanfPaymentStandard": 55000,
+    "tanf_nm_income_eligible": true
+   },
+   "expect": true
+  },
+  {
+   "name": "Net income equal to the standard of need does not have to be eligible",
+   "on": "2026-12-01",
+   "facts": {
+    "gross_income": 193545,
+    "federal_poverty_level": 227700,
+    "countable_income": 55000,
+    "tanfPaymentStandard": 55000,
+    "tanf_nm_income_eligible": false
+   },
+   "expect": true
+  }
+ ],
  "snap.eligible": [
   {
    "name": "Four-person household passes the federal financial worksheet",
@@ -5580,7 +6464,7 @@
    "expect": 60000
   },
   {
-   "name": "Oregon, child under 3, $4,000 federal credit: $480",
+   "name": "Oregon, child under 3, $4,000 federal credit: $680",
    "on": "2026-12-31",
    "facts": {
     "jurisdiction_code": "OR",
@@ -5588,7 +6472,7 @@
     "eitc_qualifying_children": 2,
     "has_dependent_under_age_3": true
    },
-   "expect": 48000
+   "expect": 68000
   },
   {
    "name": "District of Columbia, 2 children, $4,000 federal credit: $3,400",
@@ -5846,22 +6730,40 @@
  ],
  "state-eitc.credit.or": [
   {
-   "name": "Child under 3, $3,000 federal credit: $360",
+   "name": "Child under 3, $3,000 federal credit: $510",
    "on": "2026-12-31",
    "facts": {
     "federal_eitc": 300000,
     "has_dependent_under_age_3": true
    },
-   "expect": 36000
+   "expect": 51000
   },
   {
-   "name": "Older children, $3,000 federal credit: $270",
+   "name": "Older children, $3,000 federal credit: $420",
    "on": "2026-12-31",
    "facts": {
     "federal_eitc": 300000,
     "has_dependent_under_age_3": false
    },
-   "expect": 27000
+   "expect": 42000
+  },
+  {
+   "name": "Federal credit $1,000, child under 3: $170",
+   "on": "2026-12-01",
+   "facts": {
+    "has_dependent_under_age_3": true,
+    "federal_eitc": 100000
+   },
+   "expect": 17000
+  },
+  {
+   "name": "Federal credit $1,000, no child under 3: $140",
+   "on": "2026-12-01",
+   "facts": {
+    "has_dependent_under_age_3": false,
+    "federal_eitc": 100000
+   },
+   "expect": 14000
   }
  ],
  "state-eitc.credit.pa": [

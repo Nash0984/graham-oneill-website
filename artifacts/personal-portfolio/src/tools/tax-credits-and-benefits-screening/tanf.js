@@ -1,9 +1,9 @@
 // Screens the family for TANF cash assistance. Each decision and figure comes from a rule copied from
 // Nash0984/benefit-and-tax-rules, run by the copied engine: Pennsylvania's county-level screening tests and maximum
 // grant (tanf.screen.published, tanf.screen.income-under-limit, tanf.screen.maximum-grant, 55 Pa. Code Chapter 183),
-// and for the other jurisdictions in CONFIRMED_INCOME_RULES an income limit paired with the federal poverty guidelines
-// (fpl.annual.guideline-for-household). The rest get no answer. This file only builds the facts
-// and reads the answers. The TANF rules sit in tanf-rules.json, which loads only with this file; the poverty
+// and for the jurisdictions in INCOME_TESTS their own income test, with the largest grant where the rules hold one. The
+// rest get no income answer, only the largest grant where the rules hold it. This file only builds the facts and reads
+// the answers. The TANF rules sit in tanf-rules.json, which loads only with this file; the poverty
 // guidelines sit in medicaid-and-chip-rules.json.
 //
 // The TANF family is the taxpayer, a spouse and each child of theirs in the home under 18, or 18 and a full-time
@@ -19,39 +19,124 @@ import { PENNSYLVANIA_COUNTIES } from './pennsylvania-counties.js';
 
 const BOOK = new RuleBook([...MEDICAID_AND_CHIP_RULES, ...TANF_RULES]);
 const MONTHS_PER_YEAR = 12;
-const PERCENT = 100;
 /** A minor child: under 18, or 18 and a full-time student (45 CFR 260.30). */
 const MINOR_UNDER_AGE = 18;
 export const MINOR_CHILD_SOURCE = { label: '42 U.S.C. 608(a)(1)', url: 'https://uscode.house.gov/us/usc/t42/s608', detail: 'a family with a minor child or a pregnant woman' };
 
-const explain = (id) => withPlainCitations(BOOK.explain(id, BENEFIT_RULES_DAY));
+/**
+ * Sources the page shows in place of a rule's own: the two whose record names the wrong section or a working file. Each was
+ * read on the day given.
+ */
+const SOURCES_READ_HERE = [
+  { rule: /^fr-wi-tanf-income-115fpl$/, source: { label: 'Wis. Stat. 49.145(3)(b)', url: 'https://docs.legis.wisconsin.gov/statutes/statutes/49/iii/145', detail: 'Wisconsin Works, 115 percent of the poverty line', checkedOn: '2026-12-25' } },
+  { rule: /tanf-max-benefit\.hh\d+\.ar$/, source: { label: '20 CAR 502-519', url: 'https://codeofarrules.arkansas.gov/Rules/Rule?chapterID=186&levelType=section&partID=792&sectionID=52681&subChapterID=230&subPartID=7993&titleID=20', detail: 'Arkansas maximum payments by family size', checkedOn: '2026-12-25' } },
+];
+
+const explain = (id) => {
+  const explained = withPlainCitations(BOOK.explain(id, BENEFIT_RULES_DAY));
+  const read = SOURCES_READ_HERE.find(({ rule }) => rule.test(id));
+  return read ? { ...explained, sources: [read.source] } : explained;
+};
 const value = (id, facts) => BOOK.value(id, facts, BENEFIT_RULES_DAY);
 const line = (label, cents, id) => { const explained = explain(id); return { label, cents, sources: explained.sources, rule: { id, title: explained.title, versionFrom: explained.inForceFrom } }; };
 
 const isMinorChild = (member) => CHILD_RELATIONSHIPS.has(member.relation) && (member.age < MINOR_UNDER_AGE || (member.age === MINOR_UNDER_AGE && member.student));
 
 /**
- * The jurisdictions outside Pennsylvania whose TANF income limit is a percent of the federal poverty guideline that the
- * shared rules' December 25, 2026 reading of each jurisdiction's own rules left standing. That reading retired or
- * corrected the others, and nearly every maximum grant and need standard (benefit-and-tax-rules pull request 135). Until
- * a published release holds the corrected tests, the screen gives no TANF answer for the others and no grant for these.
- * The pinned records name no statute, so each limit's own statute, read on the day given, is the source the page shows.
+ * Each other jurisdiction's TANF income test in the shared rules, read there in the jurisdiction's own law or agency
+ * manual. `rules` must all pass. Two things in a test are not on the intake: the deductions the agency takes off earnings
+ * before it compares them with a lower limit, and that lower limit where the shared rules do not hold it (`more`). So the
+ * screen runs each test twice, once with no deductions and once with every deduction it could take (see earningsBounds).
+ *   standard  the figure the test calls the payment standard is the largest grant, or `need` for the need standard
+ *   more      another test follows that the shared rules hold no figure for, so passing this one is not enough
+ *   gross     a new applicant gets no deduction, so the test runs on gross earnings alone (N.J.A.C. 10:90-3.8(a))
+ *   perWorker the test allows one worker's deduction, and a second worker gets the same one (89 Ill. Adm. Code 112.141(a))
+ *   takesOff  a cost the agency takes off before the first test, which this screen does not read, named in the answer
+ *   conclusion  the rule says "if the test passes, this fact is true", so it is read with the fact set to false
+ * A jurisdiction not listed has a test whose dollar figures the shared rules do not hold yet, so it gets no answer.
  */
-const CONFIRMED_INCOME_RULES = new Map([
-  ['OH', {
-    id: 'workbook.snap-tanf-config.tanf-income-limit-fpl-pct.oh',
-    source: { label: 'Ohio Rev. Code 5107.10(D)(1)(a)', url: 'https://codes.ohio.gov/ohio-revised-code/section-5107.10', detail: 'Ohio Works First, 50 percent of the federal poverty guidelines', checkedOn: '2026-12-25' },
-  }],
-  ['WI', {
-    id: 'workbook.yaml.tanf-tanf-gross-income-fpl-pct.wi',
-    source: { label: 'Wis. Stat. 49.145(3)(b)', url: 'https://docs.legis.wisconsin.gov/statutes/statutes/49/iii/145', detail: 'Wisconsin Works, 115 percent of the poverty line', checkedOn: '2026-12-25' },
-  }],
-]);
+const INCOME_TESTS = {
+  AL: { rules: ['fr-al-tanf-income-20fpl'], standard: 'grant' },
+  AZ: { rules: ['fr-az-tanf-income-46fpl', 'fr-az-tanf-income-gross'], standard: 'grant' },
+  CA: { rules: ['fr-ca-tanf-income-gross'], standard: 'need', more: true },
+  CT: { rules: ['fr-ct-tanf-income-30fpl'] },
+  DE: { rules: ['fr-de-tanf-income-gross'], standard: 'grant' },
+  FL: { rules: ['fr-fl-tanf-income-gross'], standard: 'grant' },
+  GA: { rules: ['fr-ga-tanf-income-gross'], more: true },
+  HI: { rules: ['fr-hi-tanf-income-gross'], more: true },
+  IA: { rules: ['fr-ia-tanf-income-21fpl'], more: true },
+  ID: { rules: ['fr-id-tanf-income-gross'] },
+  IL: { rules: ['fr-il-tanf-income-gross'], standard: 'grant', perWorker: true },
+  IN: { rules: ['fr-in-tanf-income-gross'], more: true },
+  KS: { rules: ['fr-ks-tanf-income-38fpl'], more: true },
+  KY: { rules: ['fr-ky-tanf-income-56fpl'], more: true },
+  LA: { rules: ['fr-la-tanf-income-15fpl'] },
+  MD: { rules: ['ontology.md-tanf-tca-income'], standard: 'grant', conclusion: 'tanf_md_income_eligible' },
+  NJ: { rules: ['fr-nj-tanf-income-gross'], gross: true },
+  NM: { rules: ['ontology.nm-tanf-income'], more: true, conclusion: 'tanf_nm_income_eligible' },
+  NV: { rules: ['fr-nv-tanf-income-37fpl'], more: true },
+  OH: { rules: ['fr-oh-tanf-income-gross'], standard: 'grant', takesOff: 'child care the family pays for (Ohio Adm. Code 5101:1-23-20(H)(1)(b))' },
+  OK: { rules: ['fr-ok-tanf-income-17fpl'], more: true },
+  OR: { rules: ['fr-or-tanf-income-60fpl'] },
+  SC: { rules: ['fr-sc-tanf-income-28fpl'] },
+  TN: { rules: ['fr-tn-tanf-income-17fpl'] },
+  WA: { rules: ['fr-wa-tanf-income-gross'] },
+  WI: { rules: ['fr-wi-tanf-income-115fpl'] },
+  WV: { rules: ['fr-wv-tanf-income-35fpl'], more: true },
+};
+/** The highest earnings a month the screen looks for a limit under. A test still passing here has no limit on gross pay. */
+const SEARCH_CEILING_CENTS = 2000000;
+
+/** The highest whole-cent amount up to the search ceiling for which `passes` is true, or null when it fails at 0. */
+function highestPassing(passes) {
+  if (!passes(0)) return null;
+  if (passes(SEARCH_CEILING_CENTS)) return SEARCH_CEILING_CENTS;
+  let low = 0; let high = SEARCH_CEILING_CENTS;
+  while (high - low > 1) {
+    const middle = Math.floor((low + high) / 2);
+    if (passes(middle)) low = middle; else high = middle;
+  }
+  return low;
+}
+
+/**
+ * The two pay levels a jurisdiction's test turns on for a family of this size with earnings only. At or under `sureCents`
+ * the test passes even with no deductions. Over `mostCents` it fails even with every deduction. Between them the answer
+ * rests on deductions, or on a later test, that this screen does not work out.
+ */
+function earningsBounds(code, size, adults, monthlyFplCents, grantCents) {
+  const test = INCOME_TESTS[code];
+  const standardCents = test.standard === 'need' ? value(`workbook.tanf-need-standard.${size}.monthly.${code.toLowerCase()}`, {}) : grantCents;
+  const passes = (earnedCents, countableCents, workers) => test.rules.every((id) => {
+    const facts = {
+      gross_monthly_income: earnedCents, gross_income: earnedCents, monthlyEarnedIncome: earnedCents, tanf_monthly_gross_earned_income: earnedCents,
+      tanf_monthly_unearned_income: 0, countable_income: countableCents, adjusted_income: countableCents,
+      household_size: size, federal_poverty_level: monthlyFplCents, tanf_employed_members: workers,
+      tanf_received_in_last_4_months: false, tanf_nonparent_relative_child_only_request: false, oregon_exit_limit_increase_applies: false,
+      tanf_need_standard: standardCents ?? 0,
+      // With no unearned income and every deduction taken, countable income is 0 and passes under any standard above 0.
+      tanfPaymentStandard: test.standard === 'grant' ? grantCents : 1,
+      ...(test.conclusion ? { [test.conclusion]: false } : {}),
+    };
+    return value(id, facts) === !test.conclusion;
+  });
+  const most = highestPassing((cents) => passes(cents, test.gross ? cents : 0, adults));
+  const secondWorkerCents = test.perWorker && most !== null ? (adults - 1) * (most - standardCents) : 0;
+  // Where a later test follows, only a family with no earnings is sure to pass it.
+  const sureCents = test.more ? 0 : highestPassing((cents) => passes(cents, cents, 1));
+  return { sureCents, mostCents: most === null || most === SEARCH_CEILING_CENTS ? null : most + secondWorkerCents };
+}
+
+/** The largest grant for this family size in the shared rules, with the rule's id, or null where they hold none. */
+function largestGrant(code, size) {
+  const id = `workbook.snap-tanf-config.tanf-max-benefit.hh${size}.${code.toLowerCase()}`;
+  try { return { id, cents: value(id, {}) }; } catch { return null; }
+}
 
 /**
  * The TANF check for the family. `county` is the Pennsylvania county code from Part I, or '' when not given.
  * Results: may_be_eligible, only_if_recent (passes only for a family that got TANF in the last 4 months), not_likely,
- * cant_tell (income the screen does not know), no_minor_child, needs_county and not_held (no confirmed figures for the jurisdiction).
+ * cant_tell (income the screen does not know), no_minor_child, needs_county and not_held (the shared rules hold no income figures for the jurisdiction).
  */
 export function tanf(input, evaluation, jurisdictionCode, county) {
   const code = jurisdictionCode.toUpperCase();
@@ -111,43 +196,50 @@ export function tanf(input, evaluation, jurisdictionCode, county) {
     };
   }
 
-  const incomeRule = CONFIRMED_INCOME_RULES.get(code);
-  if (!incomeRule) {
+  const grant = largestGrant(code, group.length);
+  const maximumGrantCents = grant?.cents ?? null;
+  const grantLine = grant ? [line(`Largest grant a month for ${group.length} in ${jurisdiction.name}`, grant.cents, grant.id)] : [];
+  if (!INCOME_TESTS[code] || (INCOME_TESTS[code].standard === 'grant' && !grant)) {
     return {
       ...base,
-      result: 'not_held',
-      reason: `The screen has no confirmed TANF income limit for ${jurisdiction.name} yet, so it can't tell.`,
-      rules: [publishedRule],
+      result: 'not_held', maximumGrantCents, lines: grantLine,
+      reason: `The shared rules do not hold the figures for ${jurisdiction.name}'s TANF income test yet, so the screen can't tell.`,
+      rules: grant ? [explain(grant.id)] : [publishedRule],
     };
   }
 
-  const annualFplCents = value('fpl.annual.guideline-for-household', { household_size: group.length, lives_in_alaska: false, lives_in_hawaii: false });
-  const limitPct = value(incomeRule.id, {});
-  const incomeLimitCents = Math.round((Math.round(annualFplCents / MONTHS_PER_YEAR) * limitPct) / PERCENT);
-  const passesIncome = monthlyEarningsCents <= incomeLimitCents;
+  const annualFplCents = value('fpl.annual.guideline-for-household', { household_size: group.length, lives_in_alaska: code === 'AK', lives_in_hawaii: code === 'HI' });
+  const adults = Math.max(1, group.filter(isTaxUnitAdult).length);
+  const { rules: ruleIds, takesOff } = INCOME_TESTS[code];
+  const { sureCents, mostCents } = earningsBounds(code, group.length, adults, Math.round(annualFplCents / MONTHS_PER_YEAR), maximumGrantCents);
+  const testRule = ruleIds[0];
 
   let result; let reason;
-  if (passesIncome && incomeNotKnown) {
+  if (mostCents !== null && monthlyEarningsCents > mostCents) {
+    result = 'not_likely';
+    reason = `${input.otherIncome === true ? 'Wages alone are' : 'Earnings are'} over ${jurisdiction.name}'s TANF income limit for a family of ${group.length}.${takesOff ? ` ${jurisdiction.name} first takes off ${takesOff}, which this check does not read.` : ''}`;
+  } else if (incomeNotKnown) {
     result = 'cant_tell';
-    reason = `Wages alone are within ${jurisdiction.name}'s TANF income limit. ${incomeNotKnown}`;
-  } else if (passesIncome) {
+    reason = `Wages alone are not over a TANF limit the screen knows for ${jurisdiction.name}. ${incomeNotKnown}`;
+  } else if (sureCents !== null && monthlyEarningsCents <= sureCents) {
     result = 'may_be_eligible';
     reason = `Earnings are within ${jurisdiction.name}'s TANF income limit for a family of ${group.length}.`;
   } else {
-    result = 'not_likely';
-    reason = `${input.otherIncome === true ? 'Wages alone are' : 'Earnings are'} over ${jurisdiction.name}'s TANF income limit for a family of ${group.length}.`;
+    result = 'cant_tell';
+    reason = mostCents === null
+      ? `${jurisdiction.name} takes deductions off earnings before it compares them with its TANF income limit, and this screen does not work those deductions out.`
+      : `Earnings are within ${jurisdiction.name}'s first TANF income limit. ${jurisdiction.name} then takes deductions off earnings and compares what is left with a lower limit, and this screen does not work that out.`;
   }
 
   return {
     ...base,
-    result, reason, incomeNotKnown,
+    result, reason, incomeNotKnown, maximumGrantCents,
     lines: [
       { label: 'Earnings a month: wages divided by 12', cents: monthlyEarningsCents, sources: [], entered: true },
-      { ...line(`Income limit a month for ${group.length} in ${jurisdiction.name} (${limitPct}% of federal poverty)`, incomeLimitCents, incomeRule.id), sources: [incomeRule.source] },
+      ...(sureCents === null || sureCents === 0 || sureCents === mostCents ? [] : [line(`Highest earnings a month that pass for ${group.length} in ${jurisdiction.name} with no deductions`, sureCents, testRule)]),
+      ...(mostCents === null ? [] : [line(`Highest earnings a month that can pass for ${group.length} in ${jurisdiction.name}`, mostCents, testRule)]),
+      ...grantLine,
     ],
-    rules: [
-      explain('ontology.tanf-minor-child-requirement'), explain('fpl.annual.guideline-for-household'),
-      { ...explain(incomeRule.id), sources: [incomeRule.source] }, explain('fr-fed-tanf-lifetime-limit'),
-    ],
+    rules: ['ontology.tanf-minor-child-requirement', ...ruleIds, ...(grant ? [grant.id] : []), 'fpl.annual.guideline-for-household', 'fr-fed-tanf-lifetime-limit'].map(explain),
   };
 }
