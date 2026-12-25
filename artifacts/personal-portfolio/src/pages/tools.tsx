@@ -206,6 +206,7 @@ const READING = new Map<string, Reading[]>([
   ['tool-partner-change-reporting', [readingFor('missing-is-not-no')]],
   ['tool-qc-review', [
     readingFor('did-the-error-rate-move-or-did-the-ruler'),
+    readingFor('checks-to-write-into-a-vendor-contract'),
     readingFor('five-questions-before-an-ai-tool-touches-a-benefits-case'),
     APS_GUIDE.guardrails,
     APS_GUIDE.accessMetrics,

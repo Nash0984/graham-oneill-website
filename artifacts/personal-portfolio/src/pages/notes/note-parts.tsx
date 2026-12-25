@@ -54,13 +54,15 @@ function useNoteContents() {
 }
 
 /** Every note: its head, its body, the full list of sources, related reading and the other notes. */
-export function NotePage({ slug, lede, sources, reading, children }: {
+export function NotePage({ slug, lede, sources, reading, checkedOn = NOTES_CHECKED_ON, children }: {
   slug: NoteSlug;
   /** The answer, first: what the note tells the reader. */
   lede: ReactNode;
   sources: ReactNode[];
   /** The firm's guides and my tools that go further on the same subject. The other notes are listed below it. */
   reading?: readonly Reading[];
+  /** The day this note's sources were checked, when it is not the day the first notes were. */
+  checkedOn?: string;
   children: ReactNode;
 }) {
   const current = note(slug);
@@ -76,7 +78,7 @@ export function NotePage({ slug, lede, sources, reading, children }: {
         <p className="lede">{lede}</p>
         <p className="meta article-meta">
           {current.kind}. Based on {current.basedOn.material}, {current.basedOn.date}. Sources checked{' '}
-          {NOTES_CHECKED_ON}
+          {checkedOn}
         </p>
       </header>
       <PageWithIndex items={contents.items} testId="nav-note-index">

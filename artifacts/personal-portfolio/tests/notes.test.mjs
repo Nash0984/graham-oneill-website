@@ -24,6 +24,7 @@ test('each note has its own page, route, link preview and sitemap entry, and old
     'filing-season-2027-and-td-10064',
     'pre-release-tax-and-benefits-continuity',
     'electronic-tax-administration-and-fed-state-data',
+    'checks-to-write-into-a-vendor-contract',
   ]);
   for (const { slug, title } of NOTES) {
     const path = notePath(slug);
@@ -75,7 +76,7 @@ test('Publications keeps published work apart from notes, the boards are on Resu
   assert.doesNotMatch(read('../public/sitemap.xml'), /grahamoneill\.com\/(?:articles|writing)/);
   assert.match(read('../src/pages/notes/note-parts.tsx'), /<Link href="\/publications#notes">Publications<\/Link>/);
   assert.ok([...PUBLICATIONS, ...BOARDS, ...TALKS].every(({ href }) => !href?.startsWith('/')));
-  assert.deepEqual(NOTES.map(({ basedOn }) => basedOn.date), ['December 2025', 'October 2026', 'December 2025', 'May 2026', 'December 2026', 'December 2026', 'December 2026']);
+  assert.deepEqual(NOTES.map(({ basedOn }) => basedOn.date), ['December 2025', 'October 2026', 'December 2025', 'May 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026']);
 });
 
 test('every piece cites primary sources over HTTPS and keeps the site rules', () => {
@@ -123,4 +124,23 @@ test('Tools uses its own related-reading list for firm guides and my pieces', ()
   for (const guide of Object.values(APS_GUIDE)) {
     assert.ok(guide.href.startsWith('https://appliedpolicysystems.com/guides/'), guide.href);
   }
+});
+
+// Dec 25, 2026: Graham asked for the vendor contract checks on both sites. The facts and rule links match the firm's
+// guide, and each rule was read at its source that day. H.R. 11270, sec. 4112 is a pilot in "not more than 5 States".
+test('the vendor contract note has eight checks, a matching checklist, and marks advice and the pilot', () => {
+  const source = noteSource('checks-to-write-into-a-vendor-contract');
+  const prose = source.replace(/\s+/g, ' ');
+  assert.deepEqual([...source.matchAll(/name="(\d)\. /g)].map(([, number]) => Number(number)), [1, 2, 3, 4, 5, 6, 7, 8]);
+  const checklist = source.slice(source.indexOf('const CHECKLIST'), source.indexOf('\n];'));
+  assert.equal(checklist.match(/^ {2}\[$/gm)?.length, 8, 'eight checklist rows');
+  assert.equal(source.match(/<Rule>/g)?.length, 8, 'every check shows its rule');
+  assert.equal(source.match(/<GoodPractice>/g)?.length, 5, 'advice is labeled in five checks');
+  assert.equal(checklist.match(/is good practice\./g)?.length, 5, 'the checklist labels the same five');
+  assert.ok(prose.includes('Only in a new SNAP pilot: ') && prose.includes('pilots in up to 5 States'));
+  assert.ok(prose.includes('leave its terms out of the contract'));
+  assert.ok(prose.includes("cfr42('435.559', '(a)')") && prose.includes('through December 31, 2028 at the latest'));
+  assert.ok(400 * 4.3 === 1720 && 1720 - 400 * 4 === 120, 'the pay example adds up');
+  // Left out on purpose: the federal rules do not support these multipliers or a step that blocks wage checks.
+  assert.doesNotMatch(source, /4\.333|2\.167/);
 });

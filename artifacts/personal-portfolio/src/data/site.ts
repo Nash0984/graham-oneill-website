@@ -106,6 +106,11 @@ export const META = {
     description:
       'Why state-federal 6103(d) data exchange, e-file reject remediation, and identity-theft resolution sit at the center of 2027 tax readiness.',
   },
+  checksToWriteIntoAVendorContract: {
+    title: note('checks-to-write-into-a-vendor-contract').title,
+    description:
+      'Eight checks I would write into a SNAP or Medicaid system or call center contract, each with its federal rule and a test, plus a one-page checklist.',
+  },
   resume: {
     title: 'Resume',
     description:
@@ -157,6 +162,7 @@ export const PORTFOLIO_METADATA = {
     '/notes/filing-season-2027-and-td-10064': withSiteTitle(META.filingSeason2027AndTd10064),
     '/notes/pre-release-tax-and-benefits-continuity': withSiteTitle(META.preReleaseTaxAndBenefitsContinuity),
     '/notes/electronic-tax-administration-and-fed-state-data': withSiteTitle(META.electronicTaxAdministrationAndFedStateData),
+    '/notes/checks-to-write-into-a-vendor-contract': withSiteTitle(META.checksToWriteIntoAVendorContract),
     '/publications': withSiteTitle(META.publications),
     '/resume': withSiteTitle(META.resume),
     '/contact': withSiteTitle(META.contact),

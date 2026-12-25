@@ -402,6 +402,7 @@ const INDEXED_PAGES = [
   { path: '/notes/filing-season-2027-and-td-10064', index: 'nav-note-index', sections: '.article-body > h2' },
   { path: '/notes/pre-release-tax-and-benefits-continuity', index: 'nav-note-index', sections: '.article-body > h2' },
   { path: '/notes/electronic-tax-administration-and-fed-state-data', index: 'nav-note-index', sections: '.article-body > h2' },
+  { path: '/notes/checks-to-write-into-a-vendor-contract', index: 'nav-note-index', sections: '.article-body > h2' },
 ];
 
 for (const viewport of [
@@ -514,6 +515,7 @@ test('every page names its menu tab, marks it current, and titles the browser ta
     ['/notes/filing-season-2027-and-td-10064', 'Publications'],
     ['/notes/pre-release-tax-and-benefits-continuity', 'Publications'],
     ['/notes/electronic-tax-administration-and-fed-state-data', 'Publications'],
+    ['/notes/checks-to-write-into-a-vendor-contract', 'Publications'],
     ['/resume', 'Resume'],
     ['/contact', 'Contact'],
   ];
