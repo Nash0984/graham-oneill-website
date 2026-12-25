@@ -785,8 +785,7 @@ function StatusTool() {
         </p>
         <p className="status-private">Nothing you type is sent.</p>
         <p className="status-byline">
-          Since 2025, one card can mean a dozen answers, so each federal answer here comes from its law, rule or
-          court order, as of {AS_OF}. {PLACES_NOTE}
+          Each answer comes from its law, rule or court order, as of {AS_OF}.
         </p>
         <section className="status-other-ways" aria-labelledby="status-other-ways-title">
           <h2 id="status-other-ways-title">Other ways to check</h2>

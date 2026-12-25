@@ -15,7 +15,7 @@ export const PUBLICATIONS: Entry[] = [
     title: 'Electronic Tax Administration Advisory Committee annual report',
     href: 'https://www.irs.gov/pub/irs-pdf/p3415.pdf',
     meta: 'IRS Publication 3415, June 2026. Committee member',
-    idea: 'My focus there, in the State and Government subgroup: identity verification and clear guidance on new 1099 forms for filers and free tax sites.',
+    idea: 'Filers and free tax sites need workable identity verification and clear guidance on new 1099 forms. Both were my focus in the State and Government subgroup.',
     extra: { prefix: '. Also see the ', label: 'June 2025 report', href: 'https://www.irs.gov/pub/irs-prior/p3415--062025.pdf' },
   },
   {
@@ -70,7 +70,7 @@ export const TALKS: Entry[] = [
   {
     title: 'Maximizing Community Impact: Scaling VITA Services with Self-Preparation',
     href: 'https://www.youtube.com/watch?v=ZBdgMOqs_J8',
-    meta: 'Prosperity Now webinar, April 27, 2023. Host — panel on assisted self-preparation at free tax sites',
+    meta: 'Prosperity Now webinar, April 27, 2023. Host of a panel on assisted self-preparation at free tax sites',
     idea: 'Assisted self-preparation lets one volunteer help more filers at the same site.',
   },
   {
@@ -121,7 +121,7 @@ export const TALKS: Entry[] = [
     title: 'Business Wire, August 4, 2020',
     href: 'https://www.businesswire.com/news/home/20200804005723/en/There-Are-Nearly-%24337-Million-Outstanding-Stimulus-Payments-for-Pennsylvania-Residents',
     meta: 'Quoted on stimulus payments',
-    idea: 'Unclaimed stimulus payments can still reach residents through a simple free return.',
+    idea: 'People who don\'t usually file can still claim stimulus money with a simple, free return.',
   },
   {
     title: 'The Morning Call, July 13, 2020',
@@ -133,6 +133,6 @@ export const TALKS: Entry[] = [
     title: 'Senator Vincent Hughes, March 28, 2020',
     href: 'https://www.senatorhughes.com/the-coronavirus-pushes-the-tax-deadline-to-july-15',
     meta: 'Named as the contact for Campaign for Working Families\' virtual free tax filing test',
-    idea: 'Test virtual free filing quickly when in-person sites close.',
+    idea: 'Move free filing online within weeks, so a closed site doesn\'t cost families a filing season.',
   },
 ];
