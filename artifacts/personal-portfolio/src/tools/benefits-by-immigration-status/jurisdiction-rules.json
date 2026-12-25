@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-19",
+  "asOf": "2026-12-22",
   "about": "Page words and quoted sources for the rules a jurisdiction sets on top of the federal answers, for Medicaid and CHIP, SNAP and TANF only. Each entry belongs to one rule of the pinned rules release (release.json), which holds the statuses it changes, the answer and the law; rules-release.js joins them by rule id. Where the release cites a source without its words, the quote here for the same link is shown.",
   "programs": [
     "mcd",
@@ -52,9 +52,9 @@
           ]
         },
         {
-          "id": "immigration.mcd.status-answer-ref-and-5-more.ca",
-          "word": "Yes, paid by California until June 30, 2027",
-          "rule": "People who lost federal Medicaid on October 1, 2026 keep full Medi-Cal paid by California until June 30, 2027. After that, adults who are not pregnant get emergency and pregnancy care only.",
+          "id": "immigration.mcd.status-answer-ref-and-6-more.ca",
+          "word": "Full Medi-Cal until June 30, 2027, paid by California; limited after that",
+          "rule": "People who lost federal Medicaid on October 1, 2026 keep full Medi-Cal paid by California until June 30, 2027. From July 1, 2027, California law limits adults who are not pregnant to emergency and pregnancy care. People who get SSI keep full Medi-Cal, and an August 2026 state letter says the same for CalWORKs and foster care. The Department of Health Care Services chart says most of these groups keep full Medi-Cal and pay a premium; this page follows the law.",
           "sources": [
             {
               "label": "DHCS: Medi-Cal changes",
@@ -65,10 +65,17 @@
           ]
         },
         {
-          "id": "immigration.mcd.status-answer-wh-ce.ca",
-          "word": "Yes, with a premium",
-          "rule": "Withholding of removal and conditional entry keep full Medi-Cal and pay a premium, per the Department of Health Care Services chart.",
-          "sources": []
+          "id": "immigration.mcd.status-answer-hp.ca",
+          "word": "Full Medi-Cal until June 30, 2027, paid by California; after that it depends on the parole",
+          "rule": "Afghan and Ukrainian parolees who lost federal Medicaid on October 1, 2026 keep full Medi-Cal paid by California until June 30, 2027. From July 1, 2027, adults paroled for a year or more who are not pregnant are limited to emergency and pregnancy care. The limit does not name people paroled for less than a year. The Department of Health Care Services chart says parolees keep full Medi-Cal and pay a premium; this page follows the law.",
+          "sources": [
+            {
+              "label": "DHCS: Medi-Cal changes",
+              "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+              "quote": "If you are affected, you will get state-funded full-scope Medi-Cal until June 30, 2027.",
+              "read": "2026-12-19"
+            }
+          ]
         },
         {
           "id": "immigration.mcd.status-answer-none.ca",

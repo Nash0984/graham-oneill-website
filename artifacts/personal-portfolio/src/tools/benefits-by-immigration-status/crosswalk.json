@@ -1,5 +1,6 @@
 {
-  "asOf": "2026-12-23",
+  "asOf": "2026-12-25",
+  "sourcesCheckedOn": "2026-12-23",
   "answers": {
     "Y": {
       "mark": "Y",
@@ -111,7 +112,7 @@
       "id": "tanf",
       "name": "TANF",
       "shortName": "TANF",
-      "rule": "The federal rule follows PRWORA's qualified alien list and five-year wait. Each state sets its own rules within it.",
+      "rule": "The federal rule follows PRWORA's qualified alien list and five-year wait. Each state sets its own rules within it. Protection under the Convention Against Torture is not settled. The list of qualified aliens covers people whose removal is withheld under section 241(b)(3), and no source found says whether Convention protection counts.",
       "sources": [
         {
           "label": "8 U.S.C. 1255a(h)",
@@ -119,7 +120,8 @@
         },
         {
           "label": "8 U.S.C. 1641",
-          "url": "https://www.law.cornell.edu/uscode/text/8/1641"
+          "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+          "checkedOn": "2026-12-25"
         },
         {
           "label": "8 U.S.C. 1613",
@@ -135,7 +137,7 @@
       "id": "ssi",
       "name": "SSI",
       "shortName": "SSI",
-      "rule": "Refugees and similar groups get seven years from their first status. Green card holders need 40 work quarters, a military tie or 1996 residence.",
+      "rule": "Refugees and similar groups get seven years from their first status. Green card holders need 40 work quarters, a military tie or 1996 residence. Protection under the Convention Against Torture is not settled. The list of qualified aliens covers people whose removal is withheld under section 241(b)(3), and no source found says whether Convention protection counts.",
       "sources": [
         {
           "label": "SSA POMS SI 00502.100",
@@ -199,7 +201,7 @@
       "id": "liheap",
       "name": "LIHEAP",
       "shortName": "LIHEAP",
-      "rule": "Open to qualified aliens since 1998. A VAWA self-petitioner counts once the petition is approved or found prima facie.",
+      "rule": "Open to qualified aliens since 1998. A VAWA self-petitioner counts once the petition is approved or found prima facie. Protection under the Convention Against Torture is not settled. The list of qualified aliens covers people whose removal is withheld under section 241(b)(3), and no source found says whether Convention protection counts.",
       "sources": [
         {
           "label": "63 FR 41658",
@@ -207,7 +209,8 @@
         },
         {
           "label": "8 U.S.C. 1641(c)",
-          "url": "https://www.law.cornell.edu/uscode/text/8/1641"
+          "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+          "checkedOn": "2026-12-25"
         }
       ]
     },
@@ -215,7 +218,7 @@
       "id": "mcd",
       "name": "Medicaid and CHIP",
       "shortName": "Medicaid",
-      "rule": "Since October 1, 2026, full coverage is limited to green card holders, Cuban and Haitian entrants and COFA citizens. Some means children and pregnant people in states using the CHIPRA 214 option, plus qualified noncitizens on SSI in Washington under a court order.",
+      "rule": "Since October 1, 2026, full coverage is limited to green card holders, Cuban and Haitian entrants and COFA citizens. Some means children and pregnant people in states using the CHIPRA 214 option, plus qualified noncitizens on SSI in Washington under a court order. Afghan and Iraqi special immigrants have green cards and, like refugees, no five-year wait.",
       "sources": [
         {
           "label": "8 U.S.C. 1255a(h)",
@@ -299,7 +302,7 @@
       "id": "hud",
       "name": "Public housing and Section 8",
       "shortName": "Housing",
-      "rule": "Section 214 lists the eligible groups. HUD's final rule was due to take effect December 14, 2026: every household member is verified, and prorated help for mixed families becomes temporary. The National Low Income Housing Coalition reports that a federal judge in Massachusetts halted it on December 11, 2026 while the case continues. Withholding is contested: the statute lists it, but a January 2026 HUD letter does not. VAWA self-petitioners are contested: HUD's 2017 notice counts them, but the 2026 letter does not.",
+      "rule": "Section 214 lists the eligible groups. HUD's final rule was due to take effect December 14, 2026: every household member is verified, and prorated help for mixed families becomes temporary. The National Low Income Housing Coalition reports that a federal judge in Massachusetts halted it on December 11, 2026 while the case continues. Withholding is contested: the statute lists it, but a January 2026 HUD letter does not. VAWA self-petitioners are contested: HUD's 2017 notice counts them, but the 2026 letter does not. Protection under the Convention Against Torture is not settled: the statute covers removal withheld under section 241(b)(3) and does not name Convention protection.",
       "sources": [
         {
           "label": "42 U.S.C. 1436a",
@@ -383,7 +386,8 @@
         },
         {
           "label": "T.D. 10064, 91 FR 85190",
-          "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the"
+          "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the",
+          "checkedOn": "2026-12-25"
         }
       ]
     },
@@ -399,7 +403,8 @@
         },
         {
           "label": "T.D. 10064, 91 FR 85190",
-          "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the"
+          "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the",
+          "checkedOn": "2026-12-25"
         }
       ]
     },
@@ -407,15 +412,17 @@
       "id": "l8",
       "name": "Tax credit refunds (T.D. 10064)",
       "shortName": "Credit refunds (T.D. 10064)",
-      "rule": "Final IRS rule T.D. 10064 pays the refunded portion of the Earned Income, Child Tax, American Opportunity, and Adoption credits only to U.S. citizens, nationals, and PRWORA qualified aliens (including 8 U.S.C. 1641(c) abuse survivors), effective February 22, 2027 for tax years ending on or after December 23, 2026. Filers attest on Schedule 3-A (Form 1040); on a joint return, one qualifying spouse is enough, and nonrefundable portions remain unaffected.",
+      "rule": "The IRS pays the refunded part of the Earned Income, Child Tax, American Opportunity and adoption credits only to U.S. citizens, U.S. nationals and qualified aliens, for tax years ending on or after December 23, 2026 (T.D. 10064). The part that only lowers tax is not affected. Status counts on the day the filer first claims the credit. Filers declare it on Schedule 3-A (Form 1040), and on a joint return one qualifying spouse is enough. A VAWA self-petitioner qualifies only if the IRS finds a substantial connection between the abuse and the need for the money, and the abuser no longer lives in the household. Protection under the Convention Against Torture is not settled. The list of qualified aliens covers people whose removal is withheld under section 241(b)(3), and no source found says whether Convention protection counts; the final rule does not mention it.",
       "sources": [
         {
           "label": "T.D. 10064, 91 FR 85190-85212",
-          "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the"
+          "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the",
+          "checkedOn": "2026-12-25"
         },
         {
           "label": "8 U.S.C. 1641 (qualified aliens)",
-          "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title8-section1641&num=0&edition=prelim"
+          "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title8-section1641&num=0&edition=prelim",
+          "checkedOn": "2026-12-25"
         }
       ]
     }

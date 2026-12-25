@@ -8,7 +8,7 @@ const jurisdictionRulesText = JSON.parse(readFileSync(new URL('../src/tools/bene
 const release = JSON.parse(readFileSync(new URL('../src/tools/benefits-by-immigration-status/release.json', import.meta.url), 'utf8'));
 const bundled = JSON.parse(readFileSync(new URL('../src/tools/benefits-by-immigration-status/rules.json', import.meta.url), 'utf8'));
 const { tablesOn, federalAnswerOn, versionOn, IMMIGRATION_RULES, RULES_SOURCE } = await import('../src/tools/benefits-by-immigration-status/rules-release.js');
-const TODAY = '2026-12-23';
+const TODAY = '2026-12-25';
 const answerAt = (programId, statusId, date = TODAY) => federalAnswerOn(programId, statusId, date)?.answer;
 const page = readFileSync(new URL('../src/pages/benefits-by-immigration-status.tsx', import.meta.url), 'utf8');
 const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), 'utf8');
@@ -43,18 +43,20 @@ test('every program links its rule to a primary source', () => {
   }
 });
 
-test('answers that rest on the 2025 and 2026 changes stay as checked on December 23, 2026', () => {
-  assert.equal(crosswalk.asOf, '2026-12-23');
+test('answers that rest on the 2025 and 2026 changes stay as checked on December 25, 2026', () => {
+  assert.equal(crosswalk.asOf, '2026-12-25');
   assert.equal(answerAt('snap', 'ref'), 'N', 'refugees without a green card lost SNAP (P.L. 119-21, sec. 10108)');
   assert.equal(answerAt('snap', 'lprh'), 'Y', 'LPRs who were refugees have no wait');
   assert.equal(answerAt('snap', 'lpr'), 'W');
   assert.equal(answerAt('ptc', 'ref'), 'E', 'the Marketplace credit ends for refugees in 2027');
   assert.equal(answerAt('l8', 'tps'), 'N', 'T.D. 10064 closes the credit refund to temporary protected status holders');
   assert.equal(answerAt('l8', 't'), 'Y', 'trafficking survivors are covered under T.D. 10064 and 22 U.S.C. 7105');
-  assert.equal(answerAt('l8', 'vawa'), 'Y', 'VAWA abuse survivors are covered under 8 U.S.C. 1641(c) and T.D. 10064');
+  assert.equal(answerAt('l8', 'vawa'), 'S', '8 U.S.C. 1641(c) needs a substantial connection to the need and an abuser out of the household');
+  // 8 U.S.C. 1641(b)(5) names withholding under INA 241(b)(3) only, and 42 U.S.C. 1436a(a)(5) does the same for housing.
+  for (const id of ['l8', 'tanf', 'ssi', 'liheap', 'hud']) assert.equal(answerAt(id, 'cat'), 'U', `${id}: no text read settles protection under the Convention Against Torture`);
   assert.equal(answerAt('rca', 'hp'), 'S', 'Pub. L. 117-128 and 117-43 cover some Afghan and Ukrainian parolees, spouses and children; main-window parolees are past 12 months');
   assert.equal(answerAt('mcd', 'ce'), 'S', 'the Washington order covers every qualified noncitizen on SSI');
-  assert.equal(answerAt('mcd', 'siv'), 'W', 'special immigrants wait five years for Medicaid');
+  assert.equal(answerAt('mcd', 'siv'), 'Y', 'Pub. L. 110-181 sec. 1244(g) and Pub. L. 111-8 sec. 602(b)(8): special immigrants get benefits to the same extent as refugees');
   assert.equal(answerAt('mcd', 'am'), 'S', 'Amerasians: release a4259959 (PR 97) changed Medicaid from Y to S');
   assert.equal(answerAt('hud', 'ce'), 'Y', 'a statutory note to 42 U.S.C. 1436a covers conditional entrants');
   assert.equal(answerAt('hud', 'ltr'), 'C', 'the statute says yes and the January 2026 HUD letter says no');
@@ -107,7 +109,7 @@ const HTTP_ONLY_AGENCY_HOSTS = new Set(['services.dpw.state.pa.us']);
 const ruleSources = (place) => [...place.rules.flatMap((rule) => rule.sources), ...(place.matchesFederal ?? []).flatMap((entry) => entry.sources)];
 
 test('every jurisdiction answer quotes a government source with the day it was read', () => {
-  assert.equal(jurisdictionRules.asOf, '2026-12-19');
+  assert.equal(jurisdictionRules.asOf, '2026-12-22');
   const sources = [...jurisdictionRules.federalOptions, ...jurisdictionRules.jurisdictions.filter((place) => place.rules).flatMap(ruleSources)];
   assert.ok(sources.length > 20);
   for (const source of sources) {
@@ -173,9 +175,10 @@ test('jurisdiction answers that rest on 2025 and 2026 notices stay as read on De
     return { ...live, ...text };
   };
   assert.equal(rule('ca', 'mcd', 'ref').answer, 'E', 'California pays for refugees\' Medi-Cal until June 30, 2027');
-  for (const id of ['asy', 'par', 't', 'vawa', 'hp']) assert.equal(rule('ca', 'mcd', id).answer, 'E', `California pays for ${id} Medi-Cal until June 30, 2027`);
-  for (const id of ['wh', 'ce']) assert.equal(rule('ca', 'mcd', id).answer, 'Y', `${id} keep full Medi-Cal and pay a premium, per the DHCS chart`);
-  assert.match(rule('ca', 'mcd', 'wh').rule, /premium/);
+  for (const id of ['asy', 'par', 't', 'vawa', 'wh', 'ce']) assert.equal(rule('ca', 'mcd', id).answer, 'E', `Cal. Welf. & Inst. Code 14007.5(c): California pays for ${id} Medi-Cal until June 30, 2027`);
+  assert.equal(rule('ca', 'mcd', 'hp').answer, 'S', '14007.5(c)(2) reaches parole of a year or more only');
+  for (const id of ['wh', 'hp']) assert.match(rule('ca', 'mcd', id).word, /^Full Medi-Cal until June 30, 2027/, `${id} words hold before and after the day California's law changes`);
+  assert.match(rule('ca', 'mcd', 'wh').rule, /chart says .* pay a premium; this page follows the law/);
   assert.equal(rule('ca', 'snap', 'lpr').answer, 'Y', 'CFAP covers green card holders in the five-year wait');
   assert.equal(rule('ca', 'snap', 'ref'), undefined, 'refugees who lost CalFresh under H.R. 1 do not get CFAP');
   assert.equal(rule('ny', 'mcd', 'daca').answer, 'Y', 'New York pays for Medicaid for DACA recipients');
@@ -213,10 +216,18 @@ test('work permit code A02 belongs to the lawful temporary resident status only,
   }
 });
 
-test('the federal table was updated for T.D. 10064 on December 23, 2026 and the state and city rules were read on December 19, 2026', () => {
-  assert.equal(crosswalk.asOf, '2026-12-23');
+test('the federal table is as of December 25, 2026 and the state and city rules are as of December 22, 2026', () => {
+  assert.equal(crosswalk.asOf, '2026-12-25');
+  assert.equal(crosswalk.sourcesCheckedOn, '2026-12-23');
+  for (const source of crosswalk.programs.flatMap((program) => program.sources)) {
+    const readAgain = /2026-26208|1641/u.test(source.url);
+    assert.equal(source.checkedOn, readAgain ? '2026-12-25' : undefined, `${source.label} carries its own day only when it was read again`);
+  }
+  // The day shown for a release's quotes is never later than the page's own day.
+  const lastRead = (place) => IMMIGRATION_RULES.filter((rule) => /\.status-answer-/u.test(rule.id) === place).flatMap((rule) => rule.versions.flatMap((version) => version.logic.cases.flatMap((entry) => entry.legal_basis.map((item) => item.retrieved_at)))).sort().at(-1);
+  assert.equal(lastRead(false), crosswalk.asOf);
+  assert.equal(lastRead(true), jurisdictionRules.asOf);
   assert.deepEqual(crosswalk.statuses.filter((status) => status.checkedOn).map((status) => status.id), [], 'one day covers the table');
-  assert.equal(jurisdictionRules.asOf, '2026-12-19');
 });
 
 test('a person with no lawful status reads the same for unemployment, the Earned Income Credit and the Child Tax Credit, because a C18 work permit can meet each test', () => {
@@ -232,19 +243,30 @@ test('an answer that the law changes on a set day flips on that day and not befo
   assert.equal(answerAt('snap', 'che', '2027-01-01'), answerAt('snap', 'che', '2026-12-31'), 'another program keeps its answer');
 });
 
-test('the Medicare and T.D. 10064 rules have versions that end the day before the next begins', () => {
+test('from January 1, 2027 the Marketplace credit is open only to green card holders, Cuban and Haitian entrants and COFA citizens', () => {
+  // 26 U.S.C. 36B(e)(2), as amended by Pub. L. 119-21 sec. 71301.
+  const open = crosswalk.statuses.filter((status) => answerAt('ptc', status.id, '2027-01-01') !== 'N').map((status) => status.id);
+  assert.deepEqual(open, ['lpr', 'lprh', 'che', 'cofa', 'siv', 'am']);
+  assert.equal(answerAt('ptc', 'ref', '2026-12-31'), 'E');
+});
+
+test('the Medicare, Marketplace credit, T.D. 10064 and California Medi-Cal rules have versions that end the day before the next begins', () => {
   const medicare = IMMIGRATION_RULES.find((rule) => rule.id === 'immigration.mcr.status-answer');
   assert.deepEqual(medicare.versions.map((version) => [version.effective.from, version.effective.to]), [['2026-12-19', '2026-12-31'], ['2027-01-01', undefined]]);
   assert.equal(versionOn(medicare, '2026-12-31').effective.from, '2026-12-19');
   assert.equal(versionOn(medicare, '2027-01-01').effective.from, '2027-01-01');
   const l8 = IMMIGRATION_RULES.find((rule) => rule.id === 'immigration.l8.status-answer');
-  assert.deepEqual(l8.versions.map((version) => [version.effective.from, version.effective.to]), [['2026-12-19', '2026-12-22'], ['2026-12-23', undefined]]);
+  assert.deepEqual(l8.versions.map((version) => [version.effective.from, version.effective.to]), [['2026-12-23', undefined]], 'the August 2026 proposal is gone');
   const dated = IMMIGRATION_RULES.filter((rule) => rule.versions.length > 1).map((rule) => rule.id);
-  assert.deepEqual(dated, ['immigration.l8.status-answer', 'immigration.mcr.status-answer']);
+  assert.deepEqual(dated, ['immigration.mcd.status-answer-ref-and-6-more.ca', 'immigration.mcr.status-answer', 'immigration.ptc.status-answer']);
+  const california = (date) => tablesOn(date).places.get('ca').find((rule) => rule.id === dated[0]).answer;
+  assert.equal(california('2027-06-30'), 'E');
+  assert.equal(california('2027-07-01'), 'S', 'SSI, CalWORKs and foster care keep full Medi-Cal');
 });
 
 test('the tool loads the rules of the pinned release: 51 rules, each with the SHA-256 the pin records', () => {
-  assert.equal(release.commit, 'a42599595d5776f8f4c6a39e18ac3fdaffcb70aa');
+  assert.equal(release.commit, 'af1c1bf82c626afa51530cedc676ad805f0c06b2');
+  assert.equal(release.manifestSha256, 'd39a4f68089230b52844a712477af318cfca0c2c05e4ef9d5a93de8f0fca86ef');
   assert.deepEqual(release.prefixes, ['immigration']);
   assert.equal(RULES_SOURCE, 'bundled copy', 'the tests read the bundled copy');
   assert.doesNotMatch(readFileSync(new URL('../src/tools/benefits-by-immigration-status/rules.json', import.meta.url), 'utf8'), /[^\x00-\x7f]/u, 'the bundled file is plain ASCII, its marks written as escapes that parse back to the pinned text');
@@ -271,8 +293,7 @@ test('every federal rule gives each of the 23 statuses an answer and a source wi
       for (const source of basis) assert.match(source.url, /^https:\/\//u, `${program.id} ${status.id} source links over https`);
     }
   }
-  assert.equal(federalAnswerOn('l8', 'tps', '2026-12-20').proposed, true, 'the prior draft rule shows as proposed before Dec 23');
-  assert.equal(federalAnswerOn('l8', 'tps', TODAY).proposed, false, 'T.D. 10064 is active from Dec 23');
+  assert.equal(federalAnswerOn('l8', 'tps', TODAY).proposed, false, 'T.D. 10064 is a final rule');
   assert.equal(federalAnswerOn('snap', 'tps', TODAY).proposed, false);
 });
 

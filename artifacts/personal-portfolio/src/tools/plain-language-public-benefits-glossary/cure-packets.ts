@@ -43,9 +43,9 @@ export const CURE_SCENARIOS: readonly CureScenario[] = [
     deadlineEn: 'Effective February 22, 2027 (applies to tax year 2026 returns); 60 days to dispute math-error notices under IRC 6213(b)(2)',
     deadlineEs: 'Vigente desde el 22 de febrero de 2027 (aplica al año fiscal 2026); 60 días para disputar errores matemáticos (IRC 6213(b)(2))',
     summaryEn:
-      'Final rule T.D. 10064 (91 FR 85190-85212) limits the refunded portion of the EITC, Child Tax Credit / ACTC, American Opportunity Tax Credit, and Adoption Credit to U.S. citizens, nationals, and PRWORA qualified aliens (8 U.S.C. 1641, including 1641(c) abuse survivors). On a joint return, one qualifying spouse is enough, and nonrefundable portions offsetting tax owed remain unaffected.',
+      'Final rule T.D. 10064 (91 FR 85190-85212) limits the refunded portion of the EITC, Child Tax Credit / ACTC, American Opportunity Tax Credit, and Adoption Credit to U.S. citizens, nationals, and PRWORA qualified aliens (8 U.S.C. 1641, including abuse survivors who meet the conditions in 1641(c)). On a joint return, one qualifying spouse is enough, and nonrefundable portions offsetting tax owed remain unaffected.',
     summaryEs:
-      'La regla final T.D. 10064 (91 FR 85190-85212) limita la parte reembolsable del EITC, CTC/ACTC, AOTC y Crédito de Adopción a ciudadanos estadounidenses, nacionales y extranjeros calificados bajo PRWORA (8 U.S.C. 1641, incluidos sobrevivientes 1641(c)). En declaración conjunta basta un cónyuge calificado; la parte no reembolsable no cambia.',
+      'La regla final T.D. 10064 (91 FR 85190-85212) limita la parte reembolsable del EITC, CTC/ACTC, AOTC y Crédito de Adopción a ciudadanos estadounidenses, nacionales y extranjeros calificados bajo PRWORA (8 U.S.C. 1641, incluidos los sobrevivientes de abuso que cumplen las condiciones de 1641(c)). En declaración conjunta basta un cónyuge calificado; la parte no reembolsable no cambia.',
     steps: [
       {
         id: 'confirm-status',

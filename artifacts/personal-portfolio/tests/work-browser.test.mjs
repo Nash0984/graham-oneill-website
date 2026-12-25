@@ -581,6 +581,8 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
       return top >= 0 && top < window.innerHeight;
     }, testId, { timeout: 3000 });
     try {
+      // The answers follow the visitor's day: on January 1, 2027 an asylee loses the Marketplace credit, so the counts below hold for 2026.
+      await page.clock.setFixedTime(new Date('2026-12-26T17:00:00Z'));
       await page.goto(`${baseURL}/tools/benefits-by-immigration-status`);
       // The start screen reads like the other tools': its title, one primary action, a second way in, and nothing sent.
       await title.filter({ hasText: 'Benefits by Immigration Status' }).waitFor();
@@ -627,7 +629,7 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
       await page.getByTestId('select-place').selectOption('ca');
       await page.getByTestId('text-lead').filter({ hasText: 'programs they can get now in California' }).waitFor();
       assert.match(await page.getByTestId('text-lead').innerText(), /^15 of 18\s+programs they can get now in California$/, 'Medi-Cal adds one program in California');
-      assert.match(await medicaidRow.getByTestId('text-answer').innerText(), /Yes, paid by California until June 30, 2027$/);
+      assert.match(await medicaidRow.getByTestId('text-answer').innerText(), /Full Medi-Cal until June 30, 2027, paid by California; limited after that$/);
       assert.equal(await medicaidRow.getByTestId('text-place-mark').innerText(), 'Changes in California');
       assert.equal(await snapRow.getByTestId('text-place-mark').count(), 0, 'SNAP stays federal for an asylee in California');
       await medicaidRow.getByRole('button', { name: 'Why? for Medicaid and CHIP' }).click();
