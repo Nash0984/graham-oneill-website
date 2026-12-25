@@ -219,7 +219,7 @@ export default function CurePacketBuilder() {
         </p>
 
         <Sources
-          heading="Official IRS, SSA, and TAS sources"
+          heading={[showEn ? 'Official IRS, SSA, and TAS sources' : '', showEs ? 'Fuentes oficiales del IRS, la SSA y TAS' : ''].filter(Boolean).join(' / ')}
           citations={packet.scenario.sources.map((s) => ({ ...s, kind: 'regulation' as const }))}
         />
       </article>

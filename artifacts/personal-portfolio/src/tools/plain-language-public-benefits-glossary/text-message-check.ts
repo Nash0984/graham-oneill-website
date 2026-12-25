@@ -44,14 +44,22 @@ export interface TextMessageReport extends MessageCount {
   checks: TextMessageCheck[];
   failed: number;
   passed: boolean;
-  /** The failed checks that scam texts also fail, by name. For someone who got the text, these are reasons not to act on it. */
+  /** What the text does that scam texts do, one phrase for each failed check. For someone who got the text, these are reasons not to act on it. */
   scamSigns: string[];
   /** True when the text does something scam texts do: a short link, a PIN request, a card or account alarm, a claim to be a notice, or a link that is not official. A missing sender alone does not count. */
   looksLikeScam: boolean;
 }
 
-/** The checks whose failure is a sign of a scam to someone who got the text, as the scam alerts and the FTC describe. */
-const SCAM_SIGN_CHECKS: readonly CheckId[] = ['sender', 'no-short-link', 'no-pin', 'no-account-alarm', 'not-a-notice', 'official-site'];
+/** The checks whose failure is a sign of a scam to someone who got the text, as the scam alerts and the FTC describe, each with the sign in words. */
+const SCAM_SIGNS: Partial<Record<CheckId, string>> = {
+  sender: 'it does not say which agency sent it',
+  'no-short-link': 'it uses a shortened link',
+  'no-pin': 'it asks for a PIN, password or Social Security number',
+  'no-account-alarm': 'it says a card or account has a problem',
+  'not-a-notice': 'it calls itself an official notice',
+  'official-site': 'it links a site that is not an official one',
+};
+const SCAM_SIGN_CHECKS = Object.keys(SCAM_SIGNS) as CheckId[];
 
 export const MAX_MESSAGES = 2;
 export const CHECKED_ON = TEXT_SOURCES_CHECKED_ON;
@@ -278,7 +286,7 @@ export function checkTextMessage(input: string, language: Language): TextMessage
       name: 'Says who it is from',
       passed: senderClues.length > 0,
       detail: senderClues.length ? `It ${listOf(senderClues)}.` : `It names no agency, place or official site.${programOnly}`,
-      fix: 'Start with the agency or program name, such as "County Assistance Office:" or "SNAP:".',
+      fix: 'Start with the agency\'s name, such as "County Assistance Office:" or "PA DHS:", and link its .gov site.',
       sources: cite('scams'),
     },
     {
@@ -331,7 +339,7 @@ export function checkTextMessage(input: string, language: Language): TextMessage
     },
   ];
   const failed = checks.filter((check) => !check.passed).length;
-  const scamSigns = checks.filter((check) => !check.passed && SCAM_SIGN_CHECKS.includes(check.id)).map((check) => check.name);
+  const scamSigns = checks.filter((check) => !check.passed && SCAM_SIGN_CHECKS.includes(check.id)).map((check) => SCAM_SIGNS[check.id] ?? check.name);
   const looksLikeScam = checks.some((check) => !check.passed && check.id !== 'sender' && SCAM_SIGN_CHECKS.includes(check.id));
   return { empty: text.length === 0, characters: Array.from(text).length, ...count, programs, websites, unofficialWebsites, checks, failed, passed: failed === 0, scamSigns, looksLikeScam };
 }

@@ -43,7 +43,7 @@ const writtenDay = (isoDate: string) =>
 const AS_OF = writtenDay(CROSSWALK.asOf);
 /** The state and city rules have their own day and their own gap. */
 const PLACES_AS_OF = writtenDay(RULES.asOf);
-const PLACES_NOTE = `State and city rules were read on ${PLACES_AS_OF}. Pennsylvania's list of its newest operations memos could not be read, so a memo issued after November 1, 2026 may be missing.`;
+const PLACES_NOTE = `State and city rules are as of ${PLACES_AS_OF}. Pennsylvania's list of its newest operations memos could not be read, so a memo issued after November 1, 2026 may be missing.`;
 const M274 =
   'https://www.uscis.gov/i-9-central/form-i-9-resources/handbook-for-employers-m-274/130-acceptable-documents-for-verifying-employment-authorization-and-identity/131-list-a-documents-that-establish-identity-and-employment-authorization';
 const SAVE = 'https://www.uscis.gov/save/current-user-agencies/commonly-used-immigration-documents';
@@ -157,7 +157,7 @@ const codeIsOn = (code: string): Exclude<DocId, 'i551'> => (WORK_PERMIT_CODE.tes
 const GREEN_CARD_STATUSES = STATUSES.filter((status) => status.codeFamilies.length > 0);
 
 /** Every status whose card carries the typed code. Only codes printed on that kind of card count, so an F1 student visa never reads as a green card. */
-function statusesForCode(typed: string, docId: DocId): Status[] {
+function statusesWithCode(typed: string, docId: DocId): Status[] {
   const wanted = normalizeCode(typed);
   if (!wanted) return [];
   return STATUSES.filter((status) => {
@@ -170,6 +170,25 @@ function statusesForCode(typed: string, docId: DocId): Status[] {
     const codes: readonly string[] = status.codes;
     return codes.some((known) => codeIsOn(known) === docId && normalizeCode(known) === wanted);
   });
+}
+
+/** An I-94 class typed without its number, such as "RE" or "AS", for the classes that carry one (RE1 to RE5, AS1 to AS3). */
+// The letters of a class with its digits after them: "RE" fits "RE1" and "RE5", not "B1" or "REX".
+// https://regex101.com/?regex=%5E%5BA-Z%5D%2B%24&flags=m&testString=RE%0AAS%0ARE1
+const CLASS_LETTERS = /^[A-Z]+$/;
+function statusesForClassLetters(typed: string, docId: DocId): Status[] {
+  const wanted = normalizeCode(typed);
+  if (docId !== 'i94' || !CLASS_LETTERS.test(wanted)) return [];
+  return STATUSES.filter((status) => (status.codes as readonly string[]).some((known) => {
+    const plain = normalizeCode(known);
+    return codeIsOn(known) === 'i94' && plain.startsWith(wanted) && /^\d+$/.test(plain.slice(wanted.length));
+  }));
+}
+
+/** The statuses for a typed code: an exact match, or for an I-94 class typed without its number, every class it starts. */
+function statusesForCode(typed: string, docId: DocId): Status[] {
+  const exact = statusesWithCode(typed, docId);
+  return exact.length > 0 ? exact : statusesForClassLetters(typed, docId);
 }
 
 /** The statuses to choose from after a code: the matches, or every green card status when a green card's code is not listed. */
@@ -303,7 +322,7 @@ function Sources({ program }: { program: Program }) {
       {program.sources.map((source, position) => (
         <span key={source.url}>
           {position > 0 ? '; ' : ''}
-          <SourceLink source={{ ...source, checkedOn: CROSSWALK.asOf }} />
+          <SourceLink source={{ checkedOn: CROSSWALK.sourcesCheckedOn, ...source }} />
         </span>
       ))}
     </>
@@ -768,8 +787,8 @@ function StatusTool() {
         </p>
         <p className="status-private">Nothing you type is sent.</p>
         <p className="status-byline">
-          Since 2025, one card can mean a dozen answers, so each federal answer here was checked against its law, rule or
-          court order on {AS_OF}. {PLACES_NOTE}
+          Since 2025, one card can mean a dozen answers, so each federal answer here comes from its law, rule or
+          court order, as of {AS_OF}. {PLACES_NOTE}
         </p>
         <section className="status-other-ways" aria-labelledby="status-other-ways-title">
           <h2 id="status-other-ways-title">Other ways to check</h2>
@@ -1087,7 +1106,7 @@ function StatusTool() {
           facts={[
             {
               term: 'Checked',
-              detail: `Federal answers against each law, rule or court order on ${AS_OF}. ${PLACES_NOTE}`,
+              detail: `Federal answers against each law, rule or court order, as of ${AS_OF}. Each source shows the day it was read. ${PLACES_NOTE}`,
             },
             {
               term: 'Covers',
@@ -1103,7 +1122,7 @@ function StatusTool() {
         <h3>Why I built it</h3>
         <p>
           Caseworkers, benefits navigators and volunteer tax preparers read these codes by hand. Since 2025, one card can mean a dozen
-          different answers. Every federal answer was checked against its law, rule or court order on {AS_OF}. {PLACES_NOTE}
+          different answers. Every federal answer comes from its law, rule or court order, as of {AS_OF}. {PLACES_NOTE}
         </p>
         <h3>Use it with clients</h3>
         <ul>
@@ -1178,7 +1197,7 @@ function StatusTool() {
 function HowSure({ status }: { status?: Status }) {
   return (
     <Tip label="How sure is this?" testId="button-how-sure">
-      <p>Federal answers were checked against each law, rule or court order on {AS_OF}. {PLACES_NOTE}</p>
+      <p>Federal answers come from each law, rule or court order, as of {AS_OF}. Each source shows the day it was read. {PLACES_NOTE}</p>
       {status && <p>Papers that show this status: {status.documents}.</p>}
       <p>
         The agency makes the decision after it checks status in SAVE. Where an answer reads "Some people or some places," "Not settled" or
@@ -1186,7 +1205,7 @@ function HowSure({ status }: { status?: Status }) {
       </p>
       <p>
         General information on federal rules as of {AS_OF}, not legal advice or a benefits decision.
-        The tax credit refunds row reflects final IRS rule <a href="https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the">T.D. 10064 (91 FR 85190-85212)</a>, published December 23, 2026 and effective February 22, 2027 for tax year 2026 returns, classifying the refunded portion of the EITC, Child Tax Credit, American Opportunity Tax Credit and Adoption Credit as a federal public benefit under 8 U.S.C. 1641 (including 8 U.S.C. 1641(c) abuse survivors); nonrefundable portions remain unaffected.
+        The tax credit refunds row follows the final IRS rule, <a href="https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the">T.D. 10064 (91 FR 85190-85212)</a>, published December 23, 2026. It takes effect February 22, 2027 and covers tax year 2026 returns. It limits the refunded part of the EITC, Child Tax Credit, American Opportunity Tax Credit and Adoption Credit. The part that only lowers tax is not affected.
         Where the person lives can change {PLACE_PROGRAMS}; pick it on the answer.
       </p>
     </Tip>

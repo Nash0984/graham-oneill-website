@@ -100,7 +100,7 @@ export default function TextMessageChecker() {
               <div className="usa-alert usa-alert--warning glossary-scam-advice" data-testid="text-message-scam-advice">
                 <div className="usa-alert__body">
                   <h3 className="usa-alert__heading">If you got this text</h3>
-                  <p className="usa-alert__text">It does what scam texts do: {report.scamSigns.map((name) => name.toLowerCase()).join('; ')}.</p>
+                  <p className="usa-alert__text">It does what scam texts do: {report.scamSigns.join('; ')}.</p>
                   <ul className="usa-list">
                     <li>Do not reply, tap the link or call a number in the text.</li>
                     <li>Never send your EBT card number or PIN by text or phone.</li>
@@ -133,7 +133,7 @@ export default function TextMessageChecker() {
                     {check.name}
                   </p>
                   <p>{check.detail}</p>
-                  {!check.passed && <p><span className="glossary-label">If you are writing it</span> {check.fix}</p>}
+                  {!check.passed && <p><span className="glossary-label">If you are writing it:</span> {check.fix}</p>}
                   {check.sources.length > 0 && <Sources heading={check.sources.length > 1 ? 'Sources' : 'Source'} citations={check.sources} />}
                 </li>
               ))}
