@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { PORTFOLIO_METADATA } from '../src/data/site.ts';
 
@@ -32,4 +32,15 @@ test('the app allows only its own scripts and Cloudflare Web Analytics, never in
   assert.match(appHeaders, /script-src 'self' https:\/\/static\.cloudflareinsights\.com;/);
   assert.match(appHeaders, /connect-src[^;]*https:\/\/cloudflareinsights\.com/);
   assert.doesNotMatch(appHeaders, /script-src[^;]*unsafe-inline/);
+});
+
+test('an offline copy that runs its own scripts is saved, not opened, since a page here may not run them', () => {
+  const headers = read('../public/_headers');
+  const withScripts = readdirSync(new URL('../public/downloads/', import.meta.url))
+    .filter((name) => name.endsWith('.html') && /<script/i.test(read(`../public/downloads/${name}`)));
+  assert.ok(withScripts.includes('plain-language-public-benefits-glossary.html'));
+  withScripts.forEach((name) => {
+    const rule = `/downloads/${name.replace(/\.html$/, '')}*\n  Content-Disposition: attachment; filename="${name}"\n`;
+    assert.ok(headers.includes(rule), `${name} is not sent as a file to save`);
+  });
 });
