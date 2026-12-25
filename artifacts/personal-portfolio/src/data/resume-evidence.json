@@ -8,9 +8,9 @@
     },
     {
       "path": "headline",
-      "value": "Public benefits and tax program leader",
+      "value": "Public benefits and tax policy leader",
       "status": "user_reported",
-      "basis": "Owner asked on November 27, 2026 for the site to lead with program leadership and to speak to his whole career, not one posting. Replaces the November 2026 content plan headline."
+      "basis": "Owner asked on November 27, 2026 for the site to lead with program leadership and to speak to his whole career, not one posting. Replaces the November 2026 content plan headline. On December 20, 2026 he asked that the site read as policy work too, not scoped to one program job."
     },
     {
       "path": "contact.email",
@@ -26,9 +26,9 @@
     },
     {
       "path": "summary",
-      "value": "Leader of public programs and the teams and partners behind them. Over {{claim:career.experience-years}}, went from the benefits phones to directing Maryland's Office of Benefits Access, running portfolios, building partnerships across levels of government and working with product teams on what the rules require.",
+      "value": "Leader of public programs, coalitions and the teams behind them. Over {{claim:career.experience-years}}, went from the benefits phones to directing Maryland's Office of Benefits Access, leading a national free tax network, serving on the IRS's electronic tax advisory committee and writing a departmental reentry bill.",
       "status": "user_reported",
-      "basis": "Owner-reported experience and work areas; no primary employment records are stored here."
+      "basis": "Owner-reported experience and work areas; no primary employment records are stored here. ETAAC service has a public IRS source; the reentry bill is owner-reported (\"I did write it\", December 20, 2026)."
     },
     {
       "path": "roles[0].company",
@@ -200,9 +200,9 @@
     },
     {
       "path": "roles[4].bullets[1]",
-      "value": "Ran the EITC awareness contract from request for proposals through monitoring and led a team of four to eight civil servants.",
+      "value": "Ran the EITC awareness contract from request for proposals through monitoring, wrote the City's EITC reports and led a team of four to eight civil servants.",
       "status": "user_reported",
-      "basis": "Owner-reported contract and team responsibilities; no primary record is stored here."
+      "basis": "Owner-reported contract and team responsibilities; no primary record is stored here. Owner confirmed on December 20, 2026: \"I wrote the EITC report\"."
     },
     {
       "path": "roles[5].company",
@@ -278,9 +278,9 @@
     },
     {
       "path": "skills[0]",
-      "value": "Portfolio and team leadership, partnerships across levels of government, funding and contracts, VITA/TCE, public benefits, renewals and churn",
+      "value": "Portfolio and team leadership, policy campaigns and coalitions, partnerships across levels of government, funding and contracts, VITA/TCE, public benefits",
       "status": "user_reported",
-      "basis": "Owner-approved summary of professional skills, updated with the November 2026 content plan."
+      "basis": "Owner-approved summary of professional skills, updated with the November 2026 content plan. December 20, 2026: policy campaigns and coalitions added."
     },
     {
       "path": "skills[1]",

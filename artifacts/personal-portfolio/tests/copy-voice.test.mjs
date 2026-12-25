@@ -58,7 +58,7 @@ test('portfolio metadata keeps neutral labels and page-specific descriptions', (
 test('portfolio resume and contact narrative keep Graham\'s first-person voice', () => {
   assert.match(resume, /<Link href="\/work">Selected work<\/Link> covers the decisions behind these roles/);
   assert.match(resume, /the <Link href="\/tools">tools<\/Link> are ready to try/);
-  assert.match(contact, /I'm glad to hear about program leadership roles, partnerships or questions/);
+  assert.match(contact, /I'm glad to hear about program, policy and advocacy roles, partnerships or questions/);
   assert.match(contact, /Please don't send tax returns or sensitive household information/);
 });
 

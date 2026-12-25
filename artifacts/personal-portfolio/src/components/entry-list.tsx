@@ -27,6 +27,7 @@ export function EntryList({ items, id }: { items: Entry[]; id: string }) {
               </>
             )}
           </p>
+          {e.idea && <p className="entry-idea"><span>The idea</span> {e.idea}</p>}
         </Reveal>
       ))}
     </ul>

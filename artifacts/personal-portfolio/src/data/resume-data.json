@@ -1,11 +1,11 @@
 {
   "name": "{{claim:identity.founder-name}}",
-  "headline": "Public benefits and tax program leader",
+  "headline": "Public benefits and tax policy leader",
   "contact": {
     "email": "contact@grahamoneill.com",
     "linkedin": "linkedin.com/in/grahamoneill1"
   },
-  "summary": "Leader of public programs and the teams and partners behind them. Over {{claim:career.experience-years}}, went from the benefits phones to directing Maryland's Office of Benefits Access, running portfolios, building partnerships across levels of government and working with product teams on what the rules require.",
+  "summary": "Leader of public programs, coalitions and the teams behind them. Over {{claim:career.experience-years}}, went from the benefits phones to directing Maryland's Office of Benefits Access, leading a national free tax network, serving on the IRS's electronic tax advisory committee and writing a departmental reentry bill.",
   "roles": [
     {
       "company": "{{claim:career.aps-company}}",
@@ -53,7 +53,7 @@
       "dates": "{{claim:career.philadelphia-revenue-range}}",
       "bullets": [
         "Ran the second and third seasons of the You Earned It Philly EITC campaign: {{claim:results.yepi-returns}} returns, {{claim:results.yepi-refunds}} in federal refunds and {{claim:results.yepi-fees-avoided}} in prep fees saved in tax year {{claim:results.yepi-tax-year}}.",
-        "Ran the EITC awareness contract from request for proposals through monitoring and led a team of four to eight civil servants."
+        "Ran the EITC awareness contract from request for proposals through monitoring, wrote the City's EITC reports and led a team of four to eight civil servants."
       ]
     },
     {
@@ -81,7 +81,7 @@
     }
   ],
   "skills": [
-    "Portfolio and team leadership, partnerships across levels of government, funding and contracts, VITA/TCE, public benefits, renewals and churn",
+    "Portfolio and team leadership, policy campaigns and coalitions, partnerships across levels of government, funding and contracts, VITA/TCE, public benefits",
     "Policy implementation, AI guardrails for eligibility work, tax-benefit screening, software built on program rules"
   ],
   "education": [
@@ -94,11 +94,11 @@
     "{{claim:career.nkcdc-board}}"
   ],
   "spacing": {
-    "sectionGap": 5.599999999999998,
-    "roleGap": 2.200000000000001,
-    "bulletGap": 0.40000000000000013,
-    "lineHeight": 10.000000000000004,
-    "bodyFontSize": 8.400000000000004,
+    "sectionGap": 5.1999999999999975,
+    "roleGap": 1.900000000000001,
+    "bulletGap": 0.30000000000000016,
+    "lineHeight": 9.800000000000004,
+    "bodyFontSize": 8.200000000000005,
     "headlineFontSize": 10.5
   }
 }
