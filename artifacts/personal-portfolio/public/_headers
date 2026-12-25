@@ -20,6 +20,12 @@
   Content-Type: application/vnd.openxmlformats-officedocument.wordprocessingml.document
   Content-Disposition: attachment; filename="graham-oneill-resume.docx"
 
+# The offline glossary runs its own scripts from the saved file. The policy above blocks them in a page opened from
+# this site, which left the glossary with no terms, so its address saves the file instead of opening it. The star
+# covers the address with and without .html, since Cloudflare Pages sends the first to the second.
+/downloads/plain-language-public-benefits-glossary*
+  Content-Disposition: attachment; filename="plain-language-public-benefits-glossary.html"
+
 # The form checker reads a form in the person's own browser. Its OCR and PDF workers run from /form-reader/ and
 # compile WebAssembly, which needs 'wasm-unsafe-eval'. A worker takes the policy sent with its own script, so this
 # applies to those workers alone; the pages keep the policy above. connect-src stays 'self': the workers can fetch
