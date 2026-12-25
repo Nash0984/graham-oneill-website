@@ -203,8 +203,10 @@
   .status-flow h1 { font-size: 16pt; }
   .status-figure { font-size: 22pt; }
   .status-group { margin-bottom: 6pt; break-inside: auto; }
-  .status-group h2 { font-size: 11pt; }
+  .status-group h2 { font-size: 11pt; break-after: avoid; }
   .status-row { grid-template-columns: 1.7in 1.5in minmax(0, 1fr); gap: 0 10pt; padding: 0; break-inside: avoid; }
+  /* A row a jurisdiction changes can quote more sources than one page holds, so it may split across pages, with its name and answer at the top. */
+  .status-row.has-place { align-items: start; break-inside: auto; }
   .status-row-answer { grid-row: auto; }
   .status-row-panel { grid-column: 3; grid-row: 1; margin: 2pt 0; }
   .status-row-name, .status-row-answer { padding: 2pt 0; }
