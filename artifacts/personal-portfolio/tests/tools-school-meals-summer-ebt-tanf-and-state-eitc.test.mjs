@@ -8,6 +8,7 @@ import { RuleBook } from '../src/tools/benefit-and-tax-rules/rule-book.js';
 import { plainCitation } from '../src/tools/tax-credits-and-benefits-screening/citations.js';
 import { evaluateHousehold } from '../src/tools/tax-credits-and-benefits-screening/household.js';
 import { PENNSYLVANIA_COUNTIES } from '../src/tools/tax-credits-and-benefits-screening/pennsylvania-counties.js';
+import { JURISDICTIONS } from '../src/tools/tax-credits-and-benefits-screening/jurisdictions.js';
 import { schoolMeals, summerEbt } from '../src/tools/tax-credits-and-benefits-screening/school-meals-and-summer-ebt.js';
 import { hasDependentUnderThree, refundableFrom, stateEitc } from '../src/tools/tax-credits-and-benefits-screening/state-eitc.js';
 import { tanf } from '../src/tools/tax-credits-and-benefits-screening/tanf.js';
@@ -128,38 +129,28 @@ test('TANF: who is in the family, and the places and families the screen cannot 
   assert.equal(tanf(other.input, other.who, 'PA', 'philadelphia').result, 'cant_tell');
 });
 
-test('TANF: multi-state screening reads state income limits and grants from benefit-and-tax-rules', () => {
-  // Texas: 17% FPL income limit (~$387/month for 3) and $273/month max grant in the shared rules repository.
-  const txLow = family([child(4), child(7)], 25000);
-  const txLowResult = tanf(txLow.input, txLow.who, 'TX', '');
-  assert.equal(txLowResult.result, 'may_be_eligible');
-  assert.equal(txLowResult.maximumGrantCents, 27300);
-  assert.equal(txLowResult.county, null);
-
-  // Arkansas: 20 CAR 502-519 pays a family of 3 at most $204 a month (read December 25, 2026).
-  const arkansas = [[], [child(7)], [child(7), child(9)]].map((more) => { const { input, who } = family([child(4), ...more], 0); return tanf(input, who, 'AR', '').maximumGrantCents; });
-  assert.deepEqual(arkansas, [16200, 20400, 24700]);
-
-  const txHigh = family([child(4), child(7)], 100000);
-  assert.equal(tanf(txHigh.input, txHigh.who, 'TX', '').result, 'not_likely');
-
-  // Unreported other income keeps a passing wages-only result as cant_tell instead of may_be_eligible.
-  const txOther = family([child(4), child(7)], 25000, { otherIncome: true });
-  assert.equal(tanf(txOther.input, txOther.who, 'TX', '').result, 'cant_tell');
-
-  // Connecticut: uses the fr-ct-tanf-income-30fpl test rule (~$683/month for 3) from benefit-and-tax-rules.
-  const ctLow = family([child(4), child(7)], 50000);
-  const ctLowResult = tanf(ctLow.input, ctLow.who, 'CT', '');
-  assert.equal(ctLowResult.result, 'may_be_eligible');
-  assert.equal(ctLowResult.maximumGrantCents, null);
-  const ctHigh = family([child(4), child(7)], 200000);
-  assert.equal(tanf(ctHigh.input, ctHigh.who, 'CT', '').result, 'not_likely');
-
-  // California: 130% FPL income limit and need standard from benefit-and-tax-rules.
-  const caMid = family([child(4), child(7)], 200000);
-  const caResult = tanf(caMid.input, caMid.who, 'CA', '');
-  assert.equal(caResult.result, 'may_be_eligible');
-  assert.ok(caResult.lines.some((line) => line.rule?.id === 'workbook.tanf-need-standard.3.monthly.ca'));
+test('TANF outside Pennsylvania: an answer only where the income limit is confirmed, and no grant', () => {
+  // The 2026 poverty guideline for 3 is $27,320, $2,276.67 a month: 50 percent is $1,138 and 115 percent is $2,618.
+  const at = (place, cents, more = {}) => { const { input, who } = family([child(4), child(7)], cents, more); return tanf(input, who, place, ''); };
+  for (const [place, passes, fails] of [['OH', 113800, 113900], ['WI', 261800, 261900]]) {
+    assert.equal(at(place, passes).result, 'may_be_eligible', place);
+    assert.equal(at(place, fails).result, 'not_likely', place);
+    assert.equal(at(place, passes, { otherIncome: true }).result, 'cant_tell', `${place}: other income is not added`);
+    assert.equal(at(place, passes).maximumGrantCents, null, place);
+    assert.match(at(place, passes).lines[1].sources[0].label, /^(Ohio Rev\. Code 5107\.10|Wis\. Stat\. 49\.145)/, 'the limit shows its statute');
+  }
+  // The pinned release holds a percent of poverty for these that their own rules do not have, so neither pay gets an answer.
+  const unconfirmed = JURISDICTIONS.map(({ code }) => code).filter((code) => !['PA', 'OH', 'WI'].includes(code));
+  assert.equal(unconfirmed.length, 48);
+  for (const place of unconfirmed) {
+    for (const cents of [0, 25000, 500000]) {
+      const result = at(place, cents);
+      assert.equal(result.result, 'not_held', place);
+      assert.equal(result.maximumGrantCents, null, place);
+      assert.deepEqual(result.lines, [], place);
+    }
+  }
+  assert.match(at('TX', 25000).reason, /^The screen has no confirmed TANF income limit for Texas yet, so it can't tell\.$/);
 });
 
 test('State EITC: the rule\'s own examples, and no figure where the rules hold none', () => {
