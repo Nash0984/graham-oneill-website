@@ -26,6 +26,7 @@ const WhereAiTouchesABenefitsCase = lazy(() => import('@/pages/notes/where-ai-to
 const FiveQuestionsBeforeAnAiTool = lazy(() => import('@/pages/notes/five-questions-before-an-ai-tool-touches-a-benefits-case'));
 const MissingIsNotNo = lazy(() => import('@/pages/notes/missing-is-not-no'));
 const DidTheErrorRateMove = lazy(() => import('@/pages/notes/did-the-error-rate-move-or-did-the-ruler'));
+const FilingSeason2027AndTd10064 = lazy(() => import('@/pages/notes/filing-season-2027-and-td-10064'));
 
 type PublicPath = keyof typeof PORTFOLIO_METADATA.pages;
 
@@ -56,6 +57,7 @@ const pages = {
   '/notes/five-questions-before-an-ai-tool-touches-a-benefits-case': FiveQuestionsBeforeAnAiTool,
   '/notes/missing-is-not-no': MissingIsNotNo,
   '/notes/did-the-error-rate-move-or-did-the-ruler': DidTheErrorRateMove,
+  '/notes/filing-season-2027-and-td-10064': FilingSeason2027AndTd10064,
   '/publications': Publications,
   '/resume': Resume,
   '/contact': Contact,

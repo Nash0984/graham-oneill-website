@@ -59,6 +59,13 @@ export const NOTES = [
     // Paradox" and the policy validation PDFs). Its national figures were rechecked against FNS for this piece.
     basedOn: { date: 'May 2026', material: 'my research on SNAP verification and payment error rates' },
   },
+  {
+    slug: 'filing-season-2027-and-td-10064',
+    title: 'Filing season 2027 and T.D. 10064 operational readiness',
+    kind: 'Policy brief',
+    summary: 'Why Treasury\'s final PRWORA tax-credit rule creates immediate schema, withholding, and intake risks for agencies and preparers.',
+    basedOn: { date: 'December 2026', material: 'my operational readiness analysis of T.D. 10064 for state agencies and VITA' },
+  },
 ] as const satisfies readonly Note[];
 
 export type NoteSlug = (typeof NOTES)[number]['slug'];
@@ -78,6 +85,10 @@ export const APS_GUIDE = {
   accessMetrics: { label: 'Access metrics for AI tools', href: `${APS_GUIDES}/access-metrics-for-ai-tools` },
   vendorQuestions: { label: 'Questions to ask an AI vendor', href: `${APS_GUIDES}/questions-to-ask-an-ai-vendor` },
   verifyFromData: { label: 'Check a rule against its source', href: `${APS_GUIDES}/verify-what-the-rules-require` },
+  prworaReadiness: {
+    label: 'PRWORA final rule readiness for agencies',
+    href: `${APS_GUIDES}/prwora-final-rule-operational-readiness`,
+  },
 } as const;
 
 /** A link to related reading: one of my pieces on this site, or one of the firm's guides. */
@@ -104,6 +115,10 @@ export const SOURCES = {
   snapFy2003Rates: 'https://www.fns.usda.gov/sites/default/files/resource-files/2003-rates.pdf',
   usc7Section2025: 'https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2025&num=0&edition=prelim',
   pl11921: 'https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm',
+  td10064:
+    'https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the',
+  formW42027: 'https://www.irs.gov/pub/irs-pdf/fw4.pdf',
+  formW42026: 'https://www.irs.gov/pub/irs-prior/fw4--2026.pdf',
 } as const;
 
 /** The CFR titles the pieces cite: SNAP rules, Medicaid rules and the federal employee selection guidelines. */
