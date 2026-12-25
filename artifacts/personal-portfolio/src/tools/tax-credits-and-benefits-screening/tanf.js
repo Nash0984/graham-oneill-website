@@ -1,8 +1,8 @@
 // Screens the family for TANF cash assistance. Each decision and figure comes from a rule copied from
 // Nash0984/benefit-and-tax-rules, run by the copied engine: Pennsylvania's county-level screening tests and maximum
 // grant (tanf.screen.published, tanf.screen.income-under-limit, tanf.screen.maximum-grant, 55 Pa. Code Chapter 183),
-// and for other States and DC the jurisdiction's TANF income limit, need standard and maximum grant parameters
-// paired with the federal poverty guidelines (fpl.annual.guideline-for-household). This file only builds the facts
+// and for the other jurisdictions in CONFIRMED_INCOME_RULES an income limit paired with the federal poverty guidelines
+// (fpl.annual.guideline-for-household). The rest get no answer. This file only builds the facts
 // and reads the answers. The TANF rules sit in tanf-rules.json, which loads only with this file; the poverty
 // guidelines sit in medicaid-and-chip-rules.json.
 //
@@ -18,10 +18,8 @@ import { JURISDICTIONS } from './jurisdictions.js';
 import { PENNSYLVANIA_COUNTIES } from './pennsylvania-counties.js';
 
 const BOOK = new RuleBook([...MEDICAID_AND_CHIP_RULES, ...TANF_RULES]);
-const TANF_IDS = new Set(TANF_RULES.map((rule) => rule.id));
 const MONTHS_PER_YEAR = 12;
 const PERCENT = 100;
-const MAX_TABLE_SIZE = 8;
 /** A minor child: under 18, or 18 and a full-time student (45 CFR 260.30). */
 const MINOR_UNDER_AGE = 18;
 export const MINOR_CHILD_SOURCE = { label: '42 U.S.C. 608(a)(1)', url: 'https://uscode.house.gov/us/usc/t42/s608', detail: 'a family with a minor child or a pregnant woman' };
@@ -29,30 +27,31 @@ export const MINOR_CHILD_SOURCE = { label: '42 U.S.C. 608(a)(1)', url: 'https://
 const explain = (id) => withPlainCitations(BOOK.explain(id, BENEFIT_RULES_DAY));
 const value = (id, facts) => BOOK.value(id, facts, BENEFIT_RULES_DAY);
 const line = (label, cents, id) => { const explained = explain(id); return { label, cents, sources: explained.sources, rule: { id, title: explained.title, versionFrom: explained.inForceFrom } }; };
-const firstId = (candidates) => candidates.find((id) => TANF_IDS.has(id)) ?? null;
 
 const isMinorChild = (member) => CHILD_RELATIONSHIPS.has(member.relation) && (member.age < MINOR_UNDER_AGE || (member.age === MINOR_UNDER_AGE && member.student));
 
-/** Finds the jurisdiction's TANF income rule in the shared rules pack: an FPL percentage parameter or an FPL test rule. */
-function stateIncomeRule(lowerCode) {
-  const paramId = firstId([
-    `workbook.yaml.tanf-tanf-gross-income-fpl-pct.${lowerCode}`,
-    `workbook.snap-tanf-config.tanf-income-limit-fpl-pct.${lowerCode}`,
-    `workbook.tanf-adapter.income-limit-fpl-pct.${lowerCode}`,
-  ]);
-  if (paramId) return { kind: 'fpl_pct', id: paramId };
-  const testId = [...TANF_IDS].find((id) => id.startsWith(`fr-${lowerCode}-tanf-income-`) && id.endsWith('fpl')) ?? null;
-  if (testId) return { kind: 'fpl_test', id: testId };
-  return null;
-}
-
-const maxGrantRuleId = (lowerCode, size) => (size >= 1 && size <= MAX_TABLE_SIZE ? firstId([`workbook.snap-tanf-config.tanf-max-benefit.hh${size}.${lowerCode}`]) : null);
-const needStandardRuleId = (lowerCode, size) => (size >= 1 && size <= MAX_TABLE_SIZE ? firstId([`workbook.tanf-need-standard.${size}.monthly.${lowerCode}`]) : null);
+/**
+ * The jurisdictions outside Pennsylvania whose TANF income limit is a percent of the federal poverty guideline that the
+ * shared rules' December 25, 2026 reading of each jurisdiction's own rules left standing. That reading retired or
+ * corrected the others, and nearly every maximum grant and need standard (benefit-and-tax-rules pull request 135). Until
+ * a published release holds the corrected tests, the screen gives no TANF answer for the others and no grant for these.
+ * The pinned records name no statute, so each limit's own statute, read on the day given, is the source the page shows.
+ */
+const CONFIRMED_INCOME_RULES = new Map([
+  ['OH', {
+    id: 'workbook.snap-tanf-config.tanf-income-limit-fpl-pct.oh',
+    source: { label: 'Ohio Rev. Code 5107.10(D)(1)(a)', url: 'https://codes.ohio.gov/ohio-revised-code/section-5107.10', detail: 'Ohio Works First, 50 percent of the federal poverty guidelines', checkedOn: '2026-12-25' },
+  }],
+  ['WI', {
+    id: 'workbook.yaml.tanf-tanf-gross-income-fpl-pct.wi',
+    source: { label: 'Wis. Stat. 49.145(3)(b)', url: 'https://docs.legis.wisconsin.gov/statutes/statutes/49/iii/145', detail: 'Wisconsin Works, 115 percent of the poverty line', checkedOn: '2026-12-25' },
+  }],
+]);
 
 /**
  * The TANF check for the family. `county` is the Pennsylvania county code from Part I, or '' when not given.
  * Results: may_be_eligible, only_if_recent (passes only for a family that got TANF in the last 4 months), not_likely,
- * cant_tell (income the screen does not know), no_minor_child, needs_county and not_held (no figures for the jurisdiction).
+ * cant_tell (income the screen does not know), no_minor_child, needs_county and not_held (no confirmed figures for the jurisdiction).
  */
 export function tanf(input, evaluation, jurisdictionCode, county) {
   const code = jurisdictionCode.toUpperCase();
@@ -112,44 +111,20 @@ export function tanf(input, evaluation, jurisdictionCode, county) {
     };
   }
 
-  const lowerCode = code.toLowerCase();
-  const incomeRule = stateIncomeRule(lowerCode);
+  const incomeRule = CONFIRMED_INCOME_RULES.get(code);
   if (!incomeRule) {
     return {
       ...base,
       result: 'not_held',
-      reason: `The shared rules repository does not hold TANF income limits for ${jurisdiction.name} yet, so the screen can't tell for ${jurisdiction.name}. ${jurisdiction.name}'s TANF agency decides.`,
+      reason: `The screen has no confirmed TANF income limit for ${jurisdiction.name} yet, so it can't tell.`,
       rules: [publishedRule],
     };
   }
 
-  const annualFplCents = value('fpl.annual.guideline-for-household', {
-    household_size: group.length,
-    lives_in_alaska: code === 'AK',
-    lives_in_hawaii: code === 'HI',
-  });
-  const monthlyFplCents = Math.round(annualFplCents / MONTHS_PER_YEAR);
-  const lines = [{ label: 'Earnings a month: wages divided by 12', cents: monthlyEarningsCents, sources: [], entered: true }];
-  let passesIncome;
-  if (incomeRule.kind === 'fpl_pct') {
-    const limitPct = value(incomeRule.id, {});
-    const incomeLimitCents = Math.round((monthlyFplCents * limitPct) / PERCENT);
-    passesIncome = monthlyEarningsCents <= incomeLimitCents;
-    lines.push(line(`Income limit a month for ${group.length} in ${jurisdiction.name} (${limitPct}% of federal poverty)`, incomeLimitCents, incomeRule.id));
-  } else {
-    passesIncome = value(incomeRule.id, { gross_monthly_income: monthlyEarningsCents, federal_poverty_level: monthlyFplCents }) === true;
-    lines.push(line(`Federal poverty guideline a month for ${group.length}`, monthlyFplCents, 'fpl.annual.guideline-for-household'));
-  }
-
-  const needId = needStandardRuleId(lowerCode, group.length);
-  if (needId) {
-    lines.push(line(`Standard of need a month for ${group.length} in ${jurisdiction.name}`, value(needId, {}), needId));
-  }
-  const grantId = maxGrantRuleId(lowerCode, group.length);
-  const maximumGrantCents = grantId ? value(grantId, {}) : null;
-  if (grantId && maximumGrantCents !== null) {
-    lines.push(line(`Largest grant a month for ${group.length} in ${jurisdiction.name}`, maximumGrantCents, grantId));
-  }
+  const annualFplCents = value('fpl.annual.guideline-for-household', { household_size: group.length, lives_in_alaska: false, lives_in_hawaii: false });
+  const limitPct = value(incomeRule.id, {});
+  const incomeLimitCents = Math.round((Math.round(annualFplCents / MONTHS_PER_YEAR) * limitPct) / PERCENT);
+  const passesIncome = monthlyEarningsCents <= incomeLimitCents;
 
   let result; let reason;
   if (passesIncome && incomeNotKnown) {
@@ -163,18 +138,16 @@ export function tanf(input, evaluation, jurisdictionCode, county) {
     reason = `${input.otherIncome === true ? 'Wages alone are' : 'Earnings are'} over ${jurisdiction.name}'s TANF income limit for a family of ${group.length}.`;
   }
 
-  const ruleIds = ['ontology.tanf-minor-child-requirement', 'fpl.annual.guideline-for-household', incomeRule.id];
-  if (needId) ruleIds.push(needId);
-  if (grantId) ruleIds.push(grantId);
-  ruleIds.push('fr-fed-tanf-lifetime-limit');
-
   return {
     ...base,
-    result,
-    reason,
-    maximumGrantCents,
-    incomeNotKnown,
-    lines,
-    rules: ruleIds.map(explain),
+    result, reason, incomeNotKnown,
+    lines: [
+      { label: 'Earnings a month: wages divided by 12', cents: monthlyEarningsCents, sources: [], entered: true },
+      { ...line(`Income limit a month for ${group.length} in ${jurisdiction.name} (${limitPct}% of federal poverty)`, incomeLimitCents, incomeRule.id), sources: [incomeRule.source] },
+    ],
+    rules: [
+      explain('ontology.tanf-minor-child-requirement'), explain('fpl.annual.guideline-for-household'),
+      { ...explain(incomeRule.id), sources: [incomeRule.source] }, explain('fr-fed-tanf-lifetime-limit'),
+    ],
   };
 }

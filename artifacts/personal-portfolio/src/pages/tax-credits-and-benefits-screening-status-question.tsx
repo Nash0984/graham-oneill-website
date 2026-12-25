@@ -86,12 +86,17 @@ export function QualifiedAlienWords() {
         <li>Lawful permanent residents (green card holders)</li>
         <li>Refugees and people granted asylum</li>
         <li>People paroled into the United States for at least 1 year</li>
-        <li>People whose deportation or removal is withheld because their life or freedom would be at risk</li>
+        <li>People whose deportation or removal is withheld because their life or freedom would be at risk (section 241(b)(3) of the Immigration and Nationality Act)</li>
         <li>Cuban and Haitian entrants, and people granted conditional entry before April 1, 1980</li>
         <li>People who live here under a Compact of Free Association with Micronesia, the Marshall Islands or Palau</li>
         <li>Some survivors of battery or extreme cruelty, and some of their parents and children</li>
         <li>Survivors of trafficking with T status, or with a pending application that makes a case for it</li>
       </ul>
+      <p>
+        A survivor of battery or extreme cruelty counts only when there is a substantial connection between the abuse and
+        the need for the money, and not while living in the same household as the abuser. For protection under the Convention Against Torture, the law and the
+        IRS rule do not say. Anyone in either group can choose "Not sure" and get advice before filing.
+      </p>
       <p>
         A work permit or a Social Security number does not settle it: a person can be here lawfully and work, and still not
         be on this list. The <Link href="/tools/benefits-by-immigration-status">Benefits by Immigration Status</Link> tool
