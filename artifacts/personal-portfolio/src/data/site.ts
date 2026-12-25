@@ -86,6 +86,11 @@ export const META = {
     description:
       'Why SNAP payment error rates are hard to compare across years, and how I read them now, with every rate linked to its FNS source.',
   },
+  filingSeason2027AndTd10064: {
+    title: note('filing-season-2027-and-td-10064').title,
+    description:
+      'Why Treasury\'s T.D. 10064 rule creates immediate filing, schema, withholding, and intake risks across the IRS, state agencies, and VITA sites in 2027.',
+  },
   resume: {
     title: 'Resume',
     description:
@@ -123,6 +128,7 @@ export const PORTFOLIO_METADATA = {
     '/notes/five-questions-before-an-ai-tool-touches-a-benefits-case': withSiteTitle(META.fiveQuestionsBeforeAnAiTool),
     '/notes/missing-is-not-no': withSiteTitle(META.missingIsNotNo),
     '/notes/did-the-error-rate-move-or-did-the-ruler': withSiteTitle(META.didTheErrorRateMove),
+    '/notes/filing-season-2027-and-td-10064': withSiteTitle(META.filingSeason2027AndTd10064),
     '/publications': withSiteTitle(META.publications),
     '/resume': withSiteTitle(META.resume),
     '/contact': withSiteTitle(META.contact),

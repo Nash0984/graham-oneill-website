@@ -399,6 +399,7 @@ const INDEXED_PAGES = [
   { path: '/notes/five-questions-before-an-ai-tool-touches-a-benefits-case', index: 'nav-note-index', sections: '.article-body > h2' },
   { path: '/notes/missing-is-not-no', index: 'nav-note-index', sections: '.article-body > h2' },
   { path: '/notes/did-the-error-rate-move-or-did-the-ruler', index: 'nav-note-index', sections: '.article-body > h2' },
+  { path: '/notes/filing-season-2027-and-td-10064', index: 'nav-note-index', sections: '.article-body > h2' },
 ];
 
 for (const viewport of [
@@ -507,6 +508,7 @@ test('every page names its menu tab, marks it current, and titles the browser ta
     ['/notes/five-questions-before-an-ai-tool-touches-a-benefits-case', 'Publications'],
     ['/notes/missing-is-not-no', 'Publications'],
     ['/notes/did-the-error-rate-move-or-did-the-ruler', 'Publications'],
+    ['/notes/filing-season-2027-and-td-10064', 'Publications'],
     ['/resume', 'Resume'],
     ['/contact', 'Contact'],
   ];
@@ -1592,7 +1594,7 @@ test('old Writing and Articles addresses lead to Publications and each note, and
     await page.getByRole('heading', { level: 2, name: 'Notes on this site' }).waitFor();
     assert.equal(here(), '/publications#notes');
     assert.equal(await page.locator('#site-nav a[aria-current="page"]').textContent(), 'Publications');
-    assert.equal(await page.locator('#notes ~ ul > li').count(), 4);
+    assert.equal(await page.locator('#notes ~ ul > li').count(), 5);
     await page.goto(`${baseURL}/writing`);
     await page.getByRole('heading', { level: 1, name: 'Publications' }).waitFor();
     assert.equal(here(), '/publications');
