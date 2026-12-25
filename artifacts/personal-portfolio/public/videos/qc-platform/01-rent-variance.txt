@@ -1,0 +1,34 @@
+A reviewer finds a rent variance
+
+Meet Dana, a QC reviewer
+Dana signs in with a password and a passkey to start the day's reviews.
+
+Today's work is on My tasks
+Practice Household D is waiting. Dana opens that review.
+
+The budgeted rent
+The agency budgeted $1,350. The receipt shows rent was $1,150 when the case was certified.
+
+Dana enters the verified rent
+$1,150 goes in as the QC figure, from the receipt.
+
+The allotment stays at $509
+The shelter deduction is at its $769 limit. The benefit does not change, and the variance is still recorded.
+
+Dana accepts the computation
+Then Dana records the review as complete.
+
+Dana files the rent receipt
+The receipt is on the case, so shelter verification is filed.
+
+Dana writes what was found
+The narrative says what was checked and what differs.
+
+Dana finishes the determination
+The review moves to reporting.
+
+Dana sends the review
+A supervisor now checks the work.
+
+Sent to supervisory review
+Dana's part is done. The review is waiting for the supervisor.

@@ -2,38 +2,35 @@ import { WalkthroughVideo } from '@/components/walkthrough-video';
 
 const ROOT = `${import.meta.env.BASE_URL}videos/qc-platform/`;
 
+const FIRST = ['01-rent-variance', 'A reviewer finds a rent variance'] as const;
+
 const WALKTHROUGHS = [
-  ['02-reviewer-submission', 'A reviewer finishes a case and sends it on'],
-  ['03-supervisory-clearance', "A supervisor clears a reviewer's case"],
-  ['04-casework', 'A supervisor runs the casework day'],
-  ['05-policy', 'A reviewer checks policy before deciding'],
-  ['06-quality', 'A director checks that reviews are accurate'],
-  ['07-performance', 'A director prepares the monthly report'],
-  ['08-administration', "A new system administrator's first day"],
-  ['09-integrations-ai', 'A director checks case flags, AI governance and alerts'],
-  ['10-reviewer-work-queue', 'A reviewer works through assigned cases'],
-  ['11-policy-reader', 'A reviewer reads the policy behind a rule'],
+  ['02-rule-check', 'A reviewer checks the rule'],
+  ['03-supervisory-clearance', 'A supervisor clears the review'],
+  ['04-monthly-rate', "A director gets the month's rate"],
+  ['05-error-actions', 'A director acts on the errors'],
+  ['06-reviewer-access', 'An administrator gives a new reviewer access'],
 ] as const;
 
-function Recording({ id, title, overview = false }: { id: string; title: string; overview?: boolean }) {
+// The words are burned into the picture and spoken, so the player gets no text track that would repeat them.
+function Recording({ id, title, first = false }: { id: string; title: string; first?: boolean }) {
   return (
     <WalkthroughVideo
       id={`video-qc-${id}`}
       title={title}
       src={`${ROOT}${id}.mp4`}
       poster={`${ROOT}${id}.jpg`}
-      descriptionsSrc={`${ROOT}${id}.vtt`}
       transcriptSrc={`${ROOT}${id}.txt`}
       transcriptLabel={`Read the scene descriptions: ${title}`}
       downloadLabel={`Download ${title}`}
-      width={1440}
-      height={1024}
-      preload={overview ? 'metadata' : 'none'}
-      testId={overview ? 'video-qc-review' : `video-${id}`}
+      width={1920}
+      height={1366}
+      preload={first ? 'metadata' : 'none'}
+      testId={first ? 'video-qc-review' : `video-${id}`}
       captionId={`qc-video-${id}`}
       caption={(
         <>
-          <strong>{title}.</strong> The video has no sound. Scene descriptions are enabled in the player; a plain-text transcript is linked below.
+          <strong>{title}.</strong> A voice explains each step, and the captions are part of the picture. A written transcript is linked below.
         </>
       )}
     />
@@ -41,18 +38,19 @@ function Recording({ id, title, overview = false }: { id: string; title: string;
 }
 
 export function QcPlatformVideos() {
+  const [firstId, firstTitle] = FIRST;
   return (
     <section aria-label="Benefits Quality Control System video walkthroughs">
       <details className="tools-video">
-        <summary>A QC director starts the week</summary>
-        <Recording id="01-overview" title="A QC director starts the week" overview />
+        <summary>{firstTitle}</summary>
+        <Recording id={firstId} title={firstTitle} first />
       </details>
-      <p>Recorded in the Benefits Quality Control System with practice cases. Each video follows a staff member using their own role.</p>
+      <p>Recorded in the Benefits Quality Control System with practice cases. Each video follows one staff member in their own role.</p>
       <details className="tools-tip">
-        <summary>Watch a focused walkthrough</summary>
+        <summary>Watch the other five walkthroughs</summary>
         <p>
-          Roles limit which workspaces each person can see. One video follows a reviewer sending a case to a supervisor;
-          another shows the supervisor clearing it.
+          A reviewer checks a rule. A supervisor clears the first review. A director gets the month&apos;s rate and acts on errors.
+          An administrator gives a new reviewer access.
         </p>
         {WALKTHROUGHS.map(([id, title]) => (
           <details className="tools-video" key={id}>
@@ -62,11 +60,12 @@ export function QcPlatformVideos() {
         ))}
       </details>
       <details className="tools-tip">
-        <summary>Read the overview in words</summary>
+        <summary>Read what the walkthroughs show</summary>
         <p>
-          The Benefits Quality Control System connects case records, policy guidance, quality checks, reporting, configuration and audit history.
-          Reviewers submit cases; supervisors inspect and clear them. Policy is advisory; staff make eligibility
-          decisions. Workspace access follows assigned roles, and connected systems use their own accounts.
+          A reviewer finds that the rent was $1,150, not $1,350. The benefit stays the same, and the difference is still
+          recorded. The reviewer then looks up the shelter rule. A supervisor clears the review. A director adds a missing
+          case count, sees an estimate of the payment error rate, and checks a dispute deadline and a plan to fix a common
+          error. An administrator gives a new reviewer a role, and the change is recorded.
         </p>
       </details>
     </section>

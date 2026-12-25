@@ -2,9 +2,9 @@
 
 Taken on 2026-12-11 from branch `claude/re-record-every-video-2026-12-11`, after every tool and QC Platform video was re-recorded. It lists every video on grahamoneill.com, where it is shown and how it is made. Lengths and sizes come from `ffprobe` and `du` on the files in `artifacts/personal-portfolio/public/videos`. The row of the screening video (re-made 2026-12-19 the film way) and the rows of the immigration status, form checker and glossary videos (re-recorded 2026-12-19 with the shorter captions and the faster recorder) are current; the navigator row was not updated.
 
-The site has 23 videos, about 41 MB, all silent MP4. It has no GIFs, WebM files, iframes or embedded players. One external link goes to a video: the 2023 Prosperity Now webinar on YouTube, which is not embedded.
+The site has 18 videos, about 54 MB, all MP4. Only the 6 QC Platform videos have sound. It has no GIFs, WebM files, iframes or embedded players. One external link goes to a video: the 2023 Prosperity Now webinar on YouTube, which is not embedded.
 
-Every tool, QC Platform, and Partner Change Reporting video follows one person's task to an outcome. Full sign-in is shown once per series (`01-overview` for QC Platform, `01-review-a-report` for Partner Change Reporting staff sign-in, plus the one-time code handoff in `02-your-consent`); the remaining clips start already signed in. None starts on an owner page, and none uses Maryland as the example jurisdiction.
+Every tool, QC Platform, and Partner Change Reporting video follows one person's task to an outcome. Full sign-in is shown once per series (`01-rent-variance` for QC Platform, `01-review-a-report` for Partner Change Reporting staff sign-in, plus the one-time code handoff in `02-your-consent`); the remaining clips start already signed in. None starts on an owner page, and none uses Maryland as the example jurisdiction.
 
 ## Tool walkthroughs (5)
 
@@ -20,25 +20,20 @@ Shown on each tool's own page through `ToolWalkthrough` (`src/components/tool-pa
 
 The navigator runs on its own host, which the recorder cannot reach. Its video is recorded from a local copy of `Nash0984/tax-benefits-policy-system` (`uv run policy-system serve --seed-sql-dev`), named with `NAVIGATOR_URL`; the recorder serves that copy's pages at the public address, so the video shows the real journey from the Tools page.
 
-## QC Platform walkthroughs (11)
+## QC Platform walkthroughs (6)
 
-Shown together on `/tools` through `QcPlatformVideos` (`src/pages/qc-platform-videos.tsx`). Recorded in the separate `Nash0984/qc_platform` repo (`test/platform_video_recording.browser.ts`, then `scripts/render_platform_videos.py`). The clips were re-recorded on 2026-12-18 from qc_platform main `e03b278` (the latest main that day) with the single-sign-in recorder, on the USWDS portal, and qc_platform's `videos:check-fresh` passes on them. `01-overview` shows the full password-and-passkey sign-in; clips `02-reviewer-submission` through `11-policy-reader` sign in off-camera through the real authentication flow and begin on the signed-in portal, opening only the workspaces that role can see. 1440 by 900 (1440 by 1024 with caption strip).
+Shown together on `/tools` through `QcPlatformVideos` (`src/pages/qc-platform-videos.tsx`). Recorded in the separate `Nash0984/qc_platform` repo (`test/platform_video_recording.browser.ts`, then `scripts/render_platform_videos.py`) on 2026-12-25 from commit `a86e2ee`, and copied here on the same day with the owner's approval to publish all six. Each is 1920 by 1366 with spoken narration and captions burned into the picture, so the player loads no text track. There is no overview clip; `01-rent-variance` is shown first and is the one that shows sign-in.
 
 | File | Title on the page | Seconds | Size |
 | --- | --- | --- | --- |
-| `01-overview` | A QC director starts the week | 41 | 830 KB |
-| `02-reviewer-submission` | A reviewer finishes a case and sends it on | 33 | 597 KB |
-| `03-supervisory-clearance` | A supervisor clears a reviewer's case | 21 | 328 KB |
-| `04-casework` | A supervisor runs the casework day | 33 | 583 KB |
-| `05-policy` | A reviewer checks policy before deciding | 22 | 319 KB |
-| `06-quality` | A director checks that reviews are accurate | 34 | 490 KB |
-| `07-performance` | A director prepares the monthly report | 42 | 766 KB |
-| `08-administration` | A new system administrator's first day | 28 | 503 KB |
-| `09-integrations-ai` | A director checks case flags, AI governance and alerts | 23 | 409 KB |
-| `10-reviewer-work-queue` | A reviewer works through assigned cases | 24 | 467 KB |
-| `11-policy-reader` | A reviewer reads the policy behind a rule | 15 | 220 KB |
+| `01-rent-variance` | A reviewer finds a rent variance | 88 | 4066 KB |
+| `02-rule-check` | A reviewer checks the rule | 50 | 12963 KB |
+| `03-supervisory-clearance` | A supervisor clears the review | 41 | 1481 KB |
+| `04-monthly-rate` | A director gets the month's rate | 62 | 1946 KB |
+| `05-error-actions` | A director acts on the errors | 44 | 1515 KB |
+| `06-reviewer-access` | An administrator gives a new reviewer access | 31 | 838 KB |
 
-Each has `.jpg` (poster), `.vtt` and `.txt` files. The page loads the `.vtt` as a scene-description track and links the `.txt`. `videos.json` lists the clips for the browser test.
+Each has `.jpg` (poster), `.vtt` and `.txt` files. The page links the `.txt`. `videos.json` lists the clips for the browser test.
 
 ## Partner change reporting walkthroughs (3)
 
@@ -65,7 +60,7 @@ Shown together on `/tools` in the Benefits Program Case System row through `Prog
 
 ## Still to check
 
-- Checked 2026-12-19 against each source repo's main (review notes in the project folder `website-review-2026-12-19`). All 3 partner clips wait on a re-record: their end cards show a local test address, their cards use the old name, and sign-in, the person page and staff accounts changed on main. QC `07-performance` shows the old payment error rate warning, and `04`, `05`, `06`, `09` and `11` show empty pages with no outcome. The navigator and glossary tool videos also wait on a re-record. The website copies of the QC clips come from `e03b278`; qc_platform's own `videos:check-fresh` result applies to its newer Dec 19 renders, not to these files.
+- Checked 2026-12-19 against each source repo's main (review notes in the project folder `website-review-2026-12-19`). All 3 partner clips wait on a re-record: their end cards show a local test address, their cards use the old name, and sign-in, the person page and staff accounts changed on main. The navigator and glossary tool videos also wait on a re-record.
 
 - The program case clips show the app's own page names (`pa_medicaid`, a source package) and a case number, and the resident's outcome clip ends on the practice receipt. The resident sees no formal notice, because the case has no notice drafted in these clips.
 - The navigator video shows the header from tax-benefits-policy-system pull request 21 (Tax and Benefits Policy Navigator); the live navigator shows it once that pull request is merged.
