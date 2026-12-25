@@ -3,6 +3,12 @@
   "changes": [
     {
       "date": "2026-12-25",
+      "tool": "Benefits by immigration status",
+      "change": "The answers now come from the shared rules' version of the final IRS refund rule (T.D. 10064, 91 FR 85190), in place of a copy written by hand on this site. For credit refunds, VAWA self-petitioners change from yes to some people, and protection under the Convention Against Torture changes from no to not settled. That protection also changes from no to not settled for TANF, SSI, LIHEAP and housing. Afghan and Iraqi special immigrants change from a five-year wait to yes for Medicaid. In California, Medi-Cal for people with withholding of removal and conditional entrants now shows its June 30, 2027 end date, and for Afghan and Ukrainian parolees what follows depends on the length of the parole. On January 1, 2027, the Marketplace tax credit turns to no for each status that loses it.",
+      "reason": "8 U.S.C. 1641(c) sets conditions for abuse survivors, and the final rule keeps them. The qualified alien list names only withholding under section 241(b)(3), and the final rule does not mention the Convention. Public Laws 110-181 and 111-8 give special immigrants the same benefits as refugees. Cal. Welf. & Inst. Code 14007.5(c), as amended September 18, 2026, ends full Medi-Cal for these groups. 26 U.S.C. 36B(e)(2) limits the credit from 2027."
+    },
+    {
+      "date": "2026-12-25",
       "tool": "Medical Exemption Form Checker",
       "change": "A source for the option to hold off on Medicaid denials and closures under the work rule, for applications and renewals that start through June 30, 2027: CMS letter SMD 26-006 (November 13, 2026). The page and its word list now name it beside the good faith effort exemption.",
       "reason": "CMS lets a State use this option with its approval. The work rule still starts by January 1, 2027, and the State still checks who meets it."
