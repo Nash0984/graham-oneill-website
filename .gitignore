@@ -73,3 +73,7 @@ replit.nix
 /docs/software-evidence-corpus/08-original-paths/
 
 
+
+# Python bytecode the rules-loading scripts leave behind
+__pycache__/
+*.pyc
