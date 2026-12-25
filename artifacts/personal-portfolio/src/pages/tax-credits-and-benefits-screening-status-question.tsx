@@ -112,7 +112,7 @@ export function RefundedPartNote({ tax }: { tax: TaxReturn }) {
   if (tax.notPaidCents === 0) return null;
   const joint = tax.filingStatus === 'married_filing_jointly';
   return (
-    <div data-testid="text-refunded-part">
+    <div className="screener-refunded-part" data-testid="text-refunded-part">
       {tax.statusAtFiling === 'no' ? (
         <p>
           The IRS does not pay {money(tax.notPaidCents)} of these credits. From tax year 2026 it pays the part over the tax owed only

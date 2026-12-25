@@ -430,7 +430,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
         )}
         <dl className="screener-rows">
           <div data-testid="row-eitc"><dt>Earned Income Tax Credit</dt><dd>{money(tax.eitcCents)}</dd></div>
-          <div data-testid="row-child-credit"><dt>Child Tax Credit paid as a refund</dt><dd>{money(tax.refundableChildCreditCents)}</dd></div>
+          <div data-testid="row-child-credit"><dt>{tax.notPaidCents > 0 ? 'Child Tax Credit over the income tax owed' : 'Child Tax Credit paid as a refund'}</dt><dd>{money(tax.refundableChildCreditCents)}</dd></div>
           <div data-testid="row-withheld"><dt>Federal income tax withheld</dt><dd>{money(tax.withheldCents)}</dd></div>
           {tax.taxOwedCents > 0 && <div data-testid="row-tax-left"><dt>Income tax still due</dt><dd>-{money(tax.taxOwedCents)}</dd></div>}
           {tax.notPaidCents > 0 && (
@@ -544,7 +544,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
         <p>
           {snapShown
             ? "The chart adds up the tax credits and a year of SNAP at every level of pay from $0 to $100,000, for this family's size and costs. It shows where the credits level off and where SNAP stops, so a raise can be weighed before it comes."
-            : "The chart shows the tax credits at every level of pay from $0 to $100,000, for this family's size. It shows where the credits level off, so a raise can be weighed before it comes."}
+            : "This is how the tax credits change at every level of pay from $0 to $100,000, for this family's size, so a raise can be weighed before it comes."}
         </p>
         {isSample && (
           <div className="screener-samples" role="group" aria-labelledby="pay-goes-up">
@@ -578,6 +578,12 @@ export default function Results({ household: input, who, roster, jurisdiction, c
             changes the SNAP, Medicaid and CHIP checks, and with them any WIC, school meals or Summer EBT step that rests on SNAP or
             Medicaid. The LIHEAP and TANF checks below do not read immigration status, so those agencies may decide otherwise. The <Link href="/tools/benefits-by-immigration-status">Benefits by Immigration
             Status</Link> tool covers each program by status.
+          </p>
+        )}
+        {tax.filingStatus === 'married_filing_jointly' && household.statusAtFiling === 'yes' && (consentToUse?.uses.snap || consentToUse?.uses.medicaidAndChip) && (
+          <p data-testid="text-one-yes-for-two">
+            On a joint return one yes covers both spouses for the refund. SNAP, Medicaid and CHIP look at each person's own status.
+            If only one spouse is eligible, SNAP can pay less than the amount here, and Medicaid may not cover the other spouse.
           </p>
         )}
         <NotConsented

@@ -1116,7 +1116,7 @@ function QualityReview({ headingRef, answers, onChange }: { headingRef: RefObjec
             <dd>{row.value}</dd>
             <dd>
               <a className="usa-link" href={addressOf({ screen: row.screen, change: true })} onClick={(event) => { event.preventDefault(); onChange(row.screen); }}>
-                Change<span className="sr-only"> {row.key.toLowerCase()}</span>
+                Change<span className="sr-only"> {row.key.replace(/^[A-Z](?=[a-z])/, (letter) => letter.toLowerCase())}</span>
               </a>
             </dd>
           </div>
