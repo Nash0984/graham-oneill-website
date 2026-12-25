@@ -244,6 +244,9 @@ test('a fake EBT text that someone got reads clearly as a scam', () => {
   assert.ok(fake.scamSigns.length >= 3);
   assert.ok(fake.scamSigns.includes('it says a card or account has a problem'), 'each sign names what the text does');
   assert.ok(fake.scamSigns.every((sign) => sign.startsWith('it ')), fake.scamSigns.join('; '));
+  const callTheCard = checkTextMessage('PA DHS: Llame al número de su tarjeta EBT y tenga su número de caso listo.', 'es');
+  assert.equal(callTheCard.looksLikeScam, false, 'the phone number on a card is not a request for the card number');
+  assert.equal(checkTextMessage('Envíe su número de tarjeta hoy.', 'es').looksLikeScam, true);
   const spanish = checkTextMessage('PAN: Su tarjeta ha sido bloqueada. Llame hoy.', 'es');
   assert.ok(failedChecks(spanish).includes('no-account-alarm'));
   // An agency reminder that names its office is not read as a scam, even when it names no website.

@@ -98,7 +98,7 @@
     "pinSpanish": {
       "all_of": [
         "(?<![A-Za-z\\u00c0-\\u00ff])(?:responda\\s+con|env[i\\u00ed]e(?:nos)?\\s+su|comparta\\s+su|confirme\\s+su|verifique\\s+su|ingrese\\s+su|tenga\\s+(?:list[oa]\\s+)?su)(?![A-Za-z\\u00c0-\\u00ff])",
-        "(?<![A-Za-z\\u00c0-\\u00ff])(?:PIN(?:\\s+de\\s+(?:su\\s+)?(?:tarjeta|EBT))?|contrase[n\\u00f1]a|clave\\s+secreta|n[u\\u00fa]mero\\s+de\\s+(?:su\\s+)?tarjeta|n[u\\u00fa]mero\\s+de\\s+Seguro\\s+Social\\s+completo)(?![A-Za-z\\u00c0-\\u00ff])"
+        "(?<![A-Za-z\\u00c0-\\u00ff])(?:PIN(?:\\s+de\\s+(?:su\\s+)?(?:tarjeta|EBT))?|contrase[n\\u00f1]a|clave\\s+secreta|(?<!al\\s)n[u\\u00fa]mero\\s+de\\s+(?:su\\s+)?tarjeta|n[u\\u00fa]mero\\s+de\\s+Seguro\\s+Social\\s+completo)(?![A-Za-z\\u00c0-\\u00ff])"
       ],
       "none_of_in_sentence": [
         "(?<![A-Za-z\\u00c0-\\u00ff])(?:nunca|jam[a\\u00e1]s|no\\s+(?:env[i\\u00ed]e|comparta|responda|ingrese|pediremos|solicitamos)|estafa|fraude|IP\\s+PIN|CP01A|1040)(?![A-Za-z\\u00c0-\\u00ff])"

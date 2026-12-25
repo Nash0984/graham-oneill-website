@@ -85,7 +85,7 @@ export default function DidTheErrorRateMoveOrDidTheRuler() {
         or closes a case wrongly, that shows up in a separate measure, the case and procedural error rate
         (<Cite href={cfr7('275.13')}>7 CFR 275.13</Cite>). A denial that followed the paperwork rules may not show up in
         either one.
-        Nationally it was 38.34% in fiscal year 2025 (<Cite href={SOURCES.snapFy2025Caper}>FNS</Cite>). Starting in
+        Nationally, the case and procedural error rate was 38.34% in fiscal year 2025 (<Cite href={SOURCES.snapFy2025Caper}>FNS</Cite>). Starting in
         fiscal year 2030, the share of SNAP benefit costs a State pays will depend on its payment error rate alone,
         using the rate from three years before, so fiscal year 2027 sets the first year's share (<Cite href={SOURCES.pl11921}>P.L. 119-21,
         sec. 10105</Cite>, as changed by <Cite href={SOURCES.hr11270}>the Farm, Food, and National Security Act of 2026, sec. 4102</Cite>,
