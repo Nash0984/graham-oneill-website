@@ -18,7 +18,8 @@ USWDS system tokens, mapped to roles.
 | `--accent-strong` | `#7e3019` | Button hover |
 | `--on-accent` | `#fffdf8` | Text on accent buttons |
 | `--link` | `#633a32` | Links |
-| `--focus` | `#005ea2` | Focus outlines only |
+| `--focus` | `#005ea2` | Focus outlines on light areas |
+| `--signal` | `#f3966d` | Focus outlines on the dark tool bar |
 | `--green`, `--ochre`, `--ink-2` | | Second accents: case cards, notices, result panels |
 | `--green-tint` | `#b7d4b4` | Chart fills |
 
@@ -54,7 +55,8 @@ Headings `h1` to `h3` and the lede keep their own `clamp()` sizes.
 - **Tools page**: each card has a plain heading, one paragraph, one button and, when needed, one small note. The button is the card's one action.
 - **Offline form checker**: one file with its own styles, using the same type families and radius, with Georgia and the system sans as fallbacks when the fonts are not installed.
 - **On this page**: `PageWithIndex` in `src/components/on-this-page.tsx`, after the USWDS in-page navigation and the GOV.UK contents list. A long page lists its sections by their headings: above the content on a phone, beside it and in view from 64rem up, with the section the reader is on marked. Work, Tools, Publications, Resume and every note use it. A section that should count as one block for the marker carries `data-page-section`.
-- **Statements and guides**: `ReadingPage` in `src/components/reading-page.tsx`. The accessibility statement, the privacy statement and the rules API guide use it: the head, the day the page was last updated, the section list and one readable column. Its links are underlined and its code wraps. When a change to the site makes a statement wrong, such as new browser storage or a fixed accessibility problem, change the statement in the same pull request.
+- **Links**: a link in text (a paragraph, list item, table cell, definition or caption) is underlined by one rule in `index.css`. Menus, buttons, lists of links in a `nav` and entry titles keep their own styles.
+- **Statements and guides**: `ReadingPage` in `src/components/reading-page.tsx`. The accessibility statement, the privacy statement and the rules API guide use it: the head, the day the page was last updated, the section list and one readable column. Its code wraps. When a change to the site makes a statement wrong, such as new browser storage or a fixed accessibility problem, change the statement in the same pull request.
 - **Back to top**: `BackToTop` in the layout, after the GOV.UK back-to-top link. It shows once a reader has scrolled a full screen, rides the bottom of the screen and returns to the page heading. Short pages never show it.
 
 - **USWDS components on tool pages**: `src/styles/uswds-tools.scss` compiles a chosen set of USWDS 3 component partials (button, form fields, radio and checkbox tiles, alert, step indicator, link) nested under `.uswds-tool`, with the site's token colors and Source Sans 3. A page opts in by importing that file and putting `uswds-tool` on its root. No global USWDS styles are loaded, so pages without the class do not change. All four tool pages use it (glossary, immigration status, medical exemption form checker, tax credits and SNAP screening); tabs, details, answer marks, the status table, the pay-level toggle buttons and the printed model form's radios and checkboxes stay custom because USWDS has no matching component or the sheet must print compactly.
