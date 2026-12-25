@@ -132,6 +132,12 @@ export function Layout({ children }: { children: ReactNode }) {
             <li>
               <a href={LINKEDIN} data-testid="link-footer-linkedin">LinkedIn</a>
             </li>
+            <li>
+              <Link href="/accessibility" data-testid="link-footer-accessibility">Accessibility</Link>
+            </li>
+            <li>
+              <Link href="/privacy" data-testid="link-footer-privacy">Privacy</Link>
+            </li>
           </ul>
         </div>
       </footer>
