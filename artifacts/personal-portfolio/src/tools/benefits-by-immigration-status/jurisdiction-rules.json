@@ -482,6 +482,7 @@
       "rules": [
         {
           "id": "immigration.mcd.status-answer-lpr.pa",
+          "opensAfterWait": true,
           "word": "Children under 21, pregnant people and some adults",
           "rule": "Green card holders under 21, or pregnant or in the 12 months after a pregnancy, keep federal Medical Assistance during the five-year wait. Other adults in the wait can get Medical Assistance paid by Pennsylvania if they fit one of its General Assistance groups.",
           "sources": [
@@ -619,6 +620,7 @@
       "rules": [
         {
           "id": "immigration.mcd.status-answer-lpr.va",
+          "opensAfterWait": true,
           "word": "Children under 19 and pregnant people",
           "rule": "Virginia covers green card holders under 19 and pregnant people during the five-year wait. Other adults in the wait get emergency care only.",
           "sources": [

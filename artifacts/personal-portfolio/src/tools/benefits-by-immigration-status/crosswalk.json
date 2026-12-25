@@ -250,7 +250,7 @@
       "id": "mcr",
       "name": "Medicare",
       "shortName": "Medicare",
-      "rule": "Limited to citizens, green card holders, Cuban and Haitian entrants and COFA citizens. SSA says people already enrolled outside those groups lose coverage February 1, 2027. Green card holders who buy in without work credits need five years of residence. Until January 1, 2027, the buy-in rule in 42 CFR 406.20 names only citizens and green card holders. A CMS final rule published November 9, 2026 adds Cuban and Haitian entrants and COFA citizens from January 1, 2027, and this page shows Yes for them from that day.",
+      "rule": "Limited to citizens, green card holders, Cuban and Haitian entrants and COFA citizens. SSA says people already enrolled outside those groups lose coverage February 1, 2027. Green card holders need five years of living in the United States first, unless they have enough Social Security work credits (about 10 years of work). Until January 1, 2027, the buy-in rule in 42 CFR 406.20 names only citizens and green card holders. A CMS final rule published November 9, 2026 adds Cuban and Haitian entrants and COFA citizens from January 1, 2027, and this page shows Yes for them from that day.",
       "sources": [
         {
           "label": "42 U.S.C. 1395mmm",

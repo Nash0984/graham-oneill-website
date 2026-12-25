@@ -11,3 +11,4 @@ export const RELEASE_COMMIT: string;
 export function versionOn(record: ImmigrationRuleRecord, date: string): RuleVersion | undefined;
 export function tablesOn(date: string, records?: ImmigrationRuleRecord[]): { federal: Map<string, FederalAnswer>; places: Map<string, PlaceRuleAnswer[]> };
 export function federalAnswerOn(programId: string, statusId: string, date: string): FederalAnswer | undefined;
+export function opensAfterTheWait(federalAnswer: string | undefined, placeRule?: { answer: string; opensAfterWait?: boolean }): boolean;

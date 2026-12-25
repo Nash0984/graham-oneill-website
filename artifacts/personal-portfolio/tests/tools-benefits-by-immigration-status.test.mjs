@@ -7,7 +7,7 @@ const crosswalk = JSON.parse(readFileSync(new URL('../src/tools/benefits-by-immi
 const jurisdictionRulesText = JSON.parse(readFileSync(new URL('../src/tools/benefits-by-immigration-status/jurisdiction-rules.json', import.meta.url), 'utf8'));
 const release = JSON.parse(readFileSync(new URL('../src/tools/benefits-by-immigration-status/release.json', import.meta.url), 'utf8'));
 const bundled = JSON.parse(readFileSync(new URL('../src/tools/benefits-by-immigration-status/rules.json', import.meta.url), 'utf8'));
-const { tablesOn, federalAnswerOn, versionOn, IMMIGRATION_RULES, RULES_SOURCE } = await import('../src/tools/benefits-by-immigration-status/rules-release.js');
+const { tablesOn, federalAnswerOn, opensAfterTheWait, versionOn, IMMIGRATION_RULES, RULES_SOURCE } = await import('../src/tools/benefits-by-immigration-status/rules-release.js');
 const TODAY = '2026-12-25';
 const answerAt = (programId, statusId, date = TODAY) => federalAnswerOn(programId, statusId, date)?.answer;
 const page = readFileSync(new URL('../src/pages/benefits-by-immigration-status.tsx', import.meta.url), 'utf8');
@@ -165,6 +165,23 @@ test('jurisdiction rules name real statuses, change only Medicaid, SNAP and TANF
     }
   }
   assert.doesNotMatch(JSON.stringify(jurisdictionRules), /Maryland|synthetic/i);
+});
+
+test('the count after the five-year wait includes programs a jurisdiction opens early to some people, but not Texas, which asks for 40 work quarters too', () => {
+  const opening = (placeId, status = 'lpr') => crosswalk.programs.map((program) => program.id).filter((program) => {
+    const live = (tablesOn(TODAY).places.get(placeId) ?? []).find((entry) => entry.program === program && entry.statuses.includes(status));
+    const text = live && jurisdictionRulesText.jurisdictions.find((place) => place.id === placeId).rules.find((entry) => entry.id === live.id);
+    return opensAfterTheWait(answerAt(program, status), live && { ...live, ...text });
+  });
+  // PA Ops Memo 26-09-01: a green card holder gets federal Medical Assistance after the five years. Virginia dropped its
+  // 40 work quarters for green card holders on April 1, 2021 (Virginia State Plan Amendment 21-0005).
+  for (const id of ['pa', 'va']) for (const program of ['snap', 'mcd']) assert.ok(opening(id).includes(program), `${program} opens in ${id} after the wait`);
+  assert.ok(!opening('pa').includes('tanf'), 'Pennsylvania pays for cash assistance during the wait, so it is already counted as a yes');
+  assert.ok(opening('tx').includes('snap'));
+  for (const program of ['mcd', 'tanf']) assert.ok(!opening('tx').includes(program), `Texas ${program} asks for 40 work quarters even after the wait`);
+  assert.ok(['snap', 'mcd', 'tanf'].every((program) => opening('').includes(program)), 'with no place, the federal answer decides');
+  const flagged = jurisdictionRulesText.jurisdictions.flatMap((place) => (place.rules ?? []).filter((rule) => rule.opensAfterWait).map((rule) => rule.id));
+  assert.deepEqual(flagged.sort(), ['immigration.mcd.status-answer-lpr.pa', 'immigration.mcd.status-answer-lpr.va']);
 });
 
 test('jurisdiction answers that rest on 2025 and 2026 notices stay as read on December 5, 2026', () => {
