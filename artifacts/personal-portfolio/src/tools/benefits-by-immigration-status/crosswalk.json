@@ -76,7 +76,7 @@
       "id": "snap",
       "name": "SNAP",
       "shortName": "SNAP",
-      "rule": "Since July 4, 2025, only green card holders, Cuban and Haitian entrants and COFA citizens qualify among noncitizens. Green card holders who were refugees or asylees have no five-year wait: a federal court said so on September 17, 2026, and USDA reissued its guidance to match on November 19, 2026. Green card holders under 18 have no five-year wait.",
+      "rule": "Since July 4, 2025, only green card holders, Cuban and Haitian entrants and COFA citizens qualify among noncitizens. Green card holders who were refugees or asylees have no five-year wait: a federal court said so on September 17, 2026, and USDA reissued its guidance to match on November 19, 2026. Green card holders also have no wait if they are under 18, are blind or disabled, have 40 work quarters (about 10 years of work) or have a U.S. military connection. A few smaller groups are exempt too.",
       "sources": [
         {
           "label": "8 U.S.C. 1255a(h)",
@@ -218,7 +218,7 @@
       "id": "mcd",
       "name": "Medicaid and CHIP",
       "shortName": "Medicaid",
-      "rule": "Since October 1, 2026, full coverage is limited to green card holders, Cuban and Haitian entrants and COFA citizens. Some means children and pregnant people in states using the CHIPRA 214 option, plus qualified noncitizens on SSI in Washington under a court order. Afghan and Iraqi special immigrants have green cards and, like refugees, no five-year wait. Amerasians with a green card have no wait either; without one they do not qualify.",
+      "rule": "Since October 1, 2026, full coverage is limited to green card holders, Cuban and Haitian entrants and COFA citizens. Some means children and pregnant people in states that chose to cover them without the wait, plus qualified noncitizens on SSI in Washington under a court order. Afghan and Iraqi special immigrants have green cards and, like refugees, no five-year wait. Amerasians with a green card have no wait either; without one they do not qualify.",
       "sources": [
         {
           "label": "8 U.S.C. 1255a(h)",
@@ -376,9 +376,9 @@
     },
     {
       "id": "eitc",
-      "name": "Earned Income Tax Credit",
+      "name": "Earned Income Tax Credit (to lower tax)",
       "shortName": "EITC",
-      "rule": "The filer, spouse and child need a Social Security number valid for work, and the filer must be a resident alien all year. Under T.D. 10064 (effective February 22, 2027 for tax year 2026), the refunded portion also requires U.S. citizen, national, or PRWORA qualified alien status (or one qualifying spouse on a joint return).",
+      "rule": "The filer, spouse and child need a Social Security number valid for work, and the filer must be a resident alien all year. For tax year 2026 and later, people who are not U.S. citizens, U.S. nationals or qualified aliens can use the credit only to lower their tax (T.D. 10064). On a joint return, one qualifying spouse is enough. See Tax credit refunds.",
       "sources": [
         {
           "label": "IRS: who qualifies for the EITC",
@@ -393,9 +393,9 @@
     },
     {
       "id": "ctc",
-      "name": "Child Tax Credit",
+      "name": "Child Tax Credit (to lower tax)",
       "shortName": "Child Tax Credit",
-      "rule": "From tax year 2025, the filer or one joint spouse and each child need a Social Security number valid for work. Under T.D. 10064 (effective February 22, 2027 for tax year 2026), the refunded portion also requires U.S. citizen, national, or PRWORA qualified alien status (or one qualifying spouse on a joint return); nonrefundable portions offsetting tax liability remain unaffected.",
+      "rule": "From tax year 2025, the filer or one joint spouse and each child need a Social Security number valid for work. For tax year 2026 and later, people who are not U.S. citizens, U.S. nationals or qualified aliens can use the credit only to lower their tax (T.D. 10064). On a joint return, one qualifying spouse is enough. See Tax credit refunds.",
       "sources": [
         {
           "label": "26 U.S.C. 24",

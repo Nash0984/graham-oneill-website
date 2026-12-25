@@ -1,5 +1,5 @@
 {
-  "about": "The text message check, ported from the audit_sms_message check in Graham's plain language glossary v6.0.0 (December 10, 2026). The scam patterns are v6's lint_spec rules sms_shortlink_phishing_risk, sms_credential_or_pin_request and sms_credential_or_pin_request_es, copied unchanged. Three changes from v6: the action words add reply, visit, go to and apply; the standard text alphabet adds the four letters v6 left out (the letters AE, ae, sharp s and E with acute accent, in 3GPP TS 23.038 section 6.2.1); and the official websites list is carried here, since v6's browser engine names it without defining it. Added December 25, 2026: the account alarm check, from the SNAP scam alerts (texts that say a SNAP EBT card has been locked, or that you were chosen for SNAP) and the FTC's spam text page (a problem with your account or payment, suspicious activity on your account); and the sender check no longer passes on a program name alone, since the scam alerts show scam texts name SNAP too.",
+  "about": "The text message check, ported from the audit_sms_message check in Graham's plain language glossary v6.0.0 (December 10, 2026). The scam patterns are v6's lint_spec rules sms_shortlink_phishing_risk, sms_credential_or_pin_request and sms_credential_or_pin_request_es, with one addition: a text that asks for a card number is flagged too. Three more changes from v6: the action words add reply, visit, go to and apply; the standard text alphabet adds the four letters v6 left out (the letters AE, ae, sharp s and E with acute accent, in 3GPP TS 23.038 section 6.2.1); and the official websites list is carried here, since v6's browser engine names it without defining it. Added December 25, 2026: the account alarm check, from the SNAP scam alerts (texts that say a SNAP EBT card has been locked, or that you were chosen for SNAP) and the FTC's spam text page (a problem with your account or payment, suspicious activity on your account); and the sender check no longer passes on a program name alone, since the scam alerts show scam texts name SNAP too.",
   "messageLimits": {
     "GSM-7": {
       "single": 160,
@@ -87,8 +87,8 @@
     },
     "pin": {
       "all_of": [
-        "(?<![A-Za-z])(?:reply\\s+with|text\\s+(?:us\\s+|back\\s+)?(?:your|the)|send\\s+(?:us\\s+)?your|share\\s+your|give\\s+(?:us\\s+)?your|confirm\\s+your|verify\\s+your|enter\\s+your)(?![A-Za-z])",
-        "(?<![A-Za-z])(?:EBT\\s+(?:card\\s+)?PIN|card\\s+PIN|4-digit\\s+PIN|PIN\\s+number|PIN|password|passcode|full\\s+Social\\s+Security\\s+number|9-digit\\s+SSN)(?![A-Za-z])"
+        "(?<![A-Za-z])(?:reply\\s+with|text\\s+(?:us\\s+|back\\s+)?(?:your|the)|send\\s+(?:us\\s+)?your|share\\s+your|give\\s+(?:us\\s+)?your|confirm\\s+your|verify\\s+your|enter\\s+your|have\\s+your)(?![A-Za-z])",
+        "(?<![A-Za-z])(?:EBT\\s+(?:card\\s+)?PIN|card\\s+PIN|4-digit\\s+PIN|PIN\\s+number|PIN|(?:EBT\\s+)?card\\s+number|password|passcode|full\\s+Social\\s+Security\\s+number|9-digit\\s+SSN)(?![A-Za-z])"
       ],
       "none_of_in_sentence": [
         "(?<![A-Za-z])(?:never|do\\s+not|don't|will\\s+not|won't|cannot|scam|fraud)(?![A-Za-z])",
@@ -97,8 +97,8 @@
     },
     "pinSpanish": {
       "all_of": [
-        "(?<![A-Za-z\\u00c0-\\u00ff])(?:responda\\s+con|env[i\\u00ed]e(?:nos)?\\s+su|comparta\\s+su|confirme\\s+su|verifique\\s+su|ingrese\\s+su)(?![A-Za-z\\u00c0-\\u00ff])",
-        "(?<![A-Za-z\\u00c0-\\u00ff])(?:PIN(?:\\s+de\\s+(?:su\\s+)?(?:tarjeta|EBT))?|contrase[n\\u00f1]a|clave\\s+secreta|n[u\\u00fa]mero\\s+de\\s+Seguro\\s+Social\\s+completo)(?![A-Za-z\\u00c0-\\u00ff])"
+        "(?<![A-Za-z\\u00c0-\\u00ff])(?:responda\\s+con|env[i\\u00ed]e(?:nos)?\\s+su|comparta\\s+su|confirme\\s+su|verifique\\s+su|ingrese\\s+su|tenga\\s+(?:list[oa]\\s+)?su)(?![A-Za-z\\u00c0-\\u00ff])",
+        "(?<![A-Za-z\\u00c0-\\u00ff])(?:PIN(?:\\s+de\\s+(?:su\\s+)?(?:tarjeta|EBT))?|contrase[n\\u00f1]a|clave\\s+secreta|(?<!al\\s)n[u\\u00fa]mero\\s+de\\s+(?:su\\s+)?tarjeta|n[u\\u00fa]mero\\s+de\\s+Seguro\\s+Social\\s+completo)(?![A-Za-z\\u00c0-\\u00ff])"
       ],
       "none_of_in_sentence": [
         "(?<![A-Za-z\\u00c0-\\u00ff])(?:nunca|jam[a\\u00e1]s|no\\s+(?:env[i\\u00ed]e|comparta|responda|ingrese|pediremos|solicitamos)|estafa|fraude|IP\\s+PIN|CP01A|1040)(?![A-Za-z\\u00c0-\\u00ff])"

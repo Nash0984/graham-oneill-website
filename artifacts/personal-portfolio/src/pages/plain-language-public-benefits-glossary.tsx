@@ -7,10 +7,10 @@ import { TOOL_VIDEOS } from '@/data/tool-videos';
 import {
   JURISDICTIONS,
   OFFLINE_FILE,
+  OFFLINE_TERM_COUNT,
   PROGRAMS,
   SAMPLES,
   TERMS,
-  VERIFIED_ON,
   VERSION,
   checkText,
   formatPlainDate,
@@ -34,7 +34,7 @@ import { groupByArea } from './glossary-areas';
 const TextMessageChecker = lazy(() => import('./plain-language-public-benefits-glossary-text-message'));
 const CurePacketBuilder = lazy(() => import('./plain-language-public-benefits-glossary-cure'));
 
-// Four jobs on one page, as four tabs: look up a term, check text, check a text message, or build a cure packet.
+// Four jobs on one page, as four tabs: look up a term, check text, check a text message, or get IRS letter help.
 // Each tab has its own address (?view=check, ?view=text, ?view=cure), so a link or the browser's Back button opens
 // the right one. Everything runs in the browser; nothing is sent.
 const TOOL_NAME = 'Plain Language Benefits Glossary';
@@ -50,6 +50,9 @@ const TAB_KEYS: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1 };
 const COPIED_MESSAGE_MS = 2200;
 const SPANISH_SCORE_CAP = 100;
 const ONE_DECIMAL = 1;
+const MAX_SENTENCE_WORDS = 20;
+const MAX_GRADE = 6;
+const MIN_SPANISH_SCORE = 60;
 
 const readView = (): View => {
   const asked = new URLSearchParams(window.location.search).get('view');
@@ -317,15 +320,21 @@ const SEVERITY_WORDS: Record<Finding['severity'], string> = { error: 'Error', wa
 function verdict(report: Report): { tone: string; text: string } {
   const r = report.readability;
   const target = r.language === 'es' ? 'a score of 60 or higher' : 'grade 6.0 or lower';
+  // The target covers the score and the sentence length, so a good score can still miss it.
+  const scorePasses = r.language === 'es' ? r.score >= MIN_SPANISH_SCORE : r.score <= MAX_GRADE;
+  const onlyLong = scorePasses && r.avg_sentence_words > MAX_SENTENCE_WORDS;
+  const longPart = `The sentences are too long. Aim for ${MAX_SENTENCE_WORDS} words or fewer.`;
   const level = [
     { when: !r.target_applies, text: 'Staff notes have no reading level target.' },
     { when: r.meets_plain_target, text: 'The reading level meets the target.' },
+    { when: onlyLong, text: longPart },
   ].find((entry) => entry.when);
   const levelPart = level?.text ?? (r.language === 'es' ? 'The reading score is below the target of 60.' : 'The reading level is above the grade 6.0 target.');
   const explain = report.info_count ? ` ${plural(report.info_count, 'term', 'terms')} to keep and explain.` : '';
   const cases = [
     { when: report.error_count > 0, tone: 'error', text: `Fix ${plural(report.error_count, 'error', 'errors')} first, then ${plural(report.warning_count, 'warning', 'warnings')}. ${levelPart}${explain}` },
     { when: report.warning_count > 0, tone: 'warning', text: `Review ${plural(report.warning_count, 'warning', 'warnings')}. ${levelPart}${explain}` },
+    { when: !r.meets_plain_target && onlyLong, tone: 'warning', text: `No flagged words. ${longPart}${explain}` },
     { when: !r.meets_plain_target, tone: 'warning', text: `No flagged words. Use shorter sentences or shorter words to reach ${target}.${explain}` },
   ];
   return cases.find((entry) => entry.when) ?? { tone: 'pass', text: `No errors or warnings. ${levelPart}${explain}` };
@@ -540,37 +549,37 @@ export default function PlainLanguagePublicBenefitsGlossary() {
           { href: viewHref(LOOKUP), label: 'Look up a term' },
           { href: viewHref(CHECK), label: 'Check text' },
           { href: viewHref(TEXT), label: 'Check a text message' },
-          { href: viewHref(CURE), label: 'Cure packet' },
+          { href: viewHref(CURE), label: 'IRS letter help' },
           { href: '#tool-about-title', label: 'How it works' },
         ]}
       />
       <header className="page-head glossary-head">
         <p className="eyebrow"><Link href="/tools">Tools</Link></p>
         <h1>{TOOL_NAME}</h1>
-        <p className="lede">Find the plain words for 251 benefit and tax terms, check a notice or text message, or build an IRS notice and e-file reject cure packet with no personal details.</p>
+        <p className="lede">Find the plain words for {TERMS.length} benefit and tax terms, check a notice or text message, or print a checklist for answering an IRS letter or fixing a rejected e-file. The checklist asks for no personal details.</p>
       </header>
       <div className="glossary-tabs">
         <ul role="tablist" aria-label={TOOL_NAME}>
           {tab(LOOKUP, 'Look up a term')}
           {tab(CHECK, 'Check text')}
           {tab(TEXT, 'Check a text message')}
-          {tab(CURE, 'Cure packet')}
+          {tab(CURE, 'IRS letter help')}
         </ul>
         <section id={`panel-${view}`} role="tabpanel" aria-labelledby={`tab-${view}`} className="glossary-panel">
           {view === LOOKUP && <Lookup {...shared} />}
           {view === CHECK && <Checker {...shared} />}
           {view === TEXT && <Suspense fallback={<p className="usa-hint glossary-hint">Loading the text message check.</p>}><TextMessageChecker /></Suspense>}
-          {view === CURE && <Suspense fallback={<p className="usa-hint glossary-hint">Loading the cure packet builder.</p>}><CurePacketBuilder /></Suspense>}
+          {view === CURE && <Suspense fallback={<p className="usa-hint glossary-hint">Loading IRS letter help.</p>}><CurePacketBuilder /></Suspense>}
         </section>
       </div>
       <ToolAbout>
         <ToolWalkthrough video={TOOL_VIDEOS['plain-language-public-benefits-glossary']} name={TOOL_NAME} />
         <ToolFacts
           facts={[
-            { term: 'Covers', detail: `${TERMS.length} terms in ${programCount} programs, federal and ${placeCount} jurisdictions` },
-            { term: 'Checked', detail: `Version ${VERSION}, sources checked ${formatPlainDate(VERIFIED_ON)}` },
+            { term: 'Covers', detail: `${TERMS.length} terms in ${programCount} topics, federal and ${placeCount} jurisdictions` },
+            { term: 'Checked', detail: `Version ${VERSION}. Each source shows the day it was last checked` },
             { term: 'Leaves out', detail: 'Medicare, immigration law and unemployment insurance' },
-            { term: 'No internet', detail: <a href={OFFLINE_URL} download data-testid="link-offline-copy">Save the glossary as one file</a> },
+            { term: 'No internet', detail: <a href={OFFLINE_URL} download data-testid="link-offline-copy">Save {OFFLINE_TERM_COUNT} of the terms and the text checker as one file</a> },
           ]}
         />
         <h3>Why I built it</h3>
@@ -588,9 +597,9 @@ export default function PlainLanguagePublicBenefitsGlossary() {
         <ul>
           <li>Paste a draft into Check text. It flags hard words, passive voice and terms not used in the jurisdiction picked, and gives a plain fix with its source.</li>
           <li>Paste the text you are rewriting under Compare to catch a number, date or citation the new text drops.</li>
-          <li>Paste a draft text message into Check a text message. It counts how many messages the text takes, and checks that it says who sent it and what to do, has no shortened link, asks for no PIN or password, links only official sites and does not call itself a notice.</li>
+          <li>Paste a draft text message into Check a text message. It counts how many messages the text takes, and checks that it says who sent it and what to do, has no shortened link, asks for no PIN, password or card number, links only official sites and does not call itself a notice.</li>
           <li>Pick the date the text takes effect. A rule value that is not verified for that date is flagged, and no value is shown for it.</li>
-          <li>Look up a jurisdiction's benefit system by name, such as Pennsylvania's eCIS, in the State Benefit Systems group under How agencies work. Terms for technology, procurement, budget and audit, and data matching sit beside them.</li>
+          <li>Look up the computer system a jurisdiction uses for benefit cases, such as Pennsylvania's eCIS. The systems are under How agencies work, beside terms for technology, buying, budgets and data matching.</li>
         </ul>
         <h3>How the results are worked out</h3>
         <ul>
@@ -604,7 +613,7 @@ export default function PlainLanguagePublicBenefitsGlossary() {
           </li>
           <li>The {plural(TERMS.length, 'term', 'terms')} shown are the ones written for residents. Staff-only reporting terms stay out of the lookup; the checker still knows them.</li>
           <li>General information, not legal advice. Check the linked source and the agency's own rules.</li>
-          <li>Nothing you type is sent. Tests check every term's source link, reading level and fingerprint against version {VERSION}.</li>
+          <li>Nothing you type is sent. Tests check that every term has a source link and that the data matches version {VERSION}.</li>
         </ul>
       </ToolAbout>
     </div>

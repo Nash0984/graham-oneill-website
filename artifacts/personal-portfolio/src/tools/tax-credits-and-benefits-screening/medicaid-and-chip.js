@@ -7,7 +7,7 @@
 // and medicaid.magi-income-at-or-under-standard, with the figures in medicaid.magi-income-standards.<jurisdiction>. Those
 // rules sit in medicaid-and-chip-rules.json, which loads only with this file. This file builds each rule's facts from
 // the roster and the jurisdiction's record and reads the answers. What the screen does not ask (immigration status,
-// other people's income, the kind and amount of income other than wages when Part III says someone had it, and
+// other people's income, the kind and amount of income other than wages when the intake says someone had it, and
 // coverage while pregnant) stays here as the screen's own limits: NOT_ASKED, CHILD_NOT_ASKED and the facts it tries
 // both ways, NOT_ASKED_WHILE_PREGNANT and ELECTIONS. tests/tools-households-by-program.test.mjs checks it.
 import { RULES, MEDICAID_AND_CHIP_RULES } from '../benefit-and-tax-rules/rule-files.js';

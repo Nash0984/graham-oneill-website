@@ -92,7 +92,7 @@ export const CASES: CaseStudy[] = [
     kicker: 'Maryland Department of Human Services, 2025',
     title: 'Payment accuracy, diagnosis first',
     context:
-      'H.R. 1 ties the share of SNAP benefit costs Maryland pays to its payment error rate, starting as early as October 2027.',
+      'H.R. 1 ties the share of SNAP benefit costs a State pays to its payment error rate. In December 2026, Congress moved the start to October 2029.',
     idea: 'Find what causes errors before buying a fix, and track measures that move in weeks instead of waiting a year for the federal rate.',
     did: [
       'Held listening sessions with 52 caseworkers and supervisors in eight local offices before buying anything, and reviewed the federal error cases firsthand.',
@@ -120,7 +120,7 @@ export const CASES: CaseStudy[] = [
       'Wrote three rules into it: fixed rules do the benefit math, tools answer only from cited policy, and no adverse action rests on an AI recommendation alone.',
     ],
     outcome:
-      'The tools on this site follow the same three rules. Each result cites its rule, and a tool answers "I can\'t confirm that" when no rule covers the question.',
+      'The tools on this site follow the same three rules. Each result cites its rule, and a tool says it can\'t tell when no rule covers the question.',
     reading: [
       readingFor('where-ai-touches-a-benefits-case'),
       readingFor('five-questions-before-an-ai-tool-touches-a-benefits-case'),

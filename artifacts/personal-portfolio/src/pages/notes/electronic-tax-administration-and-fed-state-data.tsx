@@ -1,82 +1,89 @@
-import { APS_GUIDE, SOURCES, readingFor } from '@/data/notes';
-import { Cite, NotePage, NoteTable } from './note-parts';
-
-const PRIORITIES = [
-  [
-    'State-federal data exchange (IRC section 6103(d))',
-    'Moving from legacy batch file transfers toward auditable APIs so states and tax agencies share authorized data without manual rework.',
-  ],
-  [
-    'E-file rejects and notice clarity',
-    'Reducing avoidable Modernized e-File rejections and giving low-income filers and VITA volunteers clear, plain-language cure steps.',
-  ],
-  [
-    'Identity proofing and theft resolution',
-    'Protecting taxpayers against fraud while shortening identity-theft victim resolution queues and supporting opt-in IP PIN adoption.',
-  ],
-  [
-    'Tax-to-benefits consent paths (IRC section 6103(c))',
-    'Supporting unbundled, taxpayer-directed consent so families can connect tax filing to SNAP, Medicaid, or EITC outreach safely.',
-  ],
-];
+import { SOURCES, readingFor } from '@/data/notes';
+import { Cite, NotePage } from './note-parts';
 
 export default function ElectronicTaxAdministrationAndFedStateData() {
   return (
     <NotePage
       slug="electronic-tax-administration-and-fed-state-data"
-      lede="Twenty years of federal electronic tax advisory reports show the same pattern: individual filing mandates succeeded, while cross-system work on state-federal data sharing, e-file reject remediation, and identity resolution has repeatedly stalled."
+      checkedOn="December 25, 2026"
+      lede="In 2007 the committee that advises the IRS on electronic filing asked for fewer rejected returns. In 2026 it asked again. Late data for state tax agencies has come up again and again too. People waiting on a refund pay for both delays."
       sources={[
-        <Cite href={SOURCES.irsEtaac}>IRS, Electronic Tax Administration Advisory Committee (ETAAC)</Cite>,
-        <Cite href={SOURCES.etaacPub3415}>IRS, Publication 3415 (ETAAC Annual Report to Congress)</Cite>,
-        <Cite href={SOURCES.irc6103}>26 U.S.C. 6103 (Confidentiality and disclosure of returns and return information)</Cite>,
-        <Cite href={SOURCES.pl119139}>Public Law 119-139, Taxpayer Assistance and Service Act (enacted November 10, 2026)</Cite>,
+        <Cite href={SOURCES.etaacPub3415}>ETAAC, Annual Report to Congress, Publication 3415 (June 2026)</Cite>,
+        <>
+          ETAAC annual reports for <Cite href={SOURCES.etaac2007}>2007</Cite>, <Cite href={SOURCES.etaac2009}>2009</Cite>,{' '}
+          <Cite href={SOURCES.etaac2021}>2021</Cite> and <Cite href={SOURCES.etaac2023}>2023</Cite>
+        </>,
+        <Cite href={SOURCES.irsEtaac}>IRS, Electronic Tax Administration Advisory Committee</Cite>,
+        <Cite href={SOURCES.irc6103}>26 U.S.C. 6103, confidentiality and disclosure of returns</Cite>,
+        <>
+          <Cite href={SOURCES.hr11373Text}>H.R. 11373, sec. 2905</Cite> and its{' '}
+          <Cite href={SOURCES.hr11373Actions}>status in Congress</Cite>
+        </>,
       ]}
       reading={[
         readingFor('filing-season-2027-and-td-10064'),
-        readingFor('pre-release-tax-and-benefits-continuity'),
-        APS_GUIDE.prworaReadiness,
+        readingFor('missing-is-not-no'),
       ]}
     >
       <p>
-        I serve on the IRS Electronic Tax Administration Advisory Committee (<Cite href={SOURCES.irsEtaac}>ETAAC</Cite>).
-        This note reflects my own reading of public{' '}
-        <Cite href={SOURCES.etaacPub3415}>Publication 3415</Cite> reports and statutory changes written in a personal
-        capacity, not a position of the committee or the Service.
-      </p>
-      <p>
-        When I traced twenty years of annual ETAAC recommendations from 2007 through 2026, 281 recommendations fell
-        into 26 long-running threads. Over a third were implemented where the change lived inside a single federal rule
-        or filing mandate, such as preparer e-file mandates and lower electronic filing thresholds for information
-        returns. The stalled threads almost always sit at the seams between systems.
+        I serve on that committee, the IRS Electronic Tax Administration Advisory Committee
+        (<Cite href={SOURCES.irsEtaac}>ETAAC</Cite>). This is my own reading of its public reports, written in a personal
+        capacity. It isn't a position of the committee or the IRS. The reports run from 2007 to 2026, and by my count
+        they make 281 recommendations. I keep coming back to these two.
       </p>
 
-      <h2 id="where-modernization-stalls">Where electronic tax modernization stalls</h2>
-      <NoteTable
-        caption="Cross-system operational bottlenecks in electronic tax administration"
-        headers={['Thread', 'Why it matters in practice']}
-        rows={PRIORITIES}
-      />
+      <h2 id="a-rejected-return-should-say-how-to-fix-it">Rejected returns</h2>
       <p>
-        Across 13 recommendations on state-federal data sharing and modernization under{' '}
-        <Cite href={SOURCES.irc6103}>26 U.S.C. 6103(d)</Cite>, legacy batch transfers still dominate even as states
-        administer overlapping earned income credits, child credits, and benefits programs. Similarly, nine
-        recommendations on e-file rejects and paper parity highlight how a single mismatched dependent digit or missing
-        IP PIN pushes a low-income family off electronic filing and into months of paper correspondence.
+        When the IRS rejects an e-filed return, it sends back a code. In 2007 the committee reported that about 9% of
+        e-filed returns were rejected, and that more than 20% of those filers never tried again
+        (<Cite href={SOURCES.etaac2007}>2007 report, p. 9</Cite>). It asked for a standing process to cut rejects in 2009
+        (<Cite href={SOURCES.etaac2009}>2009 report, p. 25</Cite>).
+      </p>
+      <p>
+        In 2026 it asked the IRS to rewrite the codes, because filers still can't always tell what went wrong. Paid
+        preparers reported 69,005 returns in 2025 that went to paper because they couldn't clear the reject. A paper
+        return costs the IRS $7.33 to process, against $0.28 for an e-filed one
+        (<Cite href={SOURCES.etaacPub3415}>2026 report, pp. 32-33</Cite>).
+      </p>
+      <p>
+        Write the message in plain language. Say what didn't match, which line it's on and what to do next. A volunteer at a free
+        tax site should be able to read the message aloud and have the person understand it.
       </p>
 
-      <h2 id="why-it-matters-for-low-income-filers">Why those seams matter for low-income filers</h2>
+      <h2 id="data-that-comes-after-the-refund-is-too-late">Late information returns for state agencies</h2>
       <p>
-        High-income returns with paid software usually clear automated checks or resolve notices through counsel.
-        Low-income filers and VITA sites absorb the friction at the edges: duplicate-SSN rejections, identity
-        verification letters, and correspondence audits where a missing page stops a refund that pays rent or utility
-        arrears.
+        State tax agencies check returns against the forms that payers send in. In 2021 the committee said the IRS didn't
+        send states Form 1099 data until filing season was over
+        (<Cite href={SOURCES.etaac2021}>2021 report, p. 35</Cite>). It asked for faster 1099 data in 2023 and again in
+        2026 (<Cite href={SOURCES.etaac2023}>2023 report, pp. 25-26</Cite>, <Cite href={SOURCES.etaacPub3415}>2026 report, pp. 7-9</Cite>).
       </p>
       <p>
-        The <Cite href={SOURCES.pl119139}>Taxpayer Assistance and Service Act (P.L. 119-139)</Cite>, enacted November 10,
-        2026, puts renewed statutory focus on taxpayer correspondence, Low-Income Taxpayer Clinics, and pre-filing
-        verification. Whether those reforms reach families on the ground depends on pairing plain-language notices and
-        clear cure paths with reliable state-federal coordination.
+        Part of this may be about to change. Congress passed a bill that moves the deadline for e-filed Forms 1099-R and
+        1099-K to January 31, starting with calendar year 2028 (<Cite href={SOURCES.hr11373Text}>H.R. 11373, sec.
+        2905</Cite>). It went to the President on December 22, 2026. Congress.gov didn't show it as law when I checked on
+        December 25 (<Cite href={SOURCES.hr11373Actions}>bill status</Cite>).
       </p>
+      <p>
+        Faster tax data won't speed up a SNAP or Medicaid case by itself. The law that lets the IRS share returns with
+        state tax agencies covers tax administration only (<Cite href={SOURCES.irc6103}>26 U.S.C. 6103(d)</Cite>).
+        Benefits agencies get narrower income data under a different paragraph
+        (<Cite href={SOURCES.irc6103}>6103(l)(7)</Cite>).
+      </p>
+
+      <h2 id="who-pays-for-the-delay">Cost to taxpayers</h2>
+      <p>
+        The 2026 report says about 54% of the returns the IRS flags as possible identity theft turn out to be legitimate.
+        That's nearly 1.3 million returns. It also says low-income taxpayers are more likely to be flagged. For victims
+        of identity theft, the IRS took 676 days on average to settle the case and release the refund in fiscal year 2024
+        (<Cite href={SOURCES.etaacPub3415}>2026 report,
+        p. 43</Cite>).
+      </p>
+      <p>These are the three things I'd do first. They're my priorities, not the committee's.</p>
+      <ul>
+        <li>Rewrite the most common reject messages, and test them with people who file at free tax sites.</li>
+        <li>Send states the January forms in January.</li>
+        <li>Tell anyone whose refund is held what to send, where to send it and how long it will take.</li>
+      </ul>
     </NotePage>
   );
 }

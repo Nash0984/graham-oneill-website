@@ -31,7 +31,7 @@ test('the text message tab checks a sample, swaps curly quotes, and sends nothin
     assert.match(await page.getByTestId('text-message-count').textContent(), /3 messages/u);
 
     await page.getByTestId('button-sample-reminder').click();
-    assert.equal(await page.getByTestId('text-message-verdict').textContent(), 'It passes all 9 checks.');
+    assert.equal(await page.getByTestId('text-message-verdict').textContent(), 'It passes all 9 checks. That does not prove a text is real. If you got it, call the number on your letter or card to check.');
 
     await page.getByTestId('input-text-message').fill('Reply with your PIN to private-check.example 555-0100');
     assert.equal(await page.getByTestId('text-check-no-pin').getAttribute('class'), 'is-error');
@@ -55,12 +55,12 @@ test('the arrow keys move between all four tabs, and wrap at the ends', async ()
     assert.equal(await selected(), 'Check a text message');
     assert.match(page.url(), /\?view=text$/u);
     await page.keyboard.press('ArrowRight');
-    assert.equal(await selected(), 'Cure packet');
+    assert.equal(await selected(), 'IRS letter help');
     assert.match(page.url(), /\?view=cure$/u);
     await page.keyboard.press('ArrowRight');
     assert.equal(await selected(), 'Look up a term');
     await page.keyboard.press('ArrowLeft');
-    assert.equal(await selected(), 'Cure packet');
+    assert.equal(await selected(), 'IRS letter help');
   } finally {
     await context.close();
   }

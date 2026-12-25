@@ -83,19 +83,19 @@ export default function Home() {
         <ul className="home-tools-grid">
           <li className="home-tools-card">
             <h3><Link href="/tools/tax-credits-and-benefits-screening">Tax Help and Benefits in One Visit</Link></h3>
-            <p>One tax-site intake estimates a refund and checks selected public benefits. Results show next steps and where one program may help with another.</p>
+            <p>One tax-site intake estimates a refund, checks public benefits and prints a plan the family takes home.</p>
           </li>
           <li className="home-tools-card">
             <h3><Link href="/tools/benefits-by-immigration-status">Benefits by Immigration Status</Link></h3>
-            <p>Checks an immigration-document code against 18 federal program rules after H.R. 1 and T.D. 10064.</p>
+            <p>Reads the code on a green card, I-94 or work permit and shows which of 18 federal programs that status opens.</p>
           </li>
           <li className="home-tools-card">
             <h3><Link href="/tools/medical-exemption-form-checker">Medical Exemption Form Checker</Link></h3>
-            <p>Checks if a SNAP or Medicaid medical form is needed and compares it to federal rules.</p>
+            <p>Shows whether a SNAP or Medicaid medical form is needed, and checks one against the federal rules.</p>
           </li>
           <li className="home-tools-card">
             <h3><Link href="/tools/plain-language-public-benefits-glossary">Plain Language Benefits Glossary</Link></h3>
-            <p>Explains 251 benefit and tax terms, checks notices and texts, and builds an IRS notice and e-file reject cure packet with no personal details.</p>
+            <p>Explains 259 benefit and tax terms, checks notices and texts, and prints a checklist for an IRS letter or a rejected e-file.</p>
           </li>
         </ul>
         <div className="actions">

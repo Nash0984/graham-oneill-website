@@ -23,7 +23,7 @@ export const elderlyAge = () => value('snap.elig.elderly-age');
 
 /**
  * Whether the SNAP household has an elderly or disabled member: someone at or over the elderly age, or someone who gets
- * disability benefits. The ages come from Part II; disability benefits from Part III.
+ * disability benefits. The ages come from the household step; disability benefits from the income step.
  */
 export function elderlyOrDisabled({ memberAges = [], disabilityBenefits = false }) {
   const age = elderlyAge();

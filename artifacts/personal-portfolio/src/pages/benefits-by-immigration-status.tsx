@@ -502,7 +502,6 @@ function RadioRows({
 /** The programs a jurisdiction can change, named the way the answer rows name them. */
 const STATE_COUNT = PLACES.filter((place) => !('follows' in place)).length;
 const PLACE_PROGRAMS = spoken(['mcd', 'snap', 'tanf'].map((id) => PROGRAMS[programIndexById(id)].name));
-const FEDERAL_ONLY = spoken(['ssi', 'mcr', 'eitc', 'ctc', 'fsa', 'hud'].map((id) => PROGRAMS[programIndexById(id)].shortName));
 
 /** "Where do they live?": a select under the answer's title. Federal rules come first; a change redraws the answer. */
 function PlacePicker({ value, onChange }: { value: string; onChange: (id: string) => void }) {
@@ -527,8 +526,7 @@ function PlacePicker({ value, onChange }: { value: string; onChange: (id: string
       <Tip label="Why ask?" testId="button-place-why">
         <p>
           Federal law lets each jurisdiction add to {PLACE_PROGRAMS}: it may cover lawfully residing children and pregnant people
-          early, cover qualified noncitizens or not, and pay for its own programs. {FEDERAL_ONLY} and the other programs here stay
-          the same everywhere.
+          early, cover qualified noncitizens or not, and pay for its own programs. This page shows federal rules only for the other programs.
         </p>
         <p>Philadelphia follows Pennsylvania's rules and New York City follows New York's for these programs.</p>
         {RULES.leftOut.map((place) => (
@@ -773,7 +771,7 @@ function StatusTool() {
             {TOOL_NAME}
           </h1>
           <p className="lede">
-            See which of {PROGRAMS.length} federal programs a person can get, from the code on their green card, work permit or I-94, and how where they live changes it.
+            See which of {PROGRAMS.length} federal programs a person can get, from the code on their green card, work permit or I-94. Then pick where they live to see that jurisdiction's own rules.
           </p>
         </header>
         <p>2 questions. Have the person's card or I-94 at hand.</p>
@@ -787,8 +785,7 @@ function StatusTool() {
         </p>
         <p className="status-private">Nothing you type is sent.</p>
         <p className="status-byline">
-          Since 2025, one card can mean a dozen answers, so each federal answer here comes from its law, rule or
-          court order, as of {AS_OF}. {PLACES_NOTE}
+          Each answer comes from its law, rule or court order, as of {AS_OF}.
         </p>
         <section className="status-other-ways" aria-labelledby="status-other-ways-title">
           <h2 id="status-other-ways-title">Other ways to check</h2>
@@ -860,7 +857,7 @@ function StatusTool() {
     const doc = docById(view.doc) ?? DOCUMENTS[0];
     let message: string | null = null;
     if (problem?.kind === 'empty') message = `Enter the code from the ${doc.name.toLowerCase()}`;
-    if (problem?.kind === 'none') message = `No status on this page uses the code "${problem.code ?? ''}". It may belong to a status this page does not cover. Check it against the picture, or choose a status instead.`;
+    if (problem?.kind === 'none') message = `No status on this page uses the code "${problem.code ?? ''}". Check it against the picture. If it is right, choose a status from the list instead. For a visit, study or work visa such as H4 or L1, choose Visa holder. For a parole code such as PAR, DT or UHP, choose a parolee status.`;
     step = (
       <>
         {backLink(PAPERS)}
@@ -931,7 +928,7 @@ function StatusTool() {
         </form>
         <p className="status-aside">
           <a {...stepLink({ step: 'list', from: 'document' })} data-testid="link-no-code">
-            I can't find a code
+            I can't find a code. Choose a status instead.
           </a>
         </p>
       </>
@@ -972,7 +969,7 @@ function StatusTool() {
             <p className="status-hint" id={hintId} data-testid="text-code-choices">
               {listed
                 ? 'Their other papers will show which.'
-                : `${view.code} is not on this page's list of green card codes, but every green card holder has one of these statuses. Their other papers will show which.`}
+                : `${view.code} is not on this page's list of green card codes, but every green card holder has one of these statuses. If the person was never a refugee, asylee, Cuban or Haitian entrant, Amerasian, or Afghan or Iraqi special immigrant, choose "${GREEN_CARD_STATUSES[0].name}".`}
             </p>
             {message && <FieldError id={chooseError} message={message} />}
             <RadioRows
@@ -1122,7 +1119,7 @@ function StatusTool() {
         <h3>Why I built it</h3>
         <p>
           Caseworkers, benefits navigators and volunteer tax preparers read these codes by hand. Since 2025, one card can mean a dozen
-          different answers. Every federal answer comes from its law, rule or court order, as of {AS_OF}. {PLACES_NOTE}
+          different answers.
         </p>
         <h3>Use it with clients</h3>
         <ul>
@@ -1182,9 +1179,19 @@ function StatusTool() {
               <a href="https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the">
                 91 FR 85190-85212
               </a>
-              ), effective February 22, 2027 for tax year 2026 returns. It limits the refunded portion of the EITC, Child Tax Credit,
-              American Opportunity Tax Credit, and Adoption Credit to U.S. citizens, nationals, and PRWORA qualified aliens (or one
-              qualifying spouse on a joint return), attested on Schedule 3-A (Form 1040).
+              ). It takes effect February 22, 2027 and covers tax year 2026 returns. It limits the refunded part of the EITC, Child Tax
+              Credit, American Opportunity Tax Credit and adoption credit to U.S. citizens, U.S. nationals and qualified aliens. On a
+              joint return, one qualifying spouse is enough. Filers declare it on Schedule 3-A (Form 1040).
+            </dd>
+            <dt>PRUCOL</dt>
+            <dd>
+              Permanently residing under color of law. New York uses these words for people who are here with immigration officials'
+              knowledge and are not being removed.
+            </dd>
+            <dt>COFA</dt>
+            <dd>
+              Compact of Free Association. It lets citizens of Micronesia, the Marshall Islands and Palau live and work in the United
+              States.
             </dd>
           </dl>
         </details>
@@ -1205,7 +1212,7 @@ function HowSure({ status }: { status?: Status }) {
       </p>
       <p>
         General information on federal rules as of {AS_OF}, not legal advice or a benefits decision.
-        The tax credit refunds row follows the final IRS rule, <a href="https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the">T.D. 10064 (91 FR 85190-85212)</a>, published December 23, 2026. It takes effect February 22, 2027 and covers tax year 2026 returns. It limits the refunded part of the EITC, Child Tax Credit, American Opportunity Tax Credit and Adoption Credit. The part that only lowers tax is not affected.
+        The tax credit refunds row explains the final IRS rule.
         Where the person lives can change {PLACE_PROGRAMS}; pick it on the answer.
       </p>
     </Tip>
@@ -1299,7 +1306,7 @@ function AnswerSheet({
       </a>
     </div>
   );
-  const next = <p className="status-next">Next: the agency checks their status in SAVE and decides.</p>;
+  const next = <p className="status-next">This page checks immigration status only. Next, the agency checks their status in SAVE, then income and its other rules, and decides.</p>;
 
   let sheet: ReactNode;
   if (status) {
@@ -1341,7 +1348,7 @@ function AnswerSheet({
           {noLine && <li>{noLine}</li>}
           {wait > 0 && (
             <li>
-              {wait} more {wait === 1 ? 'opens' : 'open'} after the five-year wait.
+              {wait} more {wait === 1 ? 'opens' : 'open'} after the five-year wait. If the wait is over, count {wait === 1 ? 'it' : 'them'} too.
             </li>
           )}
           {some > 0 && (

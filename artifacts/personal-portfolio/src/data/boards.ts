@@ -30,6 +30,6 @@ export const BOARDS: Entry[] = [
   {
     title: 'New Kensington Community Development Corporation',
     href: 'https://generocity.org/philly/2017/07/14/power-moves-stacy-holland-lenfest-foundation',
-    meta: claimText('career.nkcdc-board'),
+    meta: claimText('career.nkcdc-board', 'role'),
   },
 ];

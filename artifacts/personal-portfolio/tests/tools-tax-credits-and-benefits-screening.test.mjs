@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 const { SNAP_RULES_DAY, checkHousehold, earnedIncomeCredit, payCurve, refundedPortion, snapScreen, taxFromTable, taxReturn } = await import('../src/tools/tax-credits-and-benefits-screening/run-screening.js');
+const { filerOrSpouse65 } = await import('../src/tools/tax-credits-and-benefits-screening/household.js');
 const { SAMPLE_HOUSEHOLD, WAGE_CHOICES } = await import('../src/tools/tax-credits-and-benefits-screening/sample-family.js');
 const EXPECTED = JSON.parse(readFileSync(new URL('../src/tools/tax-credits-and-benefits-screening/expected-results.json', import.meta.url), 'utf8'));
 
@@ -154,6 +155,32 @@ test('the pay curve runs the same rules at every point and shows where SNAP ends
   assert.equal(at22k.eitcCents, taxReturn({ ...SAMPLE_HOUSEHOLD, wagesCents: 2200000 }).eitcCents);
   const lastWithSnap = points.filter((point) => point.snapYearCents > 0).at(-1);
   assert.ok(lastWithSnap.wagesCents < 12 * 296000, 'SNAP ends below 12 times the $2,960 gross limit for 3');
+});
+
+test('the pay curve keeps the household\'s other answers, so it matches the results at their own pay', () => {
+  // Dec 25, 2026: the chart dropped ages, SNAP household size and utilities, so a 68-year-old in Ohio with $306 a month in
+  // the results showed no SNAP in the chart.
+  const older = {
+    ...SAMPLE_HOUSEHOLD, filingStatus: 'single', children: 0, wagesCents: 3000000, rentCents: 90000, jurisdiction: 'OH',
+    snapMemberAges: [68], snapHouseholdSize: 1, utilityKind: 'heating-and-cooling', medicalCents: 20000,
+  };
+  const threeGenerations = { ...SAMPLE_HOUSEHOLD, snapHouseholdSize: 4, snapMemberAges: [34, 4, 7, 70], utilityKind: 'heating-and-cooling' };
+  for (const household of [older, threeGenerations]) {
+    const at = payCurve({ ...household, wagesCents: 0, withheldCents: 0 }).reduce((best, point) => (Math.abs(point.wagesCents - household.wagesCents) < Math.abs(best.wagesCents - household.wagesCents) ? point : best));
+    const { benefitCents } = snapScreen({ ...household, wagesCents: at.wagesCents });
+    assert.ok(benefitCents > 0);
+    assert.equal(at.snapYearCents, benefitCents * 12);
+  }
+  // The results page passes the whole household to the chart.
+  const results = readFileSync(new URL('../src/pages/tax-credits-and-benefits-screening-results.tsx', import.meta.url), 'utf8');
+  assert.match(results, /payCurve\(\{ \.\.\.household, wagesCents: 0, withheldCents: 0 \}\)/);
+});
+
+test('the note on extra deductions shows when the taxpayer or a spouse is 65 or older', () => {
+  const adult = (age) => ({ age, number: 'ssn_work' });
+  assert.equal(filerOrSpouse65({ taxpayer: adult(64) }), false);
+  assert.equal(filerOrSpouse65({ taxpayer: adult(65) }), true);
+  assert.equal(filerOrSpouse65({ taxpayer: adult(50), spouse: adult(66) }), true);
 });
 
 test('the shared rules and the IRS tables give the same return at every pay level, status and number of children', () => {

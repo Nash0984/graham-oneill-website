@@ -54,7 +54,7 @@ export interface TextMessageReport extends MessageCount {
 const SCAM_SIGNS: Partial<Record<CheckId, string>> = {
   sender: 'it does not say which agency sent it',
   'no-short-link': 'it uses a shortened link',
-  'no-pin': 'it asks for a PIN, password or Social Security number',
+  'no-pin': 'it asks for a PIN, password, card number or Social Security number',
   'no-account-alarm': 'it says a card or account has a problem',
   'not-a-notice': 'it calls itself an official notice',
   'official-site': 'it links a site that is not an official one',
@@ -307,9 +307,9 @@ export function checkTextMessage(input: string, language: Language): TextMessage
     },
     {
       id: 'no-pin',
-      name: 'Does not ask for a PIN, password or Social Security number',
+      name: 'Does not ask for a PIN, password, card number or Social Security number',
       passed: !asksForPin,
-      detail: asksForPin ? 'It asks the person to send or enter a PIN, password or full Social Security number. Scam texts ask for these.' : 'It asks for no PIN, password or full Social Security number.',
+      detail: asksForPin ? 'It asks for a PIN, password, card number or full Social Security number. Scam texts ask for these.' : 'It asks for no PIN, password, card number or full Social Security number.',
       fix: 'Send the person to sign in on the official site, or to call the number on their letter.',
       sources: cite('scams'),
     },

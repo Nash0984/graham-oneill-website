@@ -18,7 +18,6 @@ import './tools.css';
 
 const IN_BROWSER = 'Runs in your browser. Nothing you type is sent.';
 const OWN_SITE = 'Opens on its own site.';
-const OWN_SITE_PARTNER = 'Opens on its own site.';
 
 type Tool = {
   id: string;
@@ -30,6 +29,8 @@ type Tool = {
   /** True when the tool opens on its own address instead of a page on this site. */
   external?: boolean;
   action: string;
+  /** True when the recordings stand in for the tool while it has no address, so the row shows no empty link. */
+  recordingOnly?: true;
   testId: string;
   answers: string;
   /** The problem the tool solves and the burden it takes off the person or the agency. */
@@ -50,8 +51,8 @@ const TOOLS: Tool[] = [
     href: '/tools/tax-credits-and-benefits-screening',
     action: 'Open the intake',
     testId: 'link-tool-tax-credits-run',
-    answers: 'Estimates a family’s federal refund and any earned income tax credit its jurisdiction offers where the rules support it, then checks selected food, health, energy, school-meal and cash-assistance programs from the same intake. SNAP estimates include standard utility allowances where the shared rules support them.',
-    purpose: 'Shows possible next steps and where one program may help with another. The taxpayer chooses which checks may use tax information and whether to disclose listed details in a referral.',
+    answers: 'Estimates a family\'s federal refund and any earned income tax credit where they live. The same answers then check SNAP, Medicaid and CHIP, WIC, LIHEAP, school meals, Summer EBT and TANF.',
+    purpose: 'Adds up the year in dollars and prints a plan the family takes home. The taxpayer chooses which checks may use tax information and what a referral may share.',
     forWhom: 'Free tax-site teams and benefits outreach partners',
     where: IN_BROWSER,
     more: <ToolRowVideo video={TOOL_VIDEOS['tax-credits-and-benefits-screening']} name={META.taxCreditsAndBenefitsScreening.title} />,
@@ -62,7 +63,7 @@ const TOOLS: Tool[] = [
     href: '/tools/benefits-by-immigration-status',
     action: 'Look up a card',
     testId: 'link-tool-immigration-status-run',
-    answers: 'Checks an immigration-document code against rules for 18 federal programs after H.R. 1 (July 4, 2025) and T.D. 10064 (December 23, 2026). Seven jurisdictions add their own rules for Medicaid and CHIP, SNAP and TANF; New York City follows New York rules, and Philadelphia follows Pennsylvania rules.',
+    answers: 'Checks the code on a green card, I-94 or work permit against rules for 18 federal programs after H.R. 1 (July 4, 2025) and T.D. 10064 (December 23, 2026), Treasury\'s tax credit rule. Seven jurisdictions add their own Medicaid and CHIP rules, and some add SNAP or TANF rules. New York City follows New York rules, and Philadelphia follows Pennsylvania rules.',
     purpose: 'Links each program result to its source instead of treating one status as a blanket answer.',
     forWhom: 'Caseworkers, benefits navigators, legal aid and community partners',
     where: IN_BROWSER,
@@ -74,7 +75,7 @@ const TOOLS: Tool[] = [
     href: '/tools/medical-exemption-form-checker',
     action: 'Check a form',
     testId: 'link-tool-form-checker-run',
-    answers: 'Checks if a SNAP or Medicaid medical exemption form is needed and compares a PDF or photo with federal rules.',
+    answers: 'Shows whether a SNAP or Medicaid medical exemption form is needed, and compares a PDF or photo of one with the federal rules.',
     purpose: 'Shows the federal minimum and offers a model form and short letter to cut unnecessary paperwork.',
     forWhom: 'Applicants, providers, caseworkers and agency staff',
     where: 'Runs in your browser. Nothing you type or upload is sent.',
@@ -86,9 +87,9 @@ const TOOLS: Tool[] = [
     href: '/tools/plain-language-public-benefits-glossary',
     action: 'Look up a term',
     testId: 'link-tool-plain-language-glossary-run',
-    answers: 'Explains 251 benefit and tax terms with source rules, checks notices and texts for plain language, and builds an IRS notice and e-file reject cure packet with no personal details.',
-    purpose: 'Helps residents, VITA volunteers and agency writers respond to notices, resolve e-file rejects and write clearer letters without changing the rules.',
-    forWhom: 'Residents, navigators and agency writers',
+    answers: 'Explains 259 benefit and tax terms with their source rules, checks notices and texts for plain language, and prints a checklist for answering an IRS letter or fixing a rejected e-file.',
+    purpose: 'Helps residents and VITA volunteers respond to a letter or a rejected return, and helps agencies write clearer ones without changing the rules.',
+    forWhom: 'Residents, VITA volunteers, navigators and agency writers',
     where: IN_BROWSER,
     more: <ToolRowVideo video={TOOL_VIDEOS['plain-language-public-benefits-glossary']} name="Plain Language Benefits Glossary" />,
   },
@@ -109,10 +110,8 @@ const TOOLS: Tool[] = [
         <details className="tools-tip">
           <summary>Before you open it</summary>
           <p id="tool-policy-navigator-note">
-            Use it for federal rules and the jurisdictions it covers. Its REST API and MCP server let other software and
-            AI assistants ask the same questions. Chat sends a question to an outside AI provider only when you choose
-            that option and agree. Results are estimates; each agency decides eligibility. The first load may take a
-            moment.
+            Its REST API and MCP server let other software and AI assistants ask the same questions. Every answer comes from
+            the stored rule text. Each agency decides eligibility. The first page can take a moment to load.
           </p>
         </details>
         <ToolRowVideo video={TOOL_VIDEOS['tax-and-benefits-policy-navigator']} name="Tax and Benefits Policy Navigator" />
@@ -126,19 +125,18 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open the partner reporting system',
     testId: 'link-tool-partner-change-reporting-run',
-    answers: 'Turns one screening into a single application for covered benefits and tax credits available where a household lives, including Philadelphia city programs. Community organizations send signed reports of a person\'s SNAP or Medicaid work hours or exemption, and agency staff review them and see each month\'s result. Staff can also run a volunteer tax help (VITA) workflow, from preparing a return through quality review to previews of the federal return and the jurisdiction return. The previews are not ready to file.',
-    purpose: 'Work rules under H.R. 1 ask more people to show their hours each month, and the proof often sits with a job program or food pantry. With the person\'s consent, the organization sends it directly so the person does not carry papers between offices, and the application asks each question once for every program.',
-    forWhom: 'Households applying for benefits, community organizations, agency caseworkers and the people whose hours they report',
-    where: OWN_SITE_PARTNER,
+    answers: 'Households apply for several benefits and tax credits in one place, including Philadelphia city programs, and answer each question once. Community organizations send signed reports of a person\'s SNAP or Medicaid work hours or exemption, and caseworkers review them and see each month\'s result. Staff also run volunteer tax help (VITA), from preparing a return through quality review to a preview of the federal and jurisdiction returns.',
+    purpose: 'H.R. 1 work rules ask more people to show their hours each month, and the proof often sits with a job program or food pantry. With the person\'s consent, that organization sends it directly, so no one carries papers between offices.',
+    forWhom: 'Households, community organizations and agency caseworkers',
+    where: OWN_SITE,
     more: (
       <>
         <details className="tools-tip">
           <summary>Before you open it</summary>
           <p id="tool-partner-change-reporting-note">
-            Apply for benefits and the API directory are open to anyone. Staff screens require an account and can
-            review Medicaid records before asking for more. The volunteer tax help (VITA) screens show return previews,
-            and nothing is filed. Organizations send reports through the signed API, and consent uses a one-time code. The public copy saves the names,
-            answers and contact details you enter, so do not enter real personal or taxpayer information on the public version.
+            The program list and the API directory are open to anyone. Staff sign in to work reports and to
+            review Medicaid records before asking for more. Organizations send reports through the signed API, and a person
+            gives consent with a one-time code. Use made-up details, never real personal or taxpayer information.
           </p>
         </details>
         <PartnerChangeReportingVideos />
@@ -151,18 +149,19 @@ const TOOLS: Tool[] = [
     linkId: 'programCases',
     external: true,
     action: 'Open the case system',
+    recordingOnly: true,
     testId: 'link-tool-program-cases-run',
-    answers: 'Follows one program case from the facts a resident files to a staff decision, with a rule check and a practice receipt.',
+    answers: 'A resident files the facts for one program case, a rule check runs, and a caseworker decides. The resident sees the decision and its reason.',
     purpose: 'Keeps each program’s case apart, ties every figure to its source and leaves every decision to a person.',
     forWhom: 'Caseworkers, residents and community partners',
-    where: 'The recordings show practice records in a test version. This site has no address to open it yet.',
+    where: 'Recorded walkthrough on this page.',
     more: (
       <>
         <details className="tools-tip">
           <summary>Before you watch</summary>
           <p id="tool-program-cases-note">
-            Medicaid is the example program, and each program keeps its own case. A rule check supports the review and
-            staff make the decision. The practice receipt is not a filing, and no agency receives it.
+            Medicaid is the example program, and each program keeps its own case. The rule check supports the review, and
+            staff make the decision.
           </p>
         </details>
         <ProgramCaseVideos />
@@ -176,10 +175,10 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open the quality control system',
     testId: 'link-tool-qc-platform-run',
-    answers: 'A SNAP quality control review from the case record to supervisor clearance, with policy guidance, quality checks, reporting and audit history.',
+    answers: 'Takes a SNAP quality control review from the case record to supervisor clearance, with policy guidance, quality checks, reporting and audit history.',
     purpose: 'Keeps case reviews, rules and sign-offs together so reviewers can focus on the case, not paperwork.',
     forWhom: 'Agency quality control reviewers, supervisors and payment accuracy teams',
-    where: OWN_SITE_PARTNER,
+    where: OWN_SITE,
     more: (
       <>
         <details className="tools-tip">
@@ -273,12 +272,14 @@ export default function Tools() {
       <p className="tools-for"><span>For</span> {tool.forWhom}</p>
       <p className="tools-for"><span>Where</span> {tool.where}</p>
       {READING.has(tool.id) && <RelatedReading items={READING.get(tool.id)!} className="tools-for" testId={`reading-${tool.id}`} />}
-      <p className="tools-action">
-        <ToolLink tool={tool} className="button" testId={tool.testId}>
-          {tool.action}
-          {tool.external && <ArrowUpRight size={18} aria-hidden="true" className="btn-arrow" />}
-        </ToolLink>
-      </p>
+      {!(tool.recordingOnly && tool.linkId && TOOL_LINKS[tool.linkId] === '') && (
+        <p className="tools-action">
+          <ToolLink tool={tool} className="button" testId={tool.testId}>
+            {tool.action}
+            {tool.external && <ArrowUpRight size={18} aria-hidden="true" className="btn-arrow" />}
+          </ToolLink>
+        </p>
+      )}
       {tool.more && <div className="tools-more">{tool.more}</div>}
     </li>
   );

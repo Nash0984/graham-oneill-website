@@ -49,7 +49,7 @@ export default function CurePacketBuilder() {
     try {
       await navigator.clipboard.writeText(packet.reminderText);
       setCopied('copied');
-      setAnnouncement('Client reminder copied');
+      setAnnouncement('Reminder copied');
     } catch {
       setCopied('failed');
     }
@@ -57,7 +57,7 @@ export default function CurePacketBuilder() {
 
   const showEn = lang === 'en' || lang === 'bilingual';
   const showEs = lang === 'es' || lang === 'bilingual';
-  /** A label on the packet in the packet's language: English, Spanish, or both. */
+  /** A label on the checklist in the checklist's language: English, Spanish, or both. */
   const say = (en: string, es: string) => (
     <>
       {showEn && <span>{en}</span>}
@@ -70,7 +70,7 @@ export default function CurePacketBuilder() {
     <div className="cure-builder" data-testid="panel-cure-builder">
       <div className="glossary-controls">
         <div className="usa-form-group glossary-field">
-          <label className="usa-label" htmlFor={scenarioId}>Notice or e-file reject code</label>
+          <label className="usa-label" htmlFor={scenarioId}>IRS letter or e-file reject code</label>
           <select
             id={scenarioId}
             className="usa-select"
@@ -78,18 +78,18 @@ export default function CurePacketBuilder() {
             onChange={(e) => {
               setSelectedId(e.target.value);
               const next = CURE_SCENARIOS.find((s) => s.id === e.target.value);
-              if (next) setAnnouncement(`Showing cure packet for ${next.code}`);
+              if (next) setAnnouncement(`Showing the checklist for ${next.code}`);
             }}
             data-testid="select-cure-scenario"
           >
             {CURE_SCENARIOS.map((item) => (
-              <option key={item.id} value={item.id}>{item.code} — {item.titleEn}</option>
+              <option key={item.id} value={item.id}>{item.code}: {item.titleEn}</option>
             ))}
           </select>
         </div>
 
         <div className="usa-form-group glossary-field">
-          <label className="usa-label" htmlFor={langId}>Packet language</label>
+          <label className="usa-label" htmlFor={langId}>Checklist language</label>
           <select
             id={langId}
             className="usa-select"
@@ -105,18 +105,18 @@ export default function CurePacketBuilder() {
       </div>
 
       <fieldset className="usa-fieldset cure-flags">
-        <legend className="usa-legend">Situation checks (optional)</legend>
+        <legend className="usa-legend">Add steps for your situation (optional)</legend>
         <div className="usa-checkbox">
           <input
             className="usa-checkbox__input"
             id="cure-flag-optout"
             type="checkbox"
             checked={flags.softwareOptOut}
-            onChange={() => { toggleFlag('softwareOptOut', 'Schedule 3-A opt-out check'); }}
+            onChange={() => { toggleFlag('softwareOptOut', 'Schedule 3-A opt-out step'); }}
             data-testid="checkbox-cure-optout"
           />
           <label className="usa-checkbox__label" htmlFor="cure-flag-optout">
-            Tax software showed a Schedule 3-A refundable-credit opt-out box
+            The tax software showed an opt-out box for Schedule 3-A
           </label>
         </div>
         <div className="usa-checkbox">
@@ -125,11 +125,11 @@ export default function CurePacketBuilder() {
             id="cure-flag-numident"
             type="checkbox"
             checked={flags.naturalizedNumident}
-            onChange={() => { toggleFlag('naturalizedNumident', 'Naturalized citizen SSA Numident check'); }}
+            onChange={() => { toggleFlag('naturalizedNumident', 'Social Security records step'); }}
             data-testid="checkbox-cure-numident"
           />
           <label className="usa-checkbox__label" htmlFor="cure-flag-numident">
-            Naturalized U.S. citizen who has not updated Social Security records with Form SS-5
+            A naturalized U.S. citizen has not told Social Security about the change yet (adds Form SS-5)
           </label>
         </div>
         <div className="usa-checkbox">
@@ -138,11 +138,11 @@ export default function CurePacketBuilder() {
             id="cure-flag-hardship"
             type="checkbox"
             checked={flags.hardship}
-            onChange={() => { toggleFlag('hardship', 'TAS Form 911 hardship escalation'); }}
+            onChange={() => { toggleFlag('hardship', 'Form 911 step'); }}
             data-testid="checkbox-cure-hardship"
           />
           <label className="usa-checkbox__label" htmlFor="cure-flag-hardship">
-            Urgent financial hardship (eviction, utility shutoff, or medical need — add TAS Form 911)
+            Urgent money trouble, such as eviction, a utility shutoff or a medical need (adds Form 911)
           </label>
         </div>
       </fieldset>
@@ -154,7 +154,7 @@ export default function CurePacketBuilder() {
           onClick={() => { window.print(); }}
           data-testid="button-print-cure"
         >
-          Print cure packet
+          Print the checklist
         </button>
         <button
           type="button"
@@ -162,7 +162,7 @@ export default function CurePacketBuilder() {
           onClick={copyReminder}
           data-testid="button-copy-reminder"
         >
-          Copy client reminder
+          Copy the reminder
         </button>
         {copied !== 'idle' && (
           <span role="status" className="glossary-copy-status">
@@ -173,7 +173,7 @@ export default function CurePacketBuilder() {
 
       <article className="cure-sheet" data-testid="cure-packet-sheet" aria-labelledby="cure-sheet-title">
         <p className="glossary-meta">
-          {packet.scenario.code} — {say('Cure packet. Write no Social Security numbers or names on this sheet.', 'Paquete de corrección. No escriba números de Seguro Social ni nombres en esta hoja.')}
+          {packet.scenario.code}. {say('Checklist. Do not write names or Social Security numbers on this sheet.', 'Lista de pasos. No escriba nombres ni números de Seguro Social en esta hoja.')}
         </p>
         <h2 id="cure-sheet-title">
           {showEn && <span>{packet.scenario.titleEn}</span>}
@@ -182,7 +182,7 @@ export default function CurePacketBuilder() {
         </h2>
 
         <div className="cure-deadline">
-          <strong>{say('Time limit or next step', 'Plazo o próximo paso')}: </strong>
+          <strong>{say('Deadline or next step', 'Plazo o próximo paso')}: </strong>
           {showEn && <span>{packet.scenario.deadlineEn}</span>}
           {showEn && showEs && ' / '}
           {showEs && <span lang="es">{packet.scenario.deadlineEs}</span>}
@@ -211,7 +211,7 @@ export default function CurePacketBuilder() {
           ))}
         </ul>
 
-        <h3>{say('Client reminder', 'Recordatorio para el cliente')}</h3>
+        <h3>{say('Reminder to send', 'Recordatorio para enviar')}</h3>
         <p className="cure-reminder" data-testid="cure-reminder-text">
           {showEn && <span>{packet.scenario.reminderEn}</span>}
           {showEn && showEs && <br />}
@@ -219,7 +219,7 @@ export default function CurePacketBuilder() {
         </p>
 
         <Sources
-          heading={[showEn ? 'Official IRS, SSA, and TAS sources' : '', showEs ? 'Fuentes oficiales del IRS, la SSA y TAS' : ''].filter(Boolean).join(' / ')}
+          heading={[showEn ? 'Official sources' : '', showEs ? 'Fuentes oficiales' : ''].filter(Boolean).join(' / ')}
           citations={packet.scenario.sources.map((s) => ({ ...s, kind: 'regulation' as const }))}
         />
       </article>

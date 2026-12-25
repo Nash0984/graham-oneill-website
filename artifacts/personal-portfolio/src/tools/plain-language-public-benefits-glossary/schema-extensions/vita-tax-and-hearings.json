@@ -272,7 +272,7 @@
       "resident_plain_term_es": "revisión para mantener su cubierta del Plan Vital",
       "resident_definition": "A check by the Puerto Rico Medicaid office to see if you still qualify for Plan Vital. Send proof on time so your care stays active.",
       "resident_example": "Go to your checkup visit, or call us if you need a new date.",
-      "ui_code_rule": "Keep 'Revalidacion' on Puerto Rico health notices and explain it as 'check to keep your Plan Vital health care'. Do not apply mainland work rules in Puerto Rico.",
+      "ui_code_rule": "Keep 'Revalidación' on Puerto Rico health notices and explain it as 'check to keep your Plan Vital health care'. Do not apply mainland work rules in Puerto Rico.",
       "banned_ui_patterns": [],
       "match_tokens": [],
       "search_aliases": [
@@ -301,7 +301,7 @@
       "resident_plain_term_es": "permiso previo del plan médico para cubrir un medicamento o cuidado",
       "resident_definition": "Sign-off your doctor gets from your Plan Vital health plan first so the plan pays for a drug, test, or care.",
       "resident_example": "If your plan denies sign-off, appeal with your plan first, then ask ASES for a hearing.",
-      "ui_code_rule": "Keep 'Autorizacion Previa' on Plan Vital care denials and explain it as 'health plan sign-off needed before Plan Vital covers a drug or care'. Show plan appeal, kept-care, and ASES hearing deadlines.",
+      "ui_code_rule": "Keep 'Autorización Previa' on Plan Vital care denials and explain it as 'health plan sign-off needed before Plan Vital covers a drug or care'. Show plan appeal, kept-care, and ASES hearing deadlines.",
       "banned_ui_patterns": [],
       "match_tokens": [],
       "search_aliases": [
@@ -519,7 +519,7 @@
       "resident_plain_term_es": "ayuda para pagar la factura de luz en Puerto Rico",
       "resident_definition": "ADSEF pays part of your home power bill if your pay is low. Homes on TANF or PAN can get it too.",
       "resident_example": "Send your last power bill on the web or call the power help line.",
-      "ui_code_rule": "Keep 'Subsidio de Energia' or 'LIHEAP' on Puerto Rico power notices and explain it as 'help to pay your home power bill'.",
+      "ui_code_rule": "Keep 'Subsidio de Energía' or 'LIHEAP' on Puerto Rico power notices and explain it as 'help to pay your home power bill'.",
       "banned_ui_patterns": [],
       "match_tokens": [],
       "search_aliases": [
@@ -551,7 +551,7 @@
       "resident_plain_term_es": "ayuda urgente cuando van a cortar o ya cortaron la luz",
       "resident_definition": "Fast ADSEF pay help when you get a power shut-off note or lose power. Homes with young kids, elders, or health machines go first.",
       "resident_example": "Send your shut-off note and pay proof right away for fast power help.",
-      "ui_code_rule": "Keep 'Crisis de Energia' and explain it as 'fast help when home power is off or near shut-off'.",
+      "ui_code_rule": "Keep 'Crisis de Energía' and explain it as 'fast help when home power is off or near shut-off'.",
       "banned_ui_patterns": [],
       "match_tokens": [],
       "search_aliases": [
@@ -1127,10 +1127,10 @@
       "checker_action": "keep_and_explain",
       "program_overview": false,
       "not_used_in": [],
-      "resident_plain_term": "Citizenship and qualifying-status check for tax credit refunds (Schedule 3-A)",
-      "resident_definition": "Starting with tax year 2026 returns, IRS final rule T.D. 10064 (effective February 22, 2027) pays the refunded portion of the EITC, Child Tax Credit, American Opportunity Tax Credit, and Adoption Credit only to U.S. citizens, nationals, and PRWORA qualified aliens (or joint returns where one spouse qualifies). Filers attest or opt out on Schedule 3-A (Form 1040); nonrefundable portions offsetting tax owed are unaffected.",
-      "resident_example": "If you have a work-valid SSN and qualify under T.D. 10064, complete Schedule 3-A to receive the refunded portion of your credits.",
-      "ui_code_rule": "Check Schedule 3-A attestation and joint-spouse rules under T.D. 10064 (91 FR 85190-85212).",
+      "resident_plain_term": "citizenship and status check before a tax credit pays you cash back",
+      "resident_definition": "A new IRS rule for 2026 tax returns and later. You get the cash-back part of some tax credits only if you are a U.S. citizen, a U.S. national or a qualified alien. On a joint return, one spouse is enough. The rule covers the EITC, the Child Tax Credit, the American Opportunity Tax Credit and the Adoption Credit. It does not change the part that lowers the tax you owe.",
+      "resident_example": "Fill out Schedule 3-A with your tax return. A Social Security number alone does not show that you qualify.",
+      "ui_code_rule": "Keep 'Schedule 3-A' and explain it as 'citizenship and status check before a tax credit pays you cash back'. Say that one spouse is enough on a joint return.",
       "banned_ui_patterns": [
         "all tax credits banned"
       ],
@@ -1293,7 +1293,7 @@
       "not_used_in": [],
       "resident_plain_term": "IRS note saying it fixed math on your tax return",
       "resident_definition": "A letter saying the IRS changed a number on your tax return. This change can lower your refund or raise what you owe.",
-      "resident_example": "Read what changed on your CP12 letter and call the IRS if you think the math is wrong.",
+      "resident_example": "Read what changed on your CP12 letter. If you disagree, contact the IRS within 60 days of the date on the letter.",
       "ui_code_rule": "Keep 'CP11' or 'CP12' and explain it as 'IRS note saying it fixed math on your tax return'.",
       "banned_ui_patterns": [
         "ignore CP12",
@@ -1565,8 +1565,8 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "e-file error when a child SSN was used on another return",
-      "resident_definition": "An e-file error when a child SSN was already used on another tax return. Check for typos or mail a paper form.",
-      "resident_example": "If the SSN is right, mail a paper return and keep proof your child lived with you.",
+      "resident_definition": "An e-file error when a child SSN was already used on another tax return. Check for typos first. If the number is right, e-file with an IP PIN, or mail a paper form.",
+      "resident_example": "If the SSN is right, get an IP PIN and e-file again, or mail a paper return. Keep proof your child lived with you.",
       "ui_code_rule": "Keep 'F1040-512-01' and explain it as 'e-file error when a child SSN was used on another return'.",
       "banned_ui_patterns": [
         "drop your child from your return without checking"
@@ -1954,7 +1954,7 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "ASES: Plan Vital (Administracion de Seguros de Salud de Puerto Rico, Ley 72-1993)",
+      "citation_label": "ASES: Plan Vital (Administración de Seguros de Salud de Puerto Rico, Ley 72-1993)",
       "authority_url": "https://www.ases.pr.gov/plan-vital",
       "staff_qc_operational_note": "Created under Ley 72-1993, ASES administers Plan Vital managed care contracts, enrollment counseling (1-833-253-7721), beneficiary customer service (1-800-981-2737 / 787-474-3300), and administrative hearings following MCO appeals.",
       "last_verified_date": "2026-12-07",
@@ -2006,7 +2006,7 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "ASES: Plan Vital (Administracion de Seguros de Salud de Puerto Rico)",
+      "citation_label": "ASES: Plan Vital (Administración de Seguros de Salud de Puerto Rico)",
       "authority_url": "https://www.ases.pr.gov/plan-vital",
       "staff_qc_operational_note": "ASES and contracted Plan Vital MCOs send advance reminder letters ahead of eligibility expiration so enrollees complete revalidation with the Programa Medicaid without a gap in care.",
       "last_verified_date": "2026-12-07"
@@ -2076,7 +2076,7 @@
       "usc_section": null,
       "citation_label": "Programa Medicaid del Departamento de Salud de Puerto Rico (medicaid.pr.gov)",
       "authority_url": "https://www.medicaid.pr.gov/",
-      "staff_qc_operational_note": "The Programa Medicaid issues written Notificacion de Decision notices for eligibility and revalidation actions in Puerto Rico.",
+      "staff_qc_operational_note": "The Programa Medicaid issues written Notificación de Decisión notices for eligibility and revalidation actions in Puerto Rico.",
       "last_verified_date": "2026-12-07"
     },
     {
@@ -2417,7 +2417,7 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "ADSEF: Requisitos y Categorias del Programa TANF",
+      "citation_label": "ADSEF: Requisitos y Categorías del Programa TANF",
       "authority_url": "https://serviciosenlinea.adsef.pr.gov/adsefdigital/Pdf/TANF%20Requisitos.pdf",
       "staff_qc_operational_note": "Official ADSEF Digital guide detailing verification documents and eligibility criteria for Puerto Rico TANF Categories A, B, C, D, G, and T.",
       "last_verified_date": "2026-12-08"
@@ -2466,13 +2466,13 @@
       "authority_type": "cfr",
       "cfr_title": 45,
       "cfr_part": "261",
-      "cfr_section": "261.15",
+      "cfr_section": "261.56",
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "45 CFR 261.15",
-      "authority_url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-II/part-261/subpart-A/section-261.15",
-      "staff_qc_operational_note": "Under 45 CFR 261.15, ADSEF may not reduce or terminate TANF assistance when a single custodial parent caring for a young child demonstrates unavailability of appropriate child care.",
-      "last_verified_date": "2026-12-08"
+      "citation_label": "45 CFR 261.56",
+      "authority_url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-II/part-261/subpart-E/section-261.56",
+      "staff_qc_operational_note": "Under 45 CFR 261.56, ADSEF may not reduce or end TANF assistance for a single parent caring for a child under 6 who shows that needed child care is not available.",
+      "last_verified_date": "2026-12-25"
     },
     {
       "binding_id": "bind-pr-tanf-sancion-junta",
@@ -2574,7 +2574,7 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "ADSEF: Programa de Subsidio y Crisis de Energia (LIHEAP)",
+      "citation_label": "ADSEF: Programa de Subsidio y Crisis de Energía (LIHEAP)",
       "authority_url": "https://serviciosenlinea.adsef.pr.gov/programas/programa-de-subsidio-y-crisis-de-energia",
       "staff_qc_operational_note": "ADSEF administers Puerto Rico's federally funded LIHEAP Electric Energy Subsidy and Energy Crisis programs through ADSEF Digital, the 3-1-1 line, and the LIHEAP Call Center (787-792-3733).",
       "last_verified_date": "2026-12-08"
@@ -2591,7 +2591,7 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "ADSEF: Programa LIHEAP Subsidio y Crisis de Energia (Requisitos y Apelacion)",
+      "citation_label": "ADSEF: Programa LIHEAP Subsidio y Crisis de Energía (Requisitos y Apelación)",
       "authority_url": "https://serviciosenlinea.adsef.pr.gov/adsefdigital/Pdf/LIHEAP%20Requisitos.pdf",
       "staff_qc_operational_note": "Official ADSEF Digital LIHEAP requirements guide covering automatic enrollment for qualifying TANF households, community applications, required electric bills, and Form ADSEF-126 appeal procedures.",
       "last_verified_date": "2026-12-08"
@@ -2625,7 +2625,7 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "ADSEF: Programa de Subsidio y Crisis de Energia (LIHEAP)",
+      "citation_label": "ADSEF: Programa de Subsidio y Crisis de Energía (LIHEAP)",
       "authority_url": "https://serviciosenlinea.adsef.pr.gov/programas/programa-de-subsidio-y-crisis-de-energia",
       "staff_qc_operational_note": "ADSEF's Subprograma de Crisis de Energía provides emergency electric-bill assistance to households facing utility suspension or service disconnection notices, including medical-equipment priority cases.",
       "last_verified_date": "2026-12-08"
@@ -2642,7 +2642,7 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "ADSEF: Programa LIHEAP Subsidio y Crisis de Energia (Requisitos y Apelacion)",
+      "citation_label": "ADSEF: Programa LIHEAP Subsidio y Crisis de Energía (Requisitos y Apelación)",
       "authority_url": "https://serviciosenlinea.adsef.pr.gov/adsefdigital/Pdf/LIHEAP%20Requisitos.pdf",
       "staff_qc_operational_note": "Details required shut-off or disconnection proof and medical certifications for Puerto Rico LIHEAP Energy Crisis applications in ADSEF Digital and local ADSEF offices.",
       "last_verified_date": "2026-12-08"
@@ -2676,7 +2676,7 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "ADSEF: Programa LIHEAP Subsidio y Crisis de Energia (Requisitos y Apelacion)",
+      "citation_label": "ADSEF: Programa LIHEAP Subsidio y Crisis de Energía (Requisitos y Apelación)",
       "authority_url": "https://serviciosenlinea.adsef.pr.gov/adsefdigital/Pdf/LIHEAP%20Requisitos.pdf",
       "staff_qc_operational_note": "Specifies written LIHEAP appeal filing on Form ADSEF-126 with attached Form PSE-2 Notificación de Acción Tomada to Junta Adjudicativa (PO Box 11398, San Juan, PR 00910-1398 or juntaadjudicativa@familia.pr.gov).",
       "last_verified_date": "2026-12-08"
@@ -2695,7 +2695,7 @@
       "usc_section": null,
       "citation_label": "Departamento de la Familia Reglamento 9491 (Junta Adjudicativa)",
       "authority_url": "https://docs.pr.gov/files/Familia/Reglamentos/Reglamento%20N%C3%BAm.%209491%20-%20Reglamento%20para%20Establecer%20los%20Procedimientos%20de%20Adjudicaci%C3%B3n%20de%20Controversias%20ante%20la%20Junta%20Adjudicativa%20del%20DF.pdf",
-      "staff_qc_operational_note": "Article 4(A) and Article 12(D) of Reglamento 9491 expressly cover appeals from the Programa de Subsidio de Energia and Programa de Crisis de Energia before the Junta Adjudicativa.",
+      "staff_qc_operational_note": "Article 4(A) and Article 12(D) of Reglamento 9491 expressly cover appeals from the Programa de Subsidio de Energía and Programa de Crisis de Energía before the Junta Adjudicativa.",
       "last_verified_date": "2026-12-08",
       "citation_match_pattern": "reglamento.*\\b9491\\b"
     },
@@ -2745,7 +2745,7 @@
       "cfr_section": null,
       "usc_title": null,
       "usc_section": null,
-      "citation_label": "ADSEF: Programa de Subsidio y Crisis de Energia (LIHEAP)",
+      "citation_label": "ADSEF: Programa de Subsidio y Crisis de Energía (LIHEAP)",
       "authority_url": "https://serviciosenlinea.adsef.pr.gov/programas/programa-de-subsidio-y-crisis-de-energia",
       "staff_qc_operational_note": "Provides resident application portals, LIHEAP Call Center access (787-792-3733), and ADSEF local office assistance for energy subsidy and crisis inquiries.",
       "last_verified_date": "2026-12-08"

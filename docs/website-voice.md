@@ -17,6 +17,8 @@ These decisions come from Graham's prior feedback and project notes, not from ed
 - Page descriptions follow each site's voice: first person for the portfolio and company voice for APS. Use neutral wording when the page itself calls for it, such as a not-found page.
 - Apply the relevant site's profile to all generated website copy, including warnings, demo instructions, technical explanations and metadata.
 - Portfolio and APS copy should use varied, page-specific wording rather than repeat whole sentences.
+- On December 25, 2026, Graham said article titles were too informal and must match the site's other titles. Tools, notes and guides on this site take title case and a noun phrase that names the subject: no questions, instructions or chatty phrases, and no unexplained acronyms. Section headings inside a note name their topic the same way, in sentence case. A title with the site name fits in 75 characters. Published reports, talks and press keep their published titles, and page addresses don't change when a title does.
+- The same day he said, "Just describe the software. Don't hedge." Say what each product does in plain present tense, without "designed to", "would" or outage-style lines. Don't name users, agencies or results that don't exist.
 - The portfolio homepage headline, “I make complex public programs easier to use—and easier to run,” is approved.
 - APS may describe its work through three flexible themes: connecting policy to program operations, writing build-ready requirements, and prototyping traceable rules and tools. Do not describe these as a permanent or exhaustive service count.
 - Keep claims tied to evidence. Do not present a prototype as a production system, an official eligibility decision, or a verified outcome.

@@ -20,14 +20,14 @@ export default function SourceChanges() {
         <p className="eyebrow"><Link href="/tools">Tools</Link></p>
         <h1>Source changes</h1>
         <p className="lede">
-          Every change to a source my tools cite, newest first, with the reason. Each tool shows beside each link the
-          day that source was last checked.
+          When a law or source behind my tools changes, I list it here, newest first, with what it changed in the tool.
         </p>
       </header>
       <p>
-        A tool's own record gives that day where it keeps one, such as the day a rule's text was read. Other links show
-        the day I last opened them and found the page, most recently {readableDate(LINK_CHECKS.checkedOn)}. A link that
-        opens an Internet Archive copy says so, because the government took the original page down.
+        Each tool shows the day a source was last checked beside its link. For some sources, that is the day the rule
+        was read. For the rest, it is the day I opened the link and found the page, most recently{' '}
+        {readableDate(LINK_CHECKS.checkedOn)}. If the government took a page down, the link opens an archived copy
+        and says so.
       </p>
       {DAYS.map((day) => (
         <section key={day.date} aria-labelledby={`changes-${day.date}`} data-testid={`section-changes-${day.date}`}>

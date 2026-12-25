@@ -7,7 +7,7 @@
 // and liheap.within-federal-eligibility-limits (42 U.S.C. 8624(b)(2)). This file only turns the roster into each
 // rule's facts and reads the answers. The WIC and LIHEAP rules sit in wic-and-liheap-rules.json, which loads only
 // with this file; the poverty guidelines sit in medicaid-and-chip-rules.json. Both programs count gross income from
-// every source. The intake asks only W-2 wages and, in Part III, whether anyone in the household had other income, so
+// every source. The intake asks only W-2 wages and whether anyone in the household had other income, so
 // an answer that wages alone would pass is "can't tell" when someone did. tests/tools-wic-and-liheap.test.mjs checks it.
 import { RULES, MEDICAID_AND_CHIP_RULES, WIC_AND_LIHEAP_RULES } from '../benefit-and-tax-rules/rule-files.js';
 import { RuleBook } from '../benefit-and-tax-rules/rule-book.js';

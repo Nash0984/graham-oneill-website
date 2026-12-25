@@ -43,10 +43,16 @@ export default function HealthCoverage({ roster, who, jurisdiction, wagesCents, 
         ))}
       </ul>
       <p>To apply, the household can contact the State Medicaid agency or start at <SourceLink source={MEDICAID_AND_CHIP_HELP} />.</p>
+      {coverage.people.some((person) => person.result === 'medicaid' && person.age >= 19 && person.age <= 64) && (
+        <p data-testid="text-medicaid-work-rule">
+          Some adults 19 to 64 will also have to meet Medicaid's work rule. It starts by January 1, 2027, unless the jurisdiction
+          gets more time from CMS. This screen doesn't check it.
+        </p>
+      )}
       <Tip summary="How is this worked out?" testId="tip-coverage">
         <p>
           Each person's Medicaid household follows the tax return: the taxpayer, a spouse and the children they claim. Their 2026 wages
-          divided by 12 stand in for current monthly income when Part III says no one had other income. The limits are {coverage.jurisdiction.name}'s from CMS's table as of
+          divided by 12 stand in for current monthly income when the intake says no one had other income. The limits are {coverage.jurisdiction.name}'s from CMS's table as of
           December 1, 2023, the newest CMS publishes, with the 2026 poverty guidelines. The highest limit a person could use adds
           5 percent of the poverty guideline. Pregnant women's limits apply for 60 days after a pregnancy ends, to the end of that
           month, and for 12 months where the jurisdiction chose 12 and the person had Medicaid or CHIP while pregnant, which the

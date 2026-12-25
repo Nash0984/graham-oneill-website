@@ -9,7 +9,7 @@ import { Tip } from './tax-credits-and-benefits-screening';
 import { ReferralTable, USES, longDate, type ReferralField, type UseId } from './tax-credits-and-benefits-screening-consents';
 import { WhoCounts, inTaxpayerWords } from './tax-credits-and-benefits-screening-household';
 import { RefundedPartNote } from './tax-credits-and-benefits-screening-status-question';
-import { statusLeftOpen, type HouseholdEvaluation, type HouseholdInput } from '@/tools/tax-credits-and-benefits-screening/household.js';
+import { filerOrSpouse65, statusLeftOpen, type HouseholdEvaluation, type HouseholdInput } from '@/tools/tax-credits-and-benefits-screening/household.js';
 import { OTHER_INCOME_NOT_ADDED, membersOf, snapHousehold } from '@/tools/tax-credits-and-benefits-screening/households-by-program.js';
 import { SAMPLE_FAMILY, WAGE_CHOICES } from '@/tools/tax-credits-and-benefits-screening/sample-family.js';
 import {
@@ -54,8 +54,8 @@ const LATER_CHECKS = [
   { check: 'tanf', title: 'TANF cash assistance screening', loading: 'TANF' },
 ] as const;
 
-/** The checks that read where the household lives, with the words for each when Part I leaves it blank. */
-const NEEDS_PLACE = 'Not checked: Part I does not say where the household lives, and the limits differ by jurisdiction.';
+/** The checks that read where the household lives, with the words for each when the intake leaves it blank. */
+const NEEDS_PLACE = 'Not checked: the intake does not say where the household lives, and the limits differ by jurisdiction.';
 
 const FULL_WIDTH = 100;
 const percentOf = (part: number, whole: number) => `${whole > 0 ? Math.max(0, Math.min(FULL_WIDTH, (part / whole) * FULL_WIDTH)) : 0}%`;
@@ -133,13 +133,13 @@ function PayLevels({ household, householdSize, creditCents, snapCents, earnedCre
   snapCents: number | null;
   earnedCreditReason: string;
 }) {
-  const { filingStatus, children, rentCents, childCareCents, wagesCents, eicChildren, ctcChildren, otherDependents, earnedCreditOpen, statusAtFiling } = household;
+  const { wagesCents, earnedCreditOpen, statusAtFiling } = household;
   const showSnap = snapCents !== null;
   const bands = showSnap ? BANDS : BANDS.filter((band) => band.key !== 'snapYearCents');
   const points = useMemo(
-    () => payCurve({ filingStatus, children, rentCents, childCareCents, eicChildren, ctcChildren, otherDependents, earnedCreditOpen, statusAtFiling, wagesCents: 0, withheldCents: 0 })
+    () => payCurve({ ...household, wagesCents: 0, withheldCents: 0 })
       .map((point) => (showSnap ? point : { ...point, snapYearCents: 0, totalCents: point.totalCents - point.snapYearCents })),
-    [filingStatus, children, rentCents, childCareCents, eicChildren, ctcChildren, otherDependents, earnedCreditOpen, statusAtFiling, showSnap],
+    [household, showSnap],
   );
   // On a no, a family whose income tax the Child Tax Credit already covers gets no credit dollars at any pay.
   if (points.every((point) => point.totalCents === 0)) {
@@ -330,7 +330,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
   roster: HouseholdInput | null;
   /** Where the household lives, as a jurisdiction code, or '' when not chosen. */
   jurisdiction: string;
-  /** In Pennsylvania, the county code from Part I, or ''. TANF reads it. */
+  /** In Pennsylvania, the county code from the household step, or ''. TANF reads it. */
   county: string;
   headingRef: RefObject<HTMLHeadingElement | null>;
   isSample: boolean;
@@ -341,7 +341,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
   /** A consent signed for answers that have since changed, so it is no longer in effect until the taxpayer signs again. */
   /** namesMissing: a signed form lacks the taxpayer's or the tax site's name, so it is not in effect. */
   staleConsents: { use: boolean; disclose: boolean; namesMissing: boolean };
-  /** The agency a referral would go to, or null when Part I does not say where the household lives. */
+  /** The agency a referral would go to, or null when the intake does not say where the household lives. */
   agency: string | null;
   referralFields: ReferralField[];
   onSample: (cents: number) => void;
@@ -362,7 +362,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
   }, [input, snapGroup, roster, who]);
   const tax = useMemo(() => taxReturn(household), [household]);
   const snap = useMemo(() => snapScreen(household), [household]);
-  // Part III: someone in the household had income other than wages, which the return and the SNAP screen do not add.
+  // Someone in the household had income other than wages, which the return and the SNAP screen do not add.
   const otherIncome = household.otherIncome === true;
   // A member with an ITIN, or a Social Security number not valid for work, may be an ineligible non-citizen. SNAP leaves
   // such a member out and counts part of their income (7 CFR 273.4, 273.11(c)); the shared rules hold no runnable form of that.
@@ -424,7 +424,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
         </p>
         {otherIncome && (
           <p data-testid="text-other-income-return">
-            Part III says someone in the household had income other than wages. This estimate counts W-2 wages only. Income
+            The intake says someone in the household had income other than wages. This estimate counts W-2 wages only. Income
             that goes on the return, such as unemployment or self-employment, changes it.
           </p>
         )}
@@ -441,6 +441,11 @@ export default function Results({ household: input, who, roster, jurisdiction, c
           )}
         </dl>
         <RefundedPartNote tax={tax} />
+        {roster && filerOrSpouse65(roster) && tax.taxCents > 0 && (
+          <p data-testid="text-extra-deductions-65">
+            This estimate leaves out the extra deductions for people 65 or older, so the tax may be lower and the refund higher.
+          </p>
+        )}
         {/* The State credit goes on the State return, so it sits apart from the federal lines that add up to the figure above. */}
         <p className="screener-state-return-lead">On the State return, apart from the federal figure above:</p>
         <dl className="screener-rows">
@@ -523,7 +528,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
         {tax.refundCents === 0 && !refundOpen && <p>No federal refund is expected.</p>}
         {(tax.refundCents > 0 || refundOpen) && (
           <>
-            <p>{refundOpen ? 'Any refund' : 'The refund'} should arrive in {months[0]}.</p>
+            <p>{refundOpen ? 'Any refund' : 'The refund'} should arrive in {months[0]} if the return is filed in {SAMPLE_FAMILY.filedMonthName}.</p>
             <Tip summary="Will the refund affect their benefits?" testId="tip-refund-benefits">
               <p>
                 No. Federal law says no federal or federally funded program can count a tax refund as income. It is not
@@ -571,7 +576,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
 
       <section aria-labelledby="benefits-checks" data-testid="benefits-checks">
         <h2 id="benefits-checks">How each check is worked out</h2>
-        <p>Each check uses the intake answers only if the taxpayer signed a consent to use for it. The tool loads program rules online, but sends no taxpayer answers.</p>
+        <p>Each check uses the intake answers only if the taxpayer signed a consent to use for it.</p>
         {roster && statusLeftOpen(roster) && consentToUse && (
           <p data-testid="text-status-and-benefits">
             Each program has its own rules on immigration status, apart from the tax rule. Here the answer to the status question
@@ -618,6 +623,11 @@ export default function Results({ household: input, who, roster, jurisdiction, c
                   : `After costs, their income is over the ${money(snap.netLimitCents)} monthly limit for ${peopleIn(snap.householdSize)}.`}
               </p>
             )}
+            {!snapCantTell && !snap.eligible && (
+              <p data-testid="text-snap-higher-limits">
+                That is the federal limit. Many jurisdictions use a higher one, so the household may still qualify where they live.
+              </p>
+            )}
             {SNAP_HIGHER_FIGURES[jurisdiction.toUpperCase()] && !snapCantTell && (
               <p data-testid="text-snap-alaska-hawaii">
                 This uses the SNAP figures for the 48 States and DC. {SNAP_HIGHER_FIGURES[jurisdiction.toUpperCase()]} has its own
@@ -641,7 +651,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
               <p data-testid="text-snap-utilities-unknown">
                 {jurisdiction
                   ? `The screen cannot tell the standard utility allowance where they live, so it uses the ${money(snap.utilities.utilCents)} a month they pay. The agency uses its own allowance, which may change the amount.`
-                  : `Part I does not say where they live, so the screen cannot tell the standard utility allowance and uses the ${money(snap.utilities.utilCents)} a month they pay.`}
+                  : `The intake does not say where they live, so the screen cannot tell the standard utility allowance and uses the ${money(snap.utilities.utilCents)} a month they pay.`}
               </p>
             )}
             {!snapCantTell && <p>{snapNextStep(snap.eligible)}</p>}
@@ -743,7 +753,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
           </>
         ) : (
           <p className="screener-strong" data-testid="text-no-referral">
-            {!agency ? 'No referral: Part I does not say where the household lives, so there is no agency to name.'
+            {!agency ? 'No referral: the intake does not say where the household lives, so there is no agency to name.'
               : staleConsents.disclose && staleConsents.namesMissing ? 'No referral: the signed form lacks the taxpayer\'s or the tax site\'s name, so the volunteer types them and the taxpayer signs again.'
               : staleConsents.disclose ? 'No referral: the agency, the information in the referral or the names on the form changed after the taxpayer signed, so the taxpayer signs again.'
                 : 'No referral: the taxpayer did not consent to disclosure.'}
@@ -764,7 +774,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
         { id: 'checked', label: 'How these results were checked' },
         ...(who ? [{ id: 'screener-who-title', label: 'Who counts for each credit' }] : []),
         { id: 'next-steps', label: 'Next at this site' },
-        { id: 'family-plan', label: "The family's plan to take home" },
+        { id: 'family-plan', label: "Your family's plan to take home" },
         { id: 'pay-goes-up', label: 'If pay goes up' },
         { id: 'benefits-checks', label: 'How each check is worked out' },
         { id: 'referral', label: 'Referral' },

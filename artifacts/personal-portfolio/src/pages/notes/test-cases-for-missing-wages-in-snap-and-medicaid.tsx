@@ -36,7 +36,7 @@ export default function TestCasesForMissingWages() {
         use them too. Every result comes from published figures, and the math for three of the cases is below.
       </p>
       <p>
-        Only need the cases? <a href="#printable-test-sheet">Go to the printable test sheet</a>.
+        The <a href="#printable-test-sheet">printable test sheet</a> has every case on one page.
       </p>
 
       <h2 id="blank-wages-and-confirmed-zero-wages">Blank wages and confirmed zero wages</h2>
@@ -199,7 +199,7 @@ export default function TestCasesForMissingWages() {
         slug="test-cases-for-missing-wages-in-snap-and-medicaid"
         name="test sheet"
         intro="Give this page to a vendor or a tester. It has every case, the result to expect and room to write what the system showed. It prints on one page."
-        caption="Test cases for missing wages in SNAP and Medicaid"
+        caption="Test Cases for Missing Wages in SNAP and Medicaid"
         headers={['Case', 'Enter', 'Expect', 'What it showed']}
         rows={SHEET_ROWS}
         checkedOn={CASES_CHECKED_ON}

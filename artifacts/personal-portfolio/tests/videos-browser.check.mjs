@@ -162,8 +162,7 @@ test('Benefits Program Case System videos play and their files load on Tools, wh
   try {
     await page.goto(`${baseURL}/tools`);
     const row = page.locator('#tool-program-cases').locator('xpath=ancestor::li');
-    assert.equal(await row.getByTestId('link-tool-program-cases-run').innerText(), 'Not available right now',
-      'the row says the system is not available instead of linking to an address that does not exist');
+    assert.equal(await row.getByTestId('link-tool-program-cases-run').count(), 0, 'the row shows its recordings and no link to an address that does not exist');
     const section = row.getByRole('region', { name: 'Benefits Program Case System video walkthroughs' });
     const videos = section.locator('video.tool-video');
     assert.equal(await videos.count(), PROGRAM_CASE_VIDEOS.length, 'every listed walkthrough is rendered');

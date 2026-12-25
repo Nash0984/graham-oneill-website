@@ -25,7 +25,7 @@ const AGE_TEXT = /^\d{1,3}$/;
 const MONTHS_TEXT = /^\d{1,2}$/;
 
 export interface PersonAnswers {
-  /** First name, as Part II of Form 13614-C asks. Optional here: the results call a person with no name "Person 1". */
+  /** First name, as page 1 of Form 13614-C asks. Optional here: the results call a person with no name "Person 1". */
   name: string;
   relationship: RelationshipId | '';
   age: string;
@@ -103,7 +103,7 @@ export const SAMPLE_HOUSEHOLD_ANSWERS: HouseholdAnswers = {
   ],
 };
 
-/** What the results call a person: their first name when the intake has it, or "Person 1" in the order of Part II. */
+/** What the results call a person: their first name when the intake has it, or "Person 1" in the order of the household table. */
 export const personName = (person: Pick<PersonAnswers, 'name'>, index: number) => person.name.trim() || `Person ${index + 1}`;
 
 const readAge = (text: string, maximum: number, minimum = 0) => {
@@ -236,13 +236,24 @@ export const inTaxpayerWords = (text: string) => text.replace(FILER_WORDS, '$1 t
 const numberLabel = (id: NumberTypeId | '') => NUMBER_TYPES.find((entry) => entry.id === id)?.label ?? '';
 /** A relationship in a few words, such as "Son or daughter". */
 export const relationshipName = (id: RelationshipId | '') => (RELATIONSHIPS.find((entry) => entry.id === id)?.label ?? '').split(',')[0];
-/** The name of where the household lives, or null when Part I leaves it blank. */
+/** The name of where the household lives, or null when the intake leaves it blank. */
 export const jurisdictionName = (code: string) => JURISDICTIONS.find((entry) => entry.code === code)?.name ?? null;
 
 /** The school answers of a person, as the quality review lists them: ", in a school that serves meals, in Head Start". */
 function schoolWords(person: PersonAnswers) {
   if (!asksSchool(person)) return '';
   return SCHOOL_STATUSES.filter((status) => person[status.field]).map((status) => `, ${status.summary}`).join('');
+}
+
+/** A person's other answers that change a result, as the quality review lists them: only the ones off the usual answer. */
+function reviewWords(person: PersonAnswers) {
+  return [
+    person.student ? ', full-time student' : '',
+    person.disabled ? ', totally and permanently disabled' : '',
+    person.marriedAtYearEnd ? ', married on December 31' : '',
+    person.citizenOrResident ? '' : ', not a U.S. citizen or national and did not live in the United States, Canada or Mexico',
+    person.buysFoodTogether === false ? ', buys food apart from the taxpayer' : '',
+  ].join('');
 }
 
 /** The household as short rows for the quality review. */
@@ -258,7 +269,7 @@ export function householdSummary(answers: HouseholdAnswers): { key: string; valu
       key: 'Household members',
       value: answers.people.length === 0
         ? 'None'
-        : answers.people.map((person, index) => `${index + 1}. ${relationshipName(person.relationship)}, age ${person.age}, ${person.monthsInHome} months in the home${asksPregnancy(person) ? pregnant(Boolean(person.pregnant), Boolean(person.breastfeeding), Boolean(person.postpartum), Boolean(person.inPostpartumPeriod)) : ''}${schoolWords(person)}`).join('; '),
+        : answers.people.map((person, index) => `${personName(person, index)}: ${relationshipName(person.relationship)}, age ${person.age}, ${numberLabel(person.number)}, ${person.monthsInHome} months in the home${reviewWords(person)}${asksPregnancy(person) ? pregnant(Boolean(person.pregnant), Boolean(person.breastfeeding), Boolean(person.postpartum), Boolean(person.inPostpartumPeriod)) : ''}${schoolWords(person)}`).join('; '),
     },
   ];
 }
@@ -346,17 +357,17 @@ const STATUS_HINT = 'Any of these gives free school meals and Summer EBT with no
 /** The USWDS hint over the questions this site adds for the benefits checks. Form 13614-C does not ask them. */
 export const SITE_QUESTION_WORDS = 'Asked for the benefits checks. Form 13614-C does not ask this.';
 /**
- * The hint over a site question that Form 13614-C (Rev. 10-2026) asks in a narrower form: Part III asks only whether the
+ * The hint over a site question that Form 13614-C (Rev. 10-2026) asks in a narrower form: its income page asks only whether the
  * taxpayer or spouse received Social Security, disability benefits, unemployment, a pension, alimony or
  * self-employment money, and the expenses page asks only whether they paid medical costs to itemize.
  */
-export const PART_III_QUESTION_WORDS = 'Asked for the benefits checks. Form 13614-C asks only whether the taxpayer or spouse received this kind of money; this question covers everyone in the household.';
+export const INCOME_QUESTION_WORDS = 'Asked for the benefits checks. Form 13614-C asks only whether the taxpayer or spouse received this kind of money; this question covers everyone in the household.';
 export const MEDICAL_QUESTION_WORDS = 'Asked for the benefits checks. Form 13614-C asks only whether the taxpayer paid medical costs to itemize; this asks the amount a month.';
 export function SiteQuestion() {
   return <p className="usa-hint screener-hint screener-site-hint">{SITE_QUESTION_WORDS}</p>;
 }
 
-/** Parts I and II: the taxpayer, a spouse if married, and each other person in the home. */
+/** The taxpayer, a spouse if married, and each other person in the home. */
 export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }: {
   heading: ReactNode;
   answers: HouseholdAnswers;
@@ -382,8 +393,8 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
       <p className="usa-hint screener-hint">Ask each question the way Form 13614-C does. Use ages on December 31, {TAX_YEAR}.</p>
 
       <fieldset className="usa-fieldset screener-household-section">
-        <legend className="usa-legend">Part I: the taxpayer</legend>
-        <Field id={fieldId('jurisdiction')} label="State where the household lives" hint="Part I asks for the address. The screen needs only the State or DC, for the State earned income credit, the benefits checks that depend on where the family lives and a referral. Leave it blank to skip those.">
+        <legend className="usa-legend">The taxpayer</legend>
+        <Field id={fieldId('jurisdiction')} label="State where the household lives" hint="The form asks for the address. The screen needs only the State or DC, for the State earned income credit, the benefits checks that depend on where the family lives and a referral. Leave it blank to skip those.">
           <select
             id={fieldId('jurisdiction')} className="usa-select screener-select" value={answers.jurisdiction ?? ''} aria-describedby={`${fieldId('jurisdiction')}-hint`}
             onChange={(event) => { set({ jurisdiction: event.target.value }); }} data-testid="select-jurisdiction"
@@ -427,7 +438,7 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
       </fieldset>
 
       <fieldset className="usa-fieldset screener-household-section" aria-describedby={errors.maritalStatus ? `${fieldId('maritalStatus')}-error` : undefined}>
-        <legend className="usa-legend">Part II: marital status on December 31, {TAX_YEAR}</legend>
+        <legend className="usa-legend">Marital status on December 31, {TAX_YEAR}</legend>
         {errors.maritalStatus && <p id={`${fieldId('maritalStatus')}-error`} className="usa-error-message screener-error-message"><span className="sr-only">Error: </span>{errors.maritalStatus}</p>}
         <div className="screener-radios">
           {(['single', 'married'] as const).map((value, index) => (
@@ -476,7 +487,7 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
       )}
 
       <section className="screener-household-section" aria-labelledby={`${fieldId('people')}-title`}>
-        <h2 id={`${fieldId('people')}-title`} className="screener-section-title">Part II: everyone who lived in the home</h2>
+        <h2 id={`${fieldId('people')}-title`} className="screener-section-title">Everyone who lived in the home</h2>
         <p className="usa-hint screener-hint">
           List each child and anyone else the taxpayer may claim or who lived with them in {TAX_YEAR}, one row each. Leave the
           list empty if there is no one. Up to {HOUSEHOLD_LIMITS.maximumPeople} people.

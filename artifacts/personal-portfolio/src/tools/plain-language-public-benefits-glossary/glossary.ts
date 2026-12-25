@@ -127,6 +127,8 @@ export const VERSION = MANIFEST.schema_version;
 export const VERIFIED_ON = MANIFEST.generated_date;
 export const BUNDLE_FINGERPRINT = MANIFEST.bundle_sha256;
 export const OFFLINE_FILE = 'downloads/plain-language-public-benefits-glossary.html';
+/** The offline file holds the v3 terms only, without the ones in schema-extensions/. */
+export const OFFLINE_TERM_COUNT = ENTRIES_DATA.filter((entry) => entry.verification_status === 'verified' && entry.audience === 'resident').length;
 export const JURISDICTIONS: Jurisdiction[] = REPO.jurisdictions;
 export const formatPlainDate = (iso: string) => ENGINE.formatPlainDate(iso);
 const TWO_DIGITS = 2;

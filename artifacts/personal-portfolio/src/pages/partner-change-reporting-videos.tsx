@@ -10,7 +10,7 @@ export function PartnerChangeReportingVideos() {
       prefix="pcr"
       width={1280}
       height={720}
-      intro="Recorded in a test version with practice records. The first two videos follow one report: a caseworker approves it and gives the person a code; the person then chooses who may share their information."
+      intro="Recorded with practice records. The first two videos follow one report: a caseworker approves it and gives the person a code; the person then chooses who may share their information."
       more="Watch the person and the administrator"
     />
   );

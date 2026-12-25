@@ -34,8 +34,8 @@ export default function PrivacyStatement() {
         on your own device. Your answers, and any form or photo you ask the form checker to read, aren't uploaded.
       </p>
       <p>
-        The first two tools download current rules from my <Link href="/tools/rules-api-guide">rules API</Link>. That request
-        names the rules the tool needs. It includes none of your answers.
+        The first two tools download a fixed release of the rules from my <Link href="/tools/rules-api-guide">rules API</Link>. That request
+        names the release and the rules the tool needs. It includes none of your answers.
       </p>
       <p>
         The site's security settings also tell your browser to block its pages from sending data anywhere except this site,
@@ -82,8 +82,7 @@ export default function PrivacyStatement() {
       <h2 id="other-sites">Tools on other addresses</h2>
       <p>
         The <Link href="/tools">Tools page</Link> also links to systems that open at their own addresses. This statement
-        doesn't cover them, and they can save what you enter. The Community Partner Reporting System, for example, saves
-        names, answers and contact details, so don't enter a real person's information there. My firm's{' '}
+        doesn't cover them, and they can save what you enter, so don't enter a real person's information there. My firm's{' '}
         <a href="https://appliedpolicysystems.com/privacy">privacy page</a> says what each of those systems keeps.
       </p>
       <p>

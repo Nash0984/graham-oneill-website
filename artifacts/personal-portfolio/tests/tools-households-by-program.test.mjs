@@ -40,7 +40,7 @@ test('the sample family in Pennsylvania: the parent in the adult group, both chi
   assert.deepEqual(byKey(result, 'person-1').household, ['The filer', 'Person 1', 'Person 2']);
 });
 
-test('with income other than wages in Part III, a pass on wages alone is "can\'t tell" and a fail on wages alone stays not likely', () => {
+test('with income other than wages on the intake, a pass on wages alone is "can\'t tell" and a fail on wages alone stays not likely', () => {
   const sample = screen(roster([person({ age: 4 }), person({ age: 7 })], { otherIncome: true }), 'PA');
   for (const entry of sample.people) {
     assert.equal(entry.result, 'cant_tell');

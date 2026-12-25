@@ -37,4 +37,8 @@ export function crossEnrollment(visit: {
   snap: { likely: boolean; benefitCents: number; otherIncome: boolean; expeditedDays: number | null; memberKeys: string[]; noncitizen?: boolean };
   referralAgency: string | null;
 }): CrossEnrollment;
+/** Whether the family fills out no application, because another program's result enrolls them. */
+export function needsNoApplication(row: Pick<CrossEnrollmentRow, 'nextStep'>): boolean;
+/** What the family's plan tells the family to do for a program. */
+export function planStep(row: Pick<CrossEnrollmentRow, 'id' | 'nextStep'>): string;
 export function summaryLead(summary: { checked: number; consented: number; likely: number; cantTell: number }, total?: number): string;

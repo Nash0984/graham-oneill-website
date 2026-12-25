@@ -290,7 +290,7 @@ test('the letter gives the statement each rule asks for and leaves out what was 
   assert.match(buildLetter({ ...base, programs: ['medicaid'], groups: [1, 2] })[1], /a substance use disorder \(not counting 5 or more years of recovery\) or a disabling mental disorder\./, 'the 5-year limit reads as part of the group');
   assert.ok(medicaid.includes('Condition or limits (a diagnosis is not required): Limits lifting.'));
   const both = buildLetter({ ...base, programs: ['snap', 'medicaid'], name: '  ' });
-  assert.match(both[1], /the person named above is physically or mentally unfit/);
+  assert.match(both[1], /______________________ is physically or mentally unfit/);
   assert.match(both[2], /one of the five groups in the Medicaid rule/, 'no group ticked names the rule, not a made-up group');
   assert.equal(buildLetter({ ...base, duration: 'Not sure' }).some((line) => /expect this to last/.test(line)), false);
   assert.equal(buildLetter({ ...base, programs: [] }).length, 2, 'no program picked gives no statement');

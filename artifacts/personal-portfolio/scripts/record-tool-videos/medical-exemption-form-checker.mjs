@@ -73,7 +73,7 @@ export const video = {
     await r.show(diagnosis);
     await r.click(diagnosis.locator('summary'), 'Diagnosis rule and source', diagnosis);
     await r.click(page.getByRole('link', { name: 'Get the model form' }).first(), 'Model form following federal rules',
-      heading('A model form that follows the rule'));
+      heading('A model form that follows the rules'));
     await r.click(page.getByRole('link', { name: 'Letter', exact: true }).first(), 'Or a one-page provider letter',
       heading('A short letter for a provider to sign'));
     const nameBox = page.getByRole('textbox', { name: 'Person\'s name' });

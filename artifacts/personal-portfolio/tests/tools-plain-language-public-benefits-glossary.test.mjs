@@ -244,6 +244,9 @@ test('a fake EBT text that someone got reads clearly as a scam', () => {
   assert.ok(fake.scamSigns.length >= 3);
   assert.ok(fake.scamSigns.includes('it says a card or account has a problem'), 'each sign names what the text does');
   assert.ok(fake.scamSigns.every((sign) => sign.startsWith('it ')), fake.scamSigns.join('; '));
+  const callTheCard = checkTextMessage('PA DHS: Llame al número de su tarjeta EBT y tenga su número de caso listo.', 'es');
+  assert.equal(callTheCard.looksLikeScam, false, 'the phone number on a card is not a request for the card number');
+  assert.equal(checkTextMessage('Envíe su número de tarjeta hoy.', 'es').looksLikeScam, true);
   const spanish = checkTextMessage('PAN: Su tarjeta ha sido bloqueada. Llame hoy.', 'es');
   assert.ok(failedChecks(spanish).includes('no-account-alarm'));
   // An agency reminder that names its office is not read as a scam, even when it names no website.
@@ -260,6 +263,20 @@ test('a warning about scams is not read as a scam, and Spanish PIN requests are 
   assert.ok(!failedChecks(spanish).includes('alphabet'), 'Spanish letters outside the alphabet are a note, not a failure');
 });
 
+test('a text that asks for a card number is caught in English and Spanish', () => {
+  ['Text us your EBT card number to keep your benefits.', 'Call now and have your card number and PIN ready.'].forEach((text) =>
+    assert.ok(failedChecks(checkTextMessage(text, 'en')).includes('no-pin'), text));
+  assert.ok(failedChecks(checkTextMessage('Envíe su número de tarjeta hoy.', 'es')).includes('no-pin'));
+  assert.ok(!failedChecks(checkTextMessage('PA DHS: Call us and have your case number ready.', 'en')).includes('no-pin'));
+});
+
+test('every State and the District of Columbia has its benefit system, each with an agency source', () => {
+  const systems = extension.entries.filter((entry) => entry.canonical_domain === 'State Benefit Systems');
+  assert.equal(new Set(systems.map((entry) => entry.jurisdiction_code)).size, 51);
+  systems.forEach((entry) => assert.ok(
+    extension.bindings.some((binding) => binding.entry_id === entry.entry_id && binding.binding_role === 'jurisdiction_agency'), entry.entry_id));
+});
+
 test('the text message check has an https source on each check and sends nothing', () => {
   const report = checkTextMessage(TEXT_SAMPLES.risky, 'en');
   report.checks.flatMap((check) => check.sources).forEach((source) => assert.match(source.url, /^https:\/\//));
@@ -267,7 +284,7 @@ test('the text message check has an https source on each check and sends nothing
   ['fetch(', 'XMLHttpRequest', 'sendBeacon', 'WebSocket', 'EventSource', 'import('].forEach((call) => assert.ok(!code.includes(call), call));
 });
 
-test('cure packet builder covers all eight scenarios with .gov HTTPS sources, flags, and bilingual reminders', () => {
+test('IRS letter help covers all eight scenarios with .gov HTTPS sources, flags, and bilingual reminders', () => {
   const expectedIds = ['schedule-3a', 'cp75', '5071c', 'cp12', 'cp79', 'ind-181-01', 'ind-031-04', 'seic-501-02'];
   assert.deepEqual(CURE_SCENARIOS.map((s) => s.id), expectedIds);
   for (const scenario of CURE_SCENARIOS) {

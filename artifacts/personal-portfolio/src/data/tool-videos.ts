@@ -10,7 +10,7 @@ export const TOOL_VIDEOS = {
     file: 'tax-credits-and-benefits-screening',
     seconds: 129,
     shows:
-      'A tax-site volunteer uses one intake for a sample family’s tax return and selected benefit checks. The taxpayer chooses which checks may use return information with consent to use, and separately whether listed details may be disclosed in a referral with consent to disclose. Results show possible next steps and how one program may help with another. The tool loads program rules online but sends no taxpayer answers. The taxpayer or tax site gives the printed referral to the agency; the website does not send it, and the agency decides eligibility.',
+      'A tax-site volunteer uses one intake for a sample family’s tax return and benefits checks. The taxpayer signs a consent to use for each check, and a separate consent to disclose before anything goes in a referral. Results show the next steps and how one program helps with another. The tool loads program rules online and sends no taxpayer answers. The family takes the printed referral to the agency, which decides eligibility.',
   },
   'benefits-by-immigration-status': {
     file: 'benefits-by-immigration-status',

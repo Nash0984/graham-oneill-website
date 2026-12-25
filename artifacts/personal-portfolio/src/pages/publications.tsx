@@ -8,12 +8,12 @@ import { PageWithIndex } from '@/components/on-this-page';
 /** The notes I wrote for this site. Each opens here and is dated by the work it grew out of. */
 function NoteList() {
   return (
-    <ul className="pub-notes-grid entries notes-list">
+    <ul className="plain-list entries">
       {NOTES.map((item, i) => (
-        <Reveal as="li" key={item.slug} delay={i * REVEAL_STEP_MS} className="pub-note-card" data-testid={`entry-note-${item.slug}`}>
-          <p className="pub-note-kicker">{item.kind} · {item.basedOn.date}</p>
+        <Reveal as="li" key={item.slug} delay={i * REVEAL_STEP_MS} data-testid={`entry-note-${item.slug}`}>
           <Link className="entry-title" href={notePath(item.slug)}>{item.title}</Link>
-          <p className="pub-note-summary">{item.summary}</p>
+          <p className="meta">{item.kind}, {item.basedOn.date}</p>
+          <p className="entry-idea">{item.summary}</p>
         </Reveal>
       ))}
     </ul>
@@ -29,7 +29,7 @@ const SECTIONS = [
     id: 'published',
     title: 'Published by others',
     count: PUBLICATIONS.length,
-    intro: 'Reports, papers and briefs published externally.',
+    intro: 'Reports and papers I wrote, edited or contributed to, published by other organizations.',
     list: <div className="pub-card-list"><EntryList items={PUBLICATIONS} id="published" /></div>,
   },
   {
@@ -43,8 +43,8 @@ const SECTIONS = [
     id: 'notes',
     title: 'Notes on this site',
     count: NOTES.length,
-    intro: 'Short notes on AI, verification, payment accuracy, vendor contracts and system testing in SNAP and Medicaid.',
-    list: <NoteList />,
+    intro: 'Short notes on SNAP, Medicaid, tax credits, reentry, and testing and buying agency systems.',
+    list: <div className="pub-card-list"><NoteList /></div>,
   },
 ];
 

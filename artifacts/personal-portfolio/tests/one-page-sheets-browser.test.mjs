@@ -10,7 +10,7 @@ const SHEETS = [
     path: '/notes/checks-to-write-into-a-vendor-contract',
     id: 'checklist',
     rows: 8,
-    link: 'Go to the one-page checklist',
+    link: 'one-page checklist',
     section: 'one-page-checklist',
   },
   {
@@ -18,7 +18,7 @@ const SHEETS = [
     path: '/notes/test-cases-for-missing-wages-in-snap-and-medicaid',
     id: 'test-sheet',
     rows: 13,
-    link: 'Go to the printable test sheet',
+    link: 'printable test sheet',
     section: 'printable-test-sheet',
   },
 ];
@@ -64,7 +64,7 @@ for (const { name, path, id, rows, link, section } of SHEETS) {
       await page.goto(`${site.baseURL}${path}`);
       await page.getByRole('heading', { level: 1 }).waitFor();
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0);
-      await page.getByRole('link', { name: link }).click();
+      await page.getByRole('link', { name: link, exact: true }).click();
       await page.waitForFunction((target) => {
         const top = document.getElementById(target).getBoundingClientRect().top;
         return top >= 0 && top < innerHeight / 2;
