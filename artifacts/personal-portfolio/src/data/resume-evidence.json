@@ -316,7 +316,7 @@
       "path": "service[2]",
       "value": "{{claim:career.nkcdc-board}}",
       "status": "user_reported",
-      "basis": "Owner-reported service; no appointment record is stored in this repository."
+      "basis": "Owner-reported service: board member 2015 to 2018 and president from 2017, confirmed by the owner on December 25, 2026; no appointment record is stored in this repository."
     }
   ]
 }

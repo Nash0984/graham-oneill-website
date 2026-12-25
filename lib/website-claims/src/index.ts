@@ -285,7 +285,7 @@ export const CLAIMS = {
   "career.nkcdc-board": {
     ...ownerClaim(
       "career.nkcdc-board",
-      "New Kensington Community Development Corporation, board president (since 2017)",
+      "New Kensington Community Development Corporation, board member 2015 to 2018, president from 2017",
     ),
     sources: [
       ownerSource,
@@ -293,7 +293,7 @@ export const CLAIMS = {
         type: "public_source",
         label: "Generocity, Power Moves, July 14, 2017",
         url: "https://generocity.org/philly/2017/07/14/power-moves-stacy-holland-lenfest-foundation",
-        scope: "Names him as the board president in July 2017; how long he held the role is owner-reported.",
+        scope: "Names him as the board president in July 2017. The 2015 to 2018 board dates are owner-reported (December 25, 2026).",
       },
     ],
   },
