@@ -136,6 +136,10 @@ test('TANF: multi-state screening reads state income limits and grants from bene
   assert.equal(txLowResult.maximumGrantCents, 27300);
   assert.equal(txLowResult.county, null);
 
+  // Arkansas: 20 CAR 502-519 pays a family of 3 at most $204 a month (read December 25, 2026).
+  const arkansas = [[], [child(7)], [child(7), child(9)]].map((more) => { const { input, who } = family([child(4), ...more], 0); return tanf(input, who, 'AR', '').maximumGrantCents; });
+  assert.deepEqual(arkansas, [16200, 20400, 24700]);
+
   const txHigh = family([child(4), child(7)], 100000);
   assert.equal(tanf(txHigh.input, txHigh.who, 'TX', '').result, 'not_likely');
 

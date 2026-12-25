@@ -49,8 +49,14 @@ function useSummary({ roster, who, jurisdiction, county, wagesCents, otherIncome
  * does not work out, are named under the total and left out of it. Each line shows whole dollars, and the total adds
  * those lines, so the figures on the page add up.
  */
-export function YearTotal(props: SummaryProps & { refundCents: number; federalEitcCents: number; eitcChildren: number }) {
-  const { roster, who, jurisdiction, refundCents, federalEitcCents, eitcChildren, snap, uses } = props;
+export function YearTotal(props: SummaryProps & {
+  refundCents: number;
+  /** Credits left out of refundCents because the status question on Schedule 3-A is still open, or 0. */
+  openCreditCents: number;
+  federalEitcCents: number;
+  eitcChildren: number;
+}) {
+  const { roster, who, jurisdiction, refundCents, openCreditCents, federalEitcCents, eitcChildren, snap, uses } = props;
   const summary = useSummary(props);
   const state = useMemo(
     () => (jurisdiction ? stateEitc(jurisdiction, federalEitcCents, eitcChildren, roster && who ? hasDependentUnderThree(roster, who) : false) : null),
@@ -77,6 +83,11 @@ export function YearTotal(props: SummaryProps & { refundCents: number; federalEi
       {others.length > 0 && (
         <p className="screener-year-others" data-testid="text-year-others">
           Also may qualify, not counted in dollars: {others.map((row) => `${row.program} (${row.answer})`).join('; ')}.
+        </p>
+      )}
+      {openCreditCents > 0 && (
+        <p data-testid="text-year-open-credits">
+          Not counted: {money(openCreditCents)} of federal credits, which the IRS pays only on a yes to the citizenship and status question.
         </p>
       )}
       {uses === null && <p data-testid="text-year-no-consent">No benefits are counted: the taxpayer did not consent to the benefits checks.</p>}
@@ -119,9 +130,9 @@ function usePrintPlanOnly() {
 
 /**
  * The family's plan to take home, in plain words: each program to follow up, where, what to bring, and which start
- * with no application once the family gets SNAP. It prints on its own page.
+ * with no application once the family gets SNAP. It prints on its own page. refundWords is its line about the refund.
  */
-export function FamilyPlan(props: SummaryProps) {
+export function FamilyPlan(props: SummaryProps & { refundWords: string }) {
   const summary = useSummary(props);
   const printPlan = usePrintPlanOnly();
   const steps = summary.rows.filter((row) => row.outcome === 'likely' || row.outcome === 'cant_tell');
@@ -146,7 +157,7 @@ export function FamilyPlan(props: SummaryProps) {
           </ol>
         </>
       )}
-      <p className="screener-plan-refund">The refund: the tax site files the return, and the IRS sends it.</p>
+      <p className="screener-plan-refund" data-testid="plan-refund">{props.refundWords}</p>
       <p className="no-print">
         <button type="button" className="usa-button usa-button--outline screener-secondary" onClick={printPlan} data-testid="button-print-plan">Print the family's plan</button>
       </p>

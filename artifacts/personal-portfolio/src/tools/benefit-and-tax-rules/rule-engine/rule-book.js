@@ -462,6 +462,16 @@ export function factsForEntity(derived, entity, { unitId = null, memberId = null
   return { unit, facts, socialSecurity: feeds };
 }
 
+/** Returns normalized person-level facts for a member already selected into an assistance unit. */
+export function factsForMember(derived, memberId) {
+  if (typeof memberId !== 'string' || !memberId) {
+    throw new RosterError('member id must be a non-empty string.');
+  }
+  const memberUnit = derived.units.person?.find((unit) => unit.memberIds.includes(memberId));
+  if (!memberUnit) throw new RosterError(`member ${JSON.stringify(memberId)} is not in this roster.`);
+  return { memberId, facts: { ...memberUnit.facts } };
+}
+
 export class RuleError extends Error {
   constructor(message, { code = null, missingFacts = null, ruleId = null } = {}) {
     super(message);
@@ -511,6 +521,12 @@ export function isIsoDate(value) {
 function assertIsoDate(value, what = 'day') {
   if (!isIsoDate(value)) throw new RuleError(`${what} must be a valid YYYY-MM-DD date, not ${JSON.stringify(value)}`, { code: 'bad_day' });
   return value;
+}
+
+/** True when `parent` is US and `child` is not, or `parent` is the State that `child` sits in (a code "XX" or "XX-..."). Same rule as rule-checks/check-quotes-and-solver.py. */
+function jurisdictionIsAbove(parent, child) {
+  if (typeof parent !== 'string' || typeof child !== 'string' || parent === child) return false;
+  return parent === 'US' || (parent.length === 2 && child.startsWith(`${parent}-`));
 }
 
 const isNumber = (value) => typeof value === 'number' && Number.isFinite(value);
@@ -1119,6 +1135,7 @@ export class RuleBook {
       }
       if (op === 'lookback') {
         if (isFactMissing(node.fact)) missing.add(node.fact);
+        if (node.periods && typeof node.periods === 'object') walkExpr(node.periods, stack, rule);
         return;
       }
       for (const [k, v] of Object.entries(node)) {
@@ -1178,8 +1195,17 @@ export class RuleBook {
     assertIsoDate(day, 'day');
     const problems = [];
     for (const [id, rule] of this.rules) {
-      if (rule.authority?.replaces && !this.rules.has(rule.authority.replaces)) {
-        problems.push(`${id}: authority.replaces targets missing rule ${rule.authority.replaces}`);
+      const replaces = rule.authority?.replaces;
+      if (replaces) {
+        const replaced = this.rules.get(replaces);
+        if (!replaced) {
+          problems.push(`${id}: authority.replaces targets missing rule ${replaces}`);
+        } else if (!jurisdictionIsAbove(replaced.jurisdiction, rule.jurisdiction)) {
+          problems.push(`${id}: authority.replaces targets ${replaces} of jurisdiction ${replaced.jurisdiction}, which is not above ${rule.jurisdiction} (a rule replaces a rule of US or of its own State)`);
+        }
+        if (typeof rule.authority.type !== 'string' || !rule.authority.type.trim()) {
+          problems.push(`${id}: a rule that replaces ${replaces} must name its authority type`);
+        }
       }
       if (rule.bounded_by) {
         const boundRule = this.rules.get(rule.bounded_by);
@@ -1398,10 +1424,12 @@ export class RuleBook {
     if (name === 'lookback') {
       const series = arrayValue(this._readFact(e.fact, env), `lookback fact ${e.fact}`);
       if (env.reads) env.reads[`fact:${e.fact}`] = series;
-      const periods = whole(e.periods, 'lookback periods');
+      const periods = whole(ev(e.periods), 'lookback periods');
       if (periods < 1) throw new RuleError('lookback periods must be at least 1');
+      if (series.length < periods) {
+        throw new RuleError(`lookback fact ${e.fact} requires ${periods} values; received ${series.length}`);
+      }
       const slice = series.slice(-periods).map((v) => number(v, `lookback ${e.fact} entry`));
-      if (slice.length === 0) throw new RuleError(`lookback fact ${e.fact} has no entries`);
       const agg = e.agg ?? 'sum';
       if (agg === 'sum') return slice.reduce((a, b) => a + b, 0);
       if (agg === 'avg') return divRound(slice.reduce((a, b) => a + b, 0), slice.length, e.mode ?? 'half-up');

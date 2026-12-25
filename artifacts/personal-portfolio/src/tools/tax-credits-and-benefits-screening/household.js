@@ -27,6 +27,22 @@ export const NUMBER_TYPES = [
   { id: 'none', label: 'No number yet' },
 ];
 
+/**
+ * The answers to the status question of Schedule 3-A (line 8): whether the filer, or one spouse on a joint return, is a
+ * U.S. citizen, a U.S. national or a qualified alien (8 U.S.C. 1641) on the day the return is filed. The screen keeps
+ * only this answer, never which status a person has.
+ */
+export const STATUS_ANSWERS = [
+  { id: 'yes', label: 'Yes' },
+  { id: 'no', label: 'No' },
+  { id: 'not_sure', label: 'Not sure, or prefers not to say' },
+];
+export const isStatusAnswer = (value) => STATUS_ANSWERS.some((entry) => entry.id === value);
+/** Whether the status question matters: only the Earned Income Tax Credit and the Child Tax Credit can bring a refunded portion here. */
+export const asksStatus = (evaluation) => evaluation.earnedCreditOpen || evaluation.ctcChildren > 0;
+/** Whether the answer leaves open that the filer and a spouse may not be eligible non-citizens for a benefits program. */
+export const statusLeftOpen = (input) => input.statusAtFiling === 'no' || input.statusAtFiling === 'not_sure';
+
 export const LIMITS = { maximumPeople: 5, maximumMonths: 12 };
 
 const MONTHS_IN_YEAR = 12;
