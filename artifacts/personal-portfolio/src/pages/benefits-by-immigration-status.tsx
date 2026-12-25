@@ -157,7 +157,7 @@ const codeIsOn = (code: string): Exclude<DocId, 'i551'> => (WORK_PERMIT_CODE.tes
 const GREEN_CARD_STATUSES = STATUSES.filter((status) => status.codeFamilies.length > 0);
 
 /** Every status whose card carries the typed code. Only codes printed on that kind of card count, so an F1 student visa never reads as a green card. */
-function statusesForCode(typed: string, docId: DocId): Status[] {
+function statusesWithCode(typed: string, docId: DocId): Status[] {
   const wanted = normalizeCode(typed);
   if (!wanted) return [];
   return STATUSES.filter((status) => {
@@ -170,6 +170,25 @@ function statusesForCode(typed: string, docId: DocId): Status[] {
     const codes: readonly string[] = status.codes;
     return codes.some((known) => codeIsOn(known) === docId && normalizeCode(known) === wanted);
   });
+}
+
+/** An I-94 class typed without its number, such as "RE" or "AS", for the classes that carry one (RE1 to RE5, AS1 to AS3). */
+// The letters of a class with its digits after them: "RE" fits "RE1" and "RE5", not "B1" or "REX".
+// https://regex101.com/?regex=%5E%5BA-Z%5D%2B%24&flags=m&testString=RE%0AAS%0ARE1
+const CLASS_LETTERS = /^[A-Z]+$/;
+function statusesForClassLetters(typed: string, docId: DocId): Status[] {
+  const wanted = normalizeCode(typed);
+  if (docId !== 'i94' || !CLASS_LETTERS.test(wanted)) return [];
+  return STATUSES.filter((status) => (status.codes as readonly string[]).some((known) => {
+    const plain = normalizeCode(known);
+    return codeIsOn(known) === 'i94' && plain.startsWith(wanted) && /^\d+$/.test(plain.slice(wanted.length));
+  }));
+}
+
+/** The statuses for a typed code: an exact match, or for an I-94 class typed without its number, every class it starts. */
+function statusesForCode(typed: string, docId: DocId): Status[] {
+  const exact = statusesWithCode(typed, docId);
+  return exact.length > 0 ? exact : statusesForClassLetters(typed, docId);
 }
 
 /** The statuses to choose from after a code: the matches, or every green card status when a green card's code is not listed. */

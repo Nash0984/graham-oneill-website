@@ -55,7 +55,7 @@
       "plain": "Doctors, nurses, physician assistants, nurse practitioners and staff from the doctor's office can sign. So can psychologists and social workers. A statement from any of them counts. An agency can add more people.",
       "ask": {
         "question": "Who does the form say can sign it?",
-        "hint": "Tick each one the form names. Look for a line such as \"To be completed by.\"",
+        "hint": "Tick each one the form names. Look for a line such as \"To be completed by.\" This part follows the SNAP rule. The Medicaid rule has no list of signers.",
         "type": "checkbox",
         "answers": [
           {
@@ -117,7 +117,7 @@
         "snap"
       ],
       "medicaid": {
-        "paragraph": "(f)(1)(i)",
+        "paragraph": "(1)(i)",
         "source": "medicaidVerify",
         "rule": "When the State has no reliable information, it \"may require documentation or accept a statement or other information under penalty of perjury that provides sufficient information, as determined by the State.\" The rule names no list of who must sign.",
         "plain": "For Medicaid, the federal rule does not list who can sign. The State decides what papers it takes, and it may take the person's own signed statement. This part of the check uses the SNAP rule only."
@@ -131,7 +131,7 @@
       "plain": "The doctor or other signer only says the person can't work.",
       "ask": {
         "question": "Does the form ask for a diagnosis?",
-        "hint": "Look for diagnosis, condition, prognosis or a medical code. If the form doesn't say it's optional, pick the first answer.",
+        "hint": "Look for diagnosis, condition, prognosis or a medical code. If the form doesn't say it's optional, pick the first answer. This part follows the SNAP rule. A Medicaid form may ask for a diagnosis.",
         "type": "radio",
         "answers": [
           {
@@ -165,7 +165,7 @@
         "snap"
       ],
       "medicaid": {
-        "paragraph": "(f)(1)(i)",
+        "paragraph": "(1)(i)",
         "source": "medicaidVerify",
         "rule": "The State \"must develop a list of diseases, diagnoses, disorders, or other health conditions\" (42 CFR 435.554(c)(5)(ii)), and \"may require documentation ... that provides sufficient information, as determined by the State.\"",
         "plain": "For Medicaid, the State's list of conditions is built from diagnoses, so a Medicaid form may ask for one. This part of the check uses the SNAP rule only."
@@ -292,7 +292,7 @@
         "medicaid"
       ],
       "medicaid": {
-        "paragraph": "(f)(1)",
+        "paragraph": "(1)",
         "source": "medicaidVerify",
         "rule": "The agency \"must attempt to verify\" that a person is medically frail \"using reliable information available to the State, including claim(s) relevant to the individual that have been adjudicated in the preceding 12 months ... and encounter data.\" Before January 1, 2028, if no reliable information is available, the agency \"may require documentation or accept a statement ... under penalty of perjury.\"",
         "plain": "For Medicaid, the State must first check the records it already has, such as claims from the past year. Only if those do not settle it may it ask for papers or a signed statement."
