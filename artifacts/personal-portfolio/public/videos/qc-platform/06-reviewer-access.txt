@@ -1,0 +1,16 @@
+An administrator gives a new reviewer access
+
+Elena runs the accounts
+A new reviewer, Jordan, starts today.
+
+Find the new hire
+Jordan Avery has an account and no role yet.
+
+Choose the QC reviewer role
+The role decides what Jordan can see and do.
+
+Save the change
+Jordan now has the access a QC reviewer needs.
+
+The change is recorded
+Role changes shows what changed, when, and who did it.

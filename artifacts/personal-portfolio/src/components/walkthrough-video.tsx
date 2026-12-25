@@ -8,7 +8,8 @@ export interface WalkthroughVideoProps {
   title: string;
   src: string;
   poster: string;
-  descriptionsSrc: string;
+  /** Leave out when the picture already carries the same words, so the player does not repeat them. */
+  descriptionsSrc?: string;
   transcriptSrc: string;
   transcriptLabel: string;
   downloadLabel: string;
@@ -24,7 +25,7 @@ export interface WalkthroughVideoProps {
 /**
  * Shared accessible video player for every walkthrough on the site.
  * Uses Able Player to expose keyboard- and screen-reader-accessible controls
- * and WebVTT scene descriptions, alongside a linked plain-text transcript.
+ * and WebVTT scene descriptions where a video needs them, alongside a linked plain-text transcript.
  */
 export function WalkthroughVideo({
   id,
@@ -68,10 +69,10 @@ export function WalkthroughVideo({
         aria-label={title}
         aria-describedby={captionId}
         data-testid={testId}
-        data-state-descriptions="on"
+        data-state-descriptions={descriptionsSrc ? 'on' : undefined}
       >
         <source src={src} type="video/mp4" />
-        <track kind="descriptions" src={descriptionsSrc} srcLang="en" label="Scene descriptions" />
+        {descriptionsSrc && <track kind="descriptions" src={descriptionsSrc} srcLang="en" label="Scene descriptions" />}
         <a href={src}>{downloadLabel}</a>
       </video>
       <figcaption id={captionId} className="tool-video-note">{caption}</figcaption>

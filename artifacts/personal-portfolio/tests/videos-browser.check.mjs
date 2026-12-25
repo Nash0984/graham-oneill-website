@@ -84,12 +84,13 @@ test.after(async () => {
 });
 
 for (const width of [390, 1280]) {
-  test(`the QC Platform overview plays and fits the page at ${width}px`, async () => {
+  test(`the first QC Platform walkthrough plays and fits the page at ${width}px`, async () => {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
     try {
       await page.goto(`${baseURL}/tools`);
+      await page.locator('summary', { hasText: 'A reviewer finds a rent variance' }).click();
       const video = page.getByTestId('video-qc-review');
       const figure = video.locator('xpath=ancestor::figure');
       const player = figure.locator('.able-player');
@@ -101,12 +102,13 @@ for (const width of [390, 1280]) {
         const style = getComputedStyle(input);
         return [style.writingMode, style.direction];
       }), ['vertical-lr', 'rtl'], 'the volume slider uses standard vertical range styling');
-      assert.ok((await figure.ariaSnapshot()).includes('figure "A QC director starts the week"'),
-        'QC overview is identified by its descriptive figure title');
+      assert.ok((await figure.ariaSnapshot()).includes('figure "A reviewer finds a rent variance"'),
+        'QC walkthrough is identified by its descriptive figure title');
       assert.equal(await player.getByRole('button', { name: 'Play', exact: true }).count(), 1);
       assert.equal(await player.getByRole('slider', { name: 'video timeline' }).count(), 1);
-      assert.equal(await player.getByRole('button', { name: 'Turn off descriptions', exact: true }).count(), 1);
-      assert.match(await video.getAttribute('poster'), /videos\/qc-platform\/01-overview\.jpg$/);
+      assert.equal(await video.locator('track').count(), 0, 'no text track repeats the words burned into the picture');
+      assert.equal(await player.getByRole('button', { name: /descriptions|captions/ }).count(), 0);
+      assert.match(await video.getAttribute('poster'), /videos\/qc-platform\/01-rent-variance\.jpg$/);
       assert.equal(await page.locator('#site-nav a', { hasText: 'Software' }).count(), 0);
       const duration = await video.evaluate((element) => new Promise((resolve) => {
         if (element.readyState >= 1) resolve(element.duration);
@@ -115,9 +117,21 @@ for (const width of [390, 1280]) {
       const manifestResponse = await page.request.get(`${baseURL}/videos/qc-platform/videos.json`);
       assert.ok(manifestResponse.ok(), 'the video manifest is served');
       const manifest = await manifestResponse.json();
-      const overview = manifest.find((clip) => clip.id === '01-overview');
-      assert.ok(overview && duration > 0 && Math.abs(duration - overview.duration) < 1, 'overview duration matches the exported recording');
-      assert.equal(await page.getByRole('region', { name: 'Benefits Quality Control System video walkthroughs' }).locator('video').count(), manifest.length);
+      const [first] = manifest;
+      assert.ok(duration > 0 && Math.abs(duration - first.duration) < 1, 'first walkthrough duration matches the exported recording');
+      const section = page.getByRole('region', { name: 'Benefits Quality Control System video walkthroughs' });
+      assert.equal(await section.locator('video').count(), manifest.length);
+      assert.doesNotMatch(await section.textContent(), /no sound/i, 'the narrated videos are not called silent');
+      for (const [index, clip] of manifest.entries()) {
+        const recording = section.locator('video').nth(index);
+        assert.equal(await recording.getAttribute('aria-label'), clip.title, `${clip.id} is listed in order with its title`);
+        assert.equal(new URL(await recording.locator('source').getAttribute('src'), baseURL).pathname, `/videos/qc-platform/${clip.file}`);
+        for (const extension of ['mp4', 'jpg', 'vtt', 'txt']) {
+          const response = await page.request.get(`${baseURL}/videos/qc-platform/${clip.id}.${extension}`);
+          assert.equal(response.status(), 200, `${clip.id}.${extension} loads`);
+          assert.doesNotMatch(response.headers()['content-type'] ?? '', /text\/html/u, `${clip.id}.${extension} is not an HTML fallback`);
+        }
+      }
       await player.getByRole('button', { name: 'Play', exact: true }).click();
       await page.waitForFunction(() => document.querySelector('[data-testid="video-qc-review"]').currentTime > 0);
       await player.getByRole('button', { name: 'Pause', exact: true }).click();

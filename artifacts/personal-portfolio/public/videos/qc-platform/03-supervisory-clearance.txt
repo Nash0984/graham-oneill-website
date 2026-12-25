@@ -1,10 +1,19 @@
-A supervisor clears a reviewer's case
+A supervisor clears the review
 
-Open the supervisory review queue
-A reviewer's case waits here.
+Marcus supervises the reviewers
+One review is waiting for Marcus to check.
 
-Open the case
-The supervisor can clear it or return it with a reason.
+Supervisory review
+Marcus opens Dana's review for Practice Household D.
 
-Clear the case
-The case is now ready for the federal upload file.
+The rent, side by side
+The agency used $1,350. Dana verified $1,150.
+
+Dana's narrative
+Marcus reads what Dana checked and found.
+
+Marcus clears the case
+The finding is sound.
+
+Cleared
+The review is ready for the Federal upload file.

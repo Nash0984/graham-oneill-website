@@ -1,7 +1,0 @@
-A reviewer reads the policy behind a rule
-
-A reviewer needs the wording of a rule
-Ask about policy, or open the policy reader.
-
-Read the source itself
-Each rule stays linked to the manual section it came from.
