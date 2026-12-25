@@ -43,7 +43,7 @@ const SECTIONS = [
     id: 'notes',
     title: 'Notes on this site',
     count: NOTES.length,
-    intro: 'Short notes on SNAP, Medicaid, tax credits, reentry and the AI tools agencies buy.',
+    intro: 'Short notes on SNAP, Medicaid, tax credits, reentry, and testing and buying agency systems.',
     list: <NoteList />,
   },
 ];

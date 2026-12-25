@@ -1,30 +1,12 @@
-import { useEffect, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { Link } from 'wouter';
 import { APS_GUIDE, SOURCES, cfr7, cfr42, notePath, readingFor } from '@/data/notes';
-import { Cite, NotePage, NoteTable } from './note-parts';
+import { Cite, GoodPractice, NotePage, NoteTable, Rule } from './note-parts';
+import { OnePageSheet } from './one-page-sheet';
 import './checks-to-write-into-a-vendor-contract.css';
 
 const CHECKED_ON = 'December 25, 2026';
-const PRINT_CLASS = 'print-contract-checklist';
-
-/** Prints the checklist without the rest of the page, which print hides while this class is on the body. */
-function usePrintChecklist() {
-  useEffect(() => {
-    const showPage = () => { document.body.classList.remove(PRINT_CLASS); };
-    window.addEventListener('afterprint', showPage);
-    return () => { window.removeEventListener('afterprint', showPage); showPage(); };
-  }, []);
-  return () => { document.body.classList.add(PRINT_CLASS); window.print(); };
-}
-
-function Rule({ children }: { children: ReactNode }) {
-  return <p className="contract-rule"><strong>The rule: </strong>{children}</p>;
-}
-
-/** My own advice, labeled so no reader takes it for a requirement. */
-function GoodPractice({ children }: { children: ReactNode }) {
-  return <p className="contract-rule contract-rule-practice"><strong>Good practice: </strong>{children}</p>;
-}
+const TEST_CASES = readingFor('test-cases-for-missing-wages-in-snap-and-medicaid');
 
 /** One check: what the contract requires, the rule or advice behind it, and a test the agency can run. */
 function Check({ name, test, children }: { name: string; test: string; children: ReactNode }) {
@@ -81,43 +63,13 @@ const CHECKLIST: readonly (readonly [requirement: string, test: string, basis: s
   ],
 ];
 
-function PrintableChecklist() {
-  const printChecklist = usePrintChecklist();
-  return (
-    <>
-      <p>Attach this to a statement of work and date each line as you accept it. It prints on one page.</p>
-      <p className="no-print">
-        <button type="button" className="button" onClick={printChecklist} data-testid="button-print-checklist">
-          Print the checklist
-        </button>
-      </p>
-      <section className="contract-checklist" aria-label="Printable checklist" data-testid="section-printable-checklist">
-        <NoteTable
-          caption="Eight checks for an eligibility system or call center contract"
-          headers={['The system', 'Test to run', 'Basis', 'Date passed']}
-          rows={CHECKLIST.map(([requirement, test, basis], index) => [
-            `${index + 1}. ${requirement}`,
-            test,
-            basis,
-            <span className="sr-only">Blank, to fill in</span>,
-          ])}
-        />
-        <p className="contract-checklist-note">
-          For SNAP and Medicaid. Rules checked {CHECKED_ON}. Your jurisdiction's own rules may ask for more. From
-          grahamoneill.com{notePath('checks-to-write-into-a-vendor-contract')}
-        </p>
-      </section>
-    </>
-  );
-}
-
 export default function ChecksToWriteIntoAVendorContract() {
   return (
     <NotePage
       slug="checks-to-write-into-a-vendor-contract"
       checkedOn={CHECKED_ON}
       lede="A contract for an eligibility system or a call center should say how the agency will check the work. These eight checks for SNAP and Medicaid each come with the federal rule and a test to run before you accept anything."
-      reading={[readingFor('five-questions-before-an-ai-tool-touches-a-benefits-case'), APS_GUIDE.vendorQuestions]}
+      reading={[TEST_CASES, readingFor('five-questions-before-an-ai-tool-touches-a-benefits-case'), APS_GUIDE.vendorQuestions]}
       sources={[
         <><Cite href={cfr7('272.4')}>7 CFR 272.4</Cite>, <Cite href={cfr7('272.10')}>7 CFR 272.10</Cite>, <Cite href={cfr7('273.2')}>7 CFR 273.2</Cite>, <Cite href={cfr7('273.9')}>7 CFR 273.9</Cite>, <Cite href={cfr7('273.10')}>7 CFR 273.10</Cite>, <Cite href={cfr7('273.12')}>7 CFR 273.12</Cite> and <Cite href={cfr7('275.12')}>7 CFR 275.12</Cite></>,
         <><Cite href={cfr42('431.10')}>42 CFR 431.10</Cite>, <Cite href={cfr42('431.812')}>42 CFR 431.812</Cite>, <Cite href={cfr42('433.112')}>42 CFR 433.112</Cite>, <Cite href={cfr42('435.4')}>42 CFR 435.4</Cite>, <Cite href={cfr42('435.559')}>42 CFR 435.559</Cite>, <Cite href={cfr42('435.560')}>42 CFR 435.560</Cite>, <Cite href={cfr42('435.603')}>42 CFR 435.603</Cite>, <Cite href={cfr42('435.916')}>42 CFR 435.916</Cite> and <Cite href={cfr42('435.952')}>42 CFR 435.952</Cite></>,
@@ -259,6 +211,9 @@ export default function ChecksToWriteIntoAVendorContract() {
           "as in effect for the applicable budget period" (<Cite href={cfr42('435.4')}>42 CFR 435.4</Cite>).
         </Rule>
         <GoodPractice>Dated tables and the stop are how I'd meet these rules.</GoodPractice>
+        <p>
+          <Link href={TEST_CASES.href}>{TEST_CASES.label}</Link> runs one person's SNAP for both months.
+        </p>
       </Check>
       <Check
         name="7. The system fixes math errors at any amount, and people make the judgment calls"
@@ -315,7 +270,17 @@ export default function ChecksToWriteIntoAVendorContract() {
       />
 
       <h2 id="one-page-checklist">One-page checklist</h2>
-      <PrintableChecklist />
+      <OnePageSheet
+        slug="checks-to-write-into-a-vendor-contract"
+        name="checklist"
+        intro="Attach this to a statement of work and date each line as you accept it. It prints on one page."
+        caption="Eight checks for an eligibility system or call center contract"
+        headers={['The system', 'Test to run', 'Basis', 'Date passed']}
+        rows={CHECKLIST.map(([requirement, test, basis], index) => [`${index + 1}. ${requirement}`, test, basis])}
+        checkedOn={CHECKED_ON}
+      >
+        For SNAP and Medicaid. Your jurisdiction's own rules may ask for more.
+      </OnePageSheet>
 
       <h2 id="if-the-tool-uses-ai">Added checks for AI tools</h2>
       <p>
