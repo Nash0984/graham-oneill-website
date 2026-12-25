@@ -122,35 +122,75 @@ test('TANF: who is in the family, and the places and families the screen cannot 
   assert.equal(tanf(bucks.input, bucks.who, 'PA', 'bucks').familySize, 4);
   assert.equal(tanf(bucks.input, bucks.who, 'PA', 'bucks').maximumGrantCents, 51400);
   assert.equal(tanf(bucks.input, bucks.who, 'PA', '').result, 'needs_county');
-  assert.equal(tanf(bucks.input, bucks.who, 'ID', '').result, 'not_held');
+  assert.equal(tanf(bucks.input, bucks.who, 'WY', '').result, 'not_held');
   const alone = family([], 0);
   assert.equal(tanf(alone.input, alone.who, 'PA', 'philadelphia').result, 'no_minor_child');
   const other = family([child(4)], 30000, { otherIncome: true });
   assert.equal(tanf(other.input, other.who, 'PA', 'philadelphia').result, 'cant_tell');
 });
 
-test('TANF outside Pennsylvania: an answer only where the income limit is confirmed, and no grant', () => {
-  // The 2026 poverty guideline for 3 is $27,320, $2,276.67 a month: 50 percent is $1,138 and 115 percent is $2,618.
-  const at = (place, cents, more = {}) => { const { input, who } = family([child(4), child(7)], cents, more); return tanf(input, who, place, ''); };
-  for (const [place, passes, fails] of [['OH', 113800, 113900], ['WI', 261800, 261900]]) {
-    assert.equal(at(place, passes).result, 'may_be_eligible', place);
-    assert.equal(at(place, fails).result, 'not_likely', place);
-    assert.equal(at(place, passes, { otherIncome: true }).result, 'cant_tell', `${place}: other income is not added`);
-    assert.equal(at(place, passes).maximumGrantCents, null, place);
-    assert.match(at(place, passes).lines[1].sources[0].label, /^(Ohio Rev\. Code 5107\.10|Wis\. Stat\. 49\.145)/, 'the limit shows its statute');
+// Each pay is a monthly figure for one parent and two children. `sure` passes with no deductions; `most` is the highest pay
+// that can pass with every deduction. Both come from the jurisdiction's own law or agency table, read December 25, 2026.
+const at = (place, cents, more = {}) => { const { input, who } = family([child(4), child(7)], cents, more); return tanf(input, who, place, ''); };
+const results = (place, ...pays) => pays.map((cents) => at(place, cents).result);
+
+test('TANF outside Pennsylvania: a limit on gross pay alone decides both ways', () => {
+  assert.deepEqual(results('WI', 261800, 261900), ['may_be_eligible', 'not_likely'], 'Wis. Stat. 49.145(3)(b): 115 percent of $2,276.67');
+  assert.deepEqual(results('WA', 191100, 191200), ['may_be_eligible', 'not_likely'], 'WAC 388-478-0035: below $1,912');
+  assert.deepEqual(results('IL', 113800, 113900), ['may_be_eligible', 'not_likely'], '89 Ill. Adm. Code 112.141(a): the deduction reaches 50 percent of $2,276.67');
+  assert.deepEqual(results('NJ', 83900, 84000), ['may_be_eligible', 'not_likely'], 'N.J.A.C. 10:90-3.3 Schedule I: $839, with no deduction for a new applicant');
+});
+
+test('TANF outside Pennsylvania: pay between the two limits rests on deductions, so the screen can\'t tell', () => {
+  // Ohio Adm. Code 5101:1-23-20(H): gross income to 50 percent of poverty, then countable income under the $663 standard.
+  assert.deepEqual(results('OH', 66200, 66300, 113800, 113900), ['may_be_eligible', 'cant_tell', 'cant_tell', 'not_likely']);
+  assert.match(at('OH', 113900).reason, /over Ohio's TANF income limit for a family of 3\. Ohio first takes off child care/);
+  // Families First: net $1,549 and gross $2,866 for 3.
+  assert.deepEqual(results('TN', 154800, 155000, 286600, 286700), ['may_be_eligible', 'cant_tell', 'cant_tell', 'not_likely']);
+  // Fla. Stat. 414.085(1)(a): 185 percent of $2,276.67 is $4,211.83, and countable income under $303.
+  assert.deepEqual(results('FL', 30200, 30300, 421100, 421200), ['may_be_eligible', 'cant_tell', 'cant_tell', 'not_likely']);
+  // Louisiana compares only income after deductions with $484, so no pay is over a limit.
+  assert.deepEqual(results('LA', 48300, 48400, 1500000), ['may_be_eligible', 'cant_tell', 'cant_tell']);
+});
+
+test('TANF outside Pennsylvania: where a later test has no figure, only no pay at all passes', () => {
+  // Oklahoma Appendix C-1 Schedule IX: gross under $1,193. Georgia Appendix A: $784. Kentucky 921 KAR 2:016: $1,169.
+  for (const [place, under, over] of [['OK', 119200, 119300], ['GA', 78400, 78500], ['KY', 116900, 117000]]) {
+    assert.deepEqual(results(place, 0, 100, under, over), ['may_be_eligible', 'cant_tell', 'cant_tell', 'not_likely'], place);
   }
-  // The pinned release holds a percent of poverty for these that their own rules do not have, so neither pay gets an answer.
-  const unconfirmed = JURISDICTIONS.map(({ code }) => code).filter((code) => !['PA', 'OH', 'WI'].includes(code));
-  assert.equal(unconfirmed.length, 48);
-  for (const place of unconfirmed) {
-    for (const cents of [0, 25000, 500000]) {
-      const result = at(place, cents);
-      assert.equal(result.result, 'not_held', place);
-      assert.equal(result.maximumGrantCents, null, place);
-      assert.deepEqual(result.lines, [], place);
+});
+
+test('TANF outside Pennsylvania: other income is not added, and wages alone can still be too high', () => {
+  for (const [place, passes, fails] of [['OH', 60000, 113900], ['WI', 261800, 261900], ['OK', 0, 119300]]) {
+    assert.equal(at(place, passes, { otherIncome: true }).result, 'cant_tell', place);
+    assert.match(at(place, fails, { otherIncome: true }).reason, /^Wages alone are over/, place);
+  }
+});
+
+test('TANF in Illinois: each working parent gets the deduction, so two parents have a higher limit', () => {
+  const roster = { maritalStatus: 'married', filesJointly: true, taxpayer: { age: 34, number: 'ssn_work' }, spouse: { age: 34, number: 'ssn_work' }, keepsUpHome: true, people: [child(4)] };
+  const pay = (cents) => tanf({ ...roster, wagesCents: cents * MONTHS, otherIncome: false }, evaluateHousehold(roster), 'IL', '');
+  assert.equal(pay(100000).familySize, 3);
+  const { lines, maximumGrantCents } = pay(100000);
+  const most = lines.find((entry) => entry.label.startsWith('Highest earnings a month that can pass')).cents;
+  assert.equal(most, 113833 + (113833 - maximumGrantCents));
+  assert.deepEqual([113800, 113900, most + 100].map((cents) => pay(cents).result), ['may_be_eligible', 'cant_tell', 'not_likely']);
+});
+
+test('TANF: the jurisdictions with no income figures get no answer, and the grant shows wherever the rules hold it', () => {
+  const held = JURISDICTIONS.map(({ code }) => code).filter((code) => code !== 'PA' && at(code, 25000).result !== 'not_held');
+  assert.deepEqual(held, ['AL', 'AZ', 'CA', 'CT', 'DE', 'FL', 'GA', 'HI', 'ID', 'IL', 'IN', 'IA', 'KS', 'KY', 'LA', 'NV', 'NJ', 'NM', 'OH', 'OK', 'OR', 'SC', 'TN', 'WA', 'WV', 'WI']);
+  assert.match(at('TX', 25000).reason, /^The shared rules do not hold the figures for Texas's TANF income test yet, so the screen can't tell\.$/);
+  // Arkansas 20 CAR 502-519, Ohio's January 1, 2027 standard, Georgia Appendix A, Tennessee Families First and Louisiana FITAP.
+  for (const [place, grant] of [['AR', 20400], ['TX', 38800], ['OH', 66300], ['GA', 28000], ['TN', 38700], ['LA', 48400], ['WI', null], ['NY', null], ['OK', null]]) {
+    assert.equal(at(place, 25000).maximumGrantCents, grant, place);
+  }
+  assert.equal(at('AR', 25000).lines[0].sources[0].label, '20 CAR 502-519');
+  for (const { code } of JURISDICTIONS) {
+    for (const entry of at(code, 25000).lines.filter((line) => !line.entered)) {
+      assert.ok(entry.sources.length > 0 && entry.sources.every((source) => source.url && !/xlsx|JAWN/.test(source.label)), `${code}: ${entry.label} names its law or agency page`);
     }
   }
-  assert.match(at('TX', 25000).reason, /^The screen has no confirmed TANF income limit for Texas yet, so it can't tell\.$/);
 });
 
 test('State EITC: the rule\'s own examples, and no figure where the rules hold none', () => {
@@ -158,7 +198,8 @@ test('State EITC: the rule\'s own examples, and no figure where the rules hold n
   assert.equal(stateEitc('NJ', 400000, 2, false).cents, 160000);
   assert.equal(stateEitc('ME', 400000, 2, false).cents, 100000);
   assert.equal(stateEitc('VT', 60000, 0, false).cents, 60000);
-  assert.equal(stateEitc('OR', 400000, 2, true).cents, 48000);
+  assert.equal(stateEitc('OR', 400000, 2, true).cents, 68000); // Oregon Laws 2026, chapter 142, section 3: 17 percent with a child under 3,
+  assert.equal(stateEitc('OR', 400000, 2, false).cents, 56000); // and 14 percent without one.
   assert.equal(stateEitc('DC', 400000, 2, false).cents, 340000);
   for (const [code, children] of [['DC', 0], ['TX', 2], ['CA', 2], ['DE', 2]]) {
     const credit = stateEitc(code, 400000, children, false);

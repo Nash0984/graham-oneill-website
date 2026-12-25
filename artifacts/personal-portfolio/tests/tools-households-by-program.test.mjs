@@ -78,6 +78,17 @@ test('Alaska uses its own guideline: $2,250 a month passes 138% of $19,950', () 
   assert.equal(byKey(result, 'filer').result, 'medicaid');
 });
 
+test('Medicaid and CHIP limits raised since 2024 are the ones used: Alaska, Arizona, North Dakota and Tennessee', () => {
+  // Pay sits between the old limit and the new one, with the 5-point disregard on both. For 2 the guideline is $21,640, and $27,050 in Alaska.
+  const pregnant = (wagesCents) => roster([], { taxpayer: { age: 28, number: 'ssn_work', pregnant: true }, wagesCents });
+  const parent = (wagesCents) => roster([person({ age: 7 })], { wagesCents });
+  assert.equal(byKey(screen(pregnant(5800000), 'AK'), 'filer').result, 'medicaid', 'Alaska: 225 percent for pregnant women, not 200');
+  assert.equal(byKey(screen(parent(4650000), 'AZ'), 'person-0').result, 'chip', 'Arizona KidsCare: 225 percent, not 200');
+  assert.equal(byKey(screen(parent(4110000), 'ND'), 'person-0').result, 'medicaid', 'North Dakota: 200 percent for children, not 170');
+  assert.equal(byKey(screen(pregnant(5190000), 'TN'), 'filer').result, 'medicaid', 'Tennessee: 250 percent for pregnant women, not 195');
+  assert.equal(byKey(screen(parent(2050000), 'TN'), 'filer').result, 'medicaid', 'Tennessee: 100 percent for parents, not 84');
+});
+
 test('Minnesota covers infants up to age 2, so a 1-year-old uses the infant standard', () => {
   const result = screen(roster([person({ age: 1 })]), 'MN');
   assert.deepEqual(byKey(result, 'person-0').groups.map((group) => [group.id, group.standard]), [['infants', 283]]);

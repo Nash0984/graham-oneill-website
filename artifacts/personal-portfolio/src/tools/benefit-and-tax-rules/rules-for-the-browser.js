@@ -64,33 +64,54 @@ export const SCHOOL_MEALS_AND_SUMMER_EBT_ROOTS = [
   'summer-ebt.summer-benefit-per-child',
 ];
 // The TANF screening rules: Pennsylvania's county-level screening tests and maximum grant, the federal minor-child and
-// lifetime-limit baseline rules, and the state FPL income-test rules for jurisdictions that publish a test without a
-// separate FPL percentage parameter.
+// lifetime-limit baseline rules, and each other jurisdiction's own income test, where the rules repository has read the
+// test in the jurisdiction's law or agency manual and holds every figure it needs. tanf.js says how each one is run. A rule
+// id can still name an old percent (fr-ok-tanf-income-17fpl); its title and its test are the corrected ones.
 export const TANF_ROOTS = [
   'tanf.screen.published',
   'tanf.screen.income-under-limit',
   'tanf.screen.maximum-grant',
   'fr-fed-tanf-lifetime-limit',
   'ontology.tanf-minor-child-requirement',
+  'fr-al-tanf-income-20fpl',
+  'fr-az-tanf-income-46fpl',
+  'fr-az-tanf-income-gross',
+  'fr-ca-tanf-income-gross',
   'fr-ct-tanf-income-30fpl',
+  'fr-de-tanf-income-gross',
+  'fr-fl-tanf-income-gross',
+  'fr-ga-tanf-income-gross',
+  'fr-hi-tanf-income-gross',
   'fr-ia-tanf-income-21fpl',
+  'fr-id-tanf-income-gross',
+  'fr-il-tanf-income-gross',
+  'fr-in-tanf-income-gross',
   'fr-ks-tanf-income-38fpl',
-  'fr-ms-tanf-income-22fpl',
-  'fr-ne-tanf-income-51fpl',
+  'fr-ky-tanf-income-56fpl',
+  'fr-la-tanf-income-15fpl',
+  'ontology.md-tanf-tca-income',
+  'fr-nj-tanf-income-gross',
+  'ontology.nm-tanf-income',
   'fr-nv-tanf-income-37fpl',
+  'fr-oh-tanf-income-gross',
   'fr-ok-tanf-income-17fpl',
+  'fr-or-tanf-income-60fpl',
+  'fr-sc-tanf-income-28fpl',
+  'fr-tn-tanf-income-17fpl',
+  'fr-wa-tanf-income-gross',
+  'fr-wi-tanf-income-115fpl',
+  'fr-wv-tanf-income-35fpl',
+  'workbook.tanf-need-standard.1.monthly.ca',
+  'workbook.tanf-need-standard.2.monthly.ca',
+  'workbook.tanf-need-standard.3.monthly.ca',
+  'workbook.tanf-need-standard.4.monthly.ca',
+  'workbook.tanf-need-standard.5.monthly.ca',
+  'workbook.tanf-need-standard.6.monthly.ca',
+  'workbook.tanf-need-standard.7.monthly.ca',
+  'workbook.tanf-need-standard.8.monthly.ca',
 ];
-// State TANF parameter families pulled from the shared rules repository so the screener stays lightweight and reads
-// state optionality directly from benefit-and-tax-rules instead of hardcoding state rules.
-export const TANF_PARAMETER_PREFIXES = [
-  'workbook.yaml.tanf-tanf-gross-income-fpl-pct.',
-  'workbook.snap-tanf-config.tanf-income-limit-fpl-pct.',
-  'workbook.tanf-adapter.income-limit-fpl-pct.',
-  'workbook.snap-tanf-config.tanf-max-benefit.',
-  'workbook.tanf-need-standard.',
-  'workbook.yaml.tanf-tanf-eid-flat-cents.',
-  'workbook.yaml.tanf-tanf-eid-gross-earned-pct.',
-];
+// The largest TANF grant by family size, for every jurisdiction the rules repository holds one for.
+export const TANF_PARAMETER_PREFIXES = ['workbook.snap-tanf-config.tanf-max-benefit.'];
 // The State earned income credit on the tax year 2026 State return, from the federal credit.
 export const STATE_EITC_ROOTS = ['state-eitc.published', 'state-eitc.credit-amount'];
 export const ROOTS = [
@@ -117,7 +138,7 @@ export const ROOTS = [
   ...STATE_EITC_ROOTS,
   ...SNAP_WORKSHEET_ROOTS,
 ];
-// Every jurisdiction's Medicaid and CHIP income standards and state TANF parameter rules: the screening picks the
+// Every jurisdiction's Medicaid and CHIP income standards and largest TANF grants: the screening picks the
 // records for the place the household lives.
 export const ROOT_PREFIXES = ['medicaid.magi-income-standards.', ...TANF_PARAMETER_PREFIXES];
 
@@ -204,7 +225,9 @@ export const RULE_FILES = [
  */
 export function splitRuleFiles(records) {
   const byId = new Map(records.map((rule) => [rule.id, rule]));
-  const prefixRoots = [...byId.keys()].filter((id) => ROOT_PREFIXES.some((prefix) => id.startsWith(prefix))).sort(byCodeUnit);
+  // A record whose every version is retired or a draft decides nothing, so it stays in the rules repository.
+  const decides = (id) => byId.get(id).versions.some((version) => version.status === 'active');
+  const prefixRoots = [...byId.keys()].filter((id) => ROOT_PREFIXES.some((prefix) => id.startsWith(prefix)) && decides(id)).sort(byCodeUnit);
   const wanted = reachedFrom([...ROOTS, ...prefixRoots], byId);
   const plainRules = [...wanted].sort(byCodeUnit).map((id) => toAscii(byId.get(id)));
   const isMedicaidAndChip = (rule) => MEDICAID_AND_CHIP_PREFIXES.some((prefix) => rule.id.startsWith(prefix));
