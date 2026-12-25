@@ -1,21 +1,9 @@
-A benefits navigator helps a green card holder in Pennsylvania. Which federal programs can the person get now?
-
-Start on the Tools page.
-
-First, the card the person holds.
-
-The person has a green card.
-
-The card prints the code: IR1.
-
-13 of 18 federal programs they can get now.
-
-Pennsylvania adds its own rules.
-
-14 of 18 programs they can get now in Pennsylvania.
-
-Each answer comes with a reason.
-
-SNAP: the rule and its sources.
-
-14 of 18 programs the person can get now in Pennsylvania. Each answer shows its rule and primary source.
+Your client got a green card last year. Which programs can they get now, and which have to wait?
+Start with the card they hold.
+The government's sample card shows where the code is. This client's code is IR1.
+Under federal rules, 13 of 18 programs are open to them now.
+Where they live matters too. In Pennsylvania, it's 14.
+SNAP still has a five-year wait. Cash assistance does not: Pennsylvania pays for it during the wait.
+Open Why, and Pennsylvania's own policy is quoted and linked.
+Medicaid is open now for children under 21, pregnant people and some adults.
+What is open now, what has to wait, and the rule behind each answer.

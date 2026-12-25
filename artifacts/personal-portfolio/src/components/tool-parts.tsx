@@ -286,12 +286,28 @@ export function videoLength(totalSeconds: number) {
 }
 
 /**
- * A silent recording of the tool used from the Tools page to its finished answer, with a written account of what
- * happens on screen (WCAG 2.2 success criterion 1.2.1). It loads only when played.
+ * What the player needs to know about a walkthrough's words. A narrated video speaks them and shows them in the picture,
+ * so it gets no description track that would repeat them; a silent one gets the track.
+ */
+export function videoWords(video: ToolVideo, base: string) {
+  return video.narrated
+    ? { width: 1920, height: 1080, note: 'A voice explains each step, and the captions are part of the picture. A written transcript is linked below.' }
+    : {
+        width: 1280,
+        height: 800,
+        descriptionsSrc: `${base}.vtt`,
+        note: 'No sound. Scene descriptions are enabled in the player; a plain-text transcript is linked below.',
+      };
+}
+
+/**
+ * A recording of the tool in use, from the question to its finished answer, with a written account of what happens
+ * on screen (WCAG 2.2 success criteria 1.2.1 and 1.2.2). It loads only when played.
  */
 export function ToolWalkthrough({ video, name }: { video: ToolVideo; name: string }) {
   const base = toolVideoBase(video);
   const length = videoLength(video.seconds);
+  const { note, ...words } = videoWords(video, base);
   const title = `Walkthrough of ${name}`;
   return (
     <>
@@ -301,19 +317,17 @@ export function ToolWalkthrough({ video, name }: { video: ToolVideo; name: strin
         title={title}
         src={`${base}.mp4`}
         poster={`${base}-poster.jpg`}
-        descriptionsSrc={`${base}.vtt`}
         transcriptSrc={`${base}.txt`}
         transcriptLabel={`Read the scene descriptions: ${name}`}
         downloadLabel={`Download the walkthrough of ${name}`}
-        width={1280}
-        height={800}
+        {...words}
         preload="none"
         testId={`video-${video.file}`}
         figureClassName="tool-walkthrough"
         captionId={`tool-walkthrough-${video.file}`}
         caption={(
           <>
-            <strong>{title}.</strong> {length}, no sound. Scene descriptions are enabled in the player; a plain-text transcript is linked below. {video.shows}
+            <strong>{title}.</strong> {length}. {note} {video.shows}
           </>
         )}
       />

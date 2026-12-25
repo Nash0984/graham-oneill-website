@@ -62,8 +62,9 @@ export default function AccessibilityStatement() {
           25, 2026.
         </li>
         <li>
-          <strong>Videos:</strong> the walkthroughs have no sound. Each one has written scene descriptions, which the
-          player can show and which you can read as text.
+          <strong>Videos:</strong> the newer walkthroughs have a spoken voice, and its words show as captions in the
+          picture. The older ones have no sound, and the player can show their scene descriptions. Every video has its
+          words as text you can read.
         </li>
         <li>
           <strong>Not tested:</strong> the site hasn't been tested with a screen reader or in Safari yet.
