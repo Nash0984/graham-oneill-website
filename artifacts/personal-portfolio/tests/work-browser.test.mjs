@@ -698,8 +698,8 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
       await page.getByTestId('error-summary').filter({ hasText: 'Select a program' }).waitFor();
       await page.getByTestId('select-program').selectOption('l8');
       await page.getByTestId('button-show-program').click();
-      await page.getByTestId('text-detail-title').filter({ hasText: 'Tax credit refunds (proposed rule)' }).waitFor();
-      assert.ok(await page.getByTestId('panel-detail').locator('a[href^="https://www.federalregister.gov/"]').count() > 0, 'the tax credit refunds row links the proposed rule');
+      await page.getByTestId('text-detail-title').filter({ hasText: 'Tax credit refunds (T.D. 10064)' }).waitFor();
+      assert.ok(await page.getByTestId('panel-detail').locator('a[href^="https://www.federalregister.gov/"]').count() > 0, 'the tax credit refunds row links the final rule');
       await page.getByTestId('button-rule').click();
       assert.ok(await page.getByTestId('panel-detail').locator('a[href^="https://www.federalregister.gov/"]').first().isVisible(), 'the rule opens with its source');
       if (width > 640) {

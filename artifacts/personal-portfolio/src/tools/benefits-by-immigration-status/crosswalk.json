@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-19",
+  "asOf": "2026-12-23",
   "answers": {
     "Y": {
       "mark": "Y",
@@ -371,11 +371,15 @@
       "id": "eitc",
       "name": "Earned Income Tax Credit",
       "shortName": "EITC",
-      "rule": "The filer, spouse and child need a Social Security number valid for work, and the filer must be a resident alien all year.",
+      "rule": "The filer, spouse and child need a Social Security number valid for work, and the filer must be a resident alien all year. Under T.D. 10064 (effective February 22, 2027 for tax year 2026), the refunded portion also requires U.S. citizen, national, or PRWORA qualified alien status (or one qualifying spouse on a joint return).",
       "sources": [
         {
           "label": "IRS: who qualifies for the EITC",
           "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc"
+        },
+        {
+          "label": "T.D. 10064, 91 FR 85190",
+          "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the"
         }
       ]
     },
@@ -383,31 +387,31 @@
       "id": "ctc",
       "name": "Child Tax Credit",
       "shortName": "Child Tax Credit",
-      "rule": "From tax year 2025, the filer or one joint spouse and each child need a Social Security number valid for work.",
+      "rule": "From tax year 2025, the filer or one joint spouse and each child need a Social Security number valid for work. Under T.D. 10064 (effective February 22, 2027 for tax year 2026), the refunded portion also requires U.S. citizen, national, or PRWORA qualified alien status (or one qualifying spouse on a joint return); nonrefundable portions offsetting tax liability remain unaffected.",
       "sources": [
         {
           "label": "26 U.S.C. 24",
           "url": "https://uscode.house.gov/us/usc/t26/s24"
+        },
+        {
+          "label": "T.D. 10064, 91 FR 85190",
+          "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the"
         }
       ]
     },
     {
       "id": "l8",
-      "name": "Tax credit refunds (proposed rule)",
-      "shortName": "Credit refunds (proposed)",
-      "rule": "A proposed IRS rule, not a final one, would pay the refunded part of the Earned Income, Child Tax, education and adoption credits only to citizens, nationals and qualified aliens. Filers would answer it on line 8 of a new Schedule 3-A. On a joint return, one qualifying spouse is enough. Trafficking survivors and VAWA petitioners are not settled because the proposed text cites only 1641(b).",
+      "name": "Tax credit refunds (T.D. 10064)",
+      "shortName": "Credit refunds (T.D. 10064)",
+      "rule": "Final IRS rule T.D. 10064 pays the refunded portion of the Earned Income, Child Tax, American Opportunity, and Adoption credits only to U.S. citizens, nationals, and PRWORA qualified aliens (including 8 U.S.C. 1641(c) abuse survivors), effective February 22, 2027 for tax years ending on or after December 23, 2026. Filers attest on Schedule 3-A (Form 1040); on a joint return, one qualifying spouse is enough, and nonrefundable portions remain unaffected.",
       "sources": [
         {
-          "label": "REG-119882-25, 91 FR 53812",
-          "url": "https://www.federalregister.gov/documents/2026/08/20/2026-16985/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the"
+          "label": "T.D. 10064, 91 FR 85190-85212",
+          "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the"
         },
         {
-          "label": "Draft Schedule 3-A",
-          "url": "https://www.irs.gov/pub/irs-dft/f1040s3a--dft.pdf"
-        },
-        {
-          "label": "Hearing cancelled, 91 FR 64631",
-          "url": "https://www.federalregister.gov/documents/2026/10/09/2026-20790/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the"
+          "label": "8 U.S.C. 1641 (qualified aliens)",
+          "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title8-section1641&num=0&edition=prelim"
         }
       ]
     }

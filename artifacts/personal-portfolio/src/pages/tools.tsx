@@ -62,7 +62,7 @@ const TOOLS: Tool[] = [
     href: '/tools/benefits-by-immigration-status',
     action: 'Look up a card',
     testId: 'link-tool-immigration-status-run',
-    answers: 'Checks an immigration-document code against rules for 18 federal programs after H.R. 1 (July 4, 2025). Seven jurisdictions add their own rules for Medicaid and CHIP, SNAP and TANF; New York City follows New York rules, and Philadelphia follows Pennsylvania rules.',
+    answers: 'Checks an immigration-document code against rules for 18 federal programs after H.R. 1 (July 4, 2025) and T.D. 10064 (December 23, 2026). Seven jurisdictions add their own rules for Medicaid and CHIP, SNAP and TANF; New York City follows New York rules, and Philadelphia follows Pennsylvania rules.',
     purpose: 'Links each program result to its source instead of treating one status as a blanket answer.',
     forWhom: 'Caseworkers, benefits navigators, legal aid and community partners',
     where: IN_BROWSER,
