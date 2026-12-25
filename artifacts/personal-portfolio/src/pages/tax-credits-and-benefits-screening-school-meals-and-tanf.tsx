@@ -171,7 +171,7 @@ function TanfAnswer({ input, who, jurisdiction, county }: { input: ScreeningInco
         </p>
       )}
       {result.result !== 'no_minor_child' && <p>{decides}</p>}
-      {result.rules.length > 0 && (
+      {result.result !== 'not_held' && result.rules.length > 0 && (
         <Tip summary="How is this worked out?" testId="tip-tanf">
           <p>
             The TANF family is the taxpayer, a spouse and each of their children in the home under 18, or 18 and a full-time
