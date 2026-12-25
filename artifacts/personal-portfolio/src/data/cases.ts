@@ -137,7 +137,7 @@ export const CASES: CaseStudy[] = [
       label: 'free tax practitioners in the Taxpayer Opportunity Network, which I led at Prosperity Now',
     },
     context: 'The people who run free tax sites know what breaks for filers, but they rarely sit where tax rules get made.',
-    idea: 'The people who run free tax sites see first what breaks for filers, so their experience belongs where tax rules and budgets get made.',
+    idea: 'Turn what free tax sites see each season into concrete asks, like a funding letter, a briefing or a committee seat, so the fixes come from the field.',
     did: [
       'Sat in the IRS\'s monthly National Public Liaison meeting as the only nonprofit represented.',
       'Brought together United Way, Code for America, ideas42 and others for the IRS Direct File briefing in June 2023.',
