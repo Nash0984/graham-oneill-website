@@ -1,5 +1,5 @@
 import { Link } from 'wouter';
-import { APS_GUIDE, SOURCES, cfr7, cfr42 } from '@/data/notes';
+import { APS_GUIDE, SOURCES, cfr7, cfr42, readingFor } from '@/data/notes';
 import { Cite, NotePage, NoteTable } from './note-parts';
 
 export default function MissingIsNotNo() {
@@ -14,6 +14,7 @@ export default function MissingIsNotNo() {
         </>
       }
       reading={[
+        readingFor('test-cases-for-missing-wages-in-snap-and-medicaid'),
         { label: 'Medical Exemption Form Checker', href: '/tools/medical-exemption-form-checker' },
         APS_GUIDE.verifyFromData,
       ]}

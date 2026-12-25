@@ -1,0 +1,15 @@
+/* A note's table that prints alone, such as the vendor contract checklist. */
+.one-page-sheet-note { color: var(--muted); font-size: var(--text-sm); }
+.one-page-sheet .article-table th:last-child, .one-page-sheet .article-table td:last-child { min-width: 7rem; }
+
+/* The print button puts print-one-page-sheet on the body. Print then keeps the sheet and the elements around it, so it
+   fits on one Letter or A4 page. */
+@media print {
+  .one-page-sheet .article-table { margin: 0; font-size: 9pt; line-height: 1.25; }
+  .one-page-sheet .article-table :is(th, td) { padding: 4pt 5pt; }
+  .one-page-sheet .article-table tr { break-inside: avoid; }
+  body.print-one-page-sheet :not(:has(.one-page-sheet), .one-page-sheet, .one-page-sheet *) { display: none !important; }
+  body.print-one-page-sheet, body.print-one-page-sheet :has(.one-page-sheet) { display: block; min-height: 0 !important; margin: 0; padding: 0; border: 0; }
+  body.print-one-page-sheet .article-table caption { padding: 0 0 6pt; color: inherit; font-size: 13pt; font-weight: 700; }
+  body.print-one-page-sheet .one-page-sheet-note { max-width: none; margin: 8pt 0 0; font-size: 8.5pt; }
+}

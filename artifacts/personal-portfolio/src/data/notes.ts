@@ -4,8 +4,9 @@
  * work published by others stay apart from what he wrote here, under one Publications tab, so these are notes, not
  * articles; the old /articles and /writing addresses redirect to /notes. The Applied Policy Systems site keeps the
  * firm's own guides on the same subject and doesn't link to these notes, since that site says less about me. These
- * pages link to its guides, so each text lives on one site and its facts can't drift. One exception: Dec 25, 2026,
- * Graham asked for the vendor contract checks on both sites. A changed fact or rule link there changes in both copies.
+ * pages link to its guides, so each text lives on one site and its facts can't drift. Two exceptions: Dec 25, 2026,
+ * Graham asked for the vendor contract checks and the missing wages test cases on both sites. A changed fact, case or
+ * rule link in either one changes in both copies.
  */
 export const NOTES_CHECKED_ON = 'December 5, 2026';
 
@@ -89,6 +90,14 @@ export const NOTES = [
     // The eight controls come from my agency requirements brief, in Drive, dated December 2026.
     basedOn: { date: 'December 2026', material: 'the vendor contract requirements I drafted' },
   },
+  {
+    slug: 'test-cases-for-missing-wages-in-snap-and-medicaid',
+    title: 'Test cases for missing wages in SNAP and Medicaid',
+    kind: 'Test cases',
+    summary: 'Thirteen cases that show whether a system counts a blank wage box as zero, each with the result to expect, and a test sheet that prints on one page.',
+    // The cases are the firm's, published on the Applied Policy Systems site on December 25, 2026.
+    basedOn: { date: 'December 2026', material: 'the test cases I prepared for my firm' },
+  },
 ] as const satisfies readonly Note[];
 
 export type NoteSlug = (typeof NOTES)[number]['slug'];
@@ -131,6 +140,9 @@ export const SOURCES = {
   snapQcAnnualReports: 'https://www.fns.usda.gov/snap/qc/annual-reports',
   snapErrorTolerance: 'https://www.fns.usda.gov/snap/qc/ett',
   snapCostOfLiving: 'https://www.fns.usda.gov/snap/allotment/cola',
+  snapCostOfLivingMemo2026: 'https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-cola-fy26memo.pdf',
+  snapCostOfLivingMemo2027: 'https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-cola2027.pdf',
+  povertyGuidelines2026: 'https://www.federalregister.gov/documents/2026/01/15/2026-00755/annual-update-of-the-hhs-poverty-guidelines',
   snapFy2015Measurement: 'https://www.fns.usda.gov/snap/qc/per/fy-2015-measurement-issues',
   snapFy2022Release: 'https://www.fns.usda.gov/news-item/fns-013.23',
   snapFy2024Release: 'https://www.fns.usda.gov/newsroom/fns-0003.25',
