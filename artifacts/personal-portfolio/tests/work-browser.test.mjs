@@ -505,6 +505,7 @@ test('every page names its menu tab, marks it current, and titles the browser ta
     ['/tools/benefits-by-immigration-status', 'Tools'],
     ['/tools/medical-exemption-form-checker', 'Tools'],
     ['/tools/plain-language-public-benefits-glossary', 'Tools'],
+    ['/tools/rules-api-guide', 'Tools'],
     ['/publications', 'Publications'],
     ['/notes/where-ai-touches-a-benefits-case', 'Publications'],
     ['/notes/five-questions-before-an-ai-tool-touches-a-benefits-case', 'Publications'],

@@ -61,6 +61,11 @@ export const META = {
     description:
       'Every change to a source my tools cite, newest first, with the reason. Each tool shows beside each link the day that source was last checked.',
   },
+  rulesApiGuide: {
+    title: 'Rules API guide',
+    description:
+      'How software can read the dated benefit and tax rules behind my tools: a first request, main addresses, sources, limits and how to work with me.',
+  },
   publications: {
     title: 'Publications',
     description:
@@ -111,6 +116,16 @@ export const META = {
     description:
       'Email me about a program, policy or advocacy role, a partnership or a question about the work.',
   },
+  accessibility: {
+    title: 'Accessibility statement',
+    description:
+      'How accessible this site is, what I know does not work yet, how it was tested and how to tell me about a problem.',
+  },
+  privacy: {
+    title: 'Privacy statement',
+    description:
+      'What you type into a tool here stays in your browser. See what your browser keeps, what the host records and what happens when you email me.',
+  },
   notFound: {
     title: 'Page not found',
     description: 'The page you asked for is not on this site. Start at the home page or see selected work.',
@@ -134,6 +149,7 @@ export const PORTFOLIO_METADATA = {
     '/tools/medical-exemption-form-checker': withSiteTitle(META.medicalExemptionFormChecker),
     '/tools/plain-language-public-benefits-glossary': withSiteTitle(META.plainLanguagePublicBenefitsGlossary),
     '/tools/source-changes': withSiteTitle(META.sourceChanges),
+    '/tools/rules-api-guide': withSiteTitle(META.rulesApiGuide),
     '/notes/where-ai-touches-a-benefits-case': withSiteTitle(META.whereAiTouchesABenefitsCase),
     '/notes/five-questions-before-an-ai-tool-touches-a-benefits-case': withSiteTitle(META.fiveQuestionsBeforeAnAiTool),
     '/notes/missing-is-not-no': withSiteTitle(META.missingIsNotNo),
@@ -144,6 +160,8 @@ export const PORTFOLIO_METADATA = {
     '/publications': withSiteTitle(META.publications),
     '/resume': withSiteTitle(META.resume),
     '/contact': withSiteTitle(META.contact),
+    '/accessibility': withSiteTitle(META.accessibility),
+    '/privacy': withSiteTitle(META.privacy),
   },
   notFound: withSiteTitle(META.notFound),
 } satisfies SiteMetadata;

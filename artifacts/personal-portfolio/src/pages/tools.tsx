@@ -292,6 +292,10 @@ export default function Tools() {
           source, with the day I last checked it. <Link href="/tools/source-changes" data-testid="link-source-changes">Source
           changes</Link> lists each change to those sources.
         </p>
+        <p>
+          Building a tool of your own? The <Link href="/tools/rules-api-guide" data-testid="link-rules-api-guide">rules API
+          guide</Link> shows how software can read the same dated rules several of these tools use.
+        </p>
       </header>
 
       <PageWithIndex items={INDEX} testId="nav-tools-index">
