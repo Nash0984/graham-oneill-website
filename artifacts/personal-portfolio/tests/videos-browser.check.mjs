@@ -119,7 +119,8 @@ for (const width of [390, 1280]) {
       assert.ok(overview && duration > 0 && Math.abs(duration - overview.duration) < 1, 'overview duration matches the exported recording');
       assert.equal(await page.getByRole('region', { name: 'Benefits Quality Control System video walkthroughs' }).locator('video').count(), manifest.length);
       await player.getByRole('button', { name: 'Play', exact: true }).click();
-      await page.waitForFunction(() => document.querySelector('[data-testid="video-qc-review"]').currentTime > 0);
+      // Two seconds in, past the first scene description: a description must not leave the video stopped.
+      await page.waitForFunction(() => document.querySelector('[data-testid="video-qc-review"]').currentTime > 2);
       await player.getByRole('button', { name: 'Pause', exact: true }).click();
       await page.waitForFunction(() => document.querySelector('[data-testid="video-qc-review"]').paused);
       const box = await video.boundingBox();

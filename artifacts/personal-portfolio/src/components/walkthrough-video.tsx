@@ -25,6 +25,10 @@ export interface WalkthroughVideoProps {
  * Shared accessible video player for every walkthrough on the site.
  * Uses Able Player to expose keyboard- and screen-reader-accessible controls
  * and WebVTT scene descriptions, alongside a linked plain-text transcript.
+ *
+ * Descriptions start on. Able Player would also pause for each one and play again only when the browser's voice
+ * finishes, and the first one comes at 0:00. With no voice, or one not ready at the first press, the video stopped
+ * there. So pausing starts off, and a visitor can turn it on in the player's Preferences.
  */
 export function WalkthroughVideo({
   id,
@@ -69,6 +73,7 @@ export function WalkthroughVideo({
         aria-describedby={captionId}
         data-testid={testId}
         data-state-descriptions="on"
+        data-desc-pause-default="off"
       >
         <source src={src} type="video/mp4" />
         <track kind="descriptions" src={descriptionsSrc} srcLang="en" label="Scene descriptions" />
