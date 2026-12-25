@@ -215,6 +215,10 @@ p, li { max-width: var(--measure); }
 .case-figure .num { font-size: clamp(1.5rem, 3.5vw, 1.95rem); }
 .figure-label { font-size: var(--text-md); font-weight: 600; line-height: 1.35; }
 .case-context { margin: 0; color: var(--text); }
+.case-idea { margin: .45rem 0 0; color: var(--text); }
+.case-idea > span { font-weight: 700; margin-right: .35rem; }
+.entry-idea { margin: .3rem 0 0; color: var(--text); font-size: var(--text-md); }
+.entry-idea > span { font-weight: 700; margin-right: .35rem; }
 .case-more { margin-top: .5rem; }
 .case-more > summary { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; color: var(--link); font-size: var(--text-md); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; list-style: none; }
 .case-more > summary::-webkit-details-marker { display: none; }

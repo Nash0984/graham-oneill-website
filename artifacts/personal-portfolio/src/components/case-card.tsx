@@ -26,6 +26,7 @@ export function CaseCard({ c, index }: { c: CaseStudy; index: number }) {
               </p>
             )}
             <p className="case-context">{c.context}</p>
+            <p className="case-idea"><span>The idea</span> {c.idea}</p>
             <details className="case-more" data-testid={`details-case-${c.id}`}>
               <summary>Read what I did and the results</summary>
               <div className="case-details">

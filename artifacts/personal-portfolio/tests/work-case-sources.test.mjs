@@ -10,7 +10,7 @@ test("Maryland cases link the public record of the work they describe", () => {
     byId["payment-accuracy"].source.href,
     "https://dhs.maryland.gov/maryland-delivers-nation-leading-turnaround-in-snap-payment-accuracy",
   );
-  assert.equal(byId.reentry.source.href, "https://mgaleg.maryland.gov/2026RS/fnotes/bil_0004/hb0224.pdf");
+  assert.equal(byId.reentry.source.href, "https://mgaleg.maryland.gov/2026RS/bills/hb/hb0224f.pdf");
 });
 
 test("a case with no public record keeps no source line", () => {

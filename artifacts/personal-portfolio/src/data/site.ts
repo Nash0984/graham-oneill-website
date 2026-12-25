@@ -109,7 +109,7 @@ export const META = {
   contact: {
     title: 'Get in touch',
     description:
-      'Email me about a program leadership role, a partnership or a question about the work.',
+      'Email me about a program, policy or advocacy role, a partnership or a question about the work.',
   },
   notFound: {
     title: 'Page not found',

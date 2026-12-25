@@ -19,7 +19,7 @@ export default function Contact() {
       <header className="page-head">
         <p className="eyebrow">Contact</p>
         <h1>Get in touch</h1>
-        <p className="lede">I'm glad to hear about program leadership roles, partnerships or questions about the work.</p>
+        <p className="lede">I'm glad to hear about program, policy and advocacy roles, partnerships or questions about the work.</p>
       </header>
       <div className="contact-actions">
         <div className="actions">

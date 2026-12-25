@@ -21,7 +21,7 @@ export default function Home() {
             I make <em>complex public programs</em> easier to use—and easier to run.
           </h1>
           <p className="lede stagger" style={{ ['--d' as string]: 2 }}>
-            For {claimText('career.experience-years')} I've led public programs and the teams and partners behind them—from
+            For {claimText('career.experience-years')} I've led public programs and the teams and partners behind them, and the campaigns that change them—from
             Philadelphia's EITC campaign and national VITA coalitions to directing Maryland's Office of Benefits Access.
           </p>
           <div className="actions">
@@ -105,7 +105,7 @@ export default function Home() {
 
       <Reveal as="section" className="cta" aria-labelledby="cta-title">
         <h2 id="cta-title">Hiring or looking for a collaborator?</h2>
-        <p>I'm open to senior program and policy leadership roles, and I advise agencies on rules and delivery through Applied Policy Systems.</p>
+        <p>I'm open to senior program, policy and advocacy leadership roles, and I advise agencies on rules and delivery through Applied Policy Systems.</p>
         <div className="actions">
           <Link className="button" href="/contact" data-testid="link-cta-contact">
             Get in touch
