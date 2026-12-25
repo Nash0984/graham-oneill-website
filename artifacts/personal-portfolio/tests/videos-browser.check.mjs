@@ -11,6 +11,7 @@ import test from 'node:test';
 import { chromium } from 'playwright';
 import { PARTNER_CHANGE_REPORTING_VIDEOS } from '../src/data/partner-change-reporting-videos.ts';
 import { PROGRAM_CASE_VIDEOS } from '../src/data/program-case-videos.ts';
+import { clearOldDescriptionPause } from '../src/components/video-player-settings.ts';
 import { chromiumExecutablePath } from './chromium-path.mjs';
 
 const packageRoot = fileURLToPath(new URL('..', import.meta.url));
@@ -81,6 +82,26 @@ test.after(async () => {
       });
     });
   }
+});
+
+test('a pause setting saved before December 25, 2026 is cleared once, and a later choice is kept', () => {
+  const box = new Map();
+  const storage = { getItem: (key) => box.get(key) ?? null, setItem: (key, value) => box.set(key, value) };
+  const saved = () => JSON.parse(box.get('Able-Player')).preferences;
+  const save = (preferences) => box.set('Able-Player', JSON.stringify({ preferences, sign: {}, transcript: {}, voices: [] }));
+  save({ prefDesc: 0, prefDescPause: 1 });
+  clearOldDescriptionPause(() => storage);
+  assert.equal(saved().prefDescPause, undefined, 'the old setting is cleared');
+  assert.equal(saved().prefDesc, 0, 'other settings stay');
+  save({ ...saved(), prefDescPause: 1 });
+  clearOldDescriptionPause(() => storage);
+  assert.equal(saved().prefDescPause, 1, 'a visitor who turns pausing on keeps it');
+  box.clear();
+  clearOldDescriptionPause(() => storage);
+  save({ ...saved(), prefDescPause: 1 });
+  clearOldDescriptionPause(() => storage);
+  assert.equal(saved().prefDescPause, 1, 'a new visitor who turns pausing on keeps it');
+  assert.doesNotThrow(() => clearOldDescriptionPause(() => { throw new Error('storage is blocked'); }));
 });
 
 for (const width of [390, 1280]) {
