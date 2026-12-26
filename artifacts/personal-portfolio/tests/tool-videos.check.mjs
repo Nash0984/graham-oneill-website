@@ -7,7 +7,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { PARTNER_CHANGE_REPORTING_VIDEOS } from '../src/data/partner-change-reporting-videos.ts';
 import { PROGRAM_CASE_VIDEOS } from '../src/data/program-case-videos.ts';
-import { TOOL_VIDEOS } from '../src/data/tool-videos.ts';
+import { RULES_CATALOG_VIDEO, TOOL_VIDEOS } from '../src/data/tool-videos.ts';
 import { buildVtt, vttTime } from '../scripts/record-tool-videos/recording.mjs';
 import { TARGET_SECONDS, VIDEOS } from '../scripts/record-tool-videos/record-tool-videos.mjs';
 
@@ -17,7 +17,7 @@ const programCaseVideoDir = path.join(videoDir, 'program-cases');
 
 test('every Partner Change Reporting walkthrough has its MP4, poster, captions and transcript', () => {
   const ids = PARTNER_CHANGE_REPORTING_VIDEOS.map(({ id }) => id);
-  assert.deepEqual(ids, ['01-review-a-report', '02-your-consent', '03-run-the-service']);
+  assert.deepEqual(ids, ['01-apply-once-for-six-programs']);
   assert.equal(new Set(ids).size, ids.length, 'walkthrough ids are unique');
 
   for (const { id } of PARTNER_CHANGE_REPORTING_VIDEOS) {
@@ -78,7 +78,7 @@ test('buildVtt shows each caption until the next one starts', () => {
 
 test('every tool video on the site has a recording script and its files', () => {
   assert.deepEqual(VIDEOS.map((video) => video.name).sort(), Object.keys(TOOL_VIDEOS).sort());
-  for (const [name, video] of Object.entries(TOOL_VIDEOS)) {
+  for (const [name, video] of [...Object.entries(TOOL_VIDEOS), [RULES_CATALOG_VIDEO.file, RULES_CATALOG_VIDEO]]) {
     assert.equal(video.file, name);
     for (const file of [`${name}.mp4`, `${name}-poster.jpg`, `${name}.vtt`]) {
       assert.ok(existsSync(path.join(videoDir, file)), `${file} is missing from public/videos`);

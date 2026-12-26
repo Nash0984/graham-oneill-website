@@ -1,35 +1,9 @@
-An agency writer in Pennsylvania must tell a household its SNAP will end. Will the household understand the notice?
-
-Start on the Tools page.
-
-Say "fair hearing" in plain words.
-
-Plain words, an example and the source.
-
-Pennsylvania's benefit system is eCIS.
-
-eCIS in plain words.
-
-Now check the draft notice.
-
-The draft notice goes here.
-
-One click swaps in plain words.
-
-6 plain word swaps made.
-
-What's left to fix, with fixes and sources.
-
-The office also texts, so check that too.
-
-The planned text goes here.
-
-3 checks need a fix before it goes out.
-
-A short link hides where it goes.
-
-A text can't call itself a notice.
-
-Link to the agency's own .gov site.
-
-6 hard words swapped in the notice, and 3 problems caught in the text. Each fix has plain wording and its source.
+This letter ends a family's food benefits. Could you tell what it wants, and by when?
+Paste it into Check text, with the jurisdiction set to Pennsylvania.
+It reads at grade 18.4, in one 39-word sentence.
+Every hard phrase comes with plain words and the source behind them.
+One click swaps six of them.
+The writer does the rest: short sentences, what to do, and how to appeal.
+The checker lists any date, amount or citation the new letter drops.
+Now it reads at grade 3.5, with nothing left to fix.
+Same dates, same amount, and now the family knows what to do.

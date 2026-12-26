@@ -42,7 +42,8 @@ test('each page fits 320 px, underlines its links, and lists sections that exist
       await page.getByRole('heading', { level: 1, name: heading }).waitFor();
       const found = await page.evaluate(() => ({
         overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        plainLinks: [...document.querySelectorAll('.reading-page .lede a, .article-body a')].filter((link) => !getComputedStyle(link).textDecorationLine.includes('underline')).map((link) => link.textContent),
+        // A link inside a video tag shows only in a browser that cannot play video. This browser never draws it and gives it no style to read.
+        plainLinks: [...document.querySelectorAll('.reading-page .lede a, .article-body a')].filter((link) => !link.closest('video')).filter((link) => !getComputedStyle(link).textDecorationLine.includes('underline')).map((link) => link.textContent),
         missing: [...document.querySelectorAll('.page-index a')].map((link) => link.getAttribute('href').slice(1)).filter((id) => !document.getElementById(id)),
         unlisted: [...document.querySelectorAll('.article-body > h2')].filter((h2) => !document.querySelector(`.page-index a[href="#${h2.id}"]`)).map((h2) => h2.textContent),
       }));
