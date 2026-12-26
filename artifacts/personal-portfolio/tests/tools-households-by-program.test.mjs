@@ -21,9 +21,10 @@ const roster = (people, overrides = {}) => ({ maritalStatus: 'single', taxpayer:
 const screen = (input, code) => medicaidAndChip(input, evaluateHousehold(input), code);
 const byKey = (result, key) => result.people.find((entry) => entry.key === key);
 
-test('the jurisdiction list matches the copied income standards records, one for each State and DC', () => {
+test('the copied income standards records are one for each State and DC, and three territories the screening does not offer', () => {
   assert.equal(JURISDICTIONS.length, 51);
-  assert.deepEqual(JURISDICTIONS.map((entry) => `medicaid.magi-income-standards.${entry.code.toLowerCase()}`).sort(), [...STANDARDS_IDS].sort());
+  const offered = JURISDICTIONS.map((entry) => entry.code.toLowerCase());
+  assert.deepEqual([...offered, 'gu', 'pr', 'vi'].map((code) => `medicaid.magi-income-standards.${code}`).sort(), [...STANDARDS_IDS].sort());
 });
 
 test('the sample family in Pennsylvania: the parent in the adult group, both children in Medicaid', () => {
@@ -212,14 +213,32 @@ test('Minnesota\'s young adults 19 and 20 read Minnesota\'s own 133% standard, w
   assert.deepEqual(groupIds(screen(roster([], { taxpayer: { age: 20, number: 'ssn_work' }, wagesCents: 1200000 }), 'PA'), 'filer'), ['adults']);
 });
 
-test('California\'s CHIP covers children under 2 statewide; the result says three counties cover them to 19', () => {
-  // California, 2 people, $60,000: the 10-year-old is over Medicaid's 261% + 5 and statewide CHIP stops at age 2.
-  const result = screen(roster([person({ age: 10 })], { wagesCents: 6000000 }), 'CA');
-  const child = byKey(result, 'person-0');
-  assert.deepEqual(groupIds(result, 'person-0'), ['children-6-to-18']);
-  assert.equal(child.result, 'not_likely');
-  assert.match(child.reason, /In three California counties, CHIP covers children under 19 up to 317% of the poverty guideline; this screen asks no county, so it uses the statewide age, under 2\./u);
-  assert.doesNotMatch(byKey(result, 'filer').reason, /three California counties/u);
+test('California\'s CHIP over the Medicaid limit covers only some children, so the answer is "can\'t tell" and says which', () => {
+  // California, 2 people ($21,640 a year in 2026): Medicaid stops at 266%, $57,562, and CHIP at 322%, $69,681.
+  const child = (age, wagesCents) => byKey(screen(roster([person({ age })], { wagesCents }), 'CA'), 'person-0');
+  assert.equal(child(10, 5756000).result, 'medicaid');
+  const ten = child(10, 6000000);
+  assert.equal(ten.result, 'cant_tell');
+  assert.equal(ten.reason, 'Income is over the Medicaid limit. In San Francisco, San Mateo and Santa Clara counties, the County Children\'s Health Initiative Program covers children under 19 up to 322% of the poverty guideline. This screen does not ask the county.');
+  assert.match(ten.source.url, /^https:\/\/www\.dhcs\.ca\.gov\//u);
+  // A baby is not covered in every county: the second program is only for a child whose parent had MCAP while pregnant.
+  for (const age of [0, 1]) {
+    assert.equal(child(age, 6000000).result, 'cant_tell', `age ${age}`);
+    assert.match(child(age, 6000000).reason, /In any county, the Medi-Cal Access Infant Program covers a child under 2 whose parent had the Medi-Cal Access Program while pregnant\. This screen does not ask about either\./u);
+  }
+  assert.doesNotMatch(child(2, 6000000).reason, /Infant/u);
+  assert.equal(child(10, 6968000).result, 'cant_tell');
+  for (const age of [1, 10]) {
+    assert.equal(child(age, 6969000).result, 'not_likely', `age ${age} over 322%`);
+    assert.equal(child(age, 6969000).source, null);
+    assert.doesNotMatch(child(age, 6969000).reason, /counties/u);
+  }
+});
+
+test('New Mexico\'s children stop at 300% plus 5 under age 6 and 240% plus 5 from age 6, all in Medicaid', () => {
+  // 2 people, $60,000 is 277% of $21,640.
+  const child = (age) => byKey(screen(roster([person({ age })], { wagesCents: 6000000 }), 'NM'), 'person-0');
+  assert.deepEqual([0, 5, 6, 18].map((age) => child(age).result), ['medicaid', 'medicaid', 'not_likely', 'not_likely']);
 });
 
 test('a parent of an 18-year-old full-time student is a caretaker relative; of an 18-year-old who is not a student or of a 19-year-old, not', () => {

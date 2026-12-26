@@ -56,6 +56,7 @@ export default function HealthCoverage({ roster, who, jurisdiction, wagesCents, 
           <li key={person.key} data-testid={`coverage-${person.key}`}>
             <span className="screener-strong">{inTaxpayerWords(person.label)}{person.key.startsWith('person-') ? '' : `, age ${person.age}`}: {COVERAGE_WORDS[person.result]}.</span>{' '}{inTaxpayerWords(person.reason)}
             {person.otherProgram && <> To apply, see <SourceLink source={person.otherProgram.source} />.</>}
+            {person.source && <> See <SourceLink source={person.source} />.</>}
           </li>
         ))}
       </ul>

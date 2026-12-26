@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { isDeepStrictEqual } from 'node:util';
 
 import { RULE_BOOK, RuleBook } from '../src/tools/benefit-and-tax-rules/rule-book.js';
 
@@ -218,7 +219,7 @@ test('the browser runner gives every worked example the rules carry', () => {
     ran += 1;
     try {
       const got = BOTH.value(id, example.facts, example.on);
-      if (got !== example.expect) failed.push(`${id}: "${example.name}" gave ${JSON.stringify(got)}, expected ${JSON.stringify(example.expect)}`);
+      if (!isDeepStrictEqual(got, example.expect)) failed.push(`${id}: "${example.name}" gave ${JSON.stringify(got)}, expected ${JSON.stringify(example.expect)}`);
     } catch (error) {
       failed.push(`${id}: "${example.name}" could not run: ${error.message}`);
     }

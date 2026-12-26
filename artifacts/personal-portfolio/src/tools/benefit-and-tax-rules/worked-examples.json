@@ -6726,6 +6726,113 @@
    "expect": false
   }
  ],
+ "medicaid.magi-income-standards.gu": [
+  {
+   "name": "The standards on December 25, 2026",
+   "on": "2026-12-25",
+   "facts": {},
+   "expect": {
+    "as_of": "2021-01-01",
+    "medicaid_infants_under_1": 133,
+    "medicaid_children_1_to_5": 133,
+    "medicaid_children_6_to_18": 133,
+    "chip_children": null,
+    "medicaid_pregnant_women": 133,
+    "chip_pregnant_women": null,
+    "medicaid_parents_and_caretaker_relatives": 133,
+    "medicaid_adult_group": 133,
+    "chip_children_from_age": 0,
+    "chip_children_under_age": 19,
+    "medicaid_infants_under_age": 1,
+    "parents_standard_is_dollar_amount_converted_by_cms": false,
+    "percents_are_of": "local_poverty_level",
+    "local_poverty_level_monthly_cents_by_household_size": {
+     "1": 115600,
+     "2": 156200,
+     "3": 196700,
+     "4": 237300,
+     "5": 277900,
+     "6": 318500,
+     "7": 359100,
+     "8": 399600,
+     "9": 440200,
+     "10": 480800,
+     "11": 521400,
+     "12": 562000,
+     "13": 602500,
+     "14": 643100,
+     "15": 683700
+    },
+    "local_poverty_level_each_more_person_monthly_cents": 40600
+   }
+  }
+ ],
+ "medicaid.magi-income-standards.pr": [
+  {
+   "name": "The standards on December 25, 2026",
+   "on": "2026-12-25",
+   "facts": {},
+   "expect": {
+    "as_of": "2023-07-01",
+    "medicaid_infants_under_1": 266,
+    "medicaid_children_1_to_5": 266,
+    "medicaid_children_6_to_18": 266,
+    "chip_children": null,
+    "medicaid_pregnant_women": 133,
+    "chip_pregnant_women": null,
+    "medicaid_parents_and_caretaker_relatives": 133,
+    "medicaid_adult_group": 133,
+    "chip_children_from_age": 0,
+    "chip_children_under_age": 19,
+    "medicaid_infants_under_age": 1,
+    "parents_standard_is_dollar_amount_converted_by_cms": false,
+    "medicaid_children_not_paid_with_chip_money": 133
+   }
+  }
+ ],
+ "medicaid.magi-income-standards.vi": [
+  {
+   "name": "The standards on December 25, 2026",
+   "on": "2026-12-25",
+   "facts": {},
+   "expect": {
+    "as_of": "2017-04-01",
+    "medicaid_infants_under_1": 133,
+    "medicaid_children_1_to_5": 133,
+    "medicaid_children_6_to_18": 133,
+    "chip_children": null,
+    "medicaid_pregnant_women": 133,
+    "chip_pregnant_women": null,
+    "medicaid_parents_and_caretaker_relatives": 133,
+    "medicaid_adult_group": 133,
+    "chip_children_from_age": 0,
+    "chip_children_under_age": 19,
+    "medicaid_infants_under_age": 1,
+    "parents_standard_is_dollar_amount_converted_by_cms": false,
+    "percents_are_of": "local_poverty_level",
+    "local_poverty_level_monthly_cents_by_household_size": {
+     "1": 98083,
+     "2": 132079,
+     "3": 166075,
+     "4": 200070,
+     "5": 234066,
+     "6": 268062,
+     "7": 302058,
+     "8": 336053,
+     "9": 370049,
+     "10": 404045,
+     "11": 438040,
+     "12": 472036,
+     "13": 506032,
+     "14": 540028,
+     "15": 574023,
+     "16": 608019,
+     "17": 642015,
+     "18": 676011
+    }
+   }
+  }
+ ],
  "medicaid.magi.family-size": [
   {
    "name": "A parent with two children",

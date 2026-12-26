@@ -33,6 +33,8 @@ export interface PersonCoverage {
   reason: string;
   /** The Basic Health Program that may cover an adult over the Medicaid limit, or null. */
   otherProgram: BasicHealthProgram | null;
+  /** The agency's page behind a "can't tell" on a CHIP program that covers only some children, or null. */
+  source: { label: string; url: string; detail: null } | null;
 }
 export interface MedicaidAndChip {
   jurisdiction: { code: string; name: string };
