@@ -11,7 +11,7 @@
       "date": "2026-12-26",
       "tool": "Tax Help and Benefits in One Visit",
       "change": "The page now shows the largest EITC, {{eitc.maximum-dollars-2026}} for 2026 and {{eitc.maximum-dollars-2027}} for 2027, and the earliest day the IRS can send a refund that has the EITC or the Additional Child Tax Credit.",
-      "reason": "The IRS set the 2027 amounts on November 5, 2026 (Rev. Proc. 2026-35). The PATH Act holds these refunds until {{refund-hold.first-day}} (26 U.S.C. 6402(m))."
+      "reason": "The IRS set the 2027 amounts on November 5, 2026 (Rev. Proc. 2026-35). The PATH Act holds these refunds until February 15, 2027 (26 U.S.C. 6402(m))."
     },
     {
       "date": "2026-12-26",
@@ -30,6 +30,12 @@
       "tool": "Plain Language Benefits Glossary",
       "change": "Six new terms: Schedule 3-A, stay of a rule, filing-deadline waiver, chip-and-tap EBT card lock, passkey and ex parte verification. The glossary now has 265 terms.",
       "reason": "They come from {{refund-rule.short-name}} ({{refund-rule.citation}}), {{cambridge.case}} ({{cambridge.number}}), {{kansas-order.name}}, USDA's proposed EBT card rule ({{ebt-proposal.printed-number}} / {{ebt-proposal.impact-analysis}}), {{sign-in-guideline.name}} and 42 CFR 435.557."
+    },
+    {
+      "date": "2026-12-26",
+      "tool": "Plain Language Benefits Glossary",
+      "change": "IRS letter help and the older Schedule 3-A term now say to use the final form, and that the taxpayer answers the status question. The reminder no longer asks people to bring immigration papers.",
+      "reason": "Schedule 3-A is still a draft, and {{refund-rule.short-name}} does not ask a tax preparer to check papers."
     },
     {
       "date": "2026-12-26",

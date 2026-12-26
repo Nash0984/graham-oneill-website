@@ -77,7 +77,7 @@
       "not_used_in": [],
       "resident_plain_term": "an order that gives you more time to file",
       "resident_definition": "An emergency order that gives people more time. They can file late, or have a claim count from an earlier date. Leaders use one when an agency's website or system is down.",
-      "resident_example": "A cyberattack shut down the Kansas claims system. {{kansas-order.name}} lets people file late for unemployment.",
+      "resident_example": "A cyberattack shut down the Kansas system for jobless claims. {{kansas-order.name}} lets people file those claims late. It does not change tax deadlines.",
       "ui_code_rule": "Say 'you have more time to file' and give the new date, who it covers and how to file. Never make a resident ask for the extra time if the order gives it to everyone.",
       "banned_ui_patterns": [],
       "match_tokens": [],
@@ -89,8 +89,7 @@
         "website down",
         "outage",
         "more time to file",
-        "emergency order",
-        "unemployment"
+        "emergency order"
       ],
       "parameter_refs": [],
       "last_verified_date": "2026-12-26"
@@ -109,7 +108,7 @@
       "program_overview": false,
       "not_used_in": [],
       "resident_plain_term": "a way to turn your EBT card off and on",
-      "resident_definition": "A lock, also called a freeze, stops anyone from buying food with your EBT card. You unlock the card to shop and lock it again after. USDA has proposed that every SNAP agency offer a lock, and cards you can insert or tap to pay.",
+      "resident_definition": "A lock, also called a freeze, stops anyone from buying food with your EBT card. You unlock the card to shop and lock it again after. A lock can work on any EBT card. USDA has proposed that every SNAP agency offer a lock, and cards you can insert or tap to pay.",
       "resident_example": "Some agencies have a card lock now. The USDA rule is not final. The time to comment on it closed {{ebt-proposal.comments-closed}}.",
       "ui_code_rule": "Say 'lock' and 'unlock', and show if the card is locked now. Let people do it online, in an app, by phone and in person.",
       "banned_ui_patterns": [],
@@ -269,7 +268,7 @@
       "usc_title": null,
       "usc_section": null,
       "policy_fact_source": "kansas-order",
-      "staff_qc_operational_note": "Signed {{kansas-order.signed}} with a disaster declaration. It covers unemployment insurance only: the Kansas Department of Labor can accept claims backdated past the usual two-week limit. Public access to the system went offline {{kansas-order.system-offline}}. An order like this must name the program, the rule it waives and the dates it covers.",
+      "staff_qc_operational_note": "Signed {{kansas-order.signed}} with a disaster declaration. It covers claims for jobless benefits only: the Kansas Department of Labor can accept claims backdated past the usual two-week limit. Public access to the system went offline {{kansas-order.system-offline}}. An order like this must name the program, the rule it waives and the dates it covers.",
       "last_verified_date": "2026-12-26"
     },
     {

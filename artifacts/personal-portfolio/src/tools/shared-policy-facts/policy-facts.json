@@ -154,8 +154,8 @@
       "paragraphs": [
         "{{refund-rule.decision}} ({{refund-rule.citation}}) was published on {{refund-rule.published}} and takes effect on {{refund-rule.effective}}. It covers tax years that end on or after {{refund-rule.published}}, so it applies to {{refund-rule.first-tax-year}} returns filed in {{refund-rule.filing-year}}.",
         "The rule covers four credits: the Earned Income Tax Credit, the Child Tax Credit, the American Opportunity Tax Credit and the Adoption Tax Credit. It changes who can get the refunded part, which is what is left after the credits pay off the income tax. For the Child Tax Credit, that part is called the Additional Child Tax Credit.",
-        "A Social Security number that is valid for work is no longer enough by itself. The taxpayer must also be a U.S. citizen, a U.S. national or a qualified alien on the day the return is filed. On a joint return, one spouse who qualifies is enough.",
-        "Treasury estimates that {{refund-rule.fewest-taxpayers}} to {{refund-rule.most-taxpayers}} taxpayers likely cannot get the refunded part, about {{refund-rule.lowest-yearly-total}} to {{refund-rule.highest-yearly-total}} a year. It worked that out from {{refund-rule.average-refunded-dollars}}, the average refunded amount for all taxpayers who get one."
+        "To get the refunded part, a Social Security number that is valid for work is no longer enough by itself. The taxpayer must also be a U.S. citizen, a U.S. national or a qualified alien on the day they file the return that first claims the credit. On a joint return, one spouse who qualifies is enough. A taxpayer who does not qualify can still use the credits to lower their tax, and still gets back tax withheld from pay.",
+        "Treasury estimates that {{refund-rule.fewest-taxpayers}} to {{refund-rule.most-taxpayers}} taxpayers likely cannot get the refunded part. It puts the total at {{refund-rule.lowest-yearly-total}} to {{refund-rule.highest-yearly-total}} a year, using {{refund-rule.average-refunded-dollars}}, the average refunded amount for all taxpayers who get one."
       ],
       "sources": ["refund-rule", "irs-release"]
     },

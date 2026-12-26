@@ -162,6 +162,8 @@ test('the six new rule, court and sign-in terms are found by everyday words, wit
   assert.match(lock.staffNote, /The two-year deadline is in the preamble, not in the proposed regulation text/);
   assert.match(TERMS.find(({ id }) => id === 'rule-schedule-3-a').example, new RegExp(`${fillFacts('{{status.as-of}}')}.*Do not file a draft`));
   assert.equal(FACTS['ebt-proposal.printed-number'], 'FNS-2025-0137');
+  // The glossary does not cover unemployment insurance, so that search still says so in place of one stray term.
+  assert.deepEqual(names('unemployment', 'US').filter((id) => id.startsWith('rule-')), []);
 });
 
 test('the organization-functions extension is additive, verified, sourced and invisible to the text checker', () => {

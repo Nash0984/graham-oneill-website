@@ -31,6 +31,8 @@ test('the status block keeps the rule, the form and the lawsuits apart, in that 
   assert.match(rule, /\$0\.7 billion to \$2\.6 billion/);
   // $3,656 is Treasury's average for everyone who gets the refunded part. It is not what the people who lose it get.
   assert.match(rule, /\$3,656, the average refunded amount for all taxpayers who get one/);
+  assert.match(rule, /the return that first claims the credit/, 'an amended return does not reset the day');
+  assert.match(rule, /can still use the credits to lower their tax/);
   assert.match(form, /Schedule 3-A/);
   assert.match(form, /Do not file the draft/);
   assert.doesNotMatch(rule + lawsuits, /draft/i);
@@ -79,4 +81,15 @@ test('the credit amounts match the pinned shared rules and the IRS table the scr
 test('the refund date is the 15th day of the second month after the tax year, 26 U.S.C. 6402(m)', () => {
   assert.equal(FACTS['refund-hold.first-day'], '2027-02-15');
   assert.match(SEASON_FACTS.find((part) => part.id === 'refund-date').paragraphs.join(' '), /before February 15, 2027/);
+});
+
+test('nothing in the glossary or IRS letter help tells people to fill out Schedule 3-A without naming the final form', () => {
+  const folder = `${TOOLS}plain-language-public-benefits-glossary/`;
+  const texts = [
+    ...['vita-tax-and-hearings', 'new-rules-and-court-orders'].flatMap((name) => readJson(`${folder}schema-extensions/${name}.json`).entries.map((entry) => entry.resident_example)),
+    ...read(`${folder}cure-packets.ts`).split('\n'),
+  ];
+  // An instruction to fill out or file the schedule: matches "fill out Schedule 3-A with", not "the final Schedule 3-A".
+  // https://regex101.com/?regex=(%3F%3Afill%20out%7Cfile%7Cllene%20el)%20(%3F%3ASchedule%7CAnexo)%203-A&flags=i&testString=fill%20out%20Schedule%203-A%20with
+  texts.forEach((text) => assert.doesNotMatch(text, /(?:fill out|file|llene el) (?:Schedule|Anexo) 3-A/i));
 });

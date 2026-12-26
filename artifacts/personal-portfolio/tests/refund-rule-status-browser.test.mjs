@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { FACTS, REFUND_RULE_STATUS, SEASON_FACTS, TWO_CHECKS } from '../src/tools/shared-policy-facts/policy-facts.ts';
+import { FACTS, REFUND_RULE_STATUS, SEASON_FACTS, SOURCES, TWO_CHECKS } from '../src/tools/shared-policy-facts/policy-facts.ts';
 import { startSite } from './support/site-in-browser.mjs';
 
 const SCREENING = '/tools/tax-credits-and-benefits-screening';
@@ -55,6 +55,34 @@ test('the immigration tool keeps agency document checks apart from the taxpayer\
     assert.match(await textOf(page, 'status-agency-checks-documents'), /SNAP and Medicaid[\s\S]*SAVE/);
     assert.doesNotMatch(await textOf(page, 'status-agency-checks-documents'), /Schedule 3-A|perjury/);
     assert.match(await textOf(page, 'status-taxpayer-answers'), /VITA and TCE[\s\S]*penalty of perjury/);
+  });
+});
+
+test('the question steps of the immigration tool stay on their question, and the full table shows the notes', async () => {
+  await onPage(`${IMMIGRATION}?step=document`, async (page) => {
+    assert.equal(await page.getByTestId('refund-rule-status').count(), 0);
+    assert.equal(await page.getByTestId('two-status-checks').count(), 0);
+  });
+  await onPage(`${IMMIGRATION}?step=table`, async (page) => { await page.getByTestId('refund-rule-status').waitFor(); });
+});
+
+test('the screening shows the rule status beside its status question and the refund date in the results', async () => {
+  await onPage(SCREENING, async (page) => {
+    await page.getByRole('button', { name: 'Open it with both consents signed' }).click();
+    await page.getByTestId('text-refund-date').waitFor();
+    assert.match(await textOf(page, 'text-refund-date'), /cannot send any of the refund before February 15, 2027/);
+    await page.goto(`${site.baseURL}${SCREENING}?step=filing&change=1`);
+    await page.getByTestId('tip-refund-rule-status').locator('summary').click();
+    await page.getByTestId('refund-rule-status').waitFor();
+    holdsParts(await textOf(page, 'refund-rule-status'), REFUND_RULE_STATUS);
+  });
+});
+
+test('the filing season note names both lawsuits as of a day', async () => {
+  await onPage('/notes/filing-season-2027-and-td-10064', async (page) => {
+    const text = (await page.locator('main').innerText()).replaceAll(/\s+/g, ' ');
+    assert.match(text, /As of December 26, 2026, two federal lawsuits ask a court to block the rule/);
+    for (const name of ['cambridge', 'taxpayer-rights']) assert.ok(await page.locator(`main a[href="${SOURCES[name].url}"]`).count() > 0, name);
   });
 });
 
