@@ -379,7 +379,14 @@ for (const width of [320, 390, 768, 1280]) {
           const target = document.getElementById(id).getBoundingClientRect();
           const header = document.querySelector('.site-header').getBoundingClientRect();
           return target.top >= header.bottom && target.top < window.innerHeight;
-        }, entry.target, { timeout: 3_000 });
+        }, entry.target, { timeout: 3_000 }).catch(async (error) => {
+          const seen = await page.evaluate((id) => ({
+            targetTop: document.getElementById(id)?.getBoundingClientRect().top,
+            headerBottom: document.querySelector('.site-header')?.getBoundingClientRect().bottom,
+            scrollY: window.scrollY, address: window.location.href, fonts: document.fonts.status,
+          }), entry.target);
+          throw new Error(`${entry.label} did not land below the header at ${width}px: ${JSON.stringify(seen)}`, { cause: error });
+        });
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
           `${entry.label} must reflow after fonts load at ${width}px`);
       } finally {
