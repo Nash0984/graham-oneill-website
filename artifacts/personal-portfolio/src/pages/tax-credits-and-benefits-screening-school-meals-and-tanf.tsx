@@ -67,7 +67,7 @@ export default function SchoolMealsAndTanf({ check, roster, who, jurisdiction, c
 /** The line over a list of children: how many may get the program, out of how many the screen checked. */
 function childrenLead(checked: number, likely: number, cantTell: number, none: string, program: string) {
   if (checked === 0) return none;
-  if (likely === checked) return checked === 1 ? `The one child checked may get ${program}.` : `All ${checked} children checked may get ${program}.`;
+  if (likely === checked) return checked === 1 ? `The one child checked may get ${program}.` : `${checked === 2 ? 'Both' : `All ${checked}`} children checked may get ${program}.`;
   if (likely === 0 && cantTell === checked) return checked === 1 ? "The screen can't tell yet for the one child checked." : `The screen can't tell yet for any of the ${checked} children checked.`;
   if (likely === 0) return `No child checked is likely to get ${program}.`;
   return `${likely} of the ${checked} children checked may get ${program}.`;

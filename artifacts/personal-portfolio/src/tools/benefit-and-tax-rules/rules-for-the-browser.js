@@ -36,8 +36,7 @@ export const WIC_AND_LIHEAP_ROOTS = [
 ];
 // The Medicaid and CHIP coverage group rules the Medicaid and CHIP screen reads: the age 65 limit on MAGI methods, each
 // coverage group test (they read the dependent child and caretaker relative definitions), the 5 point disregard,
-// Minnesota's standard for young adults 19 and 20, which its income standards record lacks (the group rule's notes), and
-// each jurisdiction's limit for CHIP from conception to the end of pregnancy.
+// and Minnesota's standard for young adults 19 and 20, which its income standards record lacks (the group rule's notes).
 export const MEDICAID_AND_CHIP_GROUP_ROOTS = [
   'medicaid.magi.methods-apply-by-age',
   'medicaid.dependent-child.fits',
@@ -53,12 +52,13 @@ export const MEDICAID_AND_CHIP_GROUP_ROOTS = [
   'chip.coverage-group.pregnant-women.fits',
   'medicaid.magi.group-gets-five-point-disregard',
   'medicaid.mn.income-limit-percent.young-adults-19-to-20',
-  'chip.param.conception-to-end-of-pregnancy-income-percent-by-jurisdiction',
   // California's CHIP limit for a child, by age, county and whether the parent had the Medi-Cal Access Program.
   'workbook.chip-income-limit.fpl-pct.ca',
 ];
 // The Basic Health Program of each jurisdiction whose income standards record does not hold its percent: DC and Oregon.
 export const BASIC_HEALTH_PROGRAM_PREFIX = 'basic-health-program.standards.';
+// Each jurisdiction's programs for a pregnant person whose income is over the Medicaid limit, or whom Medicaid leaves out for immigration status.
+export const PREGNANCY_COVERAGE_PREFIX = 'pregnancy.coverage-beyond-medicaid.';
 // The school meals and Summer EBT rules the benefits checks read: each child's free, reduced price or full price
 // result (7 CFR 245.6(c)), categorical eligibility and direct certification (7 CFR 245.2 and 245.6(b)), and Summer EBT
 // eligibility, streamlined certification, the agency's plan and the benefit per child (7 CFR 292).
@@ -159,7 +159,7 @@ export const ROOTS = [
 ];
 // Every jurisdiction's Medicaid and CHIP income standards, SNAP income and asset limits, TANF income test and largest TANF grants: the screening picks
 // the records for the place the household lives.
-export const ROOT_PREFIXES = ['medicaid.magi-income-standards.', ...SNAP_LIMIT_PREFIXES, TANF_INCOME_TEST_PREFIX, ...TANF_LEFT_OUT_PREFIXES, BASIC_HEALTH_PROGRAM_PREFIX, ...TANF_PARAMETER_PREFIXES];
+export const ROOT_PREFIXES = ['medicaid.magi-income-standards.', ...SNAP_LIMIT_PREFIXES, TANF_INCOME_TEST_PREFIX, ...TANF_LEFT_OUT_PREFIXES, BASIC_HEALTH_PROGRAM_PREFIX, PREGNANCY_COVERAGE_PREFIX, ...TANF_PARAMETER_PREFIXES];
 
 // The typographic marks the rules use, each with its plain ASCII form, written as escapes so this file stays ASCII.
 const MARKS = new Map([
@@ -222,7 +222,7 @@ function references(node, out) {
 
 // The Medicaid and CHIP income rules and every jurisdiction's standards go in a file of their own, which the results
 // screen loads only when it shows Medicaid and CHIP, so the rest of the results stays small.
-const MEDICAID_AND_CHIP_PREFIXES = ['medicaid.magi-income-standards.', BASIC_HEALTH_PROGRAM_PREFIX, ...MEDICAID_AND_CHIP_GROUP_ROOTS, 'fpl.annual.', 'medicaid.magi.family-size', 'medicaid.magi.poverty-guideline-for-family-size', 'medicaid.magi-income-at-or-under-standard'];
+const MEDICAID_AND_CHIP_PREFIXES = ['medicaid.magi-income-standards.', BASIC_HEALTH_PROGRAM_PREFIX, PREGNANCY_COVERAGE_PREFIX, ...MEDICAID_AND_CHIP_GROUP_ROOTS, 'fpl.annual.', 'medicaid.magi.family-size', 'medicaid.magi.poverty-guideline-for-family-size', 'medicaid.magi-income-at-or-under-standard'];
 // The WIC and LIHEAP rules go in a file of their own too.
 const WIC_AND_LIHEAP_PREFIXES = ['wic.', 'liheap.'];
 // The school meals and Summer EBT, TANF and State earned income credit rules each go in a file of their own too.

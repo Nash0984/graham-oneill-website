@@ -1,6 +1,6 @@
 {
   "asOf": "2026-12-26",
-  "about": "Page words and quoted sources for the rules a jurisdiction sets on top of the federal answers, for Medicaid and CHIP, SNAP and TANF only. Each entry belongs to one rule of the pinned rules release (release.json), which holds the statuses it changes, the answer and the law; rules-release.js joins them by rule id. Where the release cites a source without its words, the quote here for the same link is shown.",
+  "about": "Page words and quoted sources for the rules a jurisdiction sets on top of the federal answers, for Medicaid and CHIP, SNAP and TANF only. Each entry belongs to one rule of the pinned rules release (release.json), which holds the statuses it changes, the answer and the law; rules-release.js joins them by rule id. Where the release cites a source without its words, the quote here for the same link is shown. `onlyRead` marks a jurisdiction for which the release answers only what it names; the page says so and shows the federal answers for the rest. `notInRelease` marks a source this page read itself, shown after the release's own.",
   "programs": [
     "mcd",
     "snap",
@@ -28,11 +28,52 @@
   ],
   "leftOut": [
     {
+      "name": "American Samoa",
+      "reason": "American Samoa runs its own nutrition program on a federal block grant in place of SNAP, so the SNAP answers here do not apply there."
+    },
+    {
+      "name": "The Northern Mariana Islands",
+      "reason": "The Northern Mariana Islands run their own nutrition program on a federal block grant in place of SNAP, so the SNAP answers here do not apply there."
+    },
+    {
       "name": "Puerto Rico",
       "reason": "Puerto Rico runs the Nutrition Assistance Program, a block grant under 7 U.S.C. 2028, in place of SNAP, so the SNAP answers here do not apply there."
+    },
+    {
+      "name": "The U.S. Virgin Islands",
+      "reason": "SSI and the Marketplace credit do not run in the U.S. Virgin Islands, so the answers here on those two do not apply there."
     }
   ],
   "jurisdictions": [
+    {
+      "id": "ar",
+      "name": "Arkansas",
+      "agency": "Arkansas Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.ar",
+          "opensAfterWait": true,
+          "word": "Children under 19 and pregnant people",
+          "rule": "Arkansas covers green card holders under 19 and pregnant people with no five-year wait. This page has not checked whether Arkansas pays for others during the wait.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|Arkansas |Children |Children and pregnant women* |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
     {
       "id": "ca",
       "name": "California",
@@ -240,6 +281,163 @@
               "read": "2026-12-19"
             }
           ]
+        },
+        {
+          "id": "immigration.mcd.status-answer-am.ca",
+          "word": "Full Medi-Cal until June 30, 2027; after that, with a green card",
+          "rule": "California pays for full Medi-Cal for Amerasians without a green card until June 30, 2027. From July 1, 2027, California law limits adults without a green card who are not pregnant to emergency and pregnancy care. An Amerasian with a green card keeps full Medi-Cal.",
+          "sources": [
+            {
+              "label": "DHCS, Eligibility Based on Immigration Status for the Adult Expansion Freeze, Effective January 1, 2026",
+              "url": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Pages/Enclosure-I25-27-Eligibility-Based-on-Immigration-Status.aspx",
+              "quote": "| Amerasian Immigrant | Yes | Yes | No – Exempt | No | E | N/A | Full Scope | Full Scope | Full Scope |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+              "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+              "quote": "Beginning October 1, 2026, California will provide state-funded full scope Medi-Cal to QNCs who no longer meet the immigration status criteria for federal full scope Medicaid.",
+              "read": "2026-12-26"
+            }
+          ]
+        },
+        {
+          "id": "immigration.snap.status-answer-t.ca",
+          "word": "Survivors without a federal certification, through CFAP",
+          "rule": "A person who has a T visa, or has filed or plans to file for one, can get CFAP, paid by California, until the federal government certifies them as a trafficking survivor. A certified survivor cannot get CFAP, and lost CalFresh under H.R. 1.",
+          "sources": [
+            {
+              "label": "CDSS ACIN I-29-26 (June 30, 2026)",
+              "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26.pdf",
+              "quote": "Noncitizens who intend to file for a T visa, have filed for a T visa, or have a T visa and have not received ORR or Office of Trafficking in Persons (OTIP) certification may be eligible for CFAP through TCVAP if they meet all other eligibility criteria.",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "CDSS ACIN I-29-26 (June 30, 2026)",
+              "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26.pdf",
+              "quote": "In accordance with WIC section 18945(d), a federally certified trafficking survivor is not eligible for CFAP.",
+              "read": "2026-12-26"
+            }
+          ]
+        },
+        {
+          "id": "immigration.tanf.status-answer-hp.ca",
+          "word": "Yes, CalWORKs, paid by California where federal money does not",
+          "rule": "Afghan and Ukrainian humanitarian parolees meet the CalWORKs noncitizen rule from the start, as every parolee does. California pays where federal money does not.",
+          "sources": [
+            {
+              "label": "CDSS ACIN I-15-26 (Apr 24, 2026)",
+              "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-15_26.pdf",
+              "quote": "individuals paroled into the U.S. under INA § 212(d)(5) meet the qualified noncitizen requirements under CalWORKs and are eligible for assistance if all other program eligibility criteria are met.",
+              "read": "2026-12-26"
+            }
+          ]
+        },
+        {
+          "id": "immigration.tanf.status-answer-u.ca",
+          "word": "Yes, CalWORKs, paid by California",
+          "rule": "People who have filed for or hold a U visa can get CalWORKs, paid by California.",
+          "sources": [
+            {
+              "label": "CDSS CalWORKs ParaRegs 042-7 (added 12/17)",
+              "url": "https://www.cdss.ca.gov/Portals/13/Benefits%20and%20Services/Hearings%20and%20Appeals/ParaRegs%20Text/CalWORKs/ParaRegs-CalWORKs-Citizenship-Immigration-Residency.pdf",
+              "quote": "Eligible noncitizen trafficking, domestic violence or other serious crime victims who meet all other eligibility criteria for cash assistance shall be aided under the CalWORKs program.",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "CDSS CalWORKs ParaRegs 042-7B (added 12/17)",
+              "url": "https://www.cdss.ca.gov/Portals/13/Benefits%20and%20Services/Hearings%20and%20Appeals/ParaRegs%20Text/CalWORKs/ParaRegs-CalWORKs-Citizenship-Immigration-Residency.pdf",
+              "quote": "State-funded services for noncitizen victims of domestic violence or other serious crimes are available only when a request with USCIS for a U Visa has been filed.",
+              "read": "2026-12-26"
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
+      "id": "co",
+      "name": "Colorado",
+      "agency": "Colorado Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.co",
+          "opensAfterWait": true,
+          "word": "Children under 19 and pregnant people",
+          "rule": "Colorado covers green card holders under 19 and pregnant people with no five-year wait. This page has not checked whether Colorado pays for others during the wait.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|Colorado |Children and pregnant women |Children and pregnant women* |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
+      "id": "ct",
+      "name": "Connecticut",
+      "agency": "Connecticut Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.ct",
+          "opensAfterWait": true,
+          "word": "Children under 21 and pregnant people",
+          "rule": "Connecticut covers green card holders under 21 and pregnant people with no five-year wait. This page has not checked whether Connecticut pays for others during the wait.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|Connecticut |Children |Children and pregnant women |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
+      "id": "de",
+      "name": "Delaware",
+      "agency": "Delaware Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.de",
+          "opensAfterWait": true,
+          "word": "Children under 21 and pregnant people",
+          "rule": "Delaware covers green card holders under 21 and pregnant people with no five-year wait. This page has not checked whether Delaware pays for others during the wait.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|Delaware |Children |Children and pregnant women |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
+            }
+          ]
         }
       ],
       "notConfirmed": []
@@ -285,6 +483,518 @@
               "url": "https://dhcf.dc.gov/sites/default/files/2026-09/Medicaid%20Director%20Letter%20-%20MDL%2026-03%20-%20Health%20Care%20Alliance%20Program%20Changes%20Effective%20October%201%2C%202026.pdf",
               "quote": "Between October 1, 2026, and September 30, 2027, otherwise eligible adults aged 21 and older may apply for enrollment in the Alliance program.",
               "read": "2026-12-19"
+            }
+          ]
+        },
+        {
+          "id": "immigration.mcd.status-answer-ltr-am.dc",
+          "word": "Yes, through the DC Health Care Alliance",
+          "rule": "The DC Health Care Alliance is paid by DC for residents who cannot get Medicaid. It covers lawful temporary residents, and Amerasians without a green card. Children under 21 and pregnant people who live here lawfully stay on Medicaid itself.",
+          "sources": [
+            {
+              "label": "DHCF Alliance page",
+              "url": "https://dhcf.dc.gov/service/dc-health-care-alliance-adults-alliance",
+              "quote": "DC Health Care Alliance for Adults (“Alliance”) Program is a locally funded program designed to provide medical assistance to District residents who are not eligible for Medicaid.",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "DHCF adult noncitizen eligibility page",
+              "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+              "quote": "Children (under age 21) and pregnant individuals who are lawfully residing in the U.S. will remain eligible for Medicaid.",
+              "read": "2026-12-26"
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
+      "id": "fl",
+      "name": "Florida",
+      "agency": "Florida Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.fl",
+          "opensAfterWait": true,
+          "word": "Children under 19",
+          "rule": "Florida covers green card holders under 19 with no five-year wait. This page has not checked whether Florida pays for others during the wait.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|Florida |Children |Children* |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
+      "id": "ga",
+      "name": "Georgia",
+      "agency": "Georgia Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.ga",
+          "opensAfterWait": true,
+          "word": "Children under 19 and pregnant people",
+          "rule": "Georgia covers green card holders under 19 and pregnant people with no five-year wait. This page has not checked whether Georgia pays for others during the wait.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|Georgia |Children |Children and pregnant women* |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
+      "id": "hi",
+      "name": "Hawaii",
+      "agency": "Hawaii Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.hi",
+          "opensAfterWait": true,
+          "word": "Children under 19 and pregnant people",
+          "rule": "Hawaii covers green card holders under 19 and pregnant people with no five-year wait. This page has not checked whether Hawaii pays for others during the wait.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|Hawaii*** | |Children and pregnant women* |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
+      "id": "il",
+      "name": "Illinois",
+      "agency": "Illinois Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.il",
+          "opensAfterWait": true,
+          "word": "Children under 19",
+          "rule": "Illinois covers green card holders under 19 with no five-year wait. This page has not checked whether Illinois pays for others during the wait.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|Illinois*** | |Children* |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
+      "id": "ia",
+      "name": "Iowa",
+      "agency": "Iowa Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.ia",
+          "opensAfterWait": true,
+          "word": "Children under 21",
+          "rule": "Iowa covers green card holders under 21 with no five-year wait. This page has not checked whether Iowa pays for others during the wait.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|Iowa |Children |Children |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
+      "id": "ky",
+      "name": "Kentucky",
+      "agency": "Kentucky Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.ky",
+          "opensAfterWait": true,
+          "word": "Children under 19 and pregnant people",
+          "rule": "Kentucky covers green card holders under 19 and pregnant people with no five-year wait. This page has not checked whether Kentucky pays for others during the wait.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|Kentucky*** |Pregnant women |Children and pregnant women* |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
+      "id": "la",
+      "name": "Louisiana",
+      "agency": "Louisiana Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.la",
+          "opensAfterWait": true,
+          "word": "Children under 19",
+          "rule": "Louisiana covers green card holders under 19 with no five-year wait. This page has not checked whether Louisiana pays for others during the wait.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|Louisiana |Children |Children* |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
+      "id": "me",
+      "name": "Maine",
+      "agency": "Maine Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.me",
+          "opensAfterWait": true,
+          "word": "Children under 21 and pregnant people",
+          "rule": "Maine covers green card holders under 21 and pregnant people with no five-year wait. This page has not checked whether Maine pays for others during the wait.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|Maine*** | |Children and pregnant women |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
+      "id": "md",
+      "name": "Maryland",
+      "agency": "Maryland Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.md",
+          "opensAfterWait": true,
+          "word": "Children under 21 and pregnant people",
+          "rule": "Maryland covers green card holders under 21 and pregnant people with no five-year wait. This page has not checked whether Maryland pays for others during the wait.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|Maryland*** | |Children and pregnant women |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
+      "id": "ma",
+      "name": "Massachusetts",
+      "agency": "Massachusetts Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.ma",
+          "opensAfterWait": true,
+          "word": "Children under 21 and pregnant people",
+          "rule": "Massachusetts covers green card holders under 21 and pregnant people with no five-year wait. This page has not checked whether Massachusetts pays for others during the wait.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|Massachusetts |Children |Children and pregnant women |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
+      "id": "mi",
+      "name": "Michigan",
+      "agency": "Michigan Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.mi",
+          "opensAfterWait": true,
+          "word": "Children under 21 and pregnant people",
+          "rule": "Michigan covers green card holders under 21 and pregnant people with no five-year wait. This page has not checked whether Michigan pays for others during the wait.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|Michigan*** | |Children and pregnant women |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
+      "id": "mn",
+      "name": "Minnesota",
+      "agency": "Minnesota Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.mn",
+          "opensAfterWait": true,
+          "word": "Children under 21 and pregnant people",
+          "rule": "Minnesota covers green card holders under 21 and pregnant people with no five-year wait. This page has not checked whether Minnesota pays for others during the wait.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|Minnesota*** | |Children and pregnant women |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
+      "id": "mt",
+      "name": "Montana",
+      "agency": "Montana Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.mt",
+          "opensAfterWait": true,
+          "word": "Children under 19",
+          "rule": "Montana covers green card holders under 19 with no five-year wait. This page has not checked whether Montana pays for others during the wait.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|Montana |Children |Children* |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
+      "id": "ne",
+      "name": "Nebraska",
+      "agency": "Nebraska Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.ne",
+          "opensAfterWait": true,
+          "word": "Children under 19 and pregnant people",
+          "rule": "Nebraska covers green card holders under 19 and pregnant people with no five-year wait. This page has not checked whether Nebraska pays for others during the wait.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|Nebraska*** | |Children and pregnant women* |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
+      "id": "nv",
+      "name": "Nevada",
+      "agency": "Nevada Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.nv",
+          "opensAfterWait": true,
+          "word": "Children under 19 and pregnant people",
+          "rule": "Nevada covers green card holders under 19 and pregnant people with no five-year wait. This page has not checked whether Nevada pays for others during the wait.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|Nevada |Children |Children and pregnant women* |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
+      "id": "nh",
+      "name": "New Hampshire",
+      "agency": "New Hampshire Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.nh",
+          "opensAfterWait": true,
+          "word": "Children under 19 and pregnant people",
+          "rule": "New Hampshire covers green card holders under 19 and pregnant people with no five-year wait. This page has not checked whether New Hampshire pays for others during the wait.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|New Hampshire*** | |Children and pregnant women* |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
+      "id": "nj",
+      "name": "New Jersey",
+      "agency": "New Jersey Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.nj",
+          "opensAfterWait": true,
+          "word": "Children under 21 and pregnant people",
+          "rule": "New Jersey covers green card holders under 21 and pregnant people with no five-year wait. This page has not checked whether New Jersey pays for others during the wait.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|New Jersey |Children and pregnant women |Children and pregnant women |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
             }
           ]
         }
@@ -338,6 +1048,26 @@
               "url": "https://www.srca.nm.gov/parts/title08/08.200.0410.html",
               "quote": "Children under age 21 and pregnant individuals under Section 214 of the Children's Health Insurance Program Reauthorization Act of 2009 (CHIPRA 214 option).",
               "read": "2026-12-19"
+            }
+          ]
+        },
+        {
+          "id": "immigration.mcd.status-answer-lpr.nm",
+          "opensAfterWait": true,
+          "word": "Children under 21 and pregnant people",
+          "rule": "New Mexico covers green card holders under 21 and pregnant people with no five-year wait. Other green card holders wait five years.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|New Mexico*** | |Children and pregnant women |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
             }
           ]
         }
@@ -501,6 +1231,57 @@
               "read": "2026-12-19"
             }
           ]
+        },
+        {
+          "id": "immigration.mcd.status-answer-am-ce.ny",
+          "word": "Yes, Medicaid paid by New York or the Essential Plan",
+          "rule": "Amerasians and conditional entrants without a green card keep coverage in New York after losing federal Medicaid on October 1, 2026. Adults 21 to 64 move to the Essential Plan if they fit it, and the rest stay on Medicaid paid by New York.",
+          "sources": [
+            {
+              "label": "NY DOH GIS 26 MA/14 (Sept 29, 2026, eff. Oct 1, 2026)",
+              "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14.pdf",
+              "quote": "these federal changes do not mean that individuals in these categories will no longer be eligible for health coverage in New York, but rather that federal funding is no longer available.",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "NY DOH GIS 26 MA/14 (Sept 29, 2026, eff. Oct 1, 2026)",
+              "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14.pdf",
+              "quote": "State/federal charge code 78 (HR 1 FNP Adults (21+) Qualified Non-Citizens/ HR1FNPAD) will be used for Medicaid recipients who are not identified as Lawful Permanent Residents (LPRs), Cuban-Haitian entrants, or COFA migrants.",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "NY DOH GIS 26 MA/14 (Sept 29, 2026, eff. Oct 1, 2026)",
+              "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14.pdf",
+              "quote": "Refugees and Amerasians will continue to be assigned ACI code",
+              "read": "2026-12-26"
+            }
+          ]
+        },
+        {
+          "id": "immigration.tanf.status-answer-hp.ny",
+          "word": "Yes, cash assistance, paid by New York where federal money does not",
+          "rule": "Afghan and Ukrainian humanitarian parolees can get cash assistance in New York from the start. New York pays through Safety Net Assistance where federal money does not.",
+          "sources": [
+            {
+              "label": "N.Y. Soc. Serv. Law 158(1)(g)",
+              "url": "https://web.archive.org/web/20250811234146/https://www.nysenate.gov/legislation/laws/SOS/158",
+              "quote": "is a qualified alien who is ineligible to receive assistance funded under the temporary assistance for needy families block grant solely because of section four hundred three of the federal personal responsibility and work opportunity reconciliation act of 1996 (P.L. 104-193) or is a noncitizen who is permanently residing under color of law but is not a qualified alien.",
+              "read": "2026-12-26",
+              "archivedCopy": true
+            },
+            {
+              "label": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+              "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+              "quote": "As a reminder, OTDA already considers the following categories as PRUCOL and eligible for SNA, if otherwise eligible.",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+              "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+              "quote": "Parolee (for less than one year)",
+              "read": "2026-12-26"
+            }
+          ]
         }
       ],
       "notConfirmed": []
@@ -509,6 +1290,128 @@
       "id": "nyc",
       "name": "New York City",
       "follows": "ny"
+    },
+    {
+      "id": "nc",
+      "name": "North Carolina",
+      "agency": "North Carolina Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.nc",
+          "opensAfterWait": true,
+          "word": "Children under 19 and pregnant people",
+          "rule": "North Carolina covers green card holders under 19 and pregnant people with no five-year wait. This page has not checked whether North Carolina pays for others during the wait.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|North Carolina*** | |Children and pregnant women* |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
+      "id": "nd",
+      "name": "North Dakota",
+      "agency": "North Dakota Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.nd",
+          "word": "Pregnant people, or others with 40 work quarters after five years",
+          "rule": "North Dakota covers pregnant green card holders with no five-year wait. It covers other green card holders only after five years and with 40 quarters of work, or with an exception such as having been a refugee.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|North Dakota | |Pregnant women |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "North Dakota Medicaid policy manual 510-03-35-58",
+              "url": "https://www.nd.gov/dhs/policymanuals/51003/Content/510-03-35-58.htm",
+              "quote": "Lawful Permanent Residents who have met the five-year waiting period and the 40 quarters of work requirement or they meet an exception",
+              "read": "2026-12-23",
+              "notInRelease": true
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
+      "id": "oh",
+      "name": "Ohio",
+      "agency": "Ohio Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.oh",
+          "opensAfterWait": true,
+          "word": "Children under 21 and pregnant people",
+          "rule": "Ohio covers green card holders under 21 and pregnant people with no five-year wait. This page has not checked whether Ohio pays for others during the wait.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|Ohio*** | |Children and pregnant women |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
+      "id": "or",
+      "name": "Oregon",
+      "agency": "Oregon Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.or",
+          "opensAfterWait": true,
+          "word": "Children under 19",
+          "rule": "Oregon covers green card holders under 19 with no five-year wait. This page has not checked whether Oregon pays for others during the wait.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|Oregon*** | |Children* |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
     },
     {
       "id": "pa",
@@ -582,6 +1485,70 @@
       "follows": "pa"
     },
     {
+      "id": "ri",
+      "name": "Rhode Island",
+      "agency": "Rhode Island Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.ri",
+          "opensAfterWait": true,
+          "word": "Children under 19 and pregnant people",
+          "rule": "Rhode Island covers green card holders under 19 and pregnant people with no five-year wait. This page has not checked whether Rhode Island pays for others during the wait.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|Rhode Island*** |Pregnant women |Children and pregnant women* |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
+      "id": "sc",
+      "name": "South Carolina",
+      "agency": "South Carolina Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.sc",
+          "word": "Children under 21 and pregnant people, or others with 40 work quarters after five years",
+          "rule": "South Carolina covers green card holders under 21 and pregnant people with no five-year wait. It covers other green card holders only after five years and with 40 quarters of work, or with an exception such as having been a refugee.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|South Carolina*** | |Children and pregnant women |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "SCDHHS public notice on Section 71109, August 31, 2026",
+              "url": "https://www.scdhhs.gov/communications/public-notice-final-action-implementation-section-71109-alien-medicaid-eligibility",
+              "quote": "Completed the five-year waiting period plus 40 qualifying work quarters",
+              "read": "2026-12-06",
+              "notInRelease": true
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
       "id": "tx",
       "name": "Texas",
       "agency": "Texas Health and Human Services Commission",
@@ -622,6 +1589,158 @@
               "url": "https://www.hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
               "quote": "Some qualified immigrant and non-immigrant alien children lawfully residing in the U.S. may qualify for Medicaid or CHIP regardless of their date of entry",
               "read": "2026-12-19"
+            }
+          ]
+        },
+        {
+          "id": "immigration.tanf.status-answer-par.tx",
+          "word": "After the five-year wait",
+          "rule": "Texas gives TANF to people paroled for a year or more once five years have passed since their legal date of entry. They do not need the 40 work quarters that Texas asks of green card holders.",
+          "sources": [
+            {
+              "label": "Texas Works Handbook A-342, Chart C (Revision 25-1, effective January 1, 2025)",
+              "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+              "quote": "has lived in the U.S. for five years since their legal date of entry.",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "Texas Works Handbook A-342, Chart C (Revision 25-1, effective January 1, 2025)",
+              "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+              "quote": "annotated with INA Section 212(d)(5) showing admission for at least one year.",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "Texas Works Handbook A-342, Chart C (Revision 25-1, effective January 1, 2025)",
+              "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+              "quote": "for all LPRs and Parolees applying for TANF; and",
+              "read": "2026-12-26"
+            }
+          ]
+        },
+        {
+          "id": "immigration.tanf.status-answer-lprh-and-7-more.tx",
+          "word": "For the first five years after entry, or four years for a trafficking survivor",
+          "rule": "Texas gives TANF to refugees, asylees, people with deportation withheld, Cuban and Haitian entrants, Amerasians and Afghan and Iraqi special immigrants for the first five years after their legal date of entry, and to trafficking survivors for up to four years. After that they need a green card with 40 quarters of work, or another exception such as a military tie.",
+          "sources": [
+            {
+              "label": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+              "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+              "quote": "eligible for TANF for the first five years after the legal date of entry; and",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+              "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+              "quote": "Qualified aliens keep this eligibility even if they have adjusted to LPR status.",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "Texas Works Handbook A-342, Chart C (Revision 25-1, effective January 1, 2025)",
+              "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+              "quote": "meets the 40 qualifying quarters requirements and five years have passed since the alien's legal date of entry.",
+              "read": "2026-12-26"
+            }
+          ]
+        },
+        {
+          "id": "immigration.mcd.status-answer-lprh-che-siv.tx",
+          "word": "Children, and adults for the first seven years after entry",
+          "rule": "Texas gives Medicaid to adults in these groups for the first seven years after their legal date of entry. After that a green card holder needs 40 quarters of work or another exception, such as a military tie. Children who live here lawfully are covered whatever their date of entry.",
+          "sources": [
+            {
+              "label": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+              "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+              "quote": "eligible for Medicaid, including Parents and Caretaker Relatives Medicaid, for the first seven years after the legal date of entry.",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+              "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+              "quote": "LPRs must have 40 qualifying quarters of Social Security coverage.",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026)",
+              "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+              "quote": "A lawfully residing child with a satisfactory immigration status continues to qualify for MAGI Medicaid and CHIP under the CHIPRA 214 option, regardless of their date of entry, if all other eligibility criteria are met on or after Oct. 1, 2026.",
+              "read": "2026-12-26"
+            }
+          ]
+        },
+        {
+          "id": "immigration.tanf.status-answer-cofa.tx",
+          "word": "Not settled. The Texas handbook lists only Medicaid",
+          "rule": "The Texas handbook lists citizens of Micronesia, the Marshall Islands and Palau as eligible for Medicaid and says nothing about TANF for them. Federal law lets Texas pay them TANF, so ask the agency.",
+          "sources": [
+            {
+              "label": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+              "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+              "quote": "Compact of Free Association (COFA) citizens residing in the U.S.",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+              "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+              "quote": "Eligible for Medicaid",
+              "read": "2026-12-26"
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
+      "id": "ut",
+      "name": "Utah",
+      "agency": "Utah Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.ut",
+          "opensAfterWait": true,
+          "word": "Children under 19",
+          "rule": "Utah covers green card holders under 19 with no five-year wait. This page has not checked whether Utah pays for others during the wait.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|Utah |Children |Children* |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
+      "id": "vt",
+      "name": "Vermont",
+      "agency": "Vermont Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.vt",
+          "opensAfterWait": true,
+          "word": "Children under 21 and pregnant people",
+          "rule": "Vermont covers green card holders under 21 and pregnant people with no five-year wait. This page has not checked whether Vermont pays for others during the wait.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|Vermont*** | |Children and pregnant women |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
             }
           ]
         }
@@ -708,6 +1827,121 @@
               "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
               "quote": "Pregnant noncitizens who are not lawfully residing may be enrolled in FAMIS Prenatal, regardless of their immigration status, if they meet all other eligibility requirements.",
               "read": "2026-12-19"
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
+      "id": "wa",
+      "name": "Washington",
+      "agency": "Washington Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.wa",
+          "opensAfterWait": true,
+          "word": "Children under 21 and pregnant people",
+          "rule": "Washington covers green card holders under 21 and pregnant people with no five-year wait. This page has not checked whether Washington pays for others during the wait.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|Washington |Children |Children and pregnant women |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
+      "id": "wv",
+      "name": "West Virginia",
+      "agency": "West Virginia Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.wv",
+          "opensAfterWait": true,
+          "word": "Children under 19 and pregnant people",
+          "rule": "West Virginia covers green card holders under 19 and pregnant people with no five-year wait. This page has not checked whether West Virginia pays for others during the wait.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|West Virginia |Children and pregnant women |Children and pregnant women* |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
+      "id": "wi",
+      "name": "Wisconsin",
+      "agency": "Wisconsin Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.wi",
+          "opensAfterWait": true,
+          "word": "Children under 19 and pregnant people",
+          "rule": "Wisconsin covers green card holders under 19 and pregnant people with no five-year wait. This page has not checked whether Wisconsin pays for others during the wait.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|Wisconsin |Children |Children and pregnant women* |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
+      "id": "wy",
+      "name": "Wyoming",
+      "agency": "Wyoming Medicaid agency",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.wy",
+          "word": "Pregnant people now. Ask the agency about others after five years",
+          "rule": "Wyoming covers pregnant green card holders with no five-year wait. This page has not confirmed whether Wyoming asks others for 40 quarters of work after five years, as North Dakota and Texas do.",
+          "sources": [
+            {
+              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
+              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
+              "quote": "|Wyoming | |Pregnant women |",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "42 U.S.C. 1396b(v)(4)(A)",
+              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
+              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "read": "2026-12-26"
             }
           ]
         }

@@ -802,6 +802,10 @@ export default function TaxCreditsAndBenefitsScreening() {
                           not married, paid more than half the cost of the home and had a qualifying child there for
                           more than half the year can file as head of household, which usually means a bigger refund.
                         </p>
+                        <p>
+                          A married taxpayer may be able to as well, if the spouse lived apart for the last 6 months of the
+                          year or was a nonresident alien. This screen does not work that out, and the decision tree does.
+                        </p>
                         <p>Source: <a href="https://www.irs.gov/pub/irs-pdf/p4012.pdf" target="_blank" rel="noreferrer">Publication 4012<span className="sr-only"> (opens in a new tab)</span></a>.</p>
                       </Tip>
                     )}

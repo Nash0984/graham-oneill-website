@@ -9,6 +9,7 @@
 // Each link holds once the family gets the first program, so the words say "once": a likely result is not enrollment.
 // - Getting SNAP meets the federal LIHEAP limits (42 U.S.C. 8624(b)(2)(A)).
 // tests/tools-cross-enrollment.test.mjs checks it.
+import { someOf, someOfPeople } from './households-by-program.js';
 import { medicaidAndChip } from './medicaid-and-chip.js';
 import { schoolMeals, summerEbt } from './school-meals-and-summer-ebt.js';
 import { tanf } from './tanf.js';
@@ -35,10 +36,8 @@ export const LINK_SOURCES = {
 
 const MONEY = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 const dollars = (cents) => MONEY.format(Math.round(cents / 100));
-const upperFirst = (words) => `${words.charAt(0).toUpperCase()}${words.slice(1)}`;
 const lowerFirst = (words) => `${words.charAt(0).toLowerCase()}${words.slice(1)}`;
 const plural = (count, one, many) => (count === 1 ? one : many);
-const someOf = (likely, of, who) => (likely === of ? `${of === 1 ? 'the one' : `all ${of}`} ${who}` : `${likely} of ${of} ${who}`);
 
 /**
  * Which result enrolls a child in Summer EBT with no application: SNAP, or the child's certification for free or
@@ -67,7 +66,16 @@ const namedOr = (people, counted) => (people.length > 0 && people.length <= 2 &&
   ? people.map((person) => person.label).join(' and ')
   : counted);
 /** Who may get WIC, by name when it is one or two people. */
-const wicAnswer = (likely, served) => namedOr(likely, `${likely.length} of the ${served} ${served === 1 ? 'person' : 'people'} WIC serves`);
+const wicAnswer = (likely, served) => namedOr(likely, `${someOfPeople(likely.length, served)} WIC serves`);
+
+/** The Medicaid and CHIP answer where a program covers a pregnancy that Medicaid leaves out for income or for immigration status. It reads on after "May qualify:". */
+function pregnancyAnswer(program, turnsOnStatus, likely, inPregnancy, people) {
+  const covered = someOfPeople(inPregnancy, people);
+  if (turnsOnStatus) return likely > 0 ? `${someOfPeople(likely, people)}, and ${program.name} may cover the pregnancy` : `Medicaid turns on immigration status, and ${program.name} may cover ${covered}`;
+  if (likely === 0) return `the family's income is over the Medicaid limit, but ${program.name} may cover ${covered}`;
+  if (program.onlyWith === null) return someOfPeople(likely, people);
+  return likely === inPregnancy ? `${someOfPeople(likely, people)}, if they have ${program.onlyWith}` : `${someOfPeople(likely, people)}, counting the pregnancy only with ${program.onlyWith}`;
+}
 
 /**
  * Every program the visit checks, with its outcome: 'likely', 'not_likely', 'cant_tell', 'not_consented',
@@ -113,33 +121,35 @@ export function crossEnrollment({ input, who, jurisdiction, county, uses, snap, 
       // An adult over the Medicaid limit whom the jurisdiction's Basic Health Program may cover still has somewhere to apply.
       const others = medicaidPeople.filter((person) => person.otherProgram);
       const other = others[0]?.otherProgram ?? null;
-      const otherWho = someOf(others.length, medicaidPeople.length, plural(medicaidPeople.length, 'person', 'people'));
+      const otherWho = someOfPeople(others.length, medicaidPeople.length);
       const applyForOther = other && `Apply for ${other.name} at ${other.applyAt}.`;
       // CHIP over the Medicaid limit in pregnancy is a program with its own name and place to apply, and it turns on other
       // insurance, which the intake does not ask.
       const inPregnancy = medicaidPeople.filter((person) => person.pregnancyProgram);
       const pregnancy = inPregnancy[0]?.pregnancyProgram ?? null;
       if (pregnancy) {
-        const everyone = plural(medicaidPeople.length, 'person', 'people');
-        const turnsOnInsurance = pregnancy.onlyWith !== null;
+        // A program for an open status question stands beside Medicaid, which that person may still get.
+        const statusOpen = pregnancy.statusRule !== undefined;
+        // Income over every Medicaid limit rules Medicaid out for that person before status does.
+        const turnsOnStatus = statusOpen && !inPregnancy.every((person) => person.overMedicaid);
+        const turnsOnInsurance = pregnancy.onlyWith !== null || (statusOpen && pregnancy.insuranceRule !== null);
         const apply = `Apply for ${pregnancy.name} at ${pregnancy.applyAt}`;
         // When everyone the answer counts rests on that program, the family needs no second place to apply.
-        const onlyThis = medicaidPeople.every((person) => person.pregnancyProgram || (person.result !== 'medicaid' && person.result !== 'chip'));
-        const forFamily = `${apply}${turnsOnInsurance ? ' and say what other health insurance you have.' : '.'}`;
-        const forVolunteer = `${apply}${turnsOnInsurance ? ', which asks about other health insurance.' : '.'}`;
+        const onlyThis = !turnsOnStatus && medicaidPeople.every((person) => person.pregnancyProgram || (statusOpen ? person.result === 'not_likely' : person.result !== 'medicaid' && person.result !== 'chip'));
+        const note = pregnancy.statusNote ? ` ${pregnancy.statusNote.short}` : '';
+        const forFamily = `${apply}.${turnsOnInsurance ? ' Say what other health insurance you have.' : ''}${note}`;
+        const forVolunteer = `${apply}.${turnsOnInsurance ? ' The application asks about other health insurance.' : ''}${note}`;
         const referral = onlyThis && !referralAgency ? '' : `${referred('Medicaid')} `;
         return {
           id, outcome: likely > 0 ? 'likely' : 'cant_tell', opensFrom: null,
-          answer: likely > 0
-            ? `${someOf(likely, medicaidPeople.length, everyone)}${turnsOnInsurance ? `. ${upperFirst(pregnancy.name)} depends on what other health insurance they have` : ''}`
-            : `the family's income is over the Medicaid limit, but ${pregnancy.name} may cover ${someOf(inPregnancy.length, medicaidPeople.length, everyone)}`,
+          answer: pregnancyAnswer(pregnancy, turnsOnStatus, likely, inPregnancy.length, medicaidPeople.length),
           nextStep: referral ? `${referral}For the pregnancy: ${lowerFirst(forVolunteer)}` : forVolunteer,
           plan: onlyThis ? forFamily : `${PLAN_STEPS.medicaidAndChip} For the pregnancy, ${lowerFirst(forFamily)}`,
         };
       }
       if (likely > 0) {
         return {
-          id, outcome: 'likely', answer: `${someOf(likely, medicaidPeople.length, plural(medicaidPeople.length, 'person', 'people'))}${other ? `. ${upperFirst(other.name)} may cover ${otherWho}` : ''}`,
+          id, outcome: 'likely', answer: `${someOfPeople(likely, medicaidPeople.length)}${other ? `, and ${other.name} may cover ${otherWho}` : ''}`,
           nextStep: `${referred('Medicaid')}${other ? ` For an adult over the Medicaid limit: ${lowerFirst(applyForOther)}` : ''}`, opensFrom: null,
           ...(other ? { plan: `${PLAN_STEPS.medicaidAndChip} For an adult over the Medicaid limit, apply for ${other.name} at ${other.applyAt}.` } : {}),
         };
