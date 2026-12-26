@@ -1,10 +1,10 @@
 {
   "repository": "Nash0984/rules-jawn",
-  "commit": "5c676df6c9ec7bdd96a77d9dc8c63f54b8da9cb3",
+  "commit": "20a9d35e3f07ddeb9143244b326b27e6b03d95c4",
   "branch": "main",
   "version": "1.2.0-pre",
   "api": "https://benefit-and-tax-rules-api.graham-oneill.workers.dev",
-  "manifestSha256": "1be3ef8a5e50b889391d7ed6505722cbab4ed4dce735bbaec0b5dc691cc2237f",
+  "manifestSha256": "d1d517172307eb0339b2b84ca55f8368aecbaf4dbc4984e3df26940bee864cef",
   "prefixes": [
     "medicaid.magi-income-standards.",
     "snap.categorical-eligibility-limits.",
@@ -152,8 +152,8 @@
     "snap.param.resource-limit",
     "snap.param.resource-limit-ed"
   ],
-  "rules": 900,
-  "rulesJsonSha256": "1da22895e5fa5abae60dffe029b0bd9e0816bcdb3f6644e688a2c8d613a7cc06",
+  "rules": 901,
+  "rulesJsonSha256": "62b30d62e01aca285ed2aecc39bc5a257af2bea615806dc69338090388b1d4c8",
   "snapWorksheetRulesJsonSha256": "3103faae29c58d63546097417752e2bffd1e571f6ba5ca1c9efe4555a6abc878",
   "medicaidAndChipRulesJsonSha256": "9dcae78022b801366fd11bbfaf1e6f25e015daaeeef14375ecece7ac1cae0520",
   "wicAndLiheapRulesJsonSha256": "4c0546d888991588ce99b5637db96bdb94fa2273f889dd15cd526ccab890dd76",
@@ -164,7 +164,7 @@
     "rule-engine/rule-book.js": "30c83d79ceaf3b6c6c41ee2bd69ad149c7a0ceb6e7cb7bf57164149c82cbcb50",
     "rule-engine/rule-book.d.ts": "ae04ccf38ad25aea4e0cf4e171627b67da8e2c8d86b3bc2a7bf2628ca7d6cbda"
   },
-  "workedExamplesJsonSha256": "7a0b54c13fca979816008da31e3a08c490bddbf516ad45bef3a8759506ba29eb",
+  "workedExamplesJsonSha256": "404da4c6a8cbad7576f16ea5beb18d0cb1a406949bb04a765bfb5f8aea6a0ae7",
   "runningSha256": {
     "basic-health-program.standards.dc": "980a269697ab3d99832d418926cfd8dde75c835003bbf3d0d640e30e24b2218d",
     "basic-health-program.standards.or": "181da54edd95e1ab8231fadc770c9b6c222725d4aac0d3f95f6ae26b9fa85971",
@@ -178,7 +178,8 @@
     "federal.dependents.qualifying-relative": "408bc9e2ccb232fc210e2a9aa085fc0c4904ec1161abad8c4bb039bdba3c31af",
     "federal.dependents.qualifying-relative-gross-income-limit": "c1959f4bcbb91b3467a6d38e548718e1f9343f028b5e3ed5c502e5aac972aff1",
     "federal.eitc.credit-amount": "b7739406b796798a6c9109c79c5feec687f96b54de2da63d0ec49c407f383cc3",
-    "federal.filing-status.head-of-household": "2851824d8d82c33babfbcc70c4f54d148b2e5af5be58fd846abc32716d2553db",
+    "federal.filing-status.head-of-household": "356a252f33a45f1e9500c3e45193e0f92f8915571e37eba5068e951df8b016a2",
+    "federal.filing-status.married-but-living-apart": "c5b6b0268e217309bbbd2626f7ef0591edbda6e9f73542157a53fc21bf8b6fd2",
     "federal.income-tax.married-filing-separately-35-percent-bracket-top": "e5290c3861d4ccd8652fee665cc602704e5c285e02f2aaecb4642541c71a1de5",
     "federal.income-tax.regular-tax": "f31ee2775f52e52b07e2c44213faf36daeb228fa1ff291021954dd9d30f89e87",
     "federal.income-tax.standard-deduction": "7cecb83524d747d76c6f312dcff78ddee374edc4a0ab4db35555e9667413dd52",

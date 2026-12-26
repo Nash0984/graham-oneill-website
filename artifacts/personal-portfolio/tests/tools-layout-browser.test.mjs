@@ -301,7 +301,7 @@ test('a pregnant parent in Alabama over the Medicaid limit is told of ALL Babies
     await parent.filter({ hasText: 'CHIP likely if they have no other insurance.' }).waitFor();
     assert.match(await parent.innerText(), /limit for ALL Babies, Alabama's CHIP coverage in pregnancy\. It is only for someone with no comprehensive health coverage\.[\s\S]*Apply at the ALL Babies online application, or the paper application to ALL Kids\./u);
     assert.equal(await parent.getByRole('link', { name: 'Alabama Department of Public Health, ALL Babies' }).getAttribute('href'), 'https://www.alabamapublichealth.gov/allbabies/about.html');
-    assert.match(await page.getByTestId('plan-medicaidAndChip').innerText(), /apply for ALL Babies at the ALL Babies online application, or the paper application to ALL Kids and say what other health insurance you have\. Ask the agency how immigration status counts/iu);
+    assert.match(await page.getByTestId('plan-medicaidAndChip').innerText(), /apply for ALL Babies at the ALL Babies online application, or the paper application to ALL Kids\. Say what other health insurance you have\. Ask the agency how immigration status counts/iu);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'the results fit a phone');
     assert.deepEqual(errors, []);
   } finally {

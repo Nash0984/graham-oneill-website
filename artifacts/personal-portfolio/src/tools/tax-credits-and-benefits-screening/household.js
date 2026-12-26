@@ -206,10 +206,10 @@ export function evaluateHousehold(input) {
     {
       id: 'head_of_household', label: 'Head of household',
       allowed: !married && Boolean(keepsUpHome) && qualifyingChildLivedHere,
-      reason: married ? 'Not open: the filer was married at the end of the year. A spouse who lived apart for the last 6 months may count as unmarried; this screen does not work that out'
+      reason: married ? 'Not worked out here for a married filer. The filer may still qualify if the spouse lived apart for the last 6 months of the year or was a nonresident alien; Publication 4012 has the test'
         : !qualifyingChildLivedHere ? 'Needs a qualifying child who lived with the filer for more than half the year'
           : !keepsUpHome ? 'The filer must pay more than half the cost of keeping up the home' : 'Qualifying child lived here for more than half the year and the filer paid over half the cost of the home',
-      source: cite(sources.hoh, '2(b)(1)(A)(i)'),
+      source: cite(sources.hoh, married ? '2(b)(2)(B) and 2(c); 7703(b)' : '2(b)(1)(A)(i)'),
     },
     { id: 'married_filing_jointly', label: 'Married filing jointly', allowed: married, reason: married ? 'Married at the end of the year, so one return with the spouse' : 'Not open: only for a filer who was married at the end of the year', source: cite(SOURCE.jointReturnStatute, '6013(a)') },
   ];

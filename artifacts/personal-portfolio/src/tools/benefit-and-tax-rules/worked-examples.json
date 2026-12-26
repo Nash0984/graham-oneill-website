@@ -1326,14 +1326,19 @@
    "expect": true
   },
   {
-   "name": "Married at the end of the year",
+   "name": "Married at the end of the year, still living together",
    "on": "2026-12-31",
    "facts": {
     "married_at_year_end": true,
     "surviving_spouse": false,
     "paid_over_half_cost_of_home": true,
     "qualifying_person_lived_in_home_over_half_year": true,
-    "parent_dependent_in_home_filer_pays_for": false
+    "parent_dependent_in_home_filer_pays_for": false,
+    "files_separate_return": true,
+    "own_child_lived_in_home_over_half_year": false,
+    "can_claim_own_child_or_only_custody_release_prevents_it": false,
+    "spouse_lived_in_home_in_last_6_months": true,
+    "spouse_nonresident_alien_and_not_treated_as_resident": false
    },
    "expect": false
   },
@@ -1374,14 +1379,137 @@
    "expect": true
   },
   {
-   "name": "Hand-worked, tax year 2027: married at the end of the year",
+   "name": "Hand-worked, tax year 2027: married at the end of the year, still living together",
    "on": "2027-12-31",
    "facts": {
     "married_at_year_end": true,
     "surviving_spouse": false,
     "paid_over_half_cost_of_home": true,
     "qualifying_person_lived_in_home_over_half_year": true,
-    "parent_dependent_in_home_filer_pays_for": false
+    "parent_dependent_in_home_filer_pays_for": false,
+    "files_separate_return": true,
+    "own_child_lived_in_home_over_half_year": false,
+    "can_claim_own_child_or_only_custody_release_prevents_it": false,
+    "spouse_lived_in_home_in_last_6_months": true,
+    "spouse_nonresident_alien_and_not_treated_as_resident": false
+   },
+   "expect": false
+  },
+  {
+   "name": "Tax year 2026: married, spouse gone since May, child at home",
+   "on": "2026-12-31",
+   "facts": {
+    "married_at_year_end": true,
+    "surviving_spouse": false,
+    "qualifying_person_lived_in_home_over_half_year": true,
+    "parent_dependent_in_home_filer_pays_for": false,
+    "files_separate_return": true,
+    "paid_over_half_cost_of_home": true,
+    "own_child_lived_in_home_over_half_year": true,
+    "can_claim_own_child_or_only_custody_release_prevents_it": true,
+    "spouse_lived_in_home_in_last_6_months": false,
+    "spouse_nonresident_alien_and_not_treated_as_resident": false
+   },
+   "expect": true
+  },
+  {
+   "name": "Tax year 2026: married, spouse was a nonresident alien, niece who is a dependent at home",
+   "on": "2026-12-31",
+   "facts": {
+    "married_at_year_end": true,
+    "surviving_spouse": false,
+    "qualifying_person_lived_in_home_over_half_year": true,
+    "parent_dependent_in_home_filer_pays_for": false,
+    "files_separate_return": true,
+    "paid_over_half_cost_of_home": true,
+    "own_child_lived_in_home_over_half_year": false,
+    "can_claim_own_child_or_only_custody_release_prevents_it": true,
+    "spouse_lived_in_home_in_last_6_months": true,
+    "spouse_nonresident_alien_and_not_treated_as_resident": true
+   },
+   "expect": true
+  },
+  {
+   "name": "Tax year 2027: married, spouse gone since May, child at home",
+   "on": "2027-12-31",
+   "facts": {
+    "married_at_year_end": true,
+    "surviving_spouse": false,
+    "qualifying_person_lived_in_home_over_half_year": true,
+    "parent_dependent_in_home_filer_pays_for": false,
+    "files_separate_return": true,
+    "paid_over_half_cost_of_home": true,
+    "own_child_lived_in_home_over_half_year": true,
+    "can_claim_own_child_or_only_custody_release_prevents_it": true,
+    "spouse_lived_in_home_in_last_6_months": false,
+    "spouse_nonresident_alien_and_not_treated_as_resident": false
+   },
+   "expect": true
+  },
+  {
+   "name": "Tax year 2027: married, spouse was a nonresident alien, niece who is a dependent at home",
+   "on": "2027-12-31",
+   "facts": {
+    "married_at_year_end": true,
+    "surviving_spouse": false,
+    "qualifying_person_lived_in_home_over_half_year": true,
+    "parent_dependent_in_home_filer_pays_for": false,
+    "files_separate_return": true,
+    "paid_over_half_cost_of_home": true,
+    "own_child_lived_in_home_over_half_year": false,
+    "can_claim_own_child_or_only_custody_release_prevents_it": true,
+    "spouse_lived_in_home_in_last_6_months": true,
+    "spouse_nonresident_alien_and_not_treated_as_resident": true
+   },
+   "expect": true
+  }
+ ],
+ "federal.filing-status.married-but-living-apart": [
+  {
+   "name": "Spouse moved out in May, child lives with the filer",
+   "on": "2026-12-31",
+   "facts": {
+    "files_separate_return": true,
+    "paid_over_half_cost_of_home": true,
+    "own_child_lived_in_home_over_half_year": true,
+    "can_claim_own_child_or_only_custody_release_prevents_it": true,
+    "spouse_lived_in_home_in_last_6_months": false
+   },
+   "expect": true
+  },
+  {
+   "name": "Spouse moved out in August",
+   "on": "2026-12-31",
+   "facts": {
+    "files_separate_return": true,
+    "paid_over_half_cost_of_home": true,
+    "own_child_lived_in_home_over_half_year": true,
+    "can_claim_own_child_or_only_custody_release_prevents_it": true,
+    "spouse_lived_in_home_in_last_6_months": true
+   },
+   "expect": false
+  },
+  {
+   "name": "Files a joint return",
+   "on": "2026-12-31",
+   "facts": {
+    "files_separate_return": false,
+    "paid_over_half_cost_of_home": true,
+    "own_child_lived_in_home_over_half_year": true,
+    "can_claim_own_child_or_only_custody_release_prevents_it": true,
+    "spouse_lived_in_home_in_last_6_months": false
+   },
+   "expect": false
+  },
+  {
+   "name": "The child who lives there is a grandchild",
+   "on": "2026-12-31",
+   "facts": {
+    "files_separate_return": true,
+    "paid_over_half_cost_of_home": true,
+    "own_child_lived_in_home_over_half_year": false,
+    "can_claim_own_child_or_only_custody_release_prevents_it": true,
+    "spouse_lived_in_home_in_last_6_months": false
    },
    "expect": false
   }
