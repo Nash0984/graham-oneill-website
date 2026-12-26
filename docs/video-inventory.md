@@ -2,7 +2,7 @@
 
 Taken on 2026-12-11 from branch `claude/re-record-every-video-2026-12-11`, after every tool and QC Platform video was re-recorded. It lists every video on grahamoneill.com, where it is shown and how it is made. Lengths and sizes come from `ffprobe` and `du` on the files in `artifacts/personal-portfolio/public/videos`. The row of the screening video (re-made 2026-12-19 the film way) and the rows of the immigration status, form checker and glossary videos (re-recorded 2026-12-19 with the shorter captions and the faster recorder) are current; the navigator row was not updated.
 
-The site has 18 videos, about 54 MB, all MP4. Only the 6 QC Platform videos have sound. It has no GIFs, WebM files, iframes or embedded players. One external link goes to a video: the 2023 Prosperity Now webinar on YouTube, which is not embedded.
+The site has 17 videos, about 66 MB, all MP4. The 6 QC Platform videos and the 6 narrated product videos below have sound. It has no GIFs, WebM files, iframes or embedded players. One external link goes to a video: the 2023 Prosperity Now webinar on YouTube, which is not embedded.
 
 Every tool, QC Platform, and Partner Change Reporting video follows one person's task to an outcome. Full sign-in is shown once per series (`01-rent-variance` for QC Platform, `01-review-a-report` for Partner Change Reporting staff sign-in, plus the one-time code handoff in `02-your-consent`); the remaining clips start already signed in. None starts on an owner page, and none uses Maryland as the example jurisdiction.
 
@@ -35,18 +35,20 @@ Shown together on `/tools` through `QcPlatformVideos` (`src/pages/qc-platform-vi
 
 Each has `.jpg` (poster), `.vtt` and `.txt` files. The page links the `.txt`. `videos.json` lists the clips for the browser test.
 
-## Narrated product videos (4), December 25, 2026
+## Narrated product videos (6), December 26, 2026
 
-These four follow one shared standard: 1920 by 1080 at 30 frames per second, a computer-generated voice (Kokoro, voice `af_heart`) at -16 LUFS, one-line captions burned into a navy band under the page, a zoom on each figure, an opening that names the problem and a closing card with the result. They are built from close-up pictures of the live sites taken on December 25, 2026, with the pointer, typing and camera added in the edit. The player gets no text track, because the words are already in the picture.
+These six follow one shared standard: 1920 by 1080 at 30 frames per second, a computer-generated voice (Kokoro, voice `af_heart`) at -16 LUFS, one-line captions burned into a navy band under the page, a zoom on each figure, an opening that names the problem and a closing card with the result. They are built from close-up pictures of the live sites taken on December 25 and 26, 2026, with the pointer, typing and camera added in the edit. The player gets no text track, because the words are already in the picture.
 
 | File | Shown on | Seconds | Filmed from |
 | --- | --- | --- | --- |
 | `medical-exemption-form-checker` | its tool page and Tools | 42 | grahamoneill.com before and after pull request 275; the changed heading was filmed again |
 | `plain-language-public-benefits-glossary` | its tool page and Tools | 44 | grahamoneill.com after pull request 275 |
-| `partner-change-reporting/01-apply-once-for-six-programs` | Tools | 52 | verify.appliedpolicysystems.com, partner-change-reporting main `2db45b7` |
-| `benefit-and-tax-rules-catalog` | Rules API guide | 42 | rules.appliedpolicysystems.com, catalog dated 2026-12-25 |
+| `partner-change-reporting/01-apply-once-for-six-programs` | Tools | 58 | verify.appliedpolicysystems.com on December 26, 2026, with the question about household bills |
+| `benefit-and-tax-rules-catalog` | Rules API guide | 42 | rules.appliedpolicysystems.com, catalog dated 2026-12-26 |
+| `tax-credits-and-benefits-screening` | its tool page and Tools | 62 | grahamoneill.com after pull request 285 |
+| `benefits-by-immigration-status` | its tool page and Tools | 62 | grahamoneill.com after pull request 290 |
 
-The recording scripts for the first two in `scripts/record-tool-videos` make the older silent versions. Do not run them for these two tools. The immigration tool still shows its silent video until the tool's answers are checked and it is filmed again.
+The recording scripts in `scripts/record-tool-videos` make the older silent versions of the form checker, glossary, screening and immigration videos. Do not run them for these four tools. Their rows in the first table describe those older versions.
 
 The three older partner clips came off the page. They ended on a local test address, used the old product name and showed the old sign-in screen.
 

@@ -1,0 +1,252 @@
+{
+  "$comment": "The one place for each number, date, case, status line and link the tools show about the tax refund rule (T.D. 10064) and the newest glossary terms. grahamoneill.com and appliedpolicysystems.com keep the same copy of this folder. Text reads a fact as {{fact-name}}: a YYYY-MM-DD day shows as December 26, 2026, a number whose name has -dollars shows as $8,231, and any other number gets its commas. Before changing a fact, read its source again, then update checkedOn on the source and status.as-of.",
+  "facts": {
+    "status.as-of": "2026-12-26",
+    "refund-rule.decision": "Treasury Decision 10064",
+    "refund-rule.short-name": "T.D. 10064",
+    "refund-rule.citation": "91 FR 85190",
+    "refund-rule.published": "2026-12-23",
+    "refund-rule.effective": "2027-02-22",
+    "refund-rule.first-tax-year": "2026",
+    "refund-rule.filing-year": "2027",
+    "refund-rule.fewest-taxpayers": 200000,
+    "refund-rule.most-taxpayers": 700000,
+    "refund-rule.lowest-yearly-total": "$0.7 billion",
+    "refund-rule.highest-yearly-total": "$2.6 billion",
+    "refund-rule.average-refunded-dollars": 3656,
+    "schedule-3a.name": "Schedule 3-A",
+    "cambridge.case": "Cambridge Economic Opportunity Committee v. IRS",
+    "cambridge.number": "No. 1:26-cv-15634 (D. Mass.)",
+    "cambridge.filed": "2026-12-23",
+    "cambridge.response-due": "2027-01-04",
+    "cambridge.reply-due": "2027-01-08",
+    "taxpayer-rights.case": "Center for Taxpayer Rights v. IRS",
+    "taxpayer-rights.number": "No. 1:26-cv-04508 (D.D.C.)",
+    "taxpayer-rights.filed": "2026-12-22",
+    "form-1040-question.words": "At the time you file your return, are you, and your spouse if filing jointly, a U.S. citizen, U.S. national, or an alien lawfully authorized to work in the U.S.?",
+    "form-1040-question.case": "League of United Latin American Citizens v. IRS",
+    "form-1040-question.number": "No. 1:26-cv-04317 (D.D.C.)",
+    "form-1040-question.case-filed": "2026-12-09",
+    "form-1040-question.hearing": "2027-01-04",
+    "eitc.shared-rule": "register.eitc-max-credit-cents.children-3.us",
+    "eitc.maximum-dollars-2026": 8231,
+    "eitc.maximum-dollars-2027": 8496,
+    "refund-hold.first-day": "2027-02-15",
+    "ebt-proposal.citation": "91 FR 66958",
+    "ebt-proposal.published": "2026-10-23",
+    "ebt-proposal.printed-number": "FNS-2025-0137",
+    "ebt-proposal.docket": "FNA-2026-0496",
+    "ebt-proposal.impact-analysis": "FNA-2026-0496-0002",
+    "ebt-proposal.comments-closed": "2026-12-22",
+    "kansas-order.name": "Kansas Executive Order 26-08",
+    "kansas-order.signed": "2026-12-21",
+    "kansas-order.system-offline": "2026-12-08",
+    "sign-in-guideline.name": "NIST SP 800-63-4"
+  },
+  "sources": {
+    "refund-rule": {
+      "label": "T.D. 10064",
+      "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the",
+      "detail": "91 FR 85190, December 23, 2026",
+      "checkedOn": "2026-12-26"
+    },
+    "irs-release": {
+      "label": "IRS release IR-2026-153",
+      "url": "https://www.irs.gov/newsroom/treasury-irs-issue-final-rules-to-protect-refundable-tax-credits-from-abuse-by-illegal-aliens",
+      "detail": "December 21, 2026",
+      "checkedOn": "2026-12-26"
+    },
+    "schedule-3a-draft": {
+      "label": "IRS, draft 2026 Schedule 3-A (Form 1040)",
+      "url": "https://www.irs.gov/pub/irs-dft/f1040s3a--dft.pdf",
+      "checkedOn": "2026-12-26"
+    },
+    "draft-forms": {
+      "label": "IRS list of draft tax forms",
+      "url": "https://www.irs.gov/draft-tax-forms",
+      "checkedOn": "2026-12-26"
+    },
+    "cambridge": {
+      "label": "Cambridge Economic Opportunity Committee v. IRS, No. 1:26-cv-15634 (D. Mass.)",
+      "url": "https://www.courtlistener.com/docket/75565284/cambridge-economic-opportunity-committee-v-internal-revenue-service/",
+      "checkedOn": "2026-12-26"
+    },
+    "taxpayer-rights": {
+      "label": "Center for Taxpayer Rights v. IRS, No. 1:26-cv-04508 (D.D.C.)",
+      "url": "https://www.courtlistener.com/docket/75563620/center-for-taxpayer-rights-v-internal-revenue-service/",
+      "checkedOn": "2026-12-26"
+    },
+    "form-1040": {
+      "label": "IRS, 2026 Form 1040, page 1",
+      "url": "https://www.irs.gov/pub/irs-pdf/f1040.pdf",
+      "checkedOn": "2026-12-26"
+    },
+    "form-1040-draft-instructions": {
+      "label": "IRS, draft 2026 Form 1040 instructions, Work Authorization Status",
+      "url": "https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf",
+      "checkedOn": "2026-12-26"
+    },
+    "form-1040-question-case": {
+      "label": "League of United Latin American Citizens v. IRS, No. 1:26-cv-04317 (D.D.C.)",
+      "url": "https://www.courtlistener.com/docket/75477384/league-of-united-latin-american-citizens-v-internal-revenue-service/",
+      "checkedOn": "2026-12-26"
+    },
+    "stay-statute": {
+      "label": "5 U.S.C. 705",
+      "url": "https://uscode.house.gov/us/usc/t5/s705",
+      "checkedOn": "2026-12-26"
+    },
+    "eitc-amounts": {
+      "label": "IRS release IR-2026-133",
+      "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+      "detail": "November 5, 2026",
+      "checkedOn": "2026-12-26"
+    },
+    "refund-hold-statute": {
+      "label": "26 U.S.C. 6402(m)",
+      "url": "https://uscode.house.gov/us/usc/119-134/t26/s6402",
+      "checkedOn": "2026-12-26"
+    },
+    "refund-hold-irs": {
+      "label": "IRS, When to expect your refund if you claimed the EITC or ACTC",
+      "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/when-to-expect-your-refund-if-you-claimed-the-earned-income-tax-credit-or-additional-child-tax-credit",
+      "checkedOn": "2026-12-26"
+    },
+    "snap-status-check": {
+      "label": "7 CFR 273.2(f)(1)(ii) and (f)(10)",
+      "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-A/section-273.2",
+      "checkedOn": "2026-12-26"
+    },
+    "medicaid-status-check": {
+      "label": "42 CFR 435.956",
+      "url": "https://www.ecfr.gov/current/title-42/section-435.956",
+      "checkedOn": "2026-12-26"
+    },
+    "ebt-proposal": {
+      "label": "SNAP EBT card security, proposed rule",
+      "url": "https://www.federalregister.gov/documents/2026/10/23/2026-21658/supplemental-nutrition-assistance-program-electronic-benefits-transfer-card-security-measures",
+      "detail": "91 FR 66958, October 23, 2026",
+      "checkedOn": "2026-12-26"
+    },
+    "ebt-impact-analysis": {
+      "label": "USDA's impact analysis for the EBT card proposal",
+      "url": "https://www.regulations.gov/document/FNA-2026-0496-0002",
+      "detail": "FNA-2026-0496-0002",
+      "checkedOn": "2026-12-26"
+    },
+    "kansas-order": {
+      "label": "Kansas Executive Order 26-08",
+      "url": "https://www.governor.ks.gov/Home/Components/News/News/1192/55",
+      "detail": "Governor's release, December 21, 2026",
+      "checkedOn": "2026-12-26"
+    },
+    "sign-in-guideline": {
+      "label": "NIST SP 800-63-4",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63-4.pdf",
+      "checkedOn": "2026-12-26"
+    },
+    "passkeys": {
+      "label": "NIST SP 800-63B-4, syncable authenticators",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b/syncable",
+      "checkedOn": "2026-12-26"
+    },
+    "work-rule-records": {
+      "label": "42 CFR 435.557",
+      "url": "https://www.ecfr.gov/current/title-42/section-435.557",
+      "checkedOn": "2026-12-26"
+    },
+    "income-records": {
+      "label": "42 CFR 435.948",
+      "url": "https://www.ecfr.gov/current/title-42/section-435.948",
+      "checkedOn": "2026-12-26"
+    },
+    "school-records": {
+      "label": "CMS interim final rule on the Medicaid work rule",
+      "url": "https://www.federalregister.gov/documents/2026/06/03/2026-11094/medicaid-program-community-engagement-requirement-for-certain-individuals",
+      "detail": "June 3, 2026",
+      "checkedOn": "2026-12-26"
+    }
+  },
+  "refundRuleStatus": [
+    {
+      "id": "final-rule",
+      "heading": "The final rule",
+      "paragraphs": [
+        "{{refund-rule.decision}} ({{refund-rule.citation}}) was published on {{refund-rule.published}} and takes effect on {{refund-rule.effective}}. It covers tax years that end on or after {{refund-rule.published}}, so it applies to {{refund-rule.first-tax-year}} returns filed in {{refund-rule.filing-year}}.",
+        "The rule covers four credits: the Earned Income Tax Credit, the Child Tax Credit, the American Opportunity Tax Credit and the Adoption Tax Credit. It changes who can get the refunded part, which is what is left after the credits pay off the income tax. For the Child Tax Credit, that part is called the Additional Child Tax Credit.",
+        "To get the refunded part, a Social Security number that is valid for work is no longer enough by itself. The taxpayer must also be a U.S. citizen, a U.S. national or a qualified alien on the day they file the return that first claims the credit. On a joint return, one spouse who qualifies is enough. A taxpayer who does not qualify can still use the credits to lower their tax, and still gets back tax withheld from pay.",
+        "Treasury estimates that {{refund-rule.fewest-taxpayers}} to {{refund-rule.most-taxpayers}} taxpayers likely cannot get the refunded part. It puts the total at {{refund-rule.lowest-yearly-total}} to {{refund-rule.highest-yearly-total}} a year, using {{refund-rule.average-refunded-dollars}}, the average refunded amount for all taxpayers who get one."
+      ],
+      "sources": ["refund-rule", "irs-release"]
+    },
+    {
+      "id": "form",
+      "heading": "The form",
+      "paragraphs": [
+        "Taxpayers answer the status question on a new form, {{schedule-3a.name}}. On {{status.as-of}}, the only version on the IRS site was a draft marked not for filing.",
+        "Do not file the draft. Use the final form and its instructions when the IRS posts them."
+      ],
+      "sources": ["schedule-3a-draft", "draft-forms"]
+    },
+    {
+      "id": "lawsuits",
+      "heading": "The lawsuits",
+      "paragraphs": [
+        "Two federal lawsuits ask a court to block the rule. As of {{status.as-of}}, no court had ruled, and the rule had not been paused.",
+        "{{cambridge.case}}, {{cambridge.number}}, was filed on {{cambridge.filed}}. That day the groups suing asked for a stay under 5 U.S.C. 705, which would pause the rule, and a preliminary injunction. The government's response is due {{cambridge.response-due}}, and the groups' reply is due {{cambridge.reply-due}}.",
+        "{{taxpayer-rights.case}}, {{taxpayer-rights.number}}, was filed on {{taxpayer-rights.filed}}. It asks the court to pause the rule and to set it aside."
+      ],
+      "sources": ["cambridge", "taxpayer-rights"]
+    }
+  ],
+  "seasonFacts": [
+    {
+      "id": "largest-credit",
+      "heading": "The largest Earned Income Tax Credit",
+      "paragraphs": [
+        "The most a family can get is {{eitc.maximum-dollars-2026}} for tax year 2026, with three or more qualifying children. For tax year 2027 it is {{eitc.maximum-dollars-2027}}."
+      ],
+      "sources": ["eitc-amounts"]
+    },
+    {
+      "id": "refund-date",
+      "heading": "The earliest refund date",
+      "paragraphs": [
+        "If a 2026 return has the Earned Income Tax Credit or the Additional Child Tax Credit, the IRS cannot send any of the refund before {{refund-hold.first-day}}. The PATH Act sets that date, and it holds the whole refund. That day is Presidents' Day, so a bank may post the money later."
+      ],
+      "sources": ["refund-hold-statute", "refund-hold-irs"]
+    }
+  ],
+  "form1040Question": [
+    {
+      "id": "form-1040-question",
+      "heading": "The separate question on Form 1040",
+      "paragraphs": [
+        "Page 1 of the 2026 Form 1040 asks every filer a different question: \"{{form-1040-question.words}}\" It has Yes and No boxes.",
+        "The IRS draft instructions say when to check Yes. They do not say what happens if a filer checks No or leaves it blank. The answer does not settle who can get the refunded part of the credits. {{schedule-3a.name}} asks about that.",
+        "A lawsuit over this question is separate from the two over the refund rule. In {{form-1040-question.case}}, {{form-1040-question.number}}, a hearing on pausing the question is set for {{form-1040-question.hearing}}."
+      ],
+      "sources": ["form-1040", "form-1040-draft-instructions", "form-1040-question-case"]
+    }
+  ],
+  "twoChecks": [
+    {
+      "id": "agency-checks-documents",
+      "heading": "SNAP and Medicaid: the agency checks documents",
+      "paragraphs": [
+        "A navigator can use the code on a card to find the rules for that status. The agency makes the decision.",
+        "SNAP asks for a document for each person applying who is not a citizen, and checks it through SAVE, the federal status system. Medicaid checks through a federal data service first, and asks for papers if that does not settle it."
+      ],
+      "sources": ["snap-status-check", "medicaid-status-check"]
+    },
+    {
+      "id": "taxpayer-answers",
+      "heading": "Free tax help (VITA and TCE): the taxpayer answers",
+      "paragraphs": [
+        "For the refund, the tax return asks about status on {{schedule-3a.name}}. The taxpayer answers for themselves and signs the return under penalty of perjury. Page 1 of Form 1040 asks a separate question about citizenship or permission to work.",
+        "The rule does not ask a volunteer to check immigration papers or decide anyone's status. If the IRS questions the answer later, the taxpayer can send documents then."
+      ],
+      "sources": ["refund-rule"]
+    }
+  ]
+}

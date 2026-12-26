@@ -46,8 +46,11 @@ time does not change evidence review dates or confirm pending claims.
 
 # Tool walkthrough videos
 
-Each tool page has a silent walkthrough video under "How this tool works", from the Tools page to the tool's
-finished answer. `scripts/record-tool-videos` holds one recording script per tool and the shared steps in
+The recorder here makes silent walkthrough videos. Since December 26, 2026 only the navigator's row on the Tools page
+still shows one; the other tools show the narrated videos listed in `docs/video-inventory.md`, which this recorder does
+not make. Running it for one of them would replace the narrated video with a silent one.
+
+`scripts/record-tool-videos` holds one recording script per tool and the shared steps in
 `recording.mjs`. The captions read their figures from the page, so a re-recording shows the tool's current answers.
 
 Re-record a tool after it changes, in the same pull request:

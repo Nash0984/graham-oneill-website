@@ -1,45 +1,13 @@
-A tax-site volunteer helps a single parent. One visit can connect the family’s tax return with selected benefit checks.
-
-Open the tool from the Tools page.
-
-Start with the household questions.
-
-California; parent, 34, valid work SSN.
-
-Single on December 31.
-
-Children ages 4 and 7 live there year-round.
-
-7-year-old: school lunch.
-
-Filing status: head of household.
-
-Part III: $9,000 in W-2 wages.
-
-SNAP: no other income, disability or farm work.
-
-$1,100 rent; separate heat adds $686 allowance.
-
-$40 in bank; SNAP within 7 days.
-
-Both forms name the taxpayer and tax site.
-
-Consent to use: choose each benefit check.
-
-Taxpayer signs consent to use with a PIN.
-
-Consent to disclose lists the referral details.
-
-The taxpayer may decline either form; tax preparation continues.
-
-They could get back about $4,585.
-
-SNAP on signed consent; may arrive in 7 days.
-
-Medicaid and CHIP.
-
-WIC for the 4-year-old.
-
-Free meals for the 7-year-old.
-
-They could get back about $4,585. $808 a month in SNAP (7-day test), Medicaid or CHIP for 3 people, WIC for 1 person, free school meals.
+Ana came in for free tax help. She earned $24,000 and has two children. What else can this visit find?
+Start with who lives at home.
+The 2026 return asks a new question: is she a citizen, a national or a qualified alien?
+Ana answers it herself. The tool never asks which status she has.
+Add her pay,
+then her rent.
+Each benefit check needs her consent. She picks the ones she wants.
+Her refund comes to about $10,513.
+And of seven benefits checked, her family may qualify for six.
+SNAP could add about $623 a month. Health coverage could reach all three of them.
+And once they get SNAP, free school meals need no application.
+Staff can open any check and see how it was worked out.
+One visit, one set of answers, and a plan to take home.

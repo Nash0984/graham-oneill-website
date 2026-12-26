@@ -1,4 +1,5 @@
 import { APS_GUIDE, SOURCES, readingFor } from '@/data/notes';
+import { FORM_1040_QUESTION, STATUS_AS_OF, fillFacts, sourceFor } from '@/tools/shared-policy-facts/policy-facts';
 import { Cite, NotePage, NoteTable } from './note-parts';
 
 /** What a filer is likely to ask, and the answer the rule gives. */
@@ -13,8 +14,11 @@ const QUESTIONS = [
   [
     'Do I have to answer a question about my status?',
     <>
-      No. The new form, Schedule 3-A, lets you skip it if you give up the refunded part of your credits
-      (<Cite href={SOURCES.td10064}>91 FR 85201</Cite>).
+      The return has two questions, on two forms. Schedule 3-A lets you skip its status question if you give up the
+      refunded part of your credits (<Cite href={SOURCES.td10064}>91 FR 85201</Cite>).{' '}
+      {FORM_1040_QUESTION.paragraphs.slice(0, 2).join(' ')}{' '}
+      (<Cite href={sourceFor('form-1040').url}>{sourceFor('form-1040').label}</Cite>;{' '}
+      <Cite href={sourceFor('form-1040-draft-instructions').url}>draft instructions</Cite>)
     </>,
   ],
   [
@@ -37,11 +41,16 @@ export default function FilingSeason2027AndTd10064() {
   return (
     <NotePage
       slug="filing-season-2027-and-td-10064"
-      checkedOn="December 25, 2026"
+      checkedOn="December 26, 2026"
       lede="A rule Treasury published on December 23, 2026 will make some people's tax refunds smaller this filing season. Others may give up credits they can still get because the rule is confusing. Free tax sites and agencies can help prevent that second loss."
       sources={[
         <Cite href={SOURCES.td10064}>Treasury and IRS, T.D. 10064, 91 FR 85190-85212 (December 23, 2026)</Cite>,
         <Cite href={SOURCES.schedule3aDraft}>IRS, draft 2026 Schedule 3-A (Form 1040), Federal Public Benefit</Cite>,
+        <Cite href={sourceFor('cambridge').url}>{sourceFor('cambridge').label}, court docket</Cite>,
+        <Cite href={sourceFor('taxpayer-rights').url}>{sourceFor('taxpayer-rights').label}, court docket</Cite>,
+        <Cite href={sourceFor('form-1040-question-case').url}>{sourceFor('form-1040-question-case').label}, court docket</Cite>,
+        <Cite href={sourceFor('form-1040').url}>{sourceFor('form-1040').label}</Cite>,
+        <Cite href={sourceFor('form-1040-draft-instructions').url}>{sourceFor('form-1040-draft-instructions').label}</Cite>,
         <Cite href={SOURCES.formW42027}>IRS, 2027 Form W-4, Employee's Withholding Certificate</Cite>,
         <Cite href={SOURCES.usc26Section6409}>26 U.S.C. 6409, refunds disregarded in federally funded programs</Cite>,
       ]}
@@ -66,13 +75,20 @@ export default function FilingSeason2027AndTd10064() {
       </p>
       <p>
         Everyone else keeps the part of a credit that lowers their tax. They also still get back tax withheld from their pay
-        (<Cite href={SOURCES.td10064}>91 FR 85204, 85208</Cite>). Treasury's rough estimate is that 200,000 to 700,000
-        taxpayers will lose the refunded part, worth $0.7 billion to $2.6 billion a year
+        (<Cite href={SOURCES.td10064}>91 FR 85204, 85208</Cite>). Treasury's rough estimate is that {fillFacts('{{refund-rule.fewest-taxpayers}} to {{refund-rule.most-taxpayers}}')}{' '}
+        taxpayers likely can't get the refunded part, worth {fillFacts('{{refund-rule.lowest-yearly-total}} to {{refund-rule.highest-yearly-total}}')} a year
         (<Cite href={SOURCES.td10064}>91 FR 85204</Cite>).
       </p>
       <p>
         The rule takes effect February 22, 2027, but it covers tax years ending on or after December 23, 2026. That
         includes the 2026 returns people will file in early 2027. Check for updates before you train anyone.
+      </p>
+      <p>
+        As of {STATUS_AS_OF}, two federal lawsuits ask a court to block the rule, and no court had ruled:{' '}
+        <Cite href={sourceFor('cambridge').url}>{sourceFor('cambridge').label}</Cite> and{' '}
+        <Cite href={sourceFor('taxpayer-rights').url}>{sourceFor('taxpayer-rights').label}</Cite>. A third lawsuit,{' '}
+        <Cite href={sourceFor('form-1040-question-case').url}>{sourceFor('form-1040-question-case').label}</Cite>, is about a
+        question on Form 1040 and not this rule. Its hearing is set for {fillFacts('{{form-1040-question.hearing}}')}.
       </p>
 
       <h2 id="four-questions-to-be-ready-for">Questions filers may ask</h2>
@@ -82,8 +98,8 @@ export default function FilingSeason2027AndTd10064() {
         rows={QUESTIONS}
       />
       <p>
-        On December 25, 2026 I could find only a <Cite href={SOURCES.schedule3aDraft}>draft of Schedule 3-A</Cite> on the
-        IRS site. Use the final form and its instructions once they're out.
+        On December 26, 2026 I could find only a <Cite href={SOURCES.schedule3aDraft}>draft of Schedule 3-A</Cite> on the
+        IRS site, marked not for filing. Use the final form and its instructions once they're out.
       </p>
 
       <h2 id="a-smaller-refund-isnt-a-new-tax-bill">Effect on refunds and withholding</h2>

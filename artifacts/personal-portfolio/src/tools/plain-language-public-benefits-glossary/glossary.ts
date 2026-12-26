@@ -11,6 +11,8 @@ import LINT_SPEC from './schema/lint_spec.json' with { type: 'json' };
 import MANIFEST from './schema/manifest.json' with { type: 'json' };
 import EXTENSION from './schema-extensions/organization-functions.json' with { type: 'json' };
 import VITA_TAX_EXTENSION from './schema-extensions/vita-tax-and-hearings.json' with { type: 'json' };
+import NEW_RULES_EXTENSION from './schema-extensions/new-rules-and-court-orders.json' with { type: 'json' };
+import { fillFacts, sourceFor } from '../shared-policy-facts/policy-facts.ts';
 
 export interface Jurisdiction { jurisdiction_code: string; name: string; select_label: string }
 export interface Entry {
@@ -114,21 +116,39 @@ const withoutBuildOnly = <T extends object>(rows: T[]) =>
 const ALL_JURISDICTIONS = [...JURISDICTIONS_DATA, ...EXTENSION.jurisdictions, ...VITA_TAX_EXTENSION.jurisdictions].sort((a, b) =>
   a.jurisdiction_code === 'US' ? -1 : b.jurisdiction_code === 'US' ? 1 : a.jurisdiction_code.localeCompare(b.jurisdiction_code));
 
-export const REPO = ENGINE.createRepository({
+// The newest rule, court and sign-in terms name each date and number in braces and each source by name, both read from
+// the shared policy facts, so a term here says what the other tools say.
+const NEW_RULE_ENTRIES = NEW_RULES_EXTENSION.entries.map((entry) => ({
+  ...entry,
+  resident_definition: fillFacts(entry.resident_definition),
+  resident_example: fillFacts(entry.resident_example),
+}));
+const NEW_RULE_BINDINGS = NEW_RULES_EXTENSION.bindings.map(({ policy_fact_source: sourceName, ...binding }) => {
+  const source = sourceFor(sourceName);
+  return {
+    ...binding,
+    citation_label: source.label,
+    authority_url: source.url,
+    staff_qc_operational_note: fillFacts(binding.staff_qc_operational_note),
+    last_verified_date: source.checkedOn,
+  };
+});
+
+/** Everything the lookup and the checker read. scripts/build-offline-glossary.mjs writes the same bundle into the offline copy. */
+export const BUNDLE = {
   jurisdictions: ALL_JURISDICTIONS,
-  entries: withoutBuildOnly([...ENTRIES_DATA, ...EXTENSION.entries, ...VITA_TAX_EXTENSION.entries]),
-  bindings: [...BINDINGS_DATA, ...EXTENSION.bindings, ...VITA_TAX_EXTENSION.bindings],
+  entries: withoutBuildOnly([...ENTRIES_DATA, ...EXTENSION.entries, ...VITA_TAX_EXTENSION.entries, ...NEW_RULE_ENTRIES]),
+  bindings: [...BINDINGS_DATA, ...EXTENSION.bindings, ...VITA_TAX_EXTENSION.bindings, ...NEW_RULE_BINDINGS],
   parameters: withoutBuildOnly(PARAMETERS_DATA),
   lint_spec: LINT_SPEC,
   manifest: MANIFEST,
-});
+};
+export const REPO = ENGINE.createRepository(BUNDLE);
 
 export const VERSION = MANIFEST.schema_version;
 export const VERIFIED_ON = MANIFEST.generated_date;
 export const BUNDLE_FINGERPRINT = MANIFEST.bundle_sha256;
 export const OFFLINE_FILE = 'downloads/plain-language-public-benefits-glossary.html';
-/** The offline file holds the v3 terms only, without the ones in schema-extensions/. */
-export const OFFLINE_TERM_COUNT = ENTRIES_DATA.filter((entry) => entry.verification_status === 'verified' && entry.audience === 'resident').length;
 export const JURISDICTIONS: Jurisdiction[] = REPO.jurisdictions;
 export const formatPlainDate = (iso: string) => ENGINE.formatPlainDate(iso);
 const TWO_DIGITS = 2;

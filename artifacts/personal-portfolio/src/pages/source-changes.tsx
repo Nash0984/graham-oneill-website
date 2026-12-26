@@ -2,12 +2,14 @@
 // src/tools/source-changes.json, beside the tools, so a change to a tool's sources and its entry here go in together.
 import { Link } from 'wouter';
 import SOURCE_CHANGES from '@/tools/source-changes.json';
+import { fillFacts } from '@/tools/shared-policy-facts/policy-facts';
 import { readableDate } from '@/tools/source-record';
 import LINK_CHECKS from '@/tools/source-link-checks.json';
 
 interface SourceChange { date: string; tool: string; change: string; reason: string }
 
-const CHANGES: SourceChange[] = SOURCE_CHANGES.changes;
+/** Each entry with its shared facts filled in, so a date or case number here is the one the tools show. */
+const CHANGES: SourceChange[] = SOURCE_CHANGES.changes.map((entry) => ({ ...entry, change: fillFacts(entry.change), reason: fillFacts(entry.reason) }));
 /** The days with changes, newest first, each with its changes in the order the file lists them. */
 const DAYS = [...new Set(CHANGES.map((entry) => entry.date))]
   .sort((a, b) => b.localeCompare(a))

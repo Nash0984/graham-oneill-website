@@ -25,9 +25,9 @@ export function PartnerChangeReportingVideos() {
             captionId={`pcr-video-${id}`}
             caption={(
               <>
-                <strong>{title}.</strong> A parent of two answers one short form. The results show five likely programs, the
-                question staff would ask about the sixth, and the rule behind each answer. A voice explains each step, and the
-                captions are part of the picture. A written transcript is linked below.
+                <strong>{title}.</strong> A parent of two answers one short form, with the rent and the bills they pay. The results
+                show five likely programs, the question staff would ask about the sixth, and the rule behind each answer. A voice
+                explains each step, and the captions are part of the picture. A written transcript is linked below.
               </>
             )}
           />

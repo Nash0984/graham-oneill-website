@@ -1129,7 +1129,7 @@
       "not_used_in": [],
       "resident_plain_term": "citizenship and status check before a tax credit pays you cash back",
       "resident_definition": "A new IRS rule for 2026 tax returns and later. You get the cash-back part of some tax credits only if you are a U.S. citizen, a U.S. national or a qualified alien. On a joint return, one spouse is enough. The rule covers the EITC, the Child Tax Credit, the American Opportunity Tax Credit and the Adoption Credit. It does not change the part that lowers the tax you owe.",
-      "resident_example": "Fill out Schedule 3-A with your tax return. A Social Security number alone does not show that you qualify.",
+      "resident_example": "You answer the status question on Schedule 3-A. Use the final form, not the draft. A Social Security number alone does not show that you qualify.",
       "ui_code_rule": "Keep 'Schedule 3-A' and explain it as 'citizenship and status check before a tax credit pays you cash back'. Say that one spouse is enough on a joint return.",
       "banned_ui_patterns": [
         "all tax credits banned"

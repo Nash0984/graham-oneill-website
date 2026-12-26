@@ -10,10 +10,14 @@ import { test } from 'node:test';
 const TOOL_DIR = new URL('../src/tools/plain-language-public-benefits-glossary/', import.meta.url);
 const glossary = await import('../src/tools/plain-language-public-benefits-glossary/glossary.ts');
 const { REPO, TERMS, JURISDICTIONS, BUNDLE_FINGERPRINT, OFFLINE_FILE, SAMPLES, checkText, lookUp, notCoveredHint, plainWordFixes, ruleValues } = glossary;
+const { offlineGlossaryPage } = await import('../scripts/build-offline-glossary.mjs');
 const { CURE_SCENARIOS, buildCurePacket } = await import('../src/tools/plain-language-public-benefits-glossary/cure-packets.ts');
 
 const extension = JSON.parse(readFileSync(new URL('schema-extensions/organization-functions.json', TOOL_DIR), 'utf8'));
 const vitaTaxExtension = JSON.parse(readFileSync(new URL('schema-extensions/vita-tax-and-hearings.json', TOOL_DIR), 'utf8'));
+const newRules = JSON.parse(readFileSync(new URL('schema-extensions/new-rules-and-court-orders.json', TOOL_DIR), 'utf8'));
+const { FACTS, SOURCES, fillFacts } = await import('../src/tools/shared-policy-facts/policy-facts.ts');
+const ADDED_TERMS = extension.entries.length + vitaTaxExtension.entries.length + newRules.entries.length;
 const manifest = JSON.parse(readFileSync(new URL('schema/manifest.json', TOOL_DIR), 'utf8'));
 const vectors = JSON.parse(readFileSync(new URL('schema/golden_lint_vectors.json', TOOL_DIR), 'utf8'));
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -63,9 +67,9 @@ test('the engine here gives every result in the 58 v3 test cases', () => {
 });
 
 test('the lookup shows every term written for residents, each with an https source', () => {
-  // The 150 v3 entries (142 written for residents) plus the additive organization-functions and VITA/tax/hearings entries.
-  assert.equal(REPO.entries.length, 150 + extension.entries.length + vitaTaxExtension.entries.length);
-  assert.equal(TERMS.length, 142 + extension.entries.length + vitaTaxExtension.entries.length);
+  // The 150 v3 entries (142 written for residents) plus the entries in the three files in schema-extensions/.
+  assert.equal(REPO.entries.length, 150 + ADDED_TERMS);
+  assert.equal(TERMS.length, 142 + ADDED_TERMS);
   assert.equal(JURISDICTIONS.length, 10 + extension.jurisdictions.length + vitaTaxExtension.jurisdictions.length);
   TERMS.forEach((term) => {
     const links = [...term.citations, ...term.statuteCitations, ...term.federalCitations];
@@ -90,7 +94,7 @@ test('search finds terms by everyday words, short forms and citations, local pro
   assert.equal(names('eitc', 'US')[0], 'tax-eitc');
   assert.deepEqual(names('medicare'), []);
   assert.match(notCoveredHint('medicare'), /Medicaid and CHIP, not Medicare/);
-  assert.equal(lookUp('').terms.length, 142 + extension.entries.length + vitaTaxExtension.entries.length);
+  assert.equal(lookUp('').terms.length, 142 + ADDED_TERMS);
 });
 
 test('the Medicaid work hours card works out $580 a month from the federal minimum wage', () => {
@@ -115,22 +119,51 @@ test('the sample notice gets plain word swaps and keeps its amount and dates', (
   assert.equal(checkText(SAMPLES.notice.text, 'resident', 'en', SAMPLES.notice.source, 'ALL', '2026-12-01').readability.meets_plain_target, false);
 });
 
-test('the offline copy is Graham\'s v3 page, with the same data and engine', () => {
+test('the offline copy holds the same terms, data and engine as the page', () => {
   const page = readFileSync(new URL(`../public/${OFFLINE_FILE}`, import.meta.url), 'utf8');
+  // Written by scripts/build-offline-glossary.mjs. A change to a term, a source or a shared fact needs a fresh copy.
+  assert.equal(page, offlineGlossaryPage(page), 'run pnpm run glossary:offline');
   const between = (name) => page.split(`/* BEGIN ${name} */`)[1].split(`/* END ${name} */`)[0].trim();
   const { manifest: offlineManifest, ...tables } = JSON.parse(between('schema data'));
   assert.deepEqual(offlineManifest, manifest);
   assert.deepEqual(Object.keys(tables).sort(), ['bindings', 'entries', 'jurisdictions', 'lint_spec', 'parameters']);
-  // The v3 build leaves out four fields that only its own checks read.
-  const buildOnly = new Set(['source_adapter', 'api_endpoint', 'banned_ui_patterns', 'fr_document_number']);
-  const published = (row) => Object.fromEntries(Object.entries(row).filter(([key]) => !buildOnly.has(key)));
-  for (const [name, table] of Object.entries(tables)) {
-    const data = JSON.parse(readFileSync(new URL(`schema/${name}.json`, TOOL_DIR), 'utf8'));
-    assert.deepEqual(table, name === 'entries' || name === 'parameters' ? data.map(published) : data, name);
-  }
+  const offlineTerms = tables.entries.filter((entry) => entry.verification_status === 'verified' && entry.audience === 'resident').map((entry) => entry.entry_id);
+  assert.deepEqual(offlineTerms.sort(), TERMS.map((term) => term.id).sort());
+  assert.doesNotMatch(between('schema data'), /\{\{(?:refund-rule|status|ebt-proposal|kansas-order|cambridge|sign-in-guideline)/, 'no fact left to fill in');
   assert.equal(between('lint_engine.js'), readFileSync(new URL('lint_engine.js', TOOL_DIR), 'utf8').trim());
   assert.doesNotMatch(page, /<script[^>]+src=/i, 'loads no outside script');
   assert.doesNotMatch(page, /<link[^>]+stylesheet/i, 'loads no outside stylesheet');
+});
+
+test('the new rule, court and sign-in terms are found by everyday words, with their facts and links from the shared file', () => {
+  const expected = {
+    'rule-schedule-3-a': 'schedule 3-a', 'rule-form-1040-work-authorization-question': 'citizenship question', 'rule-stay-of-a-rule': 'stay', 'rule-filing-deadline-waiver': 'backdate',
+    'rule-ebt-card-lock': 'freeze card', 'rule-passkey': 'security questions', 'rule-ex-parte-verification': 'ex parte',
+  };
+  assert.deepEqual(newRules.entries.map((entry) => entry.entry_id), Object.keys(expected));
+  Object.entries(expected).forEach(([id, query]) => assert.ok(names(query, 'US').slice(0, 3).includes(id), `${query}: ${names(query, 'US').slice(0, 5).join()}`));
+  newRules.entries.forEach((entry) => {
+    const term = TERMS.find(({ id }) => id === entry.entry_id);
+    assert.deepEqual(entry.match_tokens, [], `${entry.entry_id} would change what the text checker finds`);
+    const words = [term.name, term.plainTerm, term.definition, term.example, term.staffNote, term.screenRule].join(' ');
+    // Plain keyboard characters only, and no fact left in braces.
+    assert.doesNotMatch(words, /[^\x20-\x7e]|\{\{/u, entry.entry_id);
+    // A year typed into a term would not change when the shared file does, so each date is named in braces.
+    assert.doesNotMatch([entry.resident_definition, entry.resident_example].join(' '), /\b20\d\d\b/, entry.entry_id);
+  });
+  newRules.bindings.forEach((binding) => {
+    assert.equal('authority_url' in binding, false, `${binding.binding_id} reads its link from the shared file`);
+    const term = TERMS.find(({ id }) => id === binding.entry_id);
+    const source = SOURCES[binding.policy_fact_source];
+    assert.ok(term.citations.some((citation) => citation.url === source.url && citation.checkedOn === source.checkedOn), binding.binding_id);
+  });
+  const lock = TERMS.find(({ id }) => id === 'rule-ebt-card-lock');
+  assert.match(lock.example, /The USDA rule is not final\. .*December 22, 2026/);
+  assert.match(lock.staffNote, /The two-year deadline is in the preamble, not in the proposed regulation text/);
+  assert.match(TERMS.find(({ id }) => id === 'rule-schedule-3-a').example, new RegExp(`${fillFacts('{{status.as-of}}')}.*Do not file a draft`));
+  assert.equal(FACTS['ebt-proposal.printed-number'], 'FNS-2025-0137');
+  // The glossary does not cover unemployment insurance, so that search still says so in place of one stray term.
+  assert.deepEqual(names('unemployment', 'US').filter((id) => id.startsWith('rule-')), []);
 });
 
 test('the organization-functions extension is additive, verified, sourced and invisible to the text checker', () => {
@@ -158,6 +191,7 @@ test('the organization-functions extension is additive, verified, sourced and in
 test('a federal term and a state system term are found by everyday words', () => {
   assert.ok(names('advance planning document', 'ALL').includes('org-apd'));
   assert.ok(names('sole source', 'ALL').includes('org-noncompetitive-procurement'));
+  assert.equal(names('churn', 'US')[0], 'org-administrative-churn');
   assert.ok(names('MD THINK', 'US-MD').includes('org-system-md'));
 });
 
