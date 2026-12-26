@@ -28,6 +28,7 @@ import { fileURLToPath } from 'node:url';
 import {
   ROOTS, ROOT_PREFIXES, RULE_FILES, splitRuleFiles,
 } from '../../artifacts/personal-portfolio/src/tools/benefit-and-tax-rules/rules-for-the-browser.js';
+import { recordsFromApi } from '../../artifacts/personal-portfolio/src/tools/benefit-and-tax-rules/pinned-pack.js';
 import { retryTransient, TransientError } from './retry-transient.mjs';
 
 
@@ -161,13 +162,16 @@ async function fromPublishedRelease(requested) {
   const fromRunning = splitRuleFiles(running.rules.map((rule) => rule.record));
   const fromFull = splitRuleFiles(full.rules.map((rule) => rule.record));
   if (JSON.stringify(fromRunning.files) !== JSON.stringify(fromFull.files)) throw new Error(`The running pack of ${release.commit} does not give the files the full records give.`);
-  const runningById = new Map(running.rules.map((rule) => [rule.id, rule.sha256]));
   return {
     records: full.rules.map((rule) => rule.record),
     engine: Object.fromEntries(ENGINE_FILES.map((name) => [name, fs.readFileSync(path.join(target, name))])),
     release: { repository: 'Nash0984/rules-jawn', commit: release.commit, branch: 'main', version: release.version, api, manifestSha256: release.manifestSha256, prefixes: ROOT_PREFIXES },
-    // The SHA-256 of each rule's running view, which the page checks each fetched rule against.
-    provenance: (ids) => ({ runningSha256: Object.fromEntries(ids.map((id) => [id, runningById.get(id)])) }),
+    // The SHA-256 of the running view of every rule in the pack, which the page checks each fetched rule against. It covers
+    // the retired records that a prefix brings and splitRuleFiles then drops, because the page takes a pack only when it
+    // holds exactly the pinned rules.
+    provenance: () => ({ runningSha256: Object.fromEntries(running.rules.map((rule) => [rule.id, rule.sha256])) }),
+    // What the page's own loader does with this pack at run time: it throws when the page would fall back to the bundled copy.
+    checkAsPage: (pinned) => recordsFromApi(pinned, async () => Response.json(running)),
   };
 }
 
@@ -186,6 +190,7 @@ const release = {
   workedExamplesJsonSha256: sha256(examplesText),
   ...source.provenance(ids),
 };
+await source.checkAsPage?.(release);
 fs.mkdirSync(path.join(target, 'rule-engine'), { recursive: true });
 for (const entry of RULE_FILES) fs.writeFileSync(path.join(target, entry.file), texts[entry.name]);
 for (const name of ENGINE_FILES) fs.writeFileSync(path.join(target, name), source.engine[name]);

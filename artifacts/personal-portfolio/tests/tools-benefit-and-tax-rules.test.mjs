@@ -54,9 +54,16 @@ test('the copied rules are the ones release.json records', () => {
   assert.equal(crypto.createHash('sha256').update(wicAndLiheapText).digest('hex'), release.wicAndLiheapRulesJsonSha256);
   for (const own of OWN_FILES) assert.equal(crypto.createHash('sha256').update(own.text).digest('hex'), release[own.key], `${own.file} differs from release.json`);
   assert.equal(allRules.length, release.rules);
-  // A copy from a local clone records each rule file's SHA-256; a copy from a published release records each rule's
-  // running-view SHA-256, which the page checks fetched rules against.
-  assert.equal(Object.keys(release.sourceFiles ?? release.runningSha256).length, release.rules);
+  // A copy from a local clone records each rule file's SHA-256. A copy from a published release records the running-view
+  // SHA-256 of every rule in the release's pack, which the page checks fetched rules against: the rules above, and any retired
+  // record a prefix brings, which the page drops.
+  if (release.sourceFiles) assert.equal(Object.keys(release.sourceFiles).length, release.rules);
+  else {
+    const copied = new Set(allRules.map((rule) => rule.id));
+    assert.deepEqual([...copied].filter((id) => !(id in release.runningSha256)), [], 'every copied rule is pinned');
+    const pinnedOnly = Object.keys(release.runningSha256).filter((id) => !copied.has(id));
+    assert.ok(pinnedOnly.every((id) => release.prefixes.some((prefix) => id.startsWith(prefix))), `only a prefix brings a rule the page drops: ${pinnedOnly}`);
+  }
   if (release.api) assert.match(release.manifestSha256, /^[0-9a-f]{64}$/u);
   assert.match(release.commit, /^[0-9a-f]{40}$/u);
 });
@@ -133,6 +140,16 @@ test('the browser takes rules from the API only when every rule matches the pinn
     assert.deepEqual(fromApi.files, bundledFiles, 'the API pack splits into the bundled files');
     assert.equal(good.asked.length, 1);
     assert.match(good.asked[0], /^https:\/\/rules\.test\/v1\/releases\/a{40}\/pack\?roots=[^&]+&prefixes=medicaid\.magi-income-standards\.&view=running$/u, 'the request names only the release and rule ids');
+
+    // Dec 26, 2026: a pack holds the retired records its prefixes match, and the pin left them out, so the live page refused
+    // every pack and always read the bundled copy. The pin now names them, and the page drops them.
+    const retired = { id: 'medicaid.magi-income-standards.retired', title: 'Retired', versions: [{ effective: { from: '2020-01-01' }, status: 'retired', value: 1, legal_basis: [] }] };
+    const withRetired = answering(packOf([...allRules, retired]));
+    const pinnedWithRetired = { ...pinned, runningSha256: { ...pinned.runningSha256, [retired.id]: hash(JSON.stringify(retired)) } };
+    const dropped = await loadRuleFiles({ release: pinnedWithRetired, inBrowser: true, fetchRules: withRetired.fetchRules, bundled: async () => { throw new Error('not needed'); } });
+    assert.equal(dropped.source, 'rules API');
+    assert.deepEqual(dropped.files, bundledFiles, 'a retired record the pin names is dropped');
+    assert.equal((await loadRuleFiles({ release: pinned, inBrowser: true, fetchRules: withRetired.fetchRules, bundled: async () => bundledFiles })).source, 'bundled copy', 'a rule the pin does not name is refused');
 
     const changed = structuredClone(allRules);
     changed[0].title = 'Changed';

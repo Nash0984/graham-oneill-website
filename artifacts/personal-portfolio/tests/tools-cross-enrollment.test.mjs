@@ -97,12 +97,21 @@ test('pay over the federal SNAP limit says many jurisdictions use a higher one',
   assert.match(over.nextStep, /^Apply anyway/);
 });
 
-test('where the rules hold no TANF income limit yet, TANF is not checked, and the lead does not count it as can\'t tell', () => {
-  const summary = crossEnrollment(visit({ jurisdiction: 'WY', county: '' }));
+test('where the rules hold no TANF income limit, TANF is not checked, and the lead does not count it as can\'t tell', () => {
+  // The rules hold a test for the 50 States and DC. Guam is not among the places the intake offers, so it stands in for a place with none.
+  const summary = crossEnrollment(visit({ jurisdiction: 'GU', county: '', uses: { snap: true, tanf: true } }));
   assert.equal(row(summary, 'tanf').outcome, 'not_held');
-  assert.equal(summary.checked, 6);
+  assert.equal(summary.checked, 1);
   assert.equal(summary.cantTell, 0);
-  assert.equal(summaryLead(summary), 'The intake checked 6 of 7 benefits programs: the family may qualify for 6.');
+  assert.equal(summaryLead(summary), 'The intake checked 1 of 7 benefits programs: the family may qualify for 1.');
+});
+
+test('TANF reads the rent and where in New York the family lives', () => {
+  const at = (extra) => row(crossEnrollment(visit({ input: { ...input, wagesCents: 900 * 12 * 100, ...extra }, jurisdiction: 'NY', county: '' })), 'tanf').outcome;
+  // New York City counts rent to $400 for 3: $389 + $400 + $150 off pay, so pay under $939 passes, and with no rent pay under $539.
+  assert.equal(at({ rentCents: 100000, newYorkArea: 'new-york-city' }), 'likely');
+  assert.equal(at({ rentCents: 0, newYorkArea: 'new-york-city' }), 'not_likely');
+  assert.equal(at({ rentCents: 100000, newYorkArea: 'rest-of-state' }), 'cant_tell');
 });
 
 test('a consent signed only for checks that cannot run says so, and never says no consent was signed', () => {
@@ -112,7 +121,7 @@ test('a consent signed only for checks that cannot run says so, and never says n
   assert.equal(summary.checked, 0);
   assert.equal(summary.consented, 1);
   assert.equal(summaryLead(summary), 'The taxpayer signed a consent to use, but none of the selected checks could run. Each row explains why.');
-  const onlyTanf = crossEnrollment(visit({ jurisdiction: 'WY', county: '', uses: Object.fromEntries(PROGRAMS.map(({ id }) => [id, id === 'tanf'])) }));
+  const onlyTanf = crossEnrollment(visit({ jurisdiction: 'GU', county: '', uses: Object.fromEntries(PROGRAMS.map(({ id }) => [id, id === 'tanf'])) }));
   assert.equal(summaryLead(onlyTanf), 'The taxpayer signed a consent to use, but none of the selected checks could run. Each row explains why.');
 });
 

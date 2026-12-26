@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-const { SNAP_RULES_DAY, elderlyAge, elderlyOrDisabled, expeditedService, farmworkerNewSource, medicalDeduction, utilityAllowance } = await import('../src/tools/tax-credits-and-benefits-screening/snap-rules.js');
+const { ALASKA_AREAS, ALASKA_UTILITY_REGIONS, SNAP_RULES_DAY, SNAP_RULE_BOOK, elderlyAge, elderlyOrDisabled, expeditedService, farmworkerNewSource, medicalDeduction, snapPlace, utilityAllowance } = await import('../src/tools/tax-credits-and-benefits-screening/snap-rules.js');
 const { snapScreen } = await import('../src/tools/tax-credits-and-benefits-screening/run-screening.js');
 const EXAMPLES = JSON.parse(readFileSync(new URL('../src/tools/benefit-and-tax-rules/worked-examples.json', import.meta.url), 'utf8'));
 
@@ -23,7 +23,7 @@ const examplesOf = (id) => {
 function placeOf(facts) {
   if (facts.jurisdiction_code === 'NYC') return { jurisdiction: 'NY', newYorkArea: 'new-york-city' };
   if (facts.jurisdiction_code === 'NY') return { jurisdiction: 'NY', newYorkArea: facts.lives_in_nassau_or_suffolk ? 'nassau-or-suffolk' : 'rest-of-state' };
-  return { jurisdiction: facts.jurisdiction_code, newYorkArea: null };
+  return { jurisdiction: facts.jurisdiction_code, newYorkArea: null, alaskaUtilityRegion: facts.alaska_utility_area ?? null };
 }
 const SINGLE = { filingStatus: 'single', children: 0, withheldCents: 0, childCareCents: 0, snapHouseholdSize: 1 };
 
@@ -114,8 +114,8 @@ test('a California household with a member 64 gets the heating and cooling allow
 });
 
 test('where the shared rules hold no allowance, the screen uses the utility costs the household enters', () => {
-  // Texas's fiscal year 2027 allowance is not in the shared rules yet.
-  const snap = snapScreen({ ...SINGLE, wagesCents: 1200000, rentCents: 70000, jurisdiction: 'TX', utilityKind: 'heating-and-cooling', utilityCostsCents: 15000 });
+  // Georgia had not published its fiscal year 2027 allowance when the release was made.
+  const snap = snapScreen({ ...SINGLE, wagesCents: 1200000, rentCents: 70000, jurisdiction: 'GA', utilityKind: 'heating-and-cooling', utilityCostsCents: 15000 });
   assert.deepEqual([snap.utilities.published, snap.utilities.utilCents], [false, 15000]);
   const entered = snap.lines.find((line) => line.label === 'Utilities the household pays');
   assert.deepEqual([entered.cents, entered.entered], [15000, true]);
@@ -147,6 +147,25 @@ test('New York reads the allowance for New York City, for Nassau and Suffolk, or
   const at = (newYorkArea) => snapScreen({ ...SINGLE, wagesCents: 0, rentCents: 0, jurisdiction: 'NY', newYorkArea, utilityKind: 'heating-and-cooling' }).utilities.utilCents;
   assert.deepEqual([at('new-york-city'), at('nassau-or-suffolk')], [110000, 102300]);
   assert.ok(at('rest-of-state') > 0);
+});
+
+test('Alaska reads the allowance for its region, from the Alaska Department of Health\'s October 2026 chart', () => {
+  const at = (alaskaUtilityRegion, utilityKind = 'heating-and-cooling') => snapScreen({ ...SINGLE, wagesCents: 0, rentCents: 0, jurisdiction: 'AK', alaskaArea: 'alaska-urban', alaskaUtilityRegion, utilityKind }).utilities;
+  assert.deepEqual(ALASKA_UTILITY_REGIONS.map((region) => region.id), ['central', 'northern', 'northwest', 'southcentral', 'southeast', 'southwest']);
+  assert.deepEqual(ALASKA_UTILITY_REGIONS.map((region) => at(region.id).utilCents), [64700, 85400, 114600, 61200, 53500, 110100]);
+  assert.deepEqual(ALASKA_UTILITY_REGIONS.map((region) => at(region.id, 'telephone').utilCents), [2700, 3600, 3800, 2800, 3700, 3700]);
+  // The chart lists no trash amount, so the screen asks what the household pays.
+  assert.equal(at('central', 'trash').published, false);
+  assert.throws(() => at('juneau'), /which utility region of Alaska/);
+});
+
+test('every area and region of Alaska the intake offers is one the shared rules read, with the places in it', () => {
+  for (const { id, words, places } of [...ALASKA_AREAS, ...ALASKA_UTILITY_REGIONS]) assert.ok(words && places.endsWith('.'), id);
+  for (const { id } of ALASKA_AREAS) assert.equal(SNAP_RULE_BOOK.value('snap.allotment-area', snapPlace({ jurisdiction: 'AK', alaskaArea: id }), SNAP_RULES_DAY), id);
+  // 7 CFR 272.7(b) puts each of these in one area only.
+  for (const [place, area] of [['Nenana, Skwentna', 'alaska-rural-1'], ['Bethel', 'alaska-rural-2'], ['Cold Bay and Adak.', 'alaska-urban'], ['Seldovia', 'alaska-rural-1'], ['North Slope', 'alaska-rural-2']]) {
+    assert.ok(ALASKA_AREAS.find((entry) => entry.id === area).places.includes(place), `${place}: ${area}`);
+  }
 });
 
 test('an elderly or disabled member lifts the gross income test, as rule snap.gross-fail says', () => {

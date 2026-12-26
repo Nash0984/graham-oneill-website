@@ -110,6 +110,9 @@ export const TANF_ROOTS = [
   'workbook.tanf-need-standard.7.monthly.ca',
   'workbook.tanf-need-standard.8.monthly.ca',
 ];
+// The other 23 jurisdictions' income tests for a new applicant, one rule each, with the deductions the agency takes off
+// earnings worked in the rule. tanf.js tests every rule with this prefix, so the pin decides which jurisdictions have one.
+export const TANF_INCOME_TEST_PREFIX = 'tanf.screen.income-under-limit.';
 // The largest TANF grant by family size, for every jurisdiction the rules repository holds one for.
 export const TANF_PARAMETER_PREFIXES = ['workbook.snap-tanf-config.tanf-max-benefit.'];
 // The State earned income credit on the tax year 2026 State return, from the federal credit.
@@ -122,6 +125,9 @@ export const ROOTS = [
   'federal.ctc.credit-used-against-tax',
   'federal.ctc.additional-child-tax-credit',
   'federal.eitc.credit-amount',
+  // The part of the credits over the income tax owed, and how much of it the IRS leaves out (26 CFR 1.24-3 and 1.32-4).
+  'federal.refundable-credits.refunded-portion',
+  'federal.refundable-credits.refunded-portion-not-paid',
   'federal.dependents.qualifying-child',
   'federal.dependents.qualifying-relative',
   'federal.filing-status.head-of-household',
@@ -138,9 +144,9 @@ export const ROOTS = [
   ...STATE_EITC_ROOTS,
   ...SNAP_WORKSHEET_ROOTS,
 ];
-// Every jurisdiction's Medicaid and CHIP income standards and largest TANF grants: the screening picks the
-// records for the place the household lives.
-export const ROOT_PREFIXES = ['medicaid.magi-income-standards.', ...TANF_PARAMETER_PREFIXES];
+// Every jurisdiction's Medicaid and CHIP income standards, TANF income test and largest TANF grants: the screening picks
+// the records for the place the household lives.
+export const ROOT_PREFIXES = ['medicaid.magi-income-standards.', TANF_INCOME_TEST_PREFIX, ...TANF_PARAMETER_PREFIXES];
 
 // The typographic marks the rules use, each with its plain ASCII form, written as escapes so this file stays ASCII.
 const MARKS = new Map([
@@ -189,13 +195,15 @@ export function reachedFrom(roots, byId) {
   return reached;
 }
 
+/** The keys that name another rule in a rule's formal form, as rulesRead in the rules repository's build-release.js follows them. */
+const REFERENCE_KEYS = new Set(['ref', 'table', 'addl', 'schedule']);
 function references(node, out) {
   if (Array.isArray(node)) node.forEach((item) => references(item, out));
   else if (node && typeof node === 'object') {
-    if (typeof node.ref === 'string') out.add(node.ref);
-    if ((node.op === 'lookup' || node.op === 'lookupAddl') && typeof node.table === 'string') out.add(node.table);
-    if (node.op === 'lookupAddl' && typeof node.addl === 'string') out.add(node.addl);
-    Object.values(node).forEach((value) => references(value, out));
+    for (const [key, value] of Object.entries(node)) {
+      if (REFERENCE_KEYS.has(key) && typeof value === 'string') out.add(value);
+      else references(value, out);
+    }
   }
 }
 
@@ -207,7 +215,7 @@ const WIC_AND_LIHEAP_PREFIXES = ['wic.', 'liheap.'];
 // The school meals and Summer EBT, TANF and State earned income credit rules each go in a file of their own too.
 export const OWN_FILES = [
   { name: 'schoolMealsAndSummerEbt', file: 'school-meals-and-summer-ebt-rules.json', key: 'schoolMealsAndSummerEbtRulesJsonSha256', prefixes: ['free-and-reduced-price-meals.', 'summer-ebt.'] },
-  { name: 'tanf', file: 'tanf-rules.json', key: 'tanfRulesJsonSha256', prefixes: ['tanf.', ...TANF_PARAMETER_PREFIXES, ...TANF_ROOTS] },
+  { name: 'tanf', file: 'tanf-rules.json', key: 'tanfRulesJsonSha256', prefixes: ['tanf.', 'workbook.tanf-need-standard.', ...TANF_PARAMETER_PREFIXES, ...TANF_ROOTS] },
   { name: 'stateEitc', file: 'state-eitc-rules.json', key: 'stateEitcRulesJsonSha256', prefixes: ['state-eitc.'] },
 ];
 /** The seven rule files: each one's name in the result, its file name and its key in release.json. */

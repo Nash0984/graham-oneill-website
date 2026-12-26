@@ -301,7 +301,7 @@ test('Tools states the limits of the screening and immigration rows from their r
   // Dec 11, 2026: audit. jurisdiction-rules.json says its 9 jurisdictions change answers "for Medicaid and CHIP,
   // SNAP and TANF only", and the screening page lists SNAP standard utility allowances under "Leaves out".
   // Dec 12, 2026: the screening reads each jurisdiction's utility allowance where the shared rules hold it, so the
-  // row says so, and the page's "Leaves out" names only the allowances the rules do not hold yet.
+  // row says so, and the page's "Leaves out" names only the allowances the rules do not hold.
   const screening = readFileSync(new URL('../src/pages/tax-credits-and-benefits-screening.tsx', import.meta.url), 'utf8');
   const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), 'utf8');
   const rules = JSON.parse(readFileSync(new URL('../src/tools/benefits-by-immigration-status/jurisdiction-rules.json', import.meta.url), 'utf8'));
@@ -309,7 +309,10 @@ test('Tools states the limits of the screening and immigration rows from their r
   assert.match(rules.about, /for Medicaid and CHIP, SNAP and TANF only/);
   // Dec 19, 2026: 7 of the 9 hold rules of their own; New York City and Philadelphia only follow their state.
   assert.match(tools, /against rules for 18 federal programs after H\.R\. 1 \(July 4, 2025\) and T\.D\. 10064 \(December 23, 2026\), Treasury\\'s tax credit rule\. Seven jurisdictions add their own Medicaid and CHIP rules, and some add SNAP or TANF rules\. New York City follows New York rules, and Philadelphia follows Pennsylvania rules\./);
-  assert.match(screening, /SNAP utility allowances the shared rules do not hold yet/);
+  assert.match(screening, /SNAP utility allowances the shared rules do not hold,/);
+  // Dec 26, 2026: the shared rules hold Alaska's and Hawaii's SNAP figures and a TANF income test for the 50 States and DC.
+  assert.match(screening, /SNAP for the 50 States and DC, .* with Alaska's and Hawaii's own figures/);
+  assert.match(screening, /TANF income limits for the 50 States and DC, by county in Pennsylvania/);
   assert.doesNotMatch(tools, /leaves out utility allowances/);
 });
 

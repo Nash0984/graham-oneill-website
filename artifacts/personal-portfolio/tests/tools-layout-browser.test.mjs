@@ -1,5 +1,5 @@
-// Two checks from the 2026-12-19 portfolio re-walk: the glossary's jurisdiction picker lists places by name,
-// and the tax credits and benefits screening page does not scroll sideways at 320 px.
+// Checks from the 2026-12-19 portfolio re-walk, such as the glossary's jurisdiction picker listing places by name, and,
+// since 2026-12-26, the screening's questions on where in Alaska and New York the household lives.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import RELEASE from '../src/tools/benefits-by-immigration-status/release.json' with { type: 'json' };
@@ -168,6 +168,93 @@ test('on January 1, 2027 the Medicare answer for a Cuban or Haitian entrant turn
     };
     assert.match(await openMedicare('2026-12-31'), /Medicare: Some people or some places/u);
     assert.match(await openMedicare('2027-01-01'), /Medicare: Yes/u);
+  } finally {
+    await context.close();
+  }
+});
+
+/** The filled-in intake with both consents signed, moved to another place, open on the expenses screen. */
+async function sampleFamilyIn(place, viewport) {
+  const { page, context } = await site.openPage();
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.setViewportSize(viewport);
+  const next = async () => { await page.getByRole('button', { name: 'Continue' }).click(); };
+  const review = async () => { await page.getByRole('heading', { level: 1, name: 'Quality review' }).waitFor(); };
+  /** From the expenses screen reached in order: the consents screen comes next, already signed. */
+  const throughConsents = async () => {
+    await next();
+    await page.getByRole('heading', { level: 1, name: 'Consents for the benefits checks' }).waitFor();
+    await next();
+    await review();
+  };
+  await page.goto(`${site.baseURL}/tools/tax-credits-and-benefits-screening`);
+  await page.getByTestId('button-sample-signed').click();
+  await page.getByTestId('text-snap-estimate').waitFor();
+  await page.goto(`${site.baseURL}/tools/tax-credits-and-benefits-screening?step=household&change=1`);
+  await page.getByTestId('select-jurisdiction').selectOption(place);
+  await next();
+  // The place adds a question to the expenses screen, so the quality review sends the volunteer there first.
+  await page.getByRole('heading', { level: 1, name: 'Expenses, cash and bank accounts' }).waitFor();
+  return { page, context, errors, next, review, throughConsents };
+}
+
+test('a family in Alaska gives its SNAP area and utility region, and SNAP uses Alaska\'s figures', async () => {
+  const { page, context, errors, next, throughConsents } = await sampleFamilyIn('AK', { width: 390, height: 844 });
+  try {
+    await page.getByTestId('button-alaska-area-alaska-urban').waitFor({ state: 'attached' });
+    assert.equal(await page.getByTestId('button-alaska-utility-region-central').count(), 0, 'no region is asked while the household pays no utilities');
+    await next();
+    await page.locator('.screener-error-summary').getByText('Select the SNAP area of Alaska the household lives in.').waitFor();
+    // By keyboard: the error link moves to the question, and the arrow keys choose.
+    await page.locator('.screener-error-summary a').first().press('Enter');
+    await page.keyboard.press('Space');
+    assert.equal(await page.getByTestId('button-alaska-area-alaska-urban').isChecked(), true);
+    await page.keyboard.press('ArrowDown');
+    assert.equal(await page.getByTestId('button-alaska-area-alaska-rural-1').isChecked(), true);
+    await page.getByTestId('button-utility-kind-heating-and-cooling').check();
+    await page.getByTestId('button-alaska-utility-region-central').check();
+    await page.getByTestId('text-utility-allowance').filter({ hasText: "Alaska's standard utility allowance for this is $647 a month in February 2027" }).waitFor();
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'the questions fit a phone');
+    await throughConsents();
+    assert.match(await page.locator('.screener-summary').innerText(), /SNAP area of Alaska\s*Rural 1[\s\S]*Utility region of Alaska\s*Central/);
+    await page.getByRole('button', { name: 'See the results' }).click();
+    // $1,850 - 20% - $371 = $1,109; half $554.50; rent and allowance $1,647 - $554.50 = $1,092.50; net $16.50, rounded to $17; 30% is $6; $1,316 - $6.
+    await page.getByTestId('text-snap-estimate').filter({ hasText: '$1,310' }).waitFor();
+    await page.getByTestId('tip-snap').locator(':scope > summary').click();
+    await page.getByTestId('tip-snap').getByText('with the federal figures for Alaska in February 2027').waitFor();
+    await page.getByTestId('snap-cross-check').filter({ hasText: 'both give the same amount' }).waitFor();
+    // 7 AAC 45.470: $2,226 for 3 after $90.
+    await page.getByTestId('text-tanf-answer').filter({ hasText: 'May be eligible.' }).waitFor();
+    assert.deepEqual(errors, []);
+  } finally {
+    await context.close();
+  }
+});
+
+test('a family in New York gives where it lives, and the TANF answer says what it rests on', async () => {
+  const { page, context, errors, next, review, throughConsents } = await sampleFamilyIn('NY', { width: 1280, height: 900 });
+  try {
+    await page.getByTestId('button-new-york-area-new-york-city').check();
+    await throughConsents();
+    await page.goto(`${site.baseURL}/tools/tax-credits-and-benefits-screening?step=income&change=1`);
+    await page.getByTestId('input-wages').fill('10800');
+    await next();
+    await review();
+    await page.getByRole('button', { name: 'See the results' }).click();
+    // $900 a month is under $389 + $400 of the $1,000 rent + $150 off pay = $939.
+    await page.getByTestId('text-tanf-answer').filter({ hasText: 'May be eligible.' }).waitFor();
+    await page.getByTestId('tip-tanf').locator(':scope > summary').click();
+    await page.getByTestId('tip-tanf').getByText('with the deductions the agency takes off pay').waitFor();
+    // The rest of the State has a limit for each county, so the same pay cannot be told there.
+    await page.goto(`${site.baseURL}/tools/tax-credits-and-benefits-screening?step=expenses&change=1`);
+    await page.getByTestId('button-new-york-area-rest-of-state').check();
+    await next();
+    await review();
+    await page.getByRole('button', { name: 'See the results' }).click();
+    await page.getByTestId('text-tanf-answer').filter({ hasText: "Can't tell yet." }).waitFor();
+    await page.getByTestId('tanf').getByText("New York's TANF income test turns on which county the family lives in").waitFor();
+    assert.deepEqual(errors, []);
   } finally {
     await context.close();
   }

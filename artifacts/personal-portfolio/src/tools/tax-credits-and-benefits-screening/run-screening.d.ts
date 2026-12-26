@@ -30,6 +30,10 @@ export interface Household {
   jurisdiction?: string;
   /** Where in New York the household lives, read only for New York's utility allowance. */
   newYorkArea?: NewYorkArea | null;
+  /** In Alaska, the SNAP area the household lives in (7 CFR 272.7(b)). The SNAP screen needs it there. */
+  alaskaArea?: AlaskaArea | null;
+  /** In Alaska, the utility region the household lives in, read only for Alaska's utility allowance. */
+  alaskaUtilityRegion?: AlaskaUtilityRegion | null;
   /** The ages of the people in the SNAP household, from the household step. Left out, no one is counted as elderly. */
   snapMemberAges?: number[];
   /** Whether anyone in the household gets disability benefits. */
@@ -47,6 +51,8 @@ export interface Household {
 }
 export type UtilityKind = 'heating-and-cooling' | 'limited' | 'electricity' | 'gas-and-fuel' | 'water' | 'sewage' | 'trash' | 'telephone' | 'none';
 export type NewYorkArea = 'new-york-city' | 'nassau-or-suffolk' | 'rest-of-state';
+export type AlaskaArea = 'alaska-urban' | 'alaska-rural-1' | 'alaska-rural-2';
+export type AlaskaUtilityRegion = 'central' | 'northern' | 'northwest' | 'southcentral' | 'southeast' | 'southwest';
 export interface Source { label: string; url: string; detail: string | null; checkedOn?: string | null }
 /** versionFrom: the latest start day among the line's rule and the rules it reads, so a line shows when its figures took effect. */
 export interface LineRule { id: string; title: string; versionFrom: string }
@@ -82,6 +88,8 @@ export interface TaxReturn {
 export interface SnapScreen {
   householdSize: number;
   monthlyPayCents: number;
+  /** Whose SNAP figures the screen used, in words: the 48 States and DC, Alaska or Hawaii. */
+  figuresFor: string;
   eligible: boolean;
   grossFail: boolean;
   netFail: boolean;

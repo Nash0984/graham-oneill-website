@@ -8,7 +8,7 @@
 import { SNAP_WORKSHEET_RULES } from '../benefit-and-tax-rules/rule-files.js';
 import { RuleBook } from '../benefit-and-tax-rules/rule-book.js';
 import { SAMPLE_FAMILY } from './sample-family.js';
-import { NEW_YORK } from './snap-answers.js';
+import { ALASKA, NEW_YORK } from './snap-answers.js';
 
 /** February 2027, the month the family files: the day the SNAP rules are read for (fiscal year 2027 figures). */
 export const SNAP_RULES_DAY = SAMPLE_FAMILY.screeningRulesOn;
@@ -16,7 +16,20 @@ export const SNAP_RULE_BOOK = new RuleBook(SNAP_WORKSHEET_RULES);
 
 const value = (id, facts = {}) => SNAP_RULE_BOOK.value(id, facts, SNAP_RULES_DAY);
 
-export { NEW_YORK, NEW_YORK_AREAS, UTILITY_KINDS, isUtilityKind } from './snap-answers.js';
+export { ALASKA, ALASKA_AREAS, ALASKA_UTILITY_REGIONS, NEW_YORK, NEW_YORK_AREAS, UTILITY_KINDS, isUtilityKind } from './snap-answers.js';
+
+/** The place code the SNAP rules hold for the 48-State figures, for an intake that does not say where the household lives. */
+const NO_PLACE_GIVEN = 'US';
+/**
+ * Where the household lives, as the worksheet rules read it (snap.benefit-area and snap.allotment-area): Alaska and Hawaii
+ * have income limits, deductions and benefit amounts of their own, and Alaska's benefit amounts differ by area.
+ */
+export const snapPlace = ({ jurisdiction = '', alaskaArea = null }) => ({
+  jurisdiction_code: jurisdiction || NO_PLACE_GIVEN,
+  ...(jurisdiction === ALASKA ? { alaska_allotment_area: alaskaArea } : {}),
+});
+/** The set of SNAP figures that applies where the household lives (rule snap.benefit-area), such as 48-states-and-dc or hawaii. */
+export const snapBenefitArea = (jurisdiction) => value('snap.benefit-area', snapPlace({ jurisdiction }));
 
 /** The age at which a household member is elderly (rule snap.elig.elderly-age, 7 U.S.C. 2012(j)). */
 export const elderlyAge = () => value('snap.elig.elderly-age');
@@ -48,15 +61,15 @@ const allowanceJurisdiction = (jurisdiction, newYorkArea) => (jurisdiction === N
  * snap.standard-utility-allowance.published: false means the shared rules hold no figure for that jurisdiction, kind
  * and month, so the screen cannot tell the allowance and uses the costs the household enters.
  */
-export function utilityAllowance({ jurisdiction = '', newYorkArea = '', kind = 'none', size }) {
+export function utilityAllowance({ jurisdiction = '', newYorkArea = '', alaskaUtilityRegion = '', kind = 'none', size }) {
   if (kind === 'none') return { kind, published: false, allowanceCents: 0, facts: null };
   const facts = {
     jurisdiction_code: allowanceJurisdiction(jurisdiction, newYorkArea),
     snap_utility_allowance_kind: kind,
     hh: size,
     lives_in_nassau_or_suffolk: jurisdiction === NEW_YORK && newYorkArea === 'nassau-or-suffolk',
-    // Alaska's allowances differ by area. The shared rules hold no Alaska figure for fiscal year 2027, so no area is asked.
-    alaska_utility_area: '',
+    // Alaska's allowances differ by region. The rule reads it for Alaska alone.
+    alaska_utility_area: jurisdiction === ALASKA ? alaskaUtilityRegion ?? '' : '',
   };
   // The rule answers true or false; anything else would be a broken copy, read here as no figure held.
   const answer = value('snap.standard-utility-allowance.published', facts);

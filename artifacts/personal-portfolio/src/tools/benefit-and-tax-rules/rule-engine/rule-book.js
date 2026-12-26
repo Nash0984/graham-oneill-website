@@ -1326,6 +1326,7 @@ export class RuleBook {
       const namespaced = isLevelNamespacedGeoTable(table);
       let matched = null;
       let providedAny = false;
+      const askedFor = [];
       const missingGeo = [];
       for (const lvl of levels) {
         if (lvl === 'US') {
@@ -1359,6 +1360,7 @@ export class RuleBook {
           throw err;
         }
         providedAny = true;
+        askedFor.push(rawVal);
         const cands = geoCandidates(lvl, rawVal);
         let hit = null;
         if (namespaced) {
@@ -1383,7 +1385,7 @@ export class RuleBook {
             missingFacts: uniqueMissing,
           });
         }
-        throw new RuleError(`${e.table} has no geographic entry matching levels ${levels.join(' -> ')}`, {
+        throw new RuleError(`Figure not available: "${tableRule.title}" holds none for ${askedFor.join(', ')} on ${env.day} (${e.table} has no geographic entry matching levels ${levels.join(' -> ')})`, {
           code: 'geo_lookup_miss',
           ruleId: env.rule?.id ?? null,
         });

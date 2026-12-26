@@ -1,5 +1,5 @@
 {
-  "note": "Worked by hand from Rev. Proc. 2025-32 (tax year 2026), the Form 1040 Tax Table and EIC Table method (figured at each row's midpoint), Schedule 8812, and the FY 2027 SNAP figures in USDA's cost-of-living memo of Aug 21, 2026 (48 States and DC). Not produced by the code. Money in cents. Rent includes utilities. A filer with no children is taken to be 25 to 64. statusAtFiling is the answer to Schedule 3-A line 8; refundedPortionCents follows 26 CFR 1.32-4(c)(2).",
+  "note": "Worked by hand from Rev. Proc. 2025-32 (tax year 2026), the Form 1040 Tax Table and EIC Table method (figured at each row's midpoint), Schedule 8812, and the FY 2027 SNAP figures in USDA's cost-of-living memo of Aug 21, 2026 (48 States and DC, and Alaska and Hawaii for the two households there). Not produced by the code. Money in cents. Rent includes utilities. A filer with no children is taken to be 25 to 64. statusAtFiling is the answer to Schedule 3-A line 8; refundedPortionCents follows 26 CFR 1.32-4(c)(2).",
   "families": [
     {
       "household": {
@@ -294,6 +294,51 @@
       "snapBenefitCents": 33500,
       "refundedPortionCents": 612700,
       "work": "Taxable income $0 ($28,000 is under $32,200). EIC: over $13,020 and under the $31,160 joint threshold, so the full $4,427. Refundable Child Tax Credit: the smaller of $2,200, $1,700 and 15% of $25,500 ($3,825), so $1,700. Refunded portion $6,127, left out until the status question is answered: refund $0 now, $6,127 on a yes. SNAP: $2,333.33 a month - 20% ($467) - $217 = $1,649.33; half $824.67; rent $900 - $824.67 = $75.33 shelter; net $1,574; 30% is $472.20, rounded up to $473; $808 - $473 = $335."
+    },
+    {
+      "household": {
+        "filingStatus": "head_of_household",
+        "children": 2,
+        "withheldCents": 0,
+        "rentCents": 150000,
+        "childCareCents": 0,
+        "wagesCents": 3000000,
+        "statusAtFiling": "yes",
+        "jurisdiction": "AK",
+        "alaskaArea": "alaska-rural-1"
+      },
+      "taxableCents": 585000,
+      "taxCents": 58800,
+      "eitcCents": 602400,
+      "childCreditUsedCents": 58800,
+      "refundableChildCreditCents": 340000,
+      "refundCents": 942400,
+      "snapEligible": true,
+      "snapBenefitCents": 103200,
+      "refundedPortionCents": 942400,
+      "work": "The $30,000 return above, in Nenana, Alaska (Rural 1). SNAP on Alaska's figures: $2,500 is under $3,700; - 20% ($500) - $371 = $1,629; half $814.50; rent $1,500 - $814.50 = $685.50 shelter, under $1,229; net $943.50, rounded to $944; 30% is $283.20, rounded up to $284; $1,316 - $284 = $1,032."
+    },
+    {
+      "household": {
+        "filingStatus": "married_filing_jointly",
+        "children": 1,
+        "withheldCents": 0,
+        "rentCents": 200000,
+        "childCareCents": 0,
+        "wagesCents": 3600000,
+        "statusAtFiling": "yes",
+        "jurisdiction": "HI"
+      },
+      "taxableCents": 380000,
+      "taxCents": 38300,
+      "eitcCents": 365000,
+      "childCreditUsedCents": 38300,
+      "refundableChildCreditCents": 170000,
+      "refundCents": 535000,
+      "snapEligible": true,
+      "snapBenefitCents": 96400,
+      "refundedPortionCents": 535000,
+      "work": "Taxable income $36,000 - $32,200 = $3,800; Tax Table row $3,800 to $3,850: 10% of $3,825 is $382.50, so $383. Child Tax Credit $2,200 covers it. Refundable part: the smaller of $1,817 left, $1,700 and 15% of $33,500 ($5,025), so $1,700. EIC row $36,000 to $36,050: $4,427 - 15.98% of ($36,025 - $31,160) = $4,427 - $777.43 = $3,649.57, so $3,650. Refund $5,350. SNAP on Hawaii's figures: $3,000 is under $3,404, and over the $2,960 of the 48 States; - 20% ($600) - $306 = $2,094; half $1,047; rent $2,000 - $1,047 = $953 shelter, under $1,036; net $1,141; 30% is $342.30, rounded up to $343; $1,307 - $343 = $964."
     }
   ],
   "irsTableChecks": [

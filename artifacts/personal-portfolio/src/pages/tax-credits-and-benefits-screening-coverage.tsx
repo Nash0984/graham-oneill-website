@@ -3,6 +3,7 @@
 import { useMemo } from 'react';
 import { SourceLink, money } from '@/components/tool-parts';
 import { Tip } from './tax-credits-and-benefits-screening';
+import { longDate } from './tax-credits-and-benefits-screening-consents';
 import { inTaxpayerWords } from './tax-credits-and-benefits-screening-household';
 import { RuleList } from './tax-credits-and-benefits-screening-rule-list';
 import type { HouseholdEvaluation, HouseholdInput } from '@/tools/tax-credits-and-benefits-screening/household.js';
@@ -23,6 +24,13 @@ function coverageLead(likely: number, cantTell: number, people: number) {
   if (cantTell === people) return people === 1 ? "The screen can't tell yet for the one person." : `The screen can't tell yet for any of the ${people} people.`;
   return `No one is likely to qualify on income alone, and the screen can't tell yet for ${cantTell} of the ${people} people.`;
 }
+
+/** The day of CMS's newest table of Medicaid and CHIP limits, which most jurisdictions' limits come from. */
+const CMS_TABLE_DAY = '2023-12-01';
+/** Where the jurisdiction's limits come from: CMS's table, or the jurisdiction's own newer limits where the shared rules hold them. */
+const limitsFrom = (place: string, asOf: string) => (asOf === CMS_TABLE_DAY
+  ? `The limits are ${place}'s from CMS's table as of ${longDate(asOf)}, the newest CMS publishes`
+  : `The limits are the ones ${place} has used since ${longDate(asOf)}, which are newer than CMS's table`);
 
 /** Medicaid and CHIP for each person, with the household, income, limits and rules behind each answer. */
 export default function HealthCoverage({ roster, who, jurisdiction, wagesCents, otherIncome }: { roster: HouseholdInput; who: HouseholdEvaluation; jurisdiction: string; wagesCents: number; otherIncome: boolean }) {
@@ -52,8 +60,8 @@ export default function HealthCoverage({ roster, who, jurisdiction, wagesCents, 
       <Tip summary="How is this worked out?" testId="tip-coverage">
         <p>
           Each person's Medicaid household follows the tax return: the taxpayer, a spouse and the children they claim. Their 2026 wages
-          divided by 12 stand in for current monthly income when the intake says no one had other income. The limits are {coverage.jurisdiction.name}'s from CMS's table as of
-          December 1, 2023, the newest CMS publishes, with the 2026 poverty guidelines. The highest limit a person could use adds
+          divided by 12 stand in for current monthly income when the intake says no one had other income. {limitsFrom(coverage.jurisdiction.name, coverage.asOf)},
+          with the 2026 poverty guidelines. The highest limit a person could use adds
           5 percent of the poverty guideline. Pregnant women's limits apply for 60 days after a pregnancy ends, to the end of that
           month, and for 12 months where the jurisdiction chose 12 and the person had Medicaid or CHIP while pregnant, which the
           screen does not ask. CHIP is for children and pregnant women whose income is over the Medicaid limits. The screen does

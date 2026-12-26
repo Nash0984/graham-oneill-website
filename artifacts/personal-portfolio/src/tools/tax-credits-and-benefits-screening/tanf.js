@@ -1,9 +1,10 @@
 // Screens the family for TANF cash assistance. Each decision and figure comes from a rule copied from
 // Nash0984/benefit-and-tax-rules, run by the copied engine: Pennsylvania's county-level screening tests and maximum
-// grant (tanf.screen.published, tanf.screen.income-under-limit, tanf.screen.maximum-grant, 55 Pa. Code Chapter 183),
-// and for the jurisdictions in INCOME_TESTS their own income test, with the largest grant where the rules hold one. The
-// rest get no income answer, only the largest grant where the rules hold it. This file only builds the facts and reads
-// the answers. The TANF rules sit in tanf-rules.json, which loads only with this file; the poverty
+// grant (tanf.screen.published, tanf.screen.income-under-limit, tanf.screen.maximum-grant, 55 Pa. Code Chapter 183);
+// the jurisdictions in INCOME_TESTS their own income test, whose deductions the screen brackets; and the rest their
+// screening test for a new applicant, tanf.screen.income-under-limit.<code>, which works the deductions itself. The
+// largest grant shows where the rules hold one. A jurisdiction with neither test would get no income answer. This file only
+// builds the facts and reads the answers. The TANF rules sit in tanf-rules.json, which loads only with this file; the poverty
 // guidelines sit in medicaid-and-chip-rules.json.
 //
 // The TANF family is the taxpayer, a spouse and each child of theirs in the home under 18, or 18 and a full-time
@@ -16,6 +17,7 @@ import { withPlainCitations } from './citations.js';
 import { BENEFIT_RULES_DAY, CHILD_RELATIONSHIPS, OTHER_INCOME_NOT_ADDED, isTaxUnitAdult, membersOf } from './households-by-program.js';
 import { JURISDICTIONS } from './jurisdictions.js';
 import { PENNSYLVANIA_COUNTIES } from './pennsylvania-counties.js';
+import { SNAP_RULE_BOOK, snapPlace } from './snap-rules.js';
 
 const BOOK = new RuleBook([...MEDICAID_AND_CHIP_RULES, ...TANF_RULES]);
 const MONTHS_PER_YEAR = 12;
@@ -23,20 +25,7 @@ const MONTHS_PER_YEAR = 12;
 const MINOR_UNDER_AGE = 18;
 export const MINOR_CHILD_SOURCE = { label: '42 U.S.C. 608(a)(1)', url: 'https://uscode.house.gov/us/usc/t42/s608', detail: 'a family with a minor child or a pregnant woman' };
 
-/**
- * Sources the page shows in place of a rule's own: the two whose record names the wrong section or a working file. Each was
- * read on the day given.
- */
-const SOURCES_READ_HERE = [
-  { rule: /^fr-wi-tanf-income-115fpl$/, source: { label: 'Wis. Stat. 49.145(3)(b)', url: 'https://docs.legis.wisconsin.gov/statutes/statutes/49/iii/145', detail: 'Wisconsin Works, 115 percent of the poverty line', checkedOn: '2026-12-25' } },
-  { rule: /tanf-max-benefit\.hh\d+\.ar$/, source: { label: '20 CAR 502-519', url: 'https://codeofarrules.arkansas.gov/Rules/Rule?chapterID=186&levelType=section&partID=792&sectionID=52681&subChapterID=230&subPartID=7993&titleID=20', detail: 'Arkansas maximum payments by family size', checkedOn: '2026-12-25' } },
-];
-
-const explain = (id) => {
-  const explained = withPlainCitations(BOOK.explain(id, BENEFIT_RULES_DAY));
-  const read = SOURCES_READ_HERE.find(({ rule }) => rule.test(id));
-  return read ? { ...explained, sources: [read.source] } : explained;
-};
+const explain = (id) => withPlainCitations(BOOK.explain(id, BENEFIT_RULES_DAY));
 const value = (id, facts) => BOOK.value(id, facts, BENEFIT_RULES_DAY);
 const line = (label, cents, id) => { const explained = explain(id); return { label, cents, sources: explained.sources, rule: { id, title: explained.title, versionFrom: explained.inForceFrom } }; };
 
@@ -53,7 +42,7 @@ const isMinorChild = (member) => CHILD_RELATIONSHIPS.has(member.relation) && (me
  *   perWorker the test allows one worker's deduction, and a second worker gets the same one (89 Ill. Adm. Code 112.141(a))
  *   takesOff  a cost the agency takes off before the first test, which this screen does not read, named in the answer
  *   conclusion  the rule says "if the test passes, this fact is true", so it is read with the fact set to false
- * A jurisdiction not listed has a test whose dollar figures the shared rules do not hold yet, so it gets no answer.
+ * Every other jurisdiction outside Pennsylvania has a test that works its own deductions (newApplicantTest).
  */
 const INCOME_TESTS = {
   AL: { rules: ['fr-al-tanf-income-20fpl'], standard: 'grant' },
@@ -127,6 +116,103 @@ function earningsBounds(code, size, adults, monthlyFplCents, grantCents) {
   return { sureCents, mostCents: most === null || most === SEARCH_CEILING_CENTS ? null : most + secondWorkerCents };
 }
 
+const RULES_BY_ID = new Map(TANF_RULES.map((rule) => [rule.id, rule]));
+/** The other jurisdictions' screening test for a new applicant, or null where the shared rules hold none. */
+const newApplicantTest = (code) => {
+  const id = `tanf.screen.income-under-limit.${code.toLowerCase()}`;
+  return code !== 'PA' && RULES_BY_ID.has(id) ? id : null;
+};
+/** Every fact a TANF rule reads, through the rules it refers to. */
+function factsRead(id, seen = new Set()) {
+  const read = new Set();
+  const walk = (node) => {
+    if (Array.isArray(node)) node.forEach(walk);
+    else if (node && typeof node === 'object') {
+      if (typeof node.fact === 'string') read.add(node.fact);
+      if (typeof node.ref === 'string' && !seen.has(node.ref)) { seen.add(node.ref); factsRead(node.ref, seen).forEach((fact) => read.add(fact)); }
+      Object.values(node).forEach(walk);
+    }
+  };
+  for (const version of RULES_BY_ID.get(id)?.versions ?? []) walk(version.logic);
+  return read;
+}
+
+/** New York's social services districts, as its shelter allowance rule names them. */
+const newYorkDistricts = () => BOOK.versionOn('tanf.shelter-allowance-maximum.ny', BENEFIT_RULES_DAY).logic.cases.map((item) => item.when.args[1]);
+/** The districts the household can live in, from where in New York the intake says it lives: all of them when it does not say. */
+function districtsFor(area) {
+  const named = { 'new-york-city': ['newyorkcity'], 'nassau-or-suffolk': ['nassau', 'suffolk'] };
+  if (Object.hasOwn(named, area ?? '')) return named[area];
+  const elsewhere = Object.values(named).flat();
+  return newYorkDistricts().filter((district) => area !== 'rest-of-state' || !elsewhere.includes(district));
+}
+/** Vermont counts housing up to $540 a month (Procedure P-2230A). The intake asks rent alone, so what the family pays may be more. */
+const VERMONT_HOUSING_COUNTED_CENTS = 54000;
+/** More rent than any of the tests counts, for a household whose rent is not given. */
+const ANY_RENT_CENTS = 1000000;
+
+/** What the test turns on where the intake does not settle a fact, in words that follow "It turns on". */
+const OPEN_FACT_WORDS = {
+  tanf_employed_members: () => 'whether one adult works or both',
+  tanf_both_parents_able_to_work: () => 'whether both parents are able to work',
+  two_parent_family: (code) => (code === 'WY' ? 'whether the couple has a child in common' : 'whether both adults are parents of the children'),
+  tanf_lower_housing_standard_applies: (code) => ({
+    SD: 'whether the family lives on its own and pays all of its housing costs', WY: 'whether the family pays any of its own housing costs, without a housing subsidy',
+  }[code] ?? 'whether the family lives in public or subsidized housing'),
+  virginia_tanf_group_iii_locality: () => 'which city or county the family lives in',
+  vermont_chittenden_county: () => 'whether the family lives in Chittenden County',
+  new_york_social_services_district: () => 'which county the family lives in',
+  shelter_costs: () => 'what the family pays for housing',
+};
+
+/**
+ * The values each fact the intake does not settle can take for this family. The screen runs the test on every mix of them,
+ * so an answer it gives holds whichever is true, and an answer that rests on one is "can't tell".
+ */
+function openFacts(code, adults, { rentCents = null, newYorkArea = null }) {
+  const eitherForCouple = adults > 1 ? [true, false] : [false];
+  const rentCounted = { NY: [rentCents], VT: [rentCents, Math.max(rentCents ?? 0, VERMONT_HOUSING_COUNTED_CENTS)] }[code] ?? [];
+  return {
+    tanf_employed_members: adults > 1 ? [1, 2] : [1],
+    tanf_both_parents_able_to_work: eitherForCouple,
+    two_parent_family: eitherForCouple,
+    tanf_lower_housing_standard_applies: [true, false],
+    virginia_tanf_group_iii_locality: [true, false],
+    vermont_chittenden_county: [true, false],
+    new_york_social_services_district: code === 'NY' ? districtsFor(newYorkArea) : [],
+    shelter_costs: rentCents === null ? [0, ANY_RENT_CENTS] : [...new Set(rentCounted)],
+  };
+}
+
+/**
+ * The jurisdiction's screening test for a new applicant, which takes the agency's deductions off earnings itself. Returns the
+ * highest pay that passes whatever the open facts are (`sureCents`), the highest that passes for some mix of them
+ * (`mostCents`), and `turnsOn`, the words for the open facts that decide it at a given pay.
+ */
+function newApplicantBounds(code, id, { size, adults, monthlyFplCents, input }) {
+  const read = factsRead(id);
+  const known = {
+    tanf_budget_group_size: size, tanf_monthly_unearned_income: 0, federal_poverty_level: monthlyFplCents,
+    // The taxpayer is in every family this screen checks.
+    caretaker_included_in_unit: true,
+    // Virginia takes the SNAP standard deduction for the family's size off earnings.
+    ...(read.has('snap_standard_deduction') ? { snap_standard_deduction: SNAP_RULE_BOOK.value('snap.l13', { hh: size, ...snapPlace({ jurisdiction: code }) }, BENEFIT_RULES_DAY) } : {}),
+  };
+  const open = Object.entries(openFacts(code, adults, input)).filter(([fact]) => read.has(fact));
+  let mixes = [{}];
+  for (const [fact, values] of open) mixes = mixes.flatMap((mix) => values.map((each) => ({ ...mix, [fact]: each })));
+  const passes = (mix, earnedCents) => value(id, { ...known, ...mix, tanf_monthly_gross_earned_income: earnedCents }) === true;
+  const highest = mixes.map((mix) => highestPassing((cents) => passes(mix, cents)) ?? -1);
+  const turnsOn = (earnedCents) => open.filter(([fact, values]) => values.length > 1 && mixes.some((mix) => {
+    const first = passes(mix, earnedCents);
+    return values.some((each) => each !== mix[fact] && passes({ ...mix, [fact]: each }, earnedCents) !== first);
+  })).map(([fact]) => OPEN_FACT_WORDS[fact](code));
+  return { sureCents: Math.min(...highest), mostCents: Math.max(...highest), turnsOn };
+}
+
+/** Phrases as one: "a", "a and b", "a, b and c". */
+const listOf = (phrases) => (phrases.length < 2 ? phrases.join('') : `${phrases.slice(0, -1).join(', ')} and ${phrases.at(-1)}`);
+
 /** The largest grant for this family size in the shared rules, with the rule's id, or null where they hold none. */
 function largestGrant(code, size) {
   const id = `workbook.snap-tanf-config.tanf-max-benefit.hh${size}.${code.toLowerCase()}`;
@@ -199,7 +285,8 @@ export function tanf(input, evaluation, jurisdictionCode, county) {
   const grant = largestGrant(code, group.length);
   const maximumGrantCents = grant?.cents ?? null;
   const grantLine = grant ? [line(`Largest grant a month for ${group.length} in ${jurisdiction.name}`, grant.cents, grant.id)] : [];
-  if (!INCOME_TESTS[code] || (INCOME_TESTS[code].standard === 'grant' && !grant)) {
+  const testForNew = newApplicantTest(code);
+  if (!testForNew && (!INCOME_TESTS[code] || (INCOME_TESTS[code].standard === 'grant' && !grant))) {
     return {
       ...base,
       result: 'not_held', maximumGrantCents, lines: grantLine,
@@ -210,8 +297,11 @@ export function tanf(input, evaluation, jurisdictionCode, county) {
 
   const annualFplCents = value('fpl.annual.guideline-for-household', { household_size: group.length, lives_in_alaska: code === 'AK', lives_in_hawaii: code === 'HI' });
   const adults = Math.max(1, group.filter(isTaxUnitAdult).length);
+  const monthlyFplCents = Math.round(annualFplCents / MONTHS_PER_YEAR);
+  if (testForNew) return newApplicantAnswer({ base, code, id: testForNew, adults, monthlyFplCents, input, monthlyEarningsCents, incomeNotKnown, grant, grantLine });
+
   const { rules: ruleIds, takesOff } = INCOME_TESTS[code];
-  const { sureCents, mostCents } = earningsBounds(code, group.length, adults, Math.round(annualFplCents / MONTHS_PER_YEAR), maximumGrantCents);
+  const { sureCents, mostCents } = earningsBounds(code, group.length, adults, monthlyFplCents, maximumGrantCents);
   const testRule = ruleIds[0];
 
   let result; let reason;
@@ -241,5 +331,40 @@ export function tanf(input, evaluation, jurisdictionCode, county) {
       ...grantLine,
     ],
     rules: ['ontology.tanf-minor-child-requirement', ...ruleIds, ...(grant ? [grant.id] : []), 'fpl.annual.guideline-for-household', 'fr-fed-tanf-lifetime-limit'].map(explain),
+  };
+}
+
+/** The answer where the shared rules hold the jurisdiction's screening test for a new applicant, deductions included. */
+function newApplicantAnswer({ base, code, id, adults, monthlyFplCents, input, monthlyEarningsCents, incomeNotKnown, grant, grantLine }) {
+  const { jurisdiction, familySize } = base;
+  const { sureCents, mostCents, turnsOn } = newApplicantBounds(code, id, { size: familySize, adults, monthlyFplCents, input });
+  let result; let reason;
+  if (monthlyEarningsCents > mostCents) {
+    result = 'not_likely';
+    reason = `${input.otherIncome === true ? 'Wages alone are' : 'Earnings are'} over ${jurisdiction.name}'s TANF income limit for a family of ${familySize}, after the deductions the agency takes off pay.${code === 'NY' ? ' A family that pays for its own heat has a higher limit.' : ''} This check leaves out some costs and special cases, so a family near the limit can still apply.`;
+  } else if (incomeNotKnown) {
+    result = 'cant_tell';
+    reason = `Wages alone are not over a TANF limit the screen knows for ${jurisdiction.name}. ${incomeNotKnown}`;
+  } else if (monthlyEarningsCents <= sureCents) {
+    result = 'may_be_eligible';
+    reason = `Earnings are within ${jurisdiction.name}'s TANF income limit for a family of ${familySize}, after the deductions the agency takes off pay.`;
+  } else {
+    result = 'cant_tell';
+    reason = `At this pay, ${jurisdiction.name}'s TANF income test turns on ${listOf(turnsOn(monthlyEarningsCents))}, which the intake does not say.`;
+  }
+  const own = [...RULES_BY_ID.keys()].filter((rule) => rule !== id && rule.startsWith('tanf.') && rule.endsWith(`.${code.toLowerCase()}`));
+  return {
+    ...base,
+    result, reason, incomeNotKnown, maximumGrantCents: grant?.cents ?? null, deductionsWorked: true,
+    lines: [
+      { label: 'Earnings a month: wages divided by 12', cents: monthlyEarningsCents, sources: [], entered: true },
+      ...(sureCents === mostCents || sureCents < 0 ? [] : [line(`Highest earnings a month that pass for ${familySize} in ${jurisdiction.name} in every case`, sureCents, id)]),
+      ...(mostCents < 0 ? [] : [line(`Highest earnings a month that can pass for ${familySize} in ${jurisdiction.name}`, mostCents, id)]),
+      ...grantLine,
+    ],
+    rules: [
+      'ontology.tanf-minor-child-requirement', id, ...own, ...(grant ? [grant.id] : []),
+      ...(factsRead(id).has('federal_poverty_level') ? ['fpl.annual.guideline-for-household'] : []), 'fr-fed-tanf-lifetime-limit',
+    ].map(explain),
   };
 }
