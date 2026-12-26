@@ -198,7 +198,10 @@ export function summerEbt(input, evaluation, jurisdictionCode, known) {
       result = 'eligible'; reason = `The child is ${statusWords(member).join(' and ')}, so they are eligible whatever the family's income.`;
     } else {
       result = 'not_likely';
-      reason = 'The child does not go to a school that serves school meals, and no one in the family is known to get SNAP.';
+      const why = member.inSchoolWithMeals
+        ? `${family.incomeNotKnown ? 'Wages alone are' : 'Family income is'} over the reduced price meals limit`
+        : 'The child does not go to a school that serves school meals';
+      reason = `${why}, and no one in the family is known to get SNAP.`;
     }
     const withSnap = answers('summer-ebt.eligible-child', { ...facts, household_member_receives_snap: true }, ageUnknown);
     if (result !== 'eligible' && snap === null && withSnap.has(true)) {

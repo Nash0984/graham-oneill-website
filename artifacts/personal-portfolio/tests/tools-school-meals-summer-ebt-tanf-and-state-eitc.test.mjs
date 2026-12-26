@@ -79,6 +79,11 @@ test('Summer EBT: a child in a school lunch school is eligible to $5,088 a month
   assert.equal(result(508800).result, 'eligible');
   assert.equal(result(508800).streamlined, true, 'a child certified for reduced price meals needs no application');
   assert.equal(result(508900).result, 'not_likely');
+  assert.equal(result(508900).reason, 'Family income is over the reduced price meals limit, and no one in the family is known to get SNAP.');
+  const other = family(kids, 508900, { otherIncome: true });
+  assert.match(summerEbt(other.input, other.who, 'PA', NO_SNAP).people[0].reason, /^Wages alone are over the reduced price meals limit/u);
+  const notInSchool = family([child(7)], 900000);
+  assert.match(summerEbt(notInSchool.input, notInSchool.who, 'PA', NO_SNAP).people[0].reason, /^The child does not go to a school that serves school meals/u);
 });
 
 test('Summer EBT: a child of 5 to 18 not in such a school turns on the State\'s compulsory school age only with SNAP', () => {

@@ -54,12 +54,20 @@ const CHIP_GROUPS = COVERAGE_GROUPS.filter((group) => group.program === 'chip');
 const JURISDICTION_STANDARD_RULES = { mn: { medicaid_young_adults_19_and_20: 'medicaid.mn.income-limit-percent.young-adults-19-to-20' } };
 
 /**
- * Where CHIP covers children older than the record's statewide ending age in part of a jurisdiction. Note 6 of CMS's
- * table, quoted in chip.coverage-group.children.fits: California's CHIP covers children under 2 statewide and under 19
- * in three counties, which neither the record nor CMS names. The screen asks no county, so it passes the statewide age
- * and says so in the result.
+ * Where CHIP covers only some children, by a fact the screen does not ask, so the answer over the Medicaid limit is "can't
+ * tell". California has two such programs up to 317% plus 5 (its letter I 26-12, April 20, 2026): one for children under 19
+ * in three counties, and one for a child under 2 whose parent had the Medi-Cal Access Program while pregnant. Note 6 of
+ * CMS's table, quoted in chip.coverage-group.children.fits, says "certain children" under 2 and names no county.
  */
-const COUNTY_CHIP_AGES = { ca: { underAge: CHIP_CHILD_UNDER_AGE, where: 'three California counties' } };
+const CHIP_FOR_SOME_CHILDREN = {
+  ca: {
+    underAge: CHIP_CHILD_UNDER_AGE,
+    inSomeCounties: "In San Francisco, San Mateo and Santa Clara counties, the County Children's Health Initiative Program covers children under 19",
+    forSomeInfants: 'In any county, the Medi-Cal Access Infant Program covers a child under 2 whose parent had the Medi-Cal Access Program while pregnant.',
+    source: { label: "California DHCS, CHIP programs and who they cover", url: 'https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/I-26-12.pdf', detail: null },
+  },
+};
+const CHIP_CHILDREN = 'chip-children';
 
 /**
  * Facts the screen does not ask, with the value it passes for each. The agency checks each one on the application.
@@ -242,7 +250,7 @@ export function medicaidAndChip(input, evaluation, jurisdictionCode) {
   const members = membersOf(input, evaluation);
   const place = { lives_in_alaska: code === 'ak', lives_in_hawaii: code === 'hi' };
   const otherIncome = input.otherIncome === true;
-  const countyChip = COUNTY_CHIP_AGES[code];
+  const someChildren = CHIP_FOR_SOME_CHILDREN[code];
 
   const people = members.map((member) => {
     const household = members.filter((other) => inMagiHousehold(member, other, married));
@@ -255,11 +263,12 @@ export function medicaidAndChip(input, evaluation, jurisdictionCode) {
     const monthlyIncomeCents = household.some((other) => isTaxUnitAdult(other)) ? Math.round(input.wagesCents / MONTHS_PER_YEAR) : 0;
     const magiMethods = value('medicaid.magi.methods-apply-by-age', { ...NOT_ASKED, age: member.age }) === true;
     const { facts, notKnown } = personFacts(member, members, standards, code);
+    if (someChildren) facts.chip_children_under_age = someChildren.underAge;
 
     /** The groups among `groups` the person fits or may fit, each with its standard and whether `known` it fits. */
     const fitting = (groups, extra, extraNotKnown) => groups.map((group) => ({ group, fit: fits(group, { ...facts, ...extra }, [...notKnown, ...extraNotKnown], member, members) }))
       .filter(({ fit }) => fit !== false)
-      .map(({ group, fit }) => ({ program: group.program, id: group.id, rule: group.rule, mandatory: group.mandatory, label: group.label(standards), standard: standardOf(group, standards, code), fitsKnown: fit === true }));
+      .map(({ group, fit }) => ({ program: group.program, id: group.id, rule: group.rule, mandatory: group.mandatory, label: group.label(standards), standard: standardOf(group, standards, code), fitsKnown: fit === true && !(someChildren && group.id === CHIP_CHILDREN) }));
     // Whether wages alone are at or under each group's limit. The 5 point disregard goes to the highest standard among
     // the groups the person fits in one program (42 CFR 435.603(d)(4)); a group the person only may fit counts as theirs
     // when its own limit is worked, so each answer holds whether or not it applies. With other income, a pass on wages
@@ -312,6 +321,11 @@ export function medicaidAndChip(input, evaluation, jurisdictionCode) {
     else if (unknownIncome.length > 0) { result = 'cant_tell'; reason = `Their Medicaid household includes ${unknownIncome.map((other) => other.label).join(' and ')}, whose income this screen does not ask.`; }
     else if (otherIncome && groups.some((group) => group.wagesPass)) { result = 'cant_tell'; reason = `Wages alone are at or under a limit they could use. ${OTHER_INCOME_FOR_MAGI}`; }
     else if (passing('medicaid')) { result = 'medicaid'; reason = `Income is at or under the limit for ${lowerFirst(passing('medicaid').label)}.`; }
+    else if (mayPass?.id === CHIP_CHILDREN) {
+      const infant = member.age < standards.chip_children_under_age;
+      result = 'cant_tell';
+      reason = `Income is over the Medicaid limit. ${someChildren.inSomeCounties} up to ${mayPass.standard + mayPass.disregard}% of the poverty guideline. ${infant ? `${someChildren.forSomeInfants} This screen does not ask about either.` : 'This screen does not ask the county.'}`;
+    }
     else if (mayPass) {
       const program = mayPass.program === 'chip' ? 'CHIP' : 'Medicaid';
       const election = `jurisdiction_elected_${mayPass.program}_12_month_postpartum_coverage`;
@@ -326,14 +340,11 @@ export function medicaidAndChip(input, evaluation, jurisdictionCode) {
     if (otherProgram) {
       reason += ` ${upperFirst(otherProgram.name)} may cover them: it is for adults ${otherProgram.ages} with no other coverage and income up to ${DOLLARS.format(otherProgram.limitCents / 100)} a year for a family of ${familySize}. This screen does not check that plan's other rules.`;
     }
-    if (countyChip && result !== 'medicaid' && magiMethods && member.age >= standards.chip_children_under_age && member.age < countyChip.underAge) {
-      reason += ` In ${countyChip.where}, CHIP covers children under ${countyChip.underAge} up to ${standards.chip_children}% of the poverty guideline; this screen asks no county, so it uses the statewide age, under ${standards.chip_children_under_age}.`;
-    }
 
     return {
       key: member.key, label: member.label, age: member.age, familySize, household: household.map((other) => other.label),
       monthlyIncomeCents: incomeNotKnown ? null : monthlyIncomeCents, guidelineCents,
-      groups: groups.map(({ wagesPass, mandatory, ...group }) => group), result, reason, otherProgram,
+      groups: groups.map(({ wagesPass, mandatory, ...group }) => group), result, reason, otherProgram, source: mayPass?.id === CHIP_CHILDREN && result === 'cant_tell' ? someChildren.source : null,
     };
   });
 

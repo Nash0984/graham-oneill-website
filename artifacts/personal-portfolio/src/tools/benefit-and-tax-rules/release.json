@@ -1,10 +1,10 @@
 {
   "repository": "Nash0984/rules-jawn",
-  "commit": "d95dabc3c07ccba4e9e42bf7548ae28d34b82b1a",
+  "commit": "8e9063c77ca879723be87f0da8147b42186b9168",
   "branch": "main",
   "version": "1.2.0-pre",
   "api": "https://benefit-and-tax-rules-api.graham-oneill.workers.dev",
-  "manifestSha256": "54d93956b413a59ab6c08449e1da753b434fb0f48d90fd64e5c3e1ad842df9d8",
+  "manifestSha256": "7a45cc9dcec2370a77549aac64489230f8f80bde9c356e3cf81f11d031623cfa",
   "prefixes": [
     "medicaid.magi-income-standards.",
     "tanf.screen.income-under-limit.",
@@ -143,10 +143,10 @@
     "snap.standard-utility-allowance",
     "snap.standard-utility-allowance.published"
   ],
-  "rules": 804,
+  "rules": 807,
   "rulesJsonSha256": "fbf3db1336c22e880f9a93776b76fee9518b5069c5eebd6443a0a1a0ddcefeff",
   "snapWorksheetRulesJsonSha256": "bc0613e8dd655aede4598cabe437ae924fad4d43db906bf3d1a0259a4c085edf",
-  "medicaidAndChipRulesJsonSha256": "7f4e396a5ae8ce1922fafaa37a4ceb14051dfc83e2c72cee9778659cd3763285",
+  "medicaidAndChipRulesJsonSha256": "ede4f6353d5001d0059f5e769fe21a1f57938fc78800bd2e1c24b72c981d8770",
   "wicAndLiheapRulesJsonSha256": "4c0546d888991588ce99b5637db96bdb94fa2273f889dd15cd526ccab890dd76",
   "schoolMealsAndSummerEbtRulesJsonSha256": "d5250e25be8e67381cdc50c60d81f2eb771c21bb8a91c5cdf888e03a09492683",
   "tanfRulesJsonSha256": "02319c2af14c537e82bd242205b794a4b6b23281cdbd228c90eaa72c2b7f574c",
@@ -155,7 +155,7 @@
     "rule-engine/rule-book.js": "30c83d79ceaf3b6c6c41ee2bd69ad149c7a0ceb6e7cb7bf57164149c82cbcb50",
     "rule-engine/rule-book.d.ts": "ae04ccf38ad25aea4e0cf4e171627b67da8e2c8d86b3bc2a7bf2628ca7d6cbda"
   },
-  "workedExamplesJsonSha256": "edf1720a0632fab8bdf864d5ff0f40ef9cd8b4c222ed70da90ab89de70f502bd",
+  "workedExamplesJsonSha256": "a8a6bef1300fc8ed0213b85d4dd1c6b773a641ed709a472bfb830cb8e9f7fc41",
   "runningSha256": {
     "chip.coverage-group.children.fits": "83be95f0d582affdcc3d2520f8f09f2c29654b23c0dfefc42c6ba3a6c849f165",
     "chip.coverage-group.pregnant-women.fits": "b41823f1c614aa93815eb2168bf293461997254c82b3307bb6fcc970d19afef6",
@@ -312,6 +312,7 @@
     "medicaid.magi-income-standards.de": "fce82d124ef98e15414927a03a0afad520999e07870a14096643f64e3dd40e37",
     "medicaid.magi-income-standards.fl": "34975c687584d431becb2ffa5df2984596355068dd2eae63b386c81821a99550",
     "medicaid.magi-income-standards.ga": "a21f3425147c7de380244569ff6d7062c028acfe42c2237e0ab074235368e7fd",
+    "medicaid.magi-income-standards.gu": "35ce2dad900d42cbde700cd2af3386a1ce9696490a8fd21024c8ae45edd80502",
     "medicaid.magi-income-standards.hi": "1048425583d71dced7f0963a5f27c0fed51ec10d459a5cf50d3177fab9518062",
     "medicaid.magi-income-standards.ia": "f1550f8b62f8cb90a1029dc34d85531dbf230289f6c233284f9f6405a8e8d63d",
     "medicaid.magi-income-standards.id": "57ea58a5323895a940629117cbadc540da4a3064a18ef6a5fef96098a6e58c2e",
@@ -340,6 +341,7 @@
     "medicaid.magi-income-standards.ok": "bc67e942d61214eace974126363b63cde7979e9e9013b9c6fb218887b4fcca93",
     "medicaid.magi-income-standards.or": "bb7a9eea0681e0a66544cf2789612056a61e309db5af1d18aa0586e89f832293",
     "medicaid.magi-income-standards.pa": "e9a41ce3e15d7c9c6d1122c0713ce29129e06beec0f952c4195ffb85faf041eb",
+    "medicaid.magi-income-standards.pr": "72677f62a62925c903ce70f996a99ab4e021263a995b17bb5ce623c4bb3f55f1",
     "medicaid.magi-income-standards.ri": "fe3043a7525415c2303e26aa1a30fa537650d9de4f0d11e49a87cf4f833221fe",
     "medicaid.magi-income-standards.sc": "33cdfc0680c018631c1bc1779b228224741e68666d879939c40b3c97356ba052",
     "medicaid.magi-income-standards.sd": "53f7d4649bf69463ec9f9b32e35452adb2099ac9e033afd4126d35ecd8583354",
@@ -347,6 +349,7 @@
     "medicaid.magi-income-standards.tx": "dbaf86299a580dc9f3c2dd44a16190dc89ccfa21f55fea9cec60036b70cc0717",
     "medicaid.magi-income-standards.ut": "efa07fc3f64ec908c403677a49a4f5ca0d3e3696fa861a1768e25a7b24602340",
     "medicaid.magi-income-standards.va": "c1387b02ae4f40cf554bfcf70cad364d50dd8f932fc4aef6173db9739ceda16f",
+    "medicaid.magi-income-standards.vi": "4fd57400c25dce3013bf559b799d385cb5183d8dc4e835677c2a8a67afb7f0e4",
     "medicaid.magi-income-standards.vt": "10b378c04347ea964f7d62c9da5626b3f73e36698922175b5278fd66eb762c99",
     "medicaid.magi-income-standards.wa": "cd574e92c756c793fa22b95e5a4ddebc2e55e248e913da38770452f21ba1c7c0",
     "medicaid.magi-income-standards.wi": "9c2dd5485822833be88a7cd430458cb92a7d182ba46fbfe6327276d0cd922df9",

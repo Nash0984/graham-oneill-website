@@ -1,6 +1,6 @@
 {
  "repository": "Nash0984/benefit-and-tax-rules",
- "commit": "d95dabc3c07ccba4e9e42bf7548ae28d34b82b1a",
+ "commit": "8e9063c77ca879723be87f0da8147b42186b9168",
  "sourceFiles": {
   "rules/US/snap/snap-abawd-medically-unfit-exception.json": "f1764ad4ec8c5b1b19043c45a1239319cda3a449fc8007f720bca9e616157e9d",
   "rules/US/snap/snap-abawd-medical-statement-signers.json": "75b13592309b4f4abc94365cba990f25a57e69fa1622777f867f5f0bb2110c4e",
