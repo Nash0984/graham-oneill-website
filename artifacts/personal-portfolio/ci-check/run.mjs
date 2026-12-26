@@ -9,7 +9,8 @@ const clockRun = (day) => {
   console.log(`CHECK clock ${day} ${Math.round((Date.now() - t) / 1000)}s pass=${/^# pass (\d+)/m.exec(out)?.[1]} fail=${/^# fail (\d+)/m.exec(out)?.[1]} ${JSON.stringify(failures(out))}`);
   for (const b of out.split(/^(?=not ok )/m).slice(1)) console.log('CHECK   ' + b.split('\n')[0] + ' :: ' + why(b));
 };
-clockRun('2027-01-02T15:00:00Z');
+// The unbroken tests first, then each break.
+clockRun('2027-10-02T15:00:00Z');
 for (const [t, name, file, from, to] of breaks) {
   if (left() < 25_000) { console.log('CHECK outoftime ' + name); continue; }
   const orig = fs.readFileSync(file); const s = orig.toString('utf8'); const n = typeof from === 'function' ? from(s) : s.replace(from, to);
@@ -18,6 +19,6 @@ for (const [t, name, file, from, to] of breaks) {
   const bad = failures(out).filter((x) => !x.endsWith('.mjs')); const ran = /^ *(ok|not ok) \d+ - (?!.*\.mjs)/m.test(out);
   console.log(`CHECK ${!ran ? 'NOTRUN' : bad.length ? 'caught' : 'MISSED'} | ${name.slice(0, 70)} | ${file.split('/').pop()} | ${bad.length ? why(out) : ''}`);
 }
-if (left() > 300_000) clockRun('2027-10-02T15:00:00Z');
+if (left() > 200_000) clockRun('2027-01-02T15:00:00Z');
 console.log('CHECK done ' + Math.round((Date.now() - start) / 1000) + 's');
 process.exitCode = 1; // Never publish this commit.
