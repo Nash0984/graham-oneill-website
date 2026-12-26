@@ -6,6 +6,7 @@
 // for the day the visitor is on. Page words (a program's rule sentence, a jurisdiction rule's plain-words line) stay in
 // crosswalk.json and jurisdiction-rules.json; the answer and its quoted law come only from here.
 import RELEASE from './release.json' with { type: 'json' };
+import HELD_HERE from './rules-held-here.json' with { type: 'json' };
 import { loadPinned, recordsFromApi } from '../benefit-and-tax-rules/pinned-pack.js';
 import { plain } from '../benefit-and-tax-rules/rules-for-the-browser.js';
 
@@ -30,14 +31,30 @@ const { files, source } = await loadPinned({
 export const RULES_SOURCE = source;
 /** False when the rules could not load at all; the page then says so instead of showing answers. */
 export const RULES_LOADED = source !== null;
-export const IMMIGRATION_RULES = files;
+/** The release's rules, then any rule this tool holds until a release has it (rules-held-here.json). The release's own rule always wins. */
+export const withHeldRules = (released, held) => [...released, ...held.filter((rule) => !released.some((record) => record.id === rule.id))];
+export const IMMIGRATION_RULES = RULES_LOADED ? withHeldRules(files, HELD_HERE.rules) : files;
 export const RELEASE_COMMIT = RELEASE.commit;
 
 const FEDERAL = /^immigration\.([a-z0-9]+)\.status-answer$/u;
 const PLACE = /^immigration\.([a-z0-9]+)\.status-answer-[a-z0-9-]+\.([a-z]{2})$/u;
 
-/** The version of a rule in force on a day (YYYY-MM-DD, compared as text). A draft version counts: the proposed rule is shown as proposed. */
-export const versionOn = (record, date) => record.versions.find((version) => version.effective.from <= date && (!version.effective.to || date <= version.effective.to));
+/**
+ * The version of a rule in force on a day (YYYY-MM-DD, compared as text). Only an active version can answer: a draft, a proposed
+ * rule or one a court has paused never does, whatever its dates say. rule-changes.json says where such a rule stands.
+ */
+export const versionOn = (record, date) => record.versions.find((version) => version.status === 'active' && version.effective.from <= date && (!version.effective.to || date <= version.effective.to));
+
+/** The next day a rule's own dated versions change its answer for a status, and the new answer; undefined when none does. */
+export function nextAnswerIn(record, statusId, date) {
+  const answerIn = (version) => version?.logic.cases.find((entry) => entry.when.args[1] === statusId)?.then;
+  const now = answerIn(versionOn(record, date));
+  return record.versions
+    .filter((version) => version.status === 'active' && version.effective.from > date)
+    .sort((a, b) => a.effective.from.localeCompare(b.effective.from))
+    .map((version) => ({ date: version.effective.from, answer: answerIn(version) }))
+    .find((next) => next.answer !== undefined && next.answer !== now);
+}
 
 /** Plain ASCII text: the zero-width marks some sources carry (word joiner, zero-width space, byte order mark) are dropped first, then the site's plain-text rule applies. */
 const clean = (text) => plain(text.replace(/[\u2060\u200b\ufeff]/gu, ''));
@@ -71,7 +88,7 @@ export function tablesOn(date, records = IMMIGRATION_RULES) {
     const fed = FEDERAL.exec(record.id);
     const place = PLACE.exec(record.id);
     if (fed) {
-      for (const entry of version.logic.cases) federal.set(`${fed[1]}/${entry.when.args[1]}`, { answer: entry.then, basis: basisOf(entry, version), proposed: version.status === 'draft' });
+      for (const entry of version.logic.cases) federal.set(`${fed[1]}/${entry.when.args[1]}`, { answer: entry.then, basis: basisOf(entry, version) });
     } else if (place) {
       const list = places.get(place[2]) ?? [];
       // A rule can answer its statuses differently, such as California's Medi-Cal for TPS and for a U visa: one entry for each answer.
@@ -98,8 +115,14 @@ export function placeRulesOn(placeId, texts, date) {
   return texts.flatMap((text) => live.filter((rule) => rule.id === text.id && (text.answer === undefined || text.answer === rule.answer)).map((rule) => ({ rule, text })));
 }
 
-/** The federal answer for a program and a status on a day: { answer, basis[], proposed }, or undefined when the rules have none. */
+/** The federal answer for a program and a status on a day: { answer, basis[] }, or undefined when the rules have none. */
 export const federalAnswerOn = (programId, statusId, date) => tablesOn(date).federal.get(`${programId}/${statusId}`);
+
+/** The next day the answer changes under a rule already on the books: the jurisdiction's own rule where it has one, or else the federal rule. */
+export function nextAnswerOn(programId, statusId, date, placeRuleId) {
+  const record = IMMIGRATION_RULES.find((rule) => rule.id === (placeRuleId ?? `immigration.${programId}.status-answer`));
+  return record && nextAnswerIn(record, statusId, date);
+}
 
 /**
  * Whether a program opens once the federal five-year wait is over. With no rule of the jurisdiction's own, the federal answer says so.

@@ -117,7 +117,14 @@
 .status-page.uswds-tool .status-day .usa-input { width: 4rem; margin-top: 0; }
 .status-page.uswds-tool .status-day .usa-input.status-day-year { width: 6rem; }
 .status-question .status-day { margin-top: 1.5rem; }
-.status-next { margin: 0; font-weight: 700; }
+.status-next { margin: 1rem 0 0; }
+.status-next a, .status-steps a, .status-apply { color: var(--link); text-decoration: underline; text-underline-offset: .15em; }
+/* What to do next: numbered steps beside the answer, before the full list of programs. */
+.status-steps { margin: 0 0 1.5rem; }
+.status-steps h2 { margin: 0 0 .5rem; font-family: var(--sans); font-size: var(--text-lg); font-weight: 700; line-height: 1.25; }
+.status-steps ol { margin: 0 0 .75rem; padding-left: 1.5rem; }
+.status-steps li { max-width: none; margin: 0 0 .5rem; padding-left: .25rem; }
+.status-steps > p { margin: 0; }
 .status-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; margin: 1.5rem 0 2rem; }
 .status-actions .status-primary { margin: 0; }
 
@@ -137,6 +144,14 @@
 .status-row-name > strong { display: block; }
 .status-row-answer, .status-row-note { display: block; }
 .status-row-note { color: var(--muted); font-size: 1rem; }
+.status-apply { display: inline-flex; align-items: center; min-height: 28px; }
+.status-apply:hover { text-decoration-thickness: 2px; }
+/* A change to the rule behind an answer: where it stands in bold, then what it does. */
+.status-change { display: block; margin-top: .125rem; }
+.status-change strong { color: var(--text); font-weight: 700; }
+.status-program-change { margin: .5rem 0 0; }
+.status-changes ul { margin: 0 0 .75rem; padding-left: 1.25rem; }
+.status-changes li { max-width: none; margin: 0 0 .5rem; }
 .status-row-panel { grid-column: 1 / -1; }
 .status-sources { color: var(--muted); }
 .status-sources a { color: var(--link); }
@@ -223,6 +238,13 @@
   .status-row-name { padding: 2pt 0; }
   .status-row-note { font-size: 8.5pt; }
   .status-lead { margin: 6pt 0; padding: 4pt 8pt; break-inside: avoid; }
+  /* On paper a link needs its address. */
+  .status-apply, .status-steps li a { overflow-wrap: anywhere; }
+  .status-apply { display: inline; min-height: 0; font-size: 8.5pt; }
+  .status-apply::after, .status-steps li a::after { content: " (" attr(href) ")"; }
+  .status-steps { margin: 0 0 6pt; break-inside: avoid; }
+  .status-steps h2 { margin-bottom: 2pt; font-size: 11pt; }
+  .status-steps li { margin-bottom: 2pt; }
   .status-lead h2 { margin-bottom: 2pt; font-size: 11pt; }
   .status-lead dl > div { grid-template-columns: 1.7in minmax(0, 1fr); padding: 2pt 0; }
   .status-sources, .status-sources a, .status-flow a { color: #000; }

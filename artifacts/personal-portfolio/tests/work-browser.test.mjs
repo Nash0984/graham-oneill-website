@@ -637,11 +637,11 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
       // The answer leads with food, health and cash help in words, then groups every program by what it means for the person.
       const lead = page.getByTestId('text-lead');
       assert.match(await lead.innerText(), /^Food, health and cash help under federal rules/);
-      assert.match(await page.getByTestId('lead-snap').innerText(), /Food\s+\(SNAP\)\s+No\.$/);
-      assert.match(await page.getByTestId('lead-mcd').innerText(), /Children and pregnant people, in states that cover them\.$/);
+      assert.match(await page.getByTestId('lead-snap').innerText(), /Food\s+\(SNAP\)\s+No\.\s+In force since July 4, 2025: H\.R\. 1 closed SNAP to this status\.$/);
+      assert.match(await page.getByTestId('lead-mcd').innerText(), /Children and pregnant people, in states that cover them\.\s+In force since October 1, 2026: /);
       assert.match(await page.getByTestId('lead-tanf').innerText(), /Cash\s+\(TANF\)\s+Yes\.$/);
-      assert.doesNotMatch(await page.getByTestId('panel-detail').innerText(), /\d+ of 18/, 'no score');
-      assert.deepEqual(await page.locator('.status-group h2').allInnerTexts(), ['Can get now', 'Depends on the person or the place', 'Cannot get']);
+      assert.doesNotMatch(await page.getByTestId('panel-detail').innerText(), /\d+ of 1[89]/, 'no score');
+      assert.deepEqual(await page.locator('.status-group h2').allInnerTexts(), ['Can get now', 'Depends on the person or the place', 'Cannot get', 'Other help, whatever their status']);
       assert.equal(await page.getByTestId('group-no').getByTestId('row-program-snap').count(), 1, 'SNAP sits with the programs an asylee cannot get');
       assert.equal(await page.getByTestId('text-wait-ends').count(), 0, 'an asylee has no five-year wait to date');
       assert.equal(await page.getByTestId('button-show-wait').count(), 0);
@@ -651,7 +651,7 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
       assert.equal(await snapRow.locator('.status-tip-panel').isVisible(), false, 'the rule starts closed');
       await snapRow.getByRole('button', { name: 'Why? for SNAP' }).click();
       assert.equal(await snapRow.getByRole('button').getAttribute('aria-expanded'), 'true');
-      assert.ok(await snapRow.locator('.status-tip-panel').getByRole('link', { name: 'P.L. 119-21, sec. 10108' }).isVisible(), 'the SNAP rule links the law');
+      assert.ok(await snapRow.locator('.status-tip-panel').getByRole('link', { name: 'P.L. 119-21, sec. 10108' }).first().isVisible(), 'the SNAP rule links the law');
       // Where they live: California pays for an asylee's Medi-Cal, so the health line and the Medicaid row change and quote DHCS.
       const medicaidRow = page.getByTestId('row-program-mcd');
       assert.match(await medicaidRow.getByTestId('text-answer').innerText(), /Children and pregnant people, in states that cover them\.$/);
@@ -670,7 +670,7 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
       assert.match(await medicaidTip.innerText(), /DHCS: Medi-Cal changes \(last checked December 19, 2026\)/);
       await page.getByTestId('select-place').selectOption('');
       await lead.filter({ hasText: 'under federal rules' }).waitFor();
-      assert.match(await page.getByTestId('lead-mcd').innerText(), /in states that cover them\.$/, 'federal rules only puts the federal answer back');
+      assert.match(await page.getByTestId('lead-mcd').innerText(), /in states that cover them\.\s+In force since/, 'federal rules only puts the federal answer back');
       await page.goBack();
       await title.filter({ hasText: 'What code is under Category on the work permit?' }).waitFor();
 
@@ -772,7 +772,7 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
       assert.equal(await page.getByTestId('panel-detail').isVisible(), true, 'the answer prints');
       assert.equal(await page.locator('.status-grid-wrap').isVisible(), false, 'the full table does not print with an answer');
       assert.equal(await page.getByTestId('button-print-sheet').isVisible(), false);
-      assert.ok(await page.getByTestId('row-program-snap').getByRole('link', { name: 'P.L. 119-21, sec. 10108' }).isVisible(), 'the printed answer shows the SNAP law');
+      assert.ok(await page.getByTestId('row-program-snap').getByRole('link', { name: 'P.L. 119-21, sec. 10108' }).first().isVisible(), 'the printed answer shows the SNAP law');
       await page.emulateMedia({ media: 'screen' });
 
       // No card: pick a program from the list.

@@ -1,0 +1,364 @@
+{
+  "$comment": "Each change since July 2025 to a rule behind an answer: the program, the statuses it touches ('all' or a list), where it stands (in-force, proposed, paused, struck-down or opinion), the day that happened, one line for the answer, more for its \"Why?\", and the sources read. rule-changes.js turns the day into words. Nothing here gives an answer: answers come only from the rules, so a proposed, paused or struck-down rule cannot change one. When a rule moves, change its kind and date here after reading the source, and change the answer in the rules. underWhy keeps a line out of the row and under its \"Why?\".",
+  "asOf": "2026-12-26",
+  "changes": [
+    {
+      "id": "snap-closed",
+      "program": "snap",
+      "statuses": [
+        "ref",
+        "asy",
+        "wh",
+        "par",
+        "t",
+        "vawa",
+        "hp",
+        "ce"
+      ],
+      "kind": "in-force",
+      "date": "2025-07-04",
+      "line": "H.R. 1 closed SNAP to this status.",
+      "detail": "Section 10108 left green card holders, Cuban and Haitian entrants and COFA citizens as the only noncitizens who can get SNAP.",
+      "sources": [
+        {
+          "label": "P.L. 119-21, sec. 10108",
+          "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm",
+          "checkedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "snap-no-wait",
+      "program": "snap",
+      "statuses": [
+        "lprh"
+      ],
+      "kind": "in-force",
+      "date": "2026-11-19",
+      "line": "USDA dropped the five-year wait for green card holders who came as refugees or asylees.",
+      "detail": "A federal court in Oregon ruled against the wait on September 17, 2026, and USDA reissued its guidance to match. The government appealed on November 25, 2026 (9th Cir. No. 26-8026). The docket shows no order pausing the ruling.",
+      "sources": [
+        {
+          "label": "USDA memo, November 19, 2026",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbAlienEligibility.pdf",
+          "checkedOn": "2026-12-26"
+        },
+        {
+          "label": "New York v. Rollins, No. 6:25-cv-02186 (D. Or.)",
+          "url": "https://www.courtlistener.com/docket/71966888/state-of-new-york-v-rollins/",
+          "checkedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "medicaid-closed",
+      "program": "mcd",
+      "statuses": [
+        "ref",
+        "asy",
+        "wh",
+        "par",
+        "t",
+        "vawa",
+        "hp",
+        "ce"
+      ],
+      "kind": "in-force",
+      "date": "2026-10-01",
+      "line": "H.R. 1 ended full Medicaid for most adults with this status.",
+      "detail": "In Washington, a court order keeps Medicaid for qualified noncitizens who get SSI. The government appealed on November 27, 2026 (9th Cir. No. 26-7891). A second case asks a Rhode Island court for the same in every state (Mahmoud v. Oz, No. 1:26-cv-00881). It has no decision yet.",
+      "sources": [
+        {
+          "label": "CMS SHO 26-001",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+          "checkedOn": "2026-12-26"
+        },
+        {
+          "label": "Neighborhood House v. HHS, No. 2:26-cv-03006 (W.D. Wash.)",
+          "url": "https://www.courtlistener.com/docket/74699899/neighborhood-house-v-united-states-department-of-health-and-human-services/",
+          "checkedOn": "2026-12-26"
+        },
+        {
+          "label": "Mahmoud v. Oz",
+          "url": "https://www.courtlistener.com/docket/75165734/mahmoud-v-oz/",
+          "checkedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "medicare-closed",
+      "program": "mcr",
+      "statuses": [
+        "ltr",
+        "ref",
+        "asy",
+        "wh",
+        "cat",
+        "par",
+        "t",
+        "vawa",
+        "u",
+        "hp",
+        "ce",
+        "tps",
+        "pasy",
+        "padj",
+        "nim"
+      ],
+      "kind": "in-force",
+      "date": "2025-07-04",
+      "line": "H.R. 1 closed Medicare to this status. People already enrolled may lose it February 1, 2027.",
+      "detail": "Social Security is writing to people whose status it cannot confirm. A person who gets a letter should answer by its deadline.",
+      "sources": [
+        {
+          "label": "42 U.S.C. 1395mmm",
+          "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+          "checkedOn": "2026-12-26"
+        },
+        {
+          "label": "SSA notice, November 10, 2026",
+          "url": "https://www.ssa.gov/news/en/advocates/2026-11-10.html",
+          "checkedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "medicare-buy-in",
+      "program": "mcr",
+      "statuses": [
+        "che",
+        "cofa"
+      ],
+      "kind": "in-force",
+      "date": "2027-01-01",
+      "line": "Medicare's buy-in rule adds this status.",
+      "detail": "Until then, this status needs enough Social Security work credits.",
+      "sources": [
+        {
+          "label": "CMS final rule, November 9, 2026 (91 FR 70992)",
+          "url": "https://www.federalregister.gov/d/2026-22743",
+          "checkedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "marketplace-credit-ends",
+      "program": "ptc",
+      "statuses": [
+        "ltr",
+        "ref",
+        "asy",
+        "wh",
+        "cat",
+        "par",
+        "t",
+        "vawa",
+        "u",
+        "hp",
+        "ce",
+        "tps",
+        "pasy",
+        "padj",
+        "nim"
+      ],
+      "kind": "in-force",
+      "date": "2027-01-01",
+      "line": "H.R. 1 ends the credit for this status.",
+      "detail": "From 2027, only citizens, green card holders, Cuban and Haitian entrants and COFA citizens can get it.",
+      "sources": [
+        {
+          "label": "26 U.S.C. 36B(e)(2)",
+          "url": "https://uscode.house.gov/us/usc/t26/s36B",
+          "checkedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "marketplace-daca",
+      "program": "ptc",
+      "statuses": [
+        "daca"
+      ],
+      "kind": "in-force",
+      "date": "2025-08-25",
+      "line": "The Marketplace closed to DACA recipients.",
+      "detail": "A CMS rule took DACA out of the meaning of lawfully present.",
+      "sources": [
+        {
+          "label": "90 FR 27074",
+          "url": "https://www.federalregister.gov/documents/2025/06/25/2025-11606/patient-protection-and-affordable-care-act-marketplace-integrity-and-affordability",
+          "checkedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "housing-opinion-closed",
+      "program": "hud",
+      "statuses": [
+        "che",
+        "vawa"
+      ],
+      "kind": "opinion",
+      "date": "2026-02-18",
+      "line": "It says this status does not qualify for this housing. HUD has not changed its rules to match.",
+      "detail": "The opinion reads the housing law and PRWORA together, so a person must qualify under both. The housing law does not list this status, though a person who was paroled into the country may still qualify as a parolee. Ask the housing agency before relying on either answer.",
+      "sources": [
+        {
+          "label": "Justice Department opinion, February 18, 2026",
+          "url": "https://www.justice.gov/olc/media/1428246/dl",
+          "checkedOn": "2026-12-26"
+        },
+        {
+          "label": "CRS report R49531",
+          "url": "https://www.congress.gov/crs-product/R49531",
+          "checkedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "housing-rule-paused",
+      "program": "hud",
+      "statuses": "all",
+      "kind": "paused",
+      "date": "2026-12-11",
+      "line": "HUD's rule to check every household member. The older rules still apply.",
+      "detail": "The rule would also have made prorated help for families of mixed status temporary. It was to start December 14, 2026. A federal court in Massachusetts postponed it while the case goes on (No. 1:26-cv-15176). HUD tells housing agencies and owners to keep using the rules in 24 CFR part 5, subpart E.",
+      "sources": [
+        {
+          "label": "HUD, Verification of Eligible Status",
+          "url": "https://www.hud.gov/hud-partners/verification-of-eligible-status",
+          "checkedOn": "2026-12-26"
+        },
+        {
+          "label": "Massachusetts Union of Public Housing Tenants v. Turner, order of December 11, 2026",
+          "url": "https://www.govinfo.gov/content/pkg/USCOURTS-mad-1_26-cv-15176/pdf/USCOURTS-mad-1_26-cv-15176-0.pdf",
+          "checkedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "housing-opinion-wait",
+      "program": "hud",
+      "statuses": [
+        "lpr",
+        "par",
+        "hp"
+      ],
+      "kind": "opinion",
+      "date": "2026-02-18",
+      "underWhy": true,
+      "line": "It says a five-year wait applies to this housing. HUD has not changed its rules to match.",
+      "detail": "HUD has not used a five-year wait for these programs.",
+      "sources": [
+        {
+          "label": "Justice Department opinion, February 18, 2026",
+          "url": "https://www.justice.gov/olc/media/1428246/dl",
+          "checkedOn": "2026-12-26"
+        },
+        {
+          "label": "CRS report R49531",
+          "url": "https://www.congress.gov/crs-product/R49531",
+          "checkedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "head-start-proposal",
+      "program": "hs",
+      "statuses": "all",
+      "kind": "proposed",
+      "date": "2026-12-11",
+      "commentsClose": "2027-01-11",
+      "line": "The child and one parent or guardian would have to have a qualifying status.",
+      "detail": "Each would have to be a U.S. citizen, U.S. national or qualified alien. The proposal covers a pregnant woman who applies for Early Head Start too, and children and families who enroll after it takes effect.",
+      "sources": [
+        {
+          "label": "HHS proposed rule, December 11, 2026",
+          "url": "https://www.federalregister.gov/d/2026-25211",
+          "checkedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "head-start-notice",
+      "program": "hs",
+      "statuses": "all",
+      "kind": "struck-down",
+      "date": "2026-09-21",
+      "underWhy": true,
+      "line": "HHS's July 2025 notice that called Head Start a benefit limited by status.",
+      "detail": "The court said the agencies can try again only with a proposed rule and public comment.",
+      "sources": [
+        {
+          "label": "New York v. DOJ, No. 1:25-cv-00345 (D.R.I.)",
+          "url": "https://www.govinfo.gov/content/pkg/USCOURTS-rid-1_25-cv-00345/pdf/USCOURTS-rid-1_25-cv-00345-1.pdf",
+          "checkedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "child-care-proposal",
+      "program": "ccdf",
+      "statuses": "all",
+      "kind": "proposed",
+      "date": "2026-12-22",
+      "commentsClose": "2027-02-22",
+      "line": "The parents would have to have a qualifying status too, and a five-year wait would start.",
+      "detail": "The child and the parents would each have to be a U.S. citizen, U.S. national or qualified alien. Qualified aliens would wait five years. If it becomes final as written, it takes effect 60 days after it is published. Until then, an agency cannot turn a child away over a parent's status.",
+      "sources": [
+        {
+          "label": "HHS proposed rule, December 22, 2026 (91 FR 85112)",
+          "url": "https://www.federalregister.gov/d/2026-26074",
+          "checkedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "liheap-opinion",
+      "program": "liheap",
+      "statuses": [
+        "lpr",
+        "par",
+        "vawa",
+        "hp"
+      ],
+      "kind": "opinion",
+      "date": "2025-12-16",
+      "underWhy": true,
+      "line": "It says the five-year wait also covers programs that Congress funds year by year, as it does LIHEAP. No HHS notice found applies it to LIHEAP.",
+      "detail": "It withdrew a 1997 opinion that kept the wait to programs such as Medicaid and TANF.",
+      "sources": [
+        {
+          "label": "Justice Department opinion, December 16, 2025",
+          "url": "https://www.justice.gov/olc/media/1421356/dl?inline=",
+          "checkedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "refunds-closed",
+      "program": "l8",
+      "statuses": [
+        "ltr",
+        "u",
+        "tps",
+        "daca",
+        "pasy",
+        "padj",
+        "nim",
+        "none"
+      ],
+      "kind": "in-force",
+      "date": "2026-12-23",
+      "line": "The IRS stopped paying these refunds to people with this status, starting with tax year 2026.",
+      "detail": "Two lawsuits filed in December 2026 ask a court to block the rule. The credits can still lower the tax a person owes.",
+      "sources": [
+        {
+          "label": "T.D. 10064, 91 FR 85190",
+          "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the",
+          "checkedOn": "2026-12-26"
+        }
+      ]
+    }
+  ]
+}

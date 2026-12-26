@@ -87,7 +87,7 @@ export default function Home() {
           </li>
           <li className="home-tools-card">
             <h3><Link href="/tools/benefits-by-immigration-status">Benefits by Immigration Status</Link></h3>
-            <p>Reads the code on a green card, I-94 or work permit and shows which of 18 federal programs that status opens now, after a wait or not at all.</p>
+            <p>Reads the code on a green card, I-94 or work permit and shows which of 19 federal programs that status opens now, after a wait or not at all.</p>
           </li>
           <li className="home-tools-card">
             <h3><Link href="/tools/medical-exemption-form-checker">Medical Exemption Form Checker</Link></h3>

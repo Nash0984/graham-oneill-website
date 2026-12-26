@@ -87,7 +87,7 @@ test('on the immigration status tool at 320 px every tool bar link is on screen 
     await page.goto(`${site.baseURL}/tools/benefits-by-immigration-status?step=table`);
     await page.getByRole('heading', { level: 1, name: 'Every status and program' }).waitFor();
     const links = page.locator('[data-testid^="link-program-"]');
-    assert.ok(await links.count() >= 18, 'one link for each program');
+    assert.ok(await links.count() >= 19, 'one link for each program');
     const box = await links.first().boundingBox();
     assert.ok(box && box.width >= 24 && box.height >= 24, 'a program link is on screen and at least 24 px');
     await links.first().click();
@@ -119,7 +119,7 @@ test('the immigration status start page says when the federal answers and the st
   try {
     await page.goto(`${site.baseURL}/tools/benefits-by-immigration-status`);
     await page.getByRole('heading', { level: 1, name: 'Benefits by Immigration Status' }).waitFor();
-    const byline = await page.locator('.status-byline').textContent();
+    const byline = await page.locator('.status-byline').first().textContent();
     assert.match(byline, /Each answer comes from its law, rule or court order, as of December 26, 2026\./u);
     // Dec 25, 2026: the start page keeps one line; the note on Pennsylvania's memos sits under How this tool works.
     assert.doesNotMatch(byline, /Pennsylvania/u);
