@@ -28,8 +28,8 @@
     {
       "date": "2026-12-26",
       "tool": "Plain Language Benefits Glossary",
-      "change": "Six new terms: Schedule 3-A, stay of a rule, filing-deadline waiver, chip-and-tap EBT card lock, passkey and ex parte verification. The glossary now has 265 terms.",
-      "reason": "They come from {{refund-rule.short-name}} ({{refund-rule.citation}}), {{cambridge.case}} ({{cambridge.number}}), {{kansas-order.name}}, USDA's proposed EBT card rule ({{ebt-proposal.printed-number}} / {{ebt-proposal.impact-analysis}}), {{sign-in-guideline.name}} and 42 CFR 435.557."
+      "change": "Seven new terms: Schedule 3-A, stay of a rule, filing-deadline waiver, chip-and-tap EBT card lock, passkey, ex parte verification and administrative churn. The glossary now has 266 terms.",
+      "reason": "They come from {{refund-rule.short-name}} ({{refund-rule.citation}}), {{cambridge.case}} ({{cambridge.number}}), {{kansas-order.name}}, USDA's proposed EBT card rule ({{ebt-proposal.printed-number}} / {{ebt-proposal.impact-analysis}}), {{sign-in-guideline.name}}, 42 CFR 435.557, and USDA and HHS studies of churn."
     },
     {
       "date": "2026-12-26",

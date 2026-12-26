@@ -191,6 +191,7 @@ test('the organization-functions extension is additive, verified, sourced and in
 test('a federal term and a state system term are found by everyday words', () => {
   assert.ok(names('advance planning document', 'ALL').includes('org-apd'));
   assert.ok(names('sole source', 'ALL').includes('org-noncompetitive-procurement'));
+  assert.equal(names('churn', 'US')[0], 'org-administrative-churn');
   assert.ok(names('MD THINK', 'US-MD').includes('org-system-md'));
 });
 
