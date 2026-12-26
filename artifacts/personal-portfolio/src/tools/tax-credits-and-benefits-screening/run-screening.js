@@ -344,7 +344,8 @@ export function snapScreen(input) {
   const utilCents = kind === 'none' ? 0 : allowance.published ? allowance.allowanceCents : household.utilityCostsCents ?? 0;
   // The gross income and asset limits where the household lives. Under its agency's own limits it is categorically eligible.
   const limits = snapLimits({
-    jurisdiction, size, elderlyOrDisabled: ed.elderlyOrDisabled, childCareCents: household.childCareCents,
+    jurisdiction, size, elderlyOrDisabled: ed.elderlyOrDisabled, everyMember: ed.everyMember, everyAdult: ed.everyAdult, childCareCents: household.childCareCents,
+    netLimitCents: SNAP_RULE_BOOK.value('snap.l31', { hh: size, ...place }, SNAP_RULES_DAY),
     earnedCents: monthlyPayCents, grossCents: monthlyPayCents, liquidResourcesCents: household.liquidResourcesCents,
   });
   // No income other than wages, not homeless, not the first month.
@@ -376,12 +377,16 @@ export function snapScreen(input) {
   // Line 15 of both worksheets must equal the medical deduction rule's answer.
   if (worked['snap.l15'] !== medical.deductionCents || second.L[15] !== medical.deductionCents) differences.push('snap.medical-deduction');
   const L = (n) => worked[`snap.l${n}`];
-  // The worksheet has no asset test, so a household over its asset limit is not eligible whatever the worksheet says.
-  const netFail = worked['snap.net-fail'];
-  const eligible = worked['snap.eligible'] && !limits.assetFail;
+  // The worksheet has no asset test and skips the net income test for a household under its agency's own limit, so a household
+  // over its asset limit, or over the net limit where the agency keeps it, is not eligible whatever the worksheet says.
+  const overNet = L(30) > L(31);
+  const netFail = worked['snap.net-fail'] || (limits.categorical && limits.netTest && overNet);
+  const eligible = worked['snap.eligible'] && !limits.assetFail && !netFail;
   const grossFail = worked['snap.gross-fail'];
   const benefitCents = eligible ? worked['snap.allotment'] : 0;
   const failedTest = snapFailedTest({ eligible, grossFail, netFail, limits });
+  // Where who gets disability benefits is all that keeps a household from its agency's higher limit, the answer says so.
+  const mayUseHigher = !eligible && limits.higher !== null && !(limits.netTest && overNet);
   // The agency's own limit, unless it is the federal one, or a member 60 or older or disabled lifts a household over it.
   const ownLimit = limits.percent !== null && limits.percent !== FEDERAL_GROSS_PERCENT && (limits.underIncome || !ed.elderlyOrDisabled);
   const placeName = JURISDICTIONS.find((entry) => entry.code === jurisdiction)?.name ?? '';
@@ -428,10 +433,10 @@ export function snapScreen(input) {
       ? `Shelter deduction: costs over that half, with no cap for ${edWords}`
       : `Shelter deduction: costs over that half, up to ${money(L(27))}`, 'snap.l29', [snapCite(S.cola), snapCite(S.shelterDeduction)]),
     line('Net income', 'snap.l30', [snapCite(S.netIncomeRounding)]),
-    line(`Net income limit for ${people} (100% of poverty)${limits.categorical ? `, which does not apply under ${placeName}'s own limit` : ''}`, 'snap.l31', [snapCite(S.cola), snapCite(S.incomeLimits)]),
+    line(`Net income limit for ${people} (100% of poverty)${limits.categorical && !limits.netTest ? `, which does not apply under ${placeName}'s own limit` : ''}`, 'snap.l31', [...(limits.categorical ? limits.netSources : []), snapCite(S.cola), snapCite(S.incomeLimits)]),
     line('Household share: 30% of net income, rounded up', 'snap.l33', [snapCite(S.householdShare)]),
     line(`Maximum SNAP for ${people}`, 'snap.l32', [snapCite(S.cola)]),
-    line('Estimated SNAP a month', 'snap.allotment', []),
+    line('Estimated SNAP a month', 'snap.allotment', [], { cents: benefitCents }),
   ];
   // Expedited service: only when the intake gave the cash and bank accounts and the farmworker answer.
   const expedited = household.liquidResourcesCents === undefined || household.destituteFarmworker === undefined ? null : (() => {
@@ -464,7 +469,7 @@ export function snapScreen(input) {
     netFail,
     failedTest,
     placeName,
-    limits,
+    limits: { ...limits, higher: mayUseHigher ? limits.higher : null },
     benefitCents,
     maximumBenefitCents: L(32),
     grossLimitCents: ownLimit ? limits.incomeLimitCents : L(10),
@@ -481,29 +486,36 @@ export function snapScreen(input) {
   };
 }
 
+const AGENCY_DECIDES = 'The SNAP agency decides.';
 /** Why the household is not likely to get SNAP, in words: for the SNAP check, for the summary's answer and for its next step. Null when it is likely. */
 export function snapNotLikely(snap) {
+  const answer = notLikelyOnTheAnswers(snap);
+  const { higher } = snap.limits;
+  if (!answer || !higher) return answer;
+  return { ...answer, nextStep: `Apply anyway if ${higher.when}: ${snap.placeName}'s limit is then ${money(higher.incomeLimitCents)} a month, with no limit on cash and bank accounts. ${AGENCY_DECIDES}` };
+}
+
+function notLikelyOnTheAnswers(snap) {
   const people = `${snap.householdSize} ${snap.householdSize === 1 ? 'person' : 'people'}`;
   const place = snap.placeName;
-  const decides = 'The SNAP agency decides.';
   switch (snap.failedTest) {
     case 'gross':
       return {
         lead: `Their pay, ${money(snap.monthlyPayCents)} a month, is over the ${money(snap.grossLimitCents)} monthly limit for ${people}${place ? ` in ${place}` : ''}.`,
         answer: place ? `wages are over ${place}'s SNAP limit` : 'wages are over the federal SNAP limit, but many jurisdictions use a higher one',
-        nextStep: place ? decides : `Apply anyway: the limit where the family lives may be higher. ${decides}`,
+        nextStep: place ? AGENCY_DECIDES : `Apply anyway: the limit where the family lives may be higher. ${AGENCY_DECIDES}`,
       };
     case 'assets':
       return {
         lead: `Their cash and bank accounts, ${money(snap.liquidResourcesCents)}, are over the ${money(snap.limits.assetLimitCents)} SNAP limit${place ? ` in ${place}` : ''}.`,
         answer: 'cash and bank accounts are over the SNAP limit',
-        nextStep: decides,
+        nextStep: AGENCY_DECIDES,
       };
     case 'net':
       return {
         lead: `After costs, their income is over the ${money(snap.netLimitCents)} monthly limit for ${people}.`,
         answer: 'income after costs is over the SNAP limit',
-        nextStep: `Higher rent, utility, child care or medical costs can change this. ${decides}`,
+        nextStep: `${snap.limits.underIncome && snap.limits.netNote ? `${snap.limits.netNote} ` : ''}Higher rent, utility, child care or medical costs can change this. ${AGENCY_DECIDES}`,
       };
     case 'amount':
       return {
@@ -511,7 +523,7 @@ export function snapNotLikely(snap) {
           ? 'After costs, their income is too high for a SNAP amount.'
           : `Their pay is at or under the ${money(snap.grossLimitCents)} monthly limit for ${people}${place ? ` in ${place}` : ''}, but after costs their income is too high for a SNAP amount.`,
         answer: 'income after costs is too high for a SNAP amount',
-        nextStep: `Higher rent, utility, child care or medical costs can change this. ${decides}`,
+        nextStep: `Higher rent, utility, child care or medical costs can change this. ${AGENCY_DECIDES}`,
       };
     default: return null;
   }

@@ -667,6 +667,9 @@ export default function Results({ household: input, who, roster, jurisdiction, c
                   : `The intake does not say where they live, so the screen cannot tell the standard utility allowance and uses the ${money(snap.utilities.utilCents)} a month they pay.`}
               </p>
             )}
+            {!snapCantTell && !snap.eligible && (snap.limits.higher || (snap.failedTest === 'net' && snap.limits.underIncome && snap.limits.netNote)) && (
+              <p data-testid="text-snap-agency-note">{snapNotLikely(snap)?.nextStep.replace(/ The SNAP agency decides\.$/, '')}</p>
+            )}
             {!snapCantTell && <p>{snapNextStep(snap.eligible)}</p>}
             <Tip summary="How is this worked out?" testId="tip-snap">
               <p>

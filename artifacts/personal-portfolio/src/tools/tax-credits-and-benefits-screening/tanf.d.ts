@@ -22,3 +22,5 @@ export interface Tanf {
 }
 export const MINOR_CHILD_SOURCE: RuleSource;
 export function tanf(input: ScreeningIncome, evaluation: HouseholdEvaluation, jurisdictionCode: string, county: string): Tanf;
+/** The most the agency takes off this family's pay for child care, by the ages of the children. No cap is Infinity. */
+export function mostForChildCare(code: string, ages: number[]): number;

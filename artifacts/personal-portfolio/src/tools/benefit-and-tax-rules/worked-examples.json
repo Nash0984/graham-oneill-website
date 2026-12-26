@@ -1,4 +1,68 @@
 {
+ "basic-health-program.standards.dc": [
+  {
+   "name": "Healthy DC Plan in 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "program_name": "Healthy DC Plan",
+    "age_from": 21,
+    "age_through": 64,
+    "income_over_percent_of_poverty": 138,
+    "income_up_to_percent_of_poverty": 200,
+    "monthly_premium_cents": 0,
+    "cost_sharing_cents": 0,
+    "must_not_be_eligible_for_medicaid": true,
+    "must_not_be_eligible_for_job_or_other_coverage": true,
+    "must_be_citizen_or_lawfully_present": true,
+    "daca_counts_as_lawfully_present": false,
+    "income_floor_percent_when_immigration_status_bars_medicaid": 0
+   }
+  },
+  {
+   "name": "Healthy DC Plan in 2027",
+   "on": "2027-01-01",
+   "facts": {},
+   "expect": {
+    "program_name": "Healthy DC Plan",
+    "age_from": 21,
+    "age_through": 64,
+    "income_over_percent_of_poverty": 138,
+    "income_up_to_percent_of_poverty": 200,
+    "monthly_premium_cents": 0,
+    "cost_sharing_cents": 0,
+    "must_not_be_eligible_for_medicaid": true,
+    "must_not_be_eligible_for_job_or_other_coverage": true,
+    "must_be_citizen_or_lawfully_present": true,
+    "daca_counts_as_lawfully_present": false,
+    "income_floor_percent_when_immigration_status_bars_medicaid": null
+   }
+  }
+ ],
+ "basic-health-program.standards.or": [
+  {
+   "name": "OHP Bridge on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "program_name": "OHP Bridge",
+    "age_from": 19,
+    "age_through": 64,
+    "income_over_percent_of_poverty": 133,
+    "income_up_to_percent_of_poverty": 200,
+    "monthly_premium_cents": 0,
+    "cost_sharing_cents": 0,
+    "must_not_have_medicare": true,
+    "must_not_get_ssi": true,
+    "must_not_have_other_minimum_essential_coverage": true,
+    "must_not_have_an_affordable_job_offer_of_coverage": true,
+    "must_be_citizen_or_lawfully_present": true,
+    "daca_counts_as_lawfully_present": false,
+    "five_year_wait_applies": false,
+    "months_of_continuous_coverage": 12
+   }
+  }
+ ],
  "chip.coverage-group.children.fits": [
   {
    "name": "A newborn in Pennsylvania not eligible for Medicaid",
@@ -7304,6 +7368,1359 @@
    "expect": "virgin-islands"
   }
  ],
+ "snap.categorical-eligibility-limits.ak": [
+  {
+   "name": "Alaska limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "all broad-based categorically eligible households, including households with an elderly or disabled member",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 332600,
+       "2": 451000,
+       "3": 569200,
+       "4": 687600,
+       "5": 806000,
+       "6": 924200,
+       "7": 1042600,
+       "8": 1161000
+      },
+      "each_additional_person_cents": 118400
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": false
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.al": [
+  {
+   "name": "Alabama limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "All households, other than those where every member is elderly or disabled",
+      "gross_income_limit_percent_of_poverty": 130,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 172900,
+       "2": 234500,
+       "3": 296000,
+       "4": 357500,
+       "5": 419100,
+       "6": 480600,
+       "7": 542100,
+       "8": 603700
+      },
+      "each_additional_person_cents": 61600
+     },
+     {
+      "who": "Households in which all members are elderly or disabled (net income must also be at or below 100% of poverty)",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": null,
+      "each_additional_person_cents": null
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": true
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.ar": [
+  {
+   "name": "Arkansas limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "Aged/disabled households: at least one member is 60 or older or is disabled (SNAP manual 1910)",
+      "gross_income_limit_percent_of_poverty": 165,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 219500,
+       "2": 297600,
+       "3": 375700,
+       "4": 453800,
+       "5": 531900,
+       "6": 610000,
+       "7": 688100,
+       "8": 766200
+      },
+      "each_additional_person_cents": 78100
+     },
+     {
+      "who": "Regular households: every household that is neither aged/disabled nor categorically eligible through TEA cash or SSI",
+      "gross_income_limit_percent_of_poverty": 130,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 172900,
+       "2": 234500,
+       "3": 296000,
+       "4": 357500,
+       "5": 419100,
+       "6": 480600,
+       "7": 542100,
+       "8": 603700
+      },
+      "each_additional_person_cents": 61600
+     }
+    ],
+    "asset_limit_cents": 550000,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": 550000,
+    "net_income_test_applies": true,
+    "asset_limit_lasts_months": 12,
+    "asset_limit_after_that_cents": 300000,
+    "asset_limit_after_that_with_an_elderly_or_disabled_member_cents": 475000
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.az": [
+  {
+   "name": "Arizona limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "every budgetary unit with gross income not over 200 percent and no disqualified participant (Expanded Categorical Eligibility)",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 266000,
+       "2": 360800,
+       "3": 455400,
+       "4": 550000,
+       "5": 644800,
+       "6": 739400,
+       "7": 834000,
+       "8": 928800
+      },
+      "each_additional_person_cents": 94800
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": false
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.ca": [
+  {
+   "name": "California limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "All households with gross income at or below 200% that are issued, or have online access to, the PUB 275 brochure (Modified Categorical Eligibility)",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 266000,
+       "2": 360800,
+       "3": 455400,
+       "4": 550000,
+       "5": 644800,
+       "6": 739400,
+       "7": 834000,
+       "8": 928800
+      },
+      "each_additional_person_cents": 94800
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": false
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.co": [
+  {
+   "name": "Colorado limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "All households with combined gross income at or below 200 percent that are authorized to receive the non-cash TANF/MOE service printed on the application (Expanded Categorical Eligibility)",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 266000,
+       "2": 360800,
+       "3": 455400,
+       "4": 550000,
+       "5": 644800,
+       "6": 739400,
+       "7": 834000,
+       "8": 928800
+      },
+      "each_additional_person_cents": 94800
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": false
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.ct": [
+  {
+   "name": "Connecticut limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "every household not already eligible through cash assistance or SSI (Expanded Categorical Eligibility)",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 266000,
+       "2": 360700,
+       "3": 455400,
+       "4": 550000,
+       "5": 644700,
+       "6": 739400,
+       "7": 834000,
+       "8": 928700
+      },
+      "each_additional_person_cents": 94700
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": false
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.dc": [
+  {
+   "name": "District of Columbia limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "All households with income at or below 200% that are entitled to the TANF-funded domestic violence brochure",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 266000,
+       "2": 360800,
+       "3": 455400,
+       "4": 550000,
+       "5": 644800,
+       "6": 739400,
+       "7": 834000,
+       "8": 928800
+      },
+      "each_additional_person_cents": 94800
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": false
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.de": [
+  {
+   "name": "Delaware limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "All households with gross income at or below 200 percent, unless excluded in DSSM 9042.2 or 9042.3",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 266000,
+       "2": 360800,
+       "3": 455400,
+       "4": 550000,
+       "5": 644800,
+       "6": 739400,
+       "7": 834000,
+       "8": 928800
+      },
+      "each_additional_person_cents": 94800
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": false
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.fl": [
+  {
+   "name": "Florida limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "every household that got the TANF or MOE services information in an ACCESS Florida notice and has no disqualified member, including households with a member 60 or older or disabled",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 266000,
+       "2": 360800,
+       "3": 455400,
+       "4": 550000,
+       "5": 644800,
+       "6": 739400,
+       "7": 834000,
+       "8": 928800
+      },
+      "each_additional_person_cents": 94800
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": false
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.ga": [
+  {
+   "name": "Georgia limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "All households, other than those where all adult members are elderly or disabled",
+      "gross_income_limit_percent_of_poverty": 130,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 172900,
+       "2": 234500,
+       "3": 296000,
+       "4": 357500,
+       "5": 419100,
+       "6": 480600,
+       "7": 542100,
+       "8": 603700
+      },
+      "each_additional_person_cents": 61600
+     },
+     {
+      "who": "Households in which all adult members are elderly or disabled",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": null,
+      "each_additional_person_cents": null
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": false
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.gu": [
+  {
+   "name": "Guam limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "All households (USDA chart; no Guam agency page states it)",
+      "gross_income_limit_percent_of_poverty": 165,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 219500,
+       "2": 297600,
+       "3": 375700,
+       "4": 453800,
+       "5": 531900,
+       "6": 610000,
+       "7": 688100,
+       "8": 766200
+      },
+      "each_additional_person_cents": 78100
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": null
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.hi": [
+  {
+   "name": "Hawaii limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "most households, once given the TANF brochure (DHS 1464)",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 306000,
+       "2": 415000,
+       "3": 523800,
+       "4": 632600,
+       "5": 741400,
+       "6": 850200,
+       "7": 959000,
+       "8": 1068000
+      },
+      "each_additional_person_cents": 109000
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": false
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.ia": [
+  {
+   "name": "Iowa limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "All households with gross countable income at or below 160%, no member disqualified for an intentional program violation, and a benefit above zero (Promoting Healthy Marriage Program)",
+      "gross_income_limit_percent_of_poverty": 160,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 212800,
+       "2": 288700,
+       "3": 364400,
+       "4": 440000,
+       "5": 515900,
+       "6": 591600,
+       "7": 667200,
+       "8": 743100
+      },
+      "each_additional_person_cents": 75900
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": false,
+    "asset_limit_in_the_rule_that_the_agency_manual_does_not_apply_cents": 1500000
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.il": [
+  {
+   "name": "Illinois limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "Households with a qualifying member (60 or older, blind or disabled)",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 266000,
+       "2": 360700,
+       "3": 455400,
+       "4": 550000,
+       "5": 644700,
+       "6": 739400,
+       "7": 834000,
+       "8": 928700
+      },
+      "each_additional_person_cents": 94700
+     },
+     {
+      "who": "Households with no qualifying member",
+      "gross_income_limit_percent_of_poverty": 165,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 219500,
+       "2": 297600,
+       "3": 375700,
+       "4": 453800,
+       "5": 531900,
+       "6": 610000,
+       "7": 688100,
+       "8": 766200
+      },
+      "each_additional_person_cents": 78100
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": false
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.ky": [
+  {
+   "name": "Kentucky limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "households meeting Expanded Categorical Eligibility (ECE) requirements, as MS 5200 states it",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 266000,
+       "2": 360800,
+       "3": 455400,
+       "4": 550000,
+       "5": 644800,
+       "6": 739400,
+       "7": 834000,
+       "8": 928800
+      },
+      "each_additional_person_cents": 94800
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": null
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.la": [
+  {
+   "name": "Louisiana limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "All households that receive a non-cash TANF/MOE funded benefit or service (the notice sent on certification), including those with elderly or disabled members",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 266000,
+       "2": 360700,
+       "3": 455400,
+       "4": 550000,
+       "5": 644700,
+       "6": 739400,
+       "7": 834000,
+       "8": 928700
+      },
+      "each_additional_person_cents": 94700
+     }
+    ],
+    "asset_limit_cents": 300000,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": 475000,
+    "net_income_test_applies": true
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.ma": [
+  {
+   "name": "Massachusetts limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "All households given the TANF-funded brochure: families with a child under 19 or a pregnant woman; households made up only of people 60 or older and/or disabled; households of adults 19 to 59",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 266000,
+       "2": 360700,
+       "3": 455300,
+       "4": 550000,
+       "5": 644700,
+       "6": 739300,
+       "7": 834000,
+       "8": 928700
+      },
+      "each_additional_person_cents": 94700
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": false
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.md": [
+  {
+   "name": "Maryland limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "all households with income below 200 percent of the federal poverty guidelines",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 266000,
+       "2": 360700,
+       "3": 455300,
+       "4": 550000,
+       "5": 644700,
+       "6": 739400,
+       "7": 834000,
+       "8": 928700
+      },
+      "each_additional_person_cents": 94700
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": false
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.me": [
+  {
+   "name": "Maine limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "All households at or below the limit, with or without a child, through the Resource Guide",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 266000,
+       "2": 360700,
+       "3": 455300,
+       "4": 550000,
+       "5": 644700,
+       "6": 739300,
+       "7": 834000,
+       "8": 928700
+      },
+      "each_additional_person_cents": 94700
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": false
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.mi": [
+  {
+   "name": "Michigan limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "All SNAP groups authorized for Domestic Violence Prevention Services with gross income at or below 200 percent",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 266000,
+       "2": 360800,
+       "3": 455400,
+       "4": 550000,
+       "5": 644800,
+       "6": 739400,
+       "7": 834000,
+       "8": 928800
+      },
+      "each_additional_person_cents": 94800
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": false
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.mn": [
+  {
+   "name": "Minnesota limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "Broad-Based Categorically Eligible units: gross income at or below 200 percent and given the Domestic Violence Information Brochure",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 266000,
+       "2": 360700,
+       "3": 455400,
+       "4": 550000,
+       "5": 644700,
+       "6": 739300,
+       "7": 834000,
+       "8": 928700
+      },
+      "each_additional_person_cents": 94700
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": false
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.mt": [
+  {
+   "name": "Montana limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "All expanded categorically eligible households, including those with an elderly or disabled member",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 266000,
+       "2": 360800,
+       "3": 455400,
+       "4": 550000,
+       "5": 644800,
+       "6": 739400,
+       "7": 834000,
+       "8": 928800
+      },
+      "each_additional_person_cents": 94800
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": false
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.nc": [
+  {
+   "name": "North Carolina limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "All FNS units with income at or below 200 percent that were notified of TANF-funded services (printed on every application)",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 266000,
+       "2": 360800,
+       "3": 455400,
+       "4": 550000,
+       "5": 644800,
+       "6": 739400,
+       "7": 834000,
+       "8": 928800
+      },
+      "each_additional_person_cents": 94800
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": false
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.nd": [
+  {
+   "name": "North Dakota limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "all broad-based (TANF Information and Referral) households, which may include elderly or disabled members",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 266000,
+       "2": 360800,
+       "3": 455400,
+       "4": 550000,
+       "5": 644800,
+       "6": 739400,
+       "7": 834000,
+       "8": 928800
+      },
+      "each_additional_person_cents": 94800
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": false
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.ne": [
+  {
+   "name": "Nebraska limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "All Expanded Resource Program households: every household except those with a member disqualified (work, intentional program violation) and those where all members get cash assistance",
+      "gross_income_limit_percent_of_poverty": 165,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 219500,
+       "2": 297600,
+       "3": 375700,
+       "4": 453800,
+       "5": 531900,
+       "6": 610000,
+       "7": 688100,
+       "8": 766200
+      },
+      "each_additional_person_cents": 78100
+     }
+    ],
+    "asset_limit_cents": 2500000,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": 2500000,
+    "net_income_test_applies": true
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.nh": [
+  {
+   "name": "New Hampshire limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "All households not already categorically eligible through public assistance or SSI, with gross income at or below 200 percent and the Community Resources form (BFA 77u)",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 266000,
+       "2": 360700,
+       "3": 455400,
+       "4": 550000,
+       "5": 644700,
+       "6": 739400,
+       "7": 834000,
+       "8": 928700
+      },
+      "each_additional_person_cents": 94700
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": false
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.nj": [
+  {
+   "name": "New Jersey limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "every household with gross income under 185 percent (expanded categorical eligibility)",
+      "gross_income_limit_percent_of_poverty": 185,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 246100,
+       "2": 333700,
+       "3": 421200,
+       "4": 508800,
+       "5": 596400,
+       "6": 683900,
+       "7": 771500,
+       "8": 859100
+      },
+      "each_additional_person_cents": 87600
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": false
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.nm": [
+  {
+   "name": "New Mexico limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "All households with gross income under 200% that have received a non-cash TANF/MOE funded benefit or service",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 266000,
+       "2": 360800,
+       "3": 455400,
+       "4": 550000,
+       "5": 644800,
+       "6": 739400,
+       "7": 834000,
+       "8": 928800
+      },
+      "each_additional_person_cents": 94800
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": true
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.nv": [
+  {
+   "name": "Nevada limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "All SNAP households with gross income at or below 200 percent that receive the application page describing the TANF-funded class",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 266000,
+       "2": 360800,
+       "3": 455400,
+       "4": 550000,
+       "5": 644800,
+       "6": 739400,
+       "7": 834000,
+       "8": 928800
+      },
+      "each_additional_person_cents": 94800
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": false
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.ny": [
+  {
+   "name": "New York limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "households with any member age 60 or older or disabled",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 266000,
+       "2": 360700,
+       "3": 455300,
+       "4": 550000,
+       "5": 644700,
+       "6": 739300,
+       "7": 834000,
+       "8": 928700
+      },
+      "each_additional_person_cents": 94700
+     },
+     {
+      "who": "households that pay out-of-pocket dependent care costs",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 266000,
+       "2": 360700,
+       "3": 455300,
+       "4": 550000,
+       "5": 644700,
+       "6": 739300,
+       "7": 834000,
+       "8": 928700
+      },
+      "each_additional_person_cents": 94700
+     },
+     {
+      "who": "households with earned income, no aged or disabled member and no out-of-pocket dependent care costs",
+      "gross_income_limit_percent_of_poverty": 150,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 199500,
+       "2": 270500,
+       "3": 341500,
+       "4": 412500,
+       "5": 483500,
+       "6": 554500,
+       "7": 625500,
+       "8": 696500
+      },
+      "each_additional_person_cents": 71000
+     },
+     {
+      "who": "all other households that received a TANF-MOE funded service (no earned income, no aged or disabled member, no dependent care costs)",
+      "gross_income_limit_percent_of_poverty": 130,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 172900,
+       "2": 234500,
+       "3": 296000,
+       "4": 357500,
+       "5": 419100,
+       "6": 480600,
+       "7": 542100,
+       "8": 603700
+      },
+      "each_additional_person_cents": 61600
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": false
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.oh": [
+  {
+   "name": "Ohio limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "All assistance groups with gross income at or below 200% that are given the Ohio careline notice",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 266000,
+       "2": 360700,
+       "3": 455400,
+       "4": 550000,
+       "5": 644700,
+       "6": 739400,
+       "7": 834000,
+       "8": 928700
+      },
+      "each_additional_person_cents": 94700
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": false
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.ok": [
+  {
+   "name": "Oklahoma limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "All households, through 2-1-1 Oklahoma, which has a 130 percent gross standard. A household with a member 60 or older or disabled may be over it and is then judged on net income only",
+      "gross_income_limit_percent_of_poverty": 130,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 172900,
+       "2": 234500,
+       "3": 296000,
+       "4": 357500,
+       "5": 419100,
+       "6": 480600,
+       "7": 542100,
+       "8": 603700
+      },
+      "each_additional_person_cents": 61600
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": true
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.or": [
+  {
+   "name": "Oregon limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "every filing group that got the Information and Referral Services pamphlet and has no member who is barred",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 266000,
+       "2": 360700,
+       "3": 455400,
+       "4": 550000,
+       "5": 644700,
+       "6": 739400,
+       "7": 834000,
+       "8": 928700
+      },
+      "each_additional_person_cents": 94700
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": false
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.pa": [
+  {
+   "name": "Pennsylvania limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "All expanded categorically eligible households, with or without an elderly or disabled member",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 266000,
+       "2": 360800,
+       "3": 455400,
+       "4": 550000,
+       "5": 644800,
+       "6": 739400,
+       "7": 834000,
+       "8": 928800
+      },
+      "each_additional_person_cents": 94800
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": false
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.ri": [
+  {
+   "name": "Rhode Island limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "Households with a member 60 or older or disabled",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 266000,
+       "2": 360800,
+       "3": 455400,
+       "4": 550000,
+       "5": 644800,
+       "6": 739400,
+       "7": 834000,
+       "8": 928800
+      },
+      "each_additional_person_cents": 94800
+     },
+     {
+      "who": "Households with no member 60 or older or disabled",
+      "gross_income_limit_percent_of_poverty": 185,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 246100,
+       "2": 333700,
+       "3": 421200,
+       "4": 508800,
+       "5": 596400,
+       "6": 683900,
+       "7": 771500,
+       "8": 859100
+      },
+      "each_additional_person_cents": 87700
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": true
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.sc": [
+  {
+   "name": "South Carolina limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "households in which any member gets or is authorized for Family Independence Information and Referral Services, offered at or below 130 percent",
+      "gross_income_limit_percent_of_poverty": 130,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 172900,
+       "2": 234500,
+       "3": 296000,
+       "4": 357500,
+       "5": 419100,
+       "6": 480600,
+       "7": 542100,
+       "8": 603700
+      },
+      "each_additional_person_cents": 61600
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": false
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.tx": [
+  {
+   "name": "Texas limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "All households that meet the TANF Non-cash resource criteria and have gross income at or below 165%",
+      "gross_income_limit_percent_of_poverty": 165,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 219500,
+       "2": 297600,
+       "3": 375700,
+       "4": 453800,
+       "5": 531900,
+       "6": 610000,
+       "7": 688100,
+       "8": 766200
+      },
+      "each_additional_person_cents": 78100
+     }
+    ],
+    "asset_limit_cents": 500000,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": 500000,
+    "net_income_test_applies": false
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.va": [
+  {
+   "name": "Virginia limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "All households with income at or below 200 percent that receive or are authorized to receive a non-cash or in-kind TANF-funded service",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 266000,
+       "2": 360800,
+       "3": 455400,
+       "4": 550000,
+       "5": 644800,
+       "6": 739400,
+       "7": 834000,
+       "8": 928800
+      },
+      "each_additional_person_cents": 94800
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": false
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.vt": [
+  {
+   "name": "Vermont limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "All households with gross income at or below 185%",
+      "gross_income_limit_percent_of_poverty": 185,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 246100,
+       "2": 333700,
+       "3": 421200,
+       "4": 508800,
+       "5": 596400,
+       "6": 683900,
+       "7": 771500,
+       "8": 859100
+      },
+      "each_additional_person_cents": 87600
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": null
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.wa": [
+  {
+   "name": "Washington State limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "All assistance units with countable income at or below 200 percent",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 266000,
+       "2": 360700,
+       "3": 455300,
+       "4": 550000,
+       "5": 644700,
+       "6": 739300,
+       "7": 834000,
+       "8": 928700
+      },
+      "each_additional_person_cents": 94700
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": false
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.wi": [
+  {
+   "name": "Wisconsin limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "most food units with gross income at or below 200 percent that get the Job Center of Wisconsin notice language",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 266000,
+       "2": 360800,
+       "3": 455400,
+       "4": 550000,
+       "5": 644800,
+       "6": 739400,
+       "7": 834000,
+       "8": 928800
+      },
+      "each_additional_person_cents": 94800
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": false
+   }
+  }
+ ],
+ "snap.categorical-eligibility-limits.wv": [
+  {
+   "name": "West Virginia limits on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "groups": [
+     {
+      "who": "All assistance groups with income at or below 200%, authorized for information and referral services",
+      "gross_income_limit_percent_of_poverty": 200,
+      "gross_income_limit_monthly_cents_by_household_size": {
+       "1": 266000,
+       "2": 360800,
+       "3": 455400,
+       "4": 550000,
+       "5": 644800,
+       "6": 739400,
+       "7": 834000,
+       "8": 928800
+      },
+      "each_additional_person_cents": 94800
+     }
+    ],
+    "asset_limit_cents": null,
+    "asset_limit_with_an_elderly_or_disabled_member_cents": null,
+    "net_income_test_applies": false
+   }
+  }
+ ],
  "snap.eligible": [
   {
    "name": "Four-person household passes the federal financial worksheet",
@@ -11144,6 +12561,215 @@
    "expect": 51800
   }
  ],
+ "tanf.child-care-deduction.ak": [
+  {
+   "name": "Alaska child care deduction on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "child_care_comes_off_for_a_new_applicant": true,
+    "max_cents_under_age_2": 20000,
+    "max_cents_age_2_or_older": 17500,
+    "max_cents_incapacitated_parent": 17500,
+    "no_cap": false
+   }
+  }
+ ],
+ "tanf.child-care-deduction.dc": [
+  {
+   "name": "District of Columbia child care deduction on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "child_care_comes_off_for_a_new_applicant": true,
+    "max_cents_under_age_2": 20000,
+    "max_cents_age_2_or_older": 17500,
+    "no_cap": false
+   }
+  }
+ ],
+ "tanf.child-care-deduction.ma": [
+  {
+   "name": "Massachusetts child care deduction on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "child_care_comes_off_for_a_new_applicant": true,
+    "full_time_131_or_more_hours_a_month": {
+     "max_cents_under_age_2": 20000,
+     "max_cents_age_2_or_older": 17500
+    },
+    "hours_88_to_130": {
+     "max_cents_under_age_2": 15000,
+     "max_cents_age_2_or_older": 13200
+    },
+    "hours_44_to_87": {
+     "max_cents_under_age_2": 10000,
+     "max_cents_age_2_or_older": 8800
+    },
+    "hours_1_to_43": {
+     "max_cents_under_age_2": 5000,
+     "max_cents_age_2_or_older": 4400
+    },
+    "includes_transport_to_care": true,
+    "no_cap": false
+   }
+  }
+ ],
+ "tanf.child-care-deduction.me": [
+  {
+   "name": "Maine child care deduction on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "child_care_comes_off_for_a_new_applicant": true,
+    "max_cents_under_age_2": 20000,
+    "max_cents_age_2_or_older": 17500,
+    "max_cents_special_needs_child": 20000,
+    "no_cap": false
+   }
+  }
+ ],
+ "tanf.child-care-deduction.mn": [
+  {
+   "name": "Minnesota child care deduction on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "child_care_comes_off_for_a_new_applicant": true,
+    "max_cents_under_age_2": 20000,
+    "max_cents_age_2_or_older": 17500,
+    "no_cap": false
+   }
+  }
+ ],
+ "tanf.child-care-deduction.mo": [
+  {
+   "name": "Missouri child care deduction on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "child_care_comes_off_for_a_new_applicant": true,
+    "max_cents_under_age_2": 20000,
+    "max_cents_age_2_or_older": 17500,
+    "no_cap": false
+   }
+  }
+ ],
+ "tanf.child-care-deduction.ms": [
+  {
+   "name": "Mississippi child care deduction on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "child_care_comes_off_for_a_new_applicant": true,
+    "no_cap": true
+   }
+  }
+ ],
+ "tanf.child-care-deduction.mt": [
+  {
+   "name": "Montana child care deduction on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "child_care_comes_off_for_a_new_applicant": true,
+    "max_cents_each_child_any_age": 20000,
+    "no_cap": false
+   }
+  }
+ ],
+ "tanf.child-care-deduction.nd": [
+  {
+   "name": "North Dakota child care deduction on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "child_care_comes_off_for_a_new_applicant": true,
+    "only_if_no_ccap_payment": true,
+    "no_cap": true
+   }
+  }
+ ],
+ "tanf.child-care-deduction.ne": [
+  {
+   "name": "Nebraska child care deduction on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "child_care_comes_off_for_a_new_applicant": true,
+    "no_cap": true
+   }
+  }
+ ],
+ "tanf.child-care-deduction.nh": [
+  {
+   "name": "New Hampshire child care deduction on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "child_care_comes_off_for_a_new_applicant": true,
+    "full_time_gross_377_or_more": {
+     "max_cents_under_age_6": 20000,
+     "max_cents_age_6_or_older": 17500
+    },
+    "part_time_gross_under_377": {
+     "max_cents_under_age_6": 10000,
+     "max_cents_age_6_or_older": 8750
+    },
+    "full_time_threshold_monthly_gross_cents": 37700,
+    "no_cap": false
+   }
+  }
+ ],
+ "tanf.child-care-deduction.ri": [
+  {
+   "name": "Rhode Island child care deduction on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "child_care_comes_off_for_a_new_applicant": true,
+    "max_cents_under_age_2": 20000,
+    "max_cents_age_2_or_older": 17500,
+    "taken_after_half_of_remaining_pay": true,
+    "no_cap": false
+   }
+  }
+ ],
+ "tanf.child-care-deduction.tx": [
+  {
+   "name": "Texas child care deduction on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "child_care_comes_off_for_a_new_applicant": true,
+    "max_cents_under_age_2": 20000,
+    "max_cents_age_2_or_older": 17500,
+    "max_cents_adult_with_disabilities": 17500,
+    "applies_to": [
+     "budgetary needs test",
+     "recognizable needs test"
+    ],
+    "no_cap": false
+   }
+  }
+ ],
+ "tanf.child-care-deduction.va": [
+  {
+   "name": "Virginia child care deduction on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "child_care_comes_off_for_a_new_applicant": true,
+    "full_time": {
+     "max_cents_under_age_2": 20000,
+     "max_cents_age_2_or_older": 17500
+    },
+    "part_time_max_cents_each_child": 12000,
+    "no_cap": false
+   }
+  }
+ ],
  "tanf.family-size-allowance.pa": [
   {
    "name": "Philadelphia, 3 people: $403",
@@ -11233,6 +12859,311 @@
     "tanf_budget_group_size": 12
    },
    "expect": 426000
+  }
+ ],
+ "tanf.fuel-for-heating-allowance.ny": [
+  {
+   "name": "New York fuel for heating allowance on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "monthly_cents_for_1_to_8_or_more_people": {
+     "SA-6a oil, kerosene, propane": {
+      "nyc_nassau_suffolk_westchester": [
+       7000,
+       7000,
+       7000,
+       7300,
+       7700,
+       8200,
+       8800,
+       9300
+      ],
+      "chautauqua_group": [
+       6800,
+       6800,
+       6800,
+       7100,
+       7400,
+       8000,
+       8500,
+       9100
+      ],
+      "columbia_group": [
+       6900,
+       6900,
+       6900,
+       7200,
+       7500,
+       8100,
+       8700,
+       9200
+      ],
+      "albany_group": [
+       6900,
+       6900,
+       6900,
+       7200,
+       7500,
+       8100,
+       8700,
+       9200
+      ],
+      "allegany_group": [
+       7200,
+       7200,
+       7200,
+       7500,
+       7800,
+       8400,
+       9000,
+       9600
+      ],
+      "clinton_group": [
+       7100,
+       7100,
+       7100,
+       7400,
+       7800,
+       8300,
+       8900,
+       9500
+      ],
+      "essex_group": [
+       7700,
+       7700,
+       7700,
+       8000,
+       8400,
+       9000,
+       9600,
+       10200
+      ]
+     },
+     "SA-6b natural gas, coal, wood, municipal electric, other": {
+      "nyc_nassau_suffolk_westchester": [
+       5600,
+       5600,
+       5600,
+       5800,
+       6100,
+       6500,
+       6900,
+       7400
+      ],
+      "chautauqua_group": [
+       5500,
+       5500,
+       5500,
+       5700,
+       6000,
+       6400,
+       6800,
+       7300
+      ],
+      "columbia_group": [
+       5400,
+       5400,
+       5400,
+       5600,
+       5800,
+       6300,
+       6700,
+       7100
+      ],
+      "albany_group": [
+       5800,
+       5800,
+       5800,
+       6000,
+       6300,
+       6800,
+       7200,
+       7700
+      ],
+      "allegany_group": [
+       5800,
+       5800,
+       5800,
+       6000,
+       6300,
+       6700,
+       7200,
+       7700
+      ],
+      "clinton_group": [
+       5500,
+       5500,
+       5500,
+       5700,
+       6000,
+       6400,
+       6900,
+       7300
+      ],
+      "essex_group": [
+       6600,
+       6600,
+       6600,
+       6800,
+       7100,
+       7700,
+       8200,
+       8700
+      ]
+     },
+     "SA-6c regulated electric, Greenport": {
+      "nyc_nassau_suffolk_westchester": [
+       9000,
+       9000,
+       9000,
+       9400,
+       9900,
+       10600,
+       11300,
+       12000
+      ],
+      "chautauqua_group": [
+       10500,
+       10500,
+       10500,
+       10900,
+       11400,
+       12300,
+       13100,
+       13900
+      ],
+      "columbia_group": [
+       10700,
+       10700,
+       10700,
+       11100,
+       11700,
+       12500,
+       13400,
+       14200
+      ],
+      "albany_group": [
+       12000,
+       12000,
+       12000,
+       12500,
+       13100,
+       14000,
+       15000,
+       16000
+      ],
+      "allegany_group": [
+       12200,
+       12200,
+       12200,
+       12700,
+       13300,
+       14200,
+       15200,
+       16200
+      ],
+      "clinton_group": [
+       12200,
+       12200,
+       12200,
+       12700,
+       13300,
+       14300,
+       15300,
+       16300
+      ],
+      "essex_group": [
+       14000,
+       14000,
+       14000,
+       14600,
+       15300,
+       16400,
+       17500,
+       18600
+      ]
+     }
+    },
+    "county_groups": {
+     "nyc_nassau_suffolk_westchester": [
+      "Nassau",
+      "New York City",
+      "Suffolk",
+      "Westchester"
+     ],
+     "chautauqua_group": [
+      "Chautauqua",
+      "Dutchess",
+      "Orange",
+      "Putnam",
+      "Rockland",
+      "Ulster"
+     ],
+     "columbia_group": [
+      "Columbia",
+      "Erie",
+      "Genesee",
+      "Livingston",
+      "Monroe",
+      "Niagara",
+      "Onondaga",
+      "Ontario",
+      "Orleans",
+      "Oswego",
+      "Wayne"
+     ],
+     "albany_group": [
+      "Albany",
+      "Cayuga",
+      "Chemung",
+      "Greene",
+      "Schenectady",
+      "Schuyler",
+      "Seneca",
+      "Tompkins",
+      "Yates"
+     ],
+     "allegany_group": [
+      "Allegany",
+      "Broome",
+      "Cattaraugus",
+      "Chenango",
+      "Cortland",
+      "Delaware",
+      "Fulton",
+      "Jefferson",
+      "Madison",
+      "Montgomery",
+      "Otsego",
+      "Rensselaer",
+      "Saratoga",
+      "Schoharie",
+      "Steuben",
+      "Sullivan",
+      "Tioga",
+      "Warren",
+      "Washington",
+      "Wyoming"
+     ],
+     "clinton_group": [
+      "Clinton",
+      "Lewis",
+      "Oneida",
+      "St. Lawrence"
+     ],
+     "essex_group": [
+      "Essex",
+      "Franklin",
+      "Hamilton",
+      "Herkimer"
+     ]
+    },
+    "needs": [
+     "home is in the family's name",
+     "heating bill is in the family's name"
+    ]
+   }
   }
  ],
  "tanf.gross-income-limit.ak": [
@@ -13021,6 +14952,27 @@
     "new_york_social_services_district": "nyc"
    },
    "expect": 0
+  }
+ ],
+ "tanf.special-housing-need.me": [
+  {
+   "name": "Maine special housing need on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "addition_to_standard_of_need_cents": 30000,
+    "addition_to_maximum_grant_cents": 30000,
+    "housing_costs_at_least_percent_of_income": 50,
+    "income_for_the_half_test": "basic grant plus child support (less the $50 pass-through) plus countable income",
+    "housing_costs_counted": [
+     "rent",
+     "lot rent",
+     "mortgage",
+     "property taxes",
+     "homeowner's insurance"
+    ],
+    "child_only_units_can_get_it": true
+   }
   }
  ],
  "tanf.standard-of-need.ak": [
@@ -15149,6 +17101,74 @@
     "lives_in_hawaii": true
    },
    "expect": 1793200
+  }
+ ],
+ "workbook.chip-income-limit.fpl-pct.ca": [
+  {
+   "name": "Age 7 in Los Angeles",
+   "on": "2026-12-26",
+   "facts": {
+    "age": 7,
+    "county_fips": "06037"
+   },
+   "expect": 266
+  },
+  {
+   "name": "Age 1 in Los Angeles, mother not in the program",
+   "on": "2026-12-26",
+   "facts": {
+    "age": 1,
+    "county_fips": "06037",
+    "born_to_a_mother_in_the_medi_cal_access_program": false
+   },
+   "expect": 266
+  },
+  {
+   "name": "Age 1 in Los Angeles, mother in the program",
+   "on": "2026-12-26",
+   "facts": {
+    "age": 1,
+    "county_fips": "06037",
+    "born_to_a_mother_in_the_medi_cal_access_program": true
+   },
+   "expect": 322
+  },
+  {
+   "name": "Age 2 in Los Angeles, mother was in the program",
+   "on": "2026-12-26",
+   "facts": {
+    "age": 2,
+    "county_fips": "06037",
+    "born_to_a_mother_in_the_medi_cal_access_program": true
+   },
+   "expect": 266
+  },
+  {
+   "name": "Age 7 in San Mateo",
+   "on": "2026-12-26",
+   "facts": {
+    "age": 7,
+    "county_fips": "06081"
+   },
+   "expect": 322
+  },
+  {
+   "name": "Age 18 in San Francisco",
+   "on": "2026-12-26",
+   "facts": {
+    "age": 18,
+    "county_fips": "06075"
+   },
+   "expect": 322
+  },
+  {
+   "name": "Age 12 in Santa Clara",
+   "on": "2026-12-26",
+   "facts": {
+    "age": 12,
+    "county_fips": "06085"
+   },
+   "expect": 322
   }
  ],
  "workbook.snap-tanf-config.tanf-max-benefit.hh1.md": [

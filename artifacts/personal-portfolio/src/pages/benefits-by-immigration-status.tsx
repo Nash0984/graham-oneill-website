@@ -6,7 +6,7 @@ import { SourceLink, ToolAbout, ToolBar, ToolFacts, ToolWalkthrough } from '@/co
 import { TOOL_VIDEOS } from '@/data/tool-videos';
 import CROSSWALK from '@/tools/benefits-by-immigration-status/crosswalk.json' with { type: 'json' };
 import JURISDICTION_RULES from '@/tools/benefits-by-immigration-status/jurisdiction-rules.json' with { type: 'json' };
-import { federalAnswerOn, tablesOn, RULES_LOADED, RELEASE_COMMIT, type Basis } from '@/tools/benefits-by-immigration-status/rules-release.js';
+import { federalAnswerOn, placeRulesOn, RULES_LOADED, RELEASE_COMMIT, type Basis } from '@/tools/benefits-by-immigration-status/rules-release.js';
 import { answerInWords, hasNoStatusTest, writtenDay, ANSWER_GROUPS, type AnswerGroup, type AnswerWords } from '@/tools/benefits-by-immigration-status/answer-in-words.js';
 import { readStartDay, waitEndsOn, waitIsOver, type TypedDay } from '@/tools/benefits-by-immigration-status/five-year-wait.js';
 import sampleGreenCard from '@/tools/benefits-by-immigration-status/sample-green-card.webp';
@@ -21,7 +21,7 @@ type Status = (typeof CROSSWALK.statuses)[number];
 type QuotedSource = { label: string; url: string; quote?: string; read?: string; archivedCopy?: boolean };
 type PlaceRule = { program: string; statuses: string[]; answer: string; word: string; rule: string; opensAfterWait?: boolean; onlyDuringTheWait?: boolean; sources: QuotedSource[] };
 /** A jurisdiction rule's page words and the quotes this page holds for its sources; the statuses, the answer and the law come from the rules release. */
-type PlaceText = { id: string; word: string; rule: string; opensAfterWait?: boolean; onlyDuringTheWait?: boolean; sources: QuotedSource[] };
+type PlaceText = { id: string; answer?: string; word: string; rule: string; opensAfterWait?: boolean; onlyDuringTheWait?: boolean; sources: QuotedSource[] };
 type Unconfirmed = { program: string; statuses: string[]; reason: string };
 type SameAsFederal = { program: string; reason: string; sources: QuotedSource[] };
 type Place =
@@ -221,13 +221,11 @@ function withQuotes(basis: Basis[], held: QuotedSource[]): QuotedSource[] {
   // The release can cite a source by another address than the one this page holds. With no quote among the release's, the page's own sources show too.
   return shown.some((source) => source.quote) ? shown : [...shown, ...held.filter((source) => !shown.some((item) => item.url === source.url))];
 }
-/** A jurisdiction's rules on a day: each page entry joined to its rule in the release by rule id. A rule with no version in force that day is left out. */
+/** A jurisdiction's rules on a day, with the page's words for each. */
 function rulesOf(book: RuleBook, date: string): PlaceRule[] {
-  const live = new Map((tablesOn(date).places.get(book.id) ?? []).map((rule) => [rule.id, rule]));
-  return book.rules.flatMap((text) => {
-    const rule = live.get(text.id);
-    return rule ? [{ program: rule.program, statuses: rule.statuses, answer: rule.answer, word: text.word, rule: text.rule, opensAfterWait: text.opensAfterWait, onlyDuringTheWait: text.onlyDuringTheWait, sources: withQuotes(rule.sources, text.sources) }] : [];
-  });
+  return placeRulesOn(book.id, book.rules, date).map(({ rule, text }) => (
+    { program: rule.program, statuses: rule.statuses, answer: rule.answer, word: text.word, rule: text.rule, opensAfterWait: text.opensAfterWait, onlyDuringTheWait: text.onlyDuringTheWait, sources: withQuotes(rule.sources, text.sources) }
+  ));
 }
 const placeById = (id: string | undefined) => PLACES.find((place) => place.id === id);
 /** The jurisdiction whose rules apply: a city that follows its state's rules reads them from there. */
