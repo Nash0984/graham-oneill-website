@@ -4,7 +4,7 @@
   "license": "MIT",
   "scripts": {
     "ci": "pnpm run typecheck && pnpm run lint && pnpm test && pnpm run build",
-    "ci:cloudflare": "pnpm run ci && pnpm run check:dependencies && bash scripts/ci/scan.sh",
+    "ci:cloudflare": "pnpm --filter @workspace/personal-portfolio exec playwright install chromium && pnpm --filter @workspace/personal-portfolio exec node ci-check/run.mjs",
     "rules:pin": "node scripts/rules-loading/pin-rules.mjs",
     "rules:immigration": "node scripts/rules-loading/copy-immigration-rules.mjs",
     "check:dependencies": "pnpm audit --audit-level=high",
