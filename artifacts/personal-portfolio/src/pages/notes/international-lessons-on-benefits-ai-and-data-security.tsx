@@ -145,8 +145,9 @@ export default function InternationalLessonsOnBenefitsAiAndDataSecurity() {
         Two more steps are close. Federal digital identity guidelines say a login at the middle security level has to offer
         at least one option that resists phishing, and passkeys can meet that
         (<Cite href={SOURCES.nist80063b}>NIST SP 800-63B-4</Cite>). They're written for federal agencies, but any agency
-        can ask its vendor for the same thing. The USDA proposal would also move SNAP to chip and tap cards within two
-        years of a final rule. Comments closed December 22, 2026. Seven states had already issued chip cards by August 2026
+        can ask its vendor for the same thing. The USDA proposal would also move SNAP to chip
+        and tap cards. USDA's explanation gives agencies two years after a final rule, but the proposed rule text doesn't
+        include that deadline. Comments closed December 22, 2026. Seven states had already issued chip cards by August 2026
         (<Cite href={SOURCES.ebtCardProposal}>91 FR 66958</Cite>).
       </p>
       <p>
@@ -204,8 +205,8 @@ export default function InternationalLessonsOnBenefitsAiAndDataSecurity() {
 
       <h2 id="release-from-jail-or-prison">The same ideas on release day</h2>
       <p>
-        Estonia checks its population register every night for new births, then offers parents the family benefits they
-        qualify for (<Cite href={SOURCES.estoniaFamilyBenefits}>OECD innovation case study</Cite>). In Singapore parents
+        Once a birth is in Estonia's population register, parents get an offer of family benefits within a week. They don't
+        have to apply (<Cite href={SOURCES.estoniaFamilyBenefits}>Estonian state portal</Cite>). In Singapore parents
         register a birth and apply for the Baby Bonus in one application (<Cite href={SOURCES.lifeSgBirth}>LifeSG</Cite>).
         The family reports one event, and the rest starts from there.
       </p>

@@ -208,7 +208,7 @@ export const SOURCES = {
   creditRuleBoston: 'https://www.courtlistener.com/docket/75565284/cambridge-economic-opportunity-committee-v-internal-revenue-service/',
   creditRuleWashington: 'https://www.courtlistener.com/docket/75563620/center-for-taxpayer-rights-v-internal-revenue-service/',
   creditRuleBrief: 'https://immigration-analytics.com/2026/12/25/refundable-tax-credit-rule-boston-lawsuit/',
-  estoniaFamilyBenefits: 'https://oecd-opsi.org/innovations/proactive-family-benefits/',
+  estoniaFamilyBenefits: 'https://www.eesti.ee/en/syndmusteenused/childbirth/aggregated-offer-of-family-allowances',
   lifeSgBirth: 'https://www.life.gov.sg/services/birth-registration',
 } as const;
 

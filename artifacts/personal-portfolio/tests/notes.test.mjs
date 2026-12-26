@@ -175,7 +175,7 @@ test('the field note on lessons from abroad is plain ASCII, links the firm\'s gu
     'payments started again on December 21',
     'about 80% of its 150,000 public officers had used it',
     'up to 6,000 people',
-    'within two years of a final rule. Comments closed December 22, 2026.',
+    "the proposed rule text doesn't include that deadline. Comments closed December 22, 2026.",
     '"without requiring, where possible, the applicable individual to submit additional information"',
   ]) assert.ok(prose.includes(fact), fact);
 });
