@@ -62,8 +62,7 @@
     "standard": 5500,
     "elderlyOrDisabled": 5500
    },
-   "netIncomeTest": true,
-   "note": "Arkansas allows $5,500 for 12 months in a row, once every five years.",
+   "assetNote": "Arkansas allows up to $5,500 in cash and bank accounts for 12 months in a row, once every five years. After that the limit is $3,000, or $4,750 with a member 60 or older or disabled.",
    "sources": [
     {
      "label": "Arkansas DHS, SNAP Certification Manual, Appendix AA",
@@ -249,8 +248,7 @@
      "monthlyDollars": [2660, 3608, 4554, 5500, 6448, 7394, 8340, 9288]
     }
    ],
-   "netIncomeTest": true,
-   "note": "One section of Kentucky's manual (MS 3160) still gives 130 percent for a household with no older or disabled member. MS 5200 and USDA give 200 percent.",
+   "note": "One section of Kentucky's manual (MS 3160) gives 130 percent for a household with no older or disabled member. MS 5200 and USDA give 200 percent.",
    "sources": [
     {
      "label": "Kentucky, Operation Manual Volume 2, MS 5200",
@@ -519,7 +517,7 @@
      "monthlyDollars": [2660, 3607, 4554, 5500, 6447, 7394, 8340, 9287]
     }
    ],
-   "note": "USDA's chart still lists 130 percent for Ohio. The State's rule has set 200 percent since October 1, 2024.",
+   "note": "USDA's chart lists 130 percent for Ohio. The State's rule has set 200 percent since October 1, 2024.",
    "sources": [
     {
      "label": "Ohio Adm. Code 5101:4-2-02",
@@ -589,7 +587,6 @@
      "monthlyDollars": [2461, 3337, 4212, 5088, 5964, 6839, 7715, 8591]
     }
    ],
-   "netIncomeTest": true,
    "sources": [
     {
      "label": "Rhode Island DHS, SNAP income guidelines, October 2026",

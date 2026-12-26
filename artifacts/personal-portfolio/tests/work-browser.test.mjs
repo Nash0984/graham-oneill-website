@@ -895,7 +895,7 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     await page.getByTestId('row-eitc').filter({ hasText: '$6,024' }).waitFor();
     await page.getByTestId('text-snap-estimate').filter({ hasText: '$305' }).waitFor();
     await page.getByRole('button', { name: /\$45,000/ }).click();
-    await page.getByText(/over the \$2,960 monthly limit for 3 people/).waitFor();
+    await page.getByText(/at or under the \$4,554 monthly limit for 3 people in Pennsylvania, but after costs their income is too high for a SNAP amount/).waitFor();
     // A printed result opens every tip, so its figures and sources are on paper.
     await page.emulateMedia({ media: 'print' });
     // Measured in the same step as the print event, because the browser prints straight after it.
@@ -1289,7 +1289,7 @@ for (const [label, width, height] of [['phone', 390, 844], ['tablet', 768, 1000]
       assert.equal(await page.getByTestId('text-refunded-part').count(), 0, 'a yes leaves nothing out');
       assert.match(await text('text-schedule-three-a'), /needs Schedule 3-A[\s\S]*under penalty of perjury/);
 
-      assert.match(await text('text-snap-status-list'), /SNAP covers fewer immigration statuses than the tax rule/);
+      assert.match(await text('text-snap-status-list'), /covers more immigration statuses than SNAP does[\s\S]*A refugee[\s\S]*can answer yes for the refund but is not eligible for SNAP/);
 
       assert.match(await answer('no'), /U\.S\. citizen, national or qualified alien at filing\s*No/);
       await page.getByTestId('text-screen-refund').filter({ hasText: /^\$0$/ }).waitFor();

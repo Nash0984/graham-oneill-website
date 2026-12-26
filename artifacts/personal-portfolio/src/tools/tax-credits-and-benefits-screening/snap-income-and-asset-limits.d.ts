@@ -9,12 +9,13 @@ export interface SnapLimits {
   underIncome: boolean;
   /** Under the agency's own income and asset limits (7 CFR 273.2(j)(2)), so the federal gross income test does not apply. */
   categorical: boolean;
-  netIncomeTest: boolean;
   /** The limit on cash and bank accounts that applies, or null where the agency has no asset test for this household. */
   assetLimitCents: number | null;
   assetFail: boolean;
-  /** What else a reader should know about the agency's limit, or null. */
+  /** What else a reader should know about the agency's income limit, or null. */
   note: string | null;
+  /** The condition on the agency's raised asset limit, when the household's cash is over the federal one, or null. */
+  assetNote: string | null;
   incomeSources: Source[];
   assetSources: Source[];
   chart: Source;

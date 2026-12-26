@@ -90,11 +90,13 @@ test('the limit itself passes and a dollar a month over it does not', () => {
   assert.equal(at({ ...one, wagesCents: 2700 * 12 * 100, snapMemberAges: [68], medicalCents: 100_000 }).eligible, true, 'high medical costs bring net income under the limit');
 });
 
-test('an agency that keeps the net income test applies it under its own gross limit', () => {
-  assert.deepEqual(Object.entries(LIMITS.jurisdictions).filter(([, entry]) => entry.netIncomeTest).map(([code]) => code), ['AR', 'KY', 'RI']);
-  // $3,500 - $700 - $217 = $2,583 net, over the $2,277 limit for 3, and 30% of it is under the $808 maximum.
-  const family = { wagesCents: 4_200_000, rentCents: 0 };
-  assert.deepEqual([at({ ...family, jurisdiction: 'PA' }).benefitCents, at({ ...family, jurisdiction: 'RI' }).failedTest], [3300, 'net']);
+test('the net income limit does not apply under an agency\'s own gross limit (7 CFR 273.2(j)(2)(v))', () => {
+  // $3,500 - $700 - $217 = $2,583 net, over the $2,277 limit for 3; 30% is $774.90, rounded up to $775; $808 - $775 = $33.
+  for (const jurisdiction of ['PA', 'KY', 'RI']) {
+    const snap = at({ wagesCents: 4_200_000, rentCents: 0, jurisdiction });
+    assert.deepEqual([snap.eligible, snap.benefitCents], [true, 3300], jurisdiction);
+    assert.ok(snap.lines.some((line) => line.label.startsWith('Net income limit') && line.label.includes('does not apply')), jurisdiction);
+  }
 });
 
 test('the asset limit is the agency\'s own, the federal one or none', () => {
@@ -106,6 +108,11 @@ test('the asset limit is the agency\'s own, the federal one or none', () => {
     assert.deepEqual([over.eligible, over.benefitCents, over.failedTest], [false, 0, 'assets'], jurisdiction);
     assert.ok(over.lines.some((line) => line.label === 'Limit on cash and bank accounts' && line.cents === limit * 100 && line.sources.length > 0), jurisdiction);
   }
+  // Arkansas's $5,500 runs out after 12 months, so a household that needs it is told so, and one that does not is not.
+  assert.deepEqual([withCash('AR', 3000).limits.assetNote, withCash('PA', 50_000).limits.assetNote], [null, null]);
+  assert.match(withCash('AR', 4000).limits.assetNote, /12 months in a row, once every five years\. After that the limit is \$3,000/);
+  // Over the asset limit the lines stop at it, with no amount worked out below.
+  assert.equal(withCash('TX', 5001).lines.at(-1).label, 'Limit on cash and bank accounts');
   assert.equal(withCash('LA', 4750, { snapMemberAges: [34, 4, 70] }).eligible, true, '$4,750 with a member 60 or older');
   // Over the agency's income limit, a household in Pennsylvania is over the income limit first, whatever it has in the bank.
   assert.equal(withCash('PA', 50_000, { wagesCents: 6_000_000 }).failedTest, 'gross');
@@ -115,7 +122,9 @@ test('pay under the limit that leaves no SNAP amount says so, and the pay chart 
   // $3,750 - $750 - $217 = $2,783; 30% is $834.90, over the $808 maximum.
   const snap = at({ wagesCents: 4_500_000 });
   assert.equal(snap.failedTest, 'amount');
-  assert.equal(snapNotLikely(snap).lead, 'Their pay is under the $4,554 monthly limit for 3 people in Pennsylvania, but after costs their income is too high for a SNAP amount.');
+  assert.equal(snapNotLikely(snap).lead, 'Their pay is at or under the $4,554 monthly limit for 3 people in Pennsylvania, but after costs their income is too high for a SNAP amount.');
+  // An exact match passes the gross test, so the words cover it.
+  assert.equal(at({ wagesCents: 4554 * 12 * 100 }).failedTest, 'amount');
   assert.equal(payCurve(SAMPLE_HOUSEHOLD).filter((point) => point.snapYearCents > 0).at(-1).wagesCents, 4_300_000);
 });
 

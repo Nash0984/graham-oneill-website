@@ -1430,7 +1430,7 @@ function AnswerSheet({
           <span>{where ? `immigration statuses can get it now in ${where}` : 'immigration statuses can get it now'}</span>
         </p>
         <ul className="status-lead-lines">
-          {wait > 0 && <li>{wait} more can after the five-year wait.{soonerForSome > 0 ? ` Some people in ${soonerForSome === wait ? (wait === 1 ? 'it' : 'them') : `${soonerForSome} of them`} can get it sooner.` : ''}</li>}
+          {wait > 0 && <li>{wait} more can after the five-year wait.{soonerForSome > 0 ? ` Some people with ${soonerForSome === wait ? (wait === 1 ? 'that status' : 'those statuses') : `${soonerForSome} of those statuses`} can get it sooner.` : ''}</li>}
           {some > 0 && (
             <li>
               {some} {soonerForSome > 0 ? 'more ' : ''}{some === 1 ? 'depends' : 'depend'} on the person or the place.

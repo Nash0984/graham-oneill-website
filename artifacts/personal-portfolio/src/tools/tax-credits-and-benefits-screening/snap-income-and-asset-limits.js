@@ -6,8 +6,11 @@
 // member is 60 or older or disabled, then net income at 100 percent, and the asset limits of 7 CFR 273.8.
 //
 // The shared rules hold each percent, and not the dollar limits, the household types or every asset limit, so
-// snap-income-and-asset-limits.json holds them as each agency prints them, read December 26, 2026. Agencies round the same
-// percent differently, so the figures are the printed ones and never worked out here.
+// snap-income-and-asset-limits.json holds them as the agencies print them, read December 26, 2026. Agencies round the same
+// percent differently, so the figures are the printed ones and never worked out here. Alabama, Georgia, Oklahoma and South
+// Carolina use the federal 130 percent, and Arkansas's chart still has last year's 165 percent column, so those five have
+// USDA's figures. Rhode Island's, Kentucky's and Arkansas's own manuals also mention the net income limit, which the
+// federal rule takes off a categorically eligible household, so the screen does not apply it.
 // tests/tools-snap-income-and-asset-limits.test.mjs checks every figure against the poverty guideline and USDA's chart.
 import LIMITS from './snap-income-and-asset-limits.json' with { type: 'json' };
 
@@ -24,8 +27,7 @@ const inCents = (dollars, elderlyOrDisabled) => (elderlyOrDisabled ? dollars.eld
 
 /**
  * The limits for one household. `underIncome` is true when its pay is under its agency's own income limit, and `categorical` when
- * its cash and bank accounts are too, so the federal gross income test does not apply to it, and the net income test does only
- * where `netIncomeTest` says the agency keeps it.
+ * its cash and bank accounts are too, so the federal gross and net income tests do not apply to it (7 CFR 273.2(j)(2)(v)).
  * `liquidResourcesCents` is undefined when the intake did not give the cash and bank accounts; no asset test runs then.
  */
 export function snapLimits({ jurisdiction = '', size, elderlyOrDisabled, childCareCents = 0, earnedCents, grossCents, liquidResourcesCents }) {
@@ -43,10 +45,11 @@ export function snapLimits({ jurisdiction = '', size, elderlyOrDisabled, childCa
     incomeLimitCents,
     underIncome,
     categorical,
-    netIncomeTest: !categorical || option.netIncomeTest === true,
     assetLimitCents,
     assetFail,
     note: option?.note ?? null,
+    // An agency that raises the asset limit only for a time says so, once a household needs the raised part.
+    assetNote: categorical && option.assetNote && liquidResourcesCents > inCents(LIMITS.regularAssetLimitDollars, elderlyOrDisabled) ? option.assetNote : null,
     incomeSources: option ? option.sources.map(dated) : [],
     assetSources: underIncome ? option.sources.map(dated) : [dated(LIMITS.regularAssetSource)],
     chart: dated(LIMITS.chart),

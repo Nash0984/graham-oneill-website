@@ -275,7 +275,7 @@
 
 @media print {
   .screener-screen { max-width: none; animation: none; }
-  .screener-actions, .screener-inline-button, .screener-samples, .screener-back, .screener-steps, .screener-primary, .screener-aside { display: none; }
+  .screener.uswds-tool .screener-actions, .screener-inline-button, .screener-samples, .screener-back, .screener-steps, .screener-primary, .screener-aside { display: none; }
   .screener-tip > summary { color: black; font-weight: 700; text-decoration: none; }
   .screener-tip > summary::before { display: none; }
 }

@@ -124,12 +124,14 @@ function PayChart({ points, wagesCents, children }: { points: PayPoint[]; wagesC
 }
 
 /** The chart is worked out only when the visitor opens it: it runs the return and the SNAP screen 101 times. */
-function PayLevels({ household, householdSize, creditCents, snapCents, earnedCreditReason }: {
+function PayLevels({ household, householdSize, creditCents, snapCents, snapOverAssets, earnedCreditReason }: {
   household: Household;
   householdSize: number;
   creditCents: number;
   /** SNAP a month, or null when the results give no SNAP amount: no signed consent to that check, or a member who may not be an eligible non-citizen. */
   snapCents: number | null;
+  /** Cash and bank accounts over the asset limit, which closes SNAP at every level of pay. */
+  snapOverAssets: boolean;
   earnedCreditReason: string;
 }) {
   const { wagesCents, earnedCreditOpen, statusAtFiling } = household;
@@ -168,6 +170,7 @@ function PayLevels({ household, householdSize, creditCents, snapCents, earnedCre
           {statusAtFiling === 'no' && ' The credits count only up to the income tax they pay off, because the IRS does not pay the rest as a refund.'}
           {statusAtFiling === 'not_sure' && ' The credits are shown in full, as if the taxpayer can answer yes to the citizenship and status question.'}
           {!showSnap && ' SNAP is not in the chart, because these results give no SNAP amount.'}
+          {showSnap && !lastWithSnap && (snapOverAssets ? ' No SNAP at any level of pay, because their cash and bank accounts are over the limit.' : ' No SNAP at any level of pay.')}
           {lastWithSnap ? ` SNAP stops after about ${money(lastWithSnap.wagesCents)} a year for ${peopleIn(householdSize)}.` : ''}
         </p>
       </figcaption>
@@ -511,7 +514,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
           {consentToUse?.uses.snap && !snapCantTell && (
             <li data-testid="checked-snap">
               {snap.crossCheck.agrees
-                ? 'SNAP was worked two ways, from the shared rules and from the calculation code of my SNAP quality control review platform, and both give the same amount.'
+                ? 'The SNAP worksheet was worked two ways, from the shared rules and from the calculation code of my SNAP quality control review platform, and both give the same amount. The income and asset limits a SNAP agency sets itself come from its own page.'
                 : 'SNAP was worked two ways, and they disagree, so treat it with care.'}
             </li>
           )}
@@ -582,7 +585,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
           </div>
         )}
         <PayLevels
-          household={household} householdSize={snap.householdSize} snapCents={snapShown ? snap.benefitCents : null} earnedCreditReason={who?.earnedCreditReason ?? ''}
+          household={household} householdSize={snap.householdSize} snapCents={snapShown ? snap.benefitCents : null} snapOverAssets={snap.failedTest === 'assets'} earnedCreditReason={who?.earnedCreditReason ?? ''}
           creditCents={tax.eitcCents + tax.refundableChildCreditCents - (tax.statusAtFiling === 'no' ? tax.notPaidCents : 0)}
         />
       </section>
@@ -632,12 +635,13 @@ export default function Results({ household: input, who, roster, jurisdiction, c
             ) : (
               <p className="screener-snap-lead" data-testid="text-snap-estimate">{snapNotLikely(snap)?.lead}</p>
             )}
-            {!snapCantTell && snap.eligible && snap.limits.underIncome && snap.monthlyPayCents > snap.federalGrossLimitCents && (
+            {!snapCantTell && snap.eligible && snap.limits.underIncome && !snap.elderlyOrDisabled.elderlyOrDisabled && snap.monthlyPayCents > snap.federalGrossLimitCents && (
               <p data-testid="text-snap-own-limit">
                 Their pay, {money(snap.monthlyPayCents)} a month, is over the federal limit of {money(snap.federalGrossLimitCents)} for {peopleIn(snap.householdSize)} and
-                under {snap.placeName}'s own limit of {money(snap.limits.incomeLimitCents ?? 0)}.{snap.limits.note ? ` ${snap.limits.note}` : ''}
+                at or under {snap.placeName}'s own limit of {money(snap.limits.incomeLimitCents ?? 0)}.{snap.limits.note ? ` ${snap.limits.note}` : ''}
               </p>
             )}
+            {!snapCantTell && snap.eligible && snap.limits.assetNote && <p data-testid="text-snap-asset-note">{snap.limits.assetNote}</p>}
             {!snapCantTell && snap.failedTest === 'gross' && !snap.placeName && (
               <p data-testid="text-snap-higher-limits">
                 That is the federal limit. Many jurisdictions use a higher one, so the household may still qualify where they live.

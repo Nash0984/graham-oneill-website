@@ -299,7 +299,7 @@ test('a family between the federal SNAP limit and Pennsylvania\'s own may get SN
     await page.getByRole('button', { name: 'See the results' }).click();
     // $3,300 - $660 - $217 = $2,423; half $1,211.50; $1,000 rent and the $887 allowance - $1,211.50 = $675.50; net $1,747.50, rounded to $1,748; 30% is $525; $808 - $525.
     await page.getByTestId('text-snap-estimate').filter({ hasText: '$283' }).waitFor();
-    assert.match(await page.getByTestId('text-snap-own-limit').innerText(), /over the federal limit of \$2,960 for 3 people and under Pennsylvania's own limit of \$4,554/u);
+    assert.match(await page.getByTestId('text-snap-own-limit').innerText(), /over the federal limit of \$2,960 for 3 people and at or under Pennsylvania's own limit of \$4,554/u);
     assert.match(await page.getByTestId('year-total').innerText(), /SNAP is counted at its February 2027 amount for 12 months/u);
     assert.doesNotMatch(await page.locator('figcaption').innerText(), /SNAP stops after about \$35,000/u);
     await page.getByTestId('tip-snap').locator(':scope > summary').click();
