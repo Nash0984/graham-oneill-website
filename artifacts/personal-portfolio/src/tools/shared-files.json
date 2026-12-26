@@ -50,7 +50,7 @@
     "medical-exemption-form-checker/read-form-file.ts": "6490cd343ec31903e7796dcc1e89f813f7a37753d90f255b5dbc65d65a0f4cfd",
     "medical-exemption-form-checker/shared-rules.json": "d3a7f3b2edd04eb249fd7eb2b7f60c649af50ae152b7628f4e42662ff58d1849",
     "medical-exemption-form-checker/shared-rules.ts": "e25f410f9d5bfd025fc851df42f8766539a40e002bc4015abb3b62b7031530b2",
-    "plain-language-public-benefits-glossary/cure-packets.ts": "7f4076f52e95f38dfe29dd9bce7958c4af4fe3af7165de8275808b5b17401c6e",
+    "plain-language-public-benefits-glossary/cure-packets.ts": "65cb27ce341286bf3ad5842f7dedcfb10c6b4f17abc293a3bfdb847b0067b8e1",
     "plain-language-public-benefits-glossary/glossary.ts": "b3f8cbf5c4263d431b4e7a717d803c23c3d89d94f65cb897b6120da74bdc97c5",
     "plain-language-public-benefits-glossary/lint_engine.js": "ab8d5f258dc23c4bcde577f1445ab2b1177da2a075df02fff9f556724be14965",
     "plain-language-public-benefits-glossary/schema-extensions/new-rules-and-court-orders.json": "cdb7b2e82d007bc25d24c5dce608416b4c0be788f408b0862959a0b8c7a787f3",

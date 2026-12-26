@@ -63,8 +63,8 @@ export const CURE_SCENARIOS: readonly CureScenario[] = [
         es: 'Si nadie califica, revise que la declaración todavía use la parte de cada crédito que baja el impuesto que se debe.',
       },
     ],
-    reminderEn: 'Tax reminder: Bring your Social Security card and photo ID. The IRS asks about citizenship and status on the return, and you answer those questions yourself.',
-    reminderEs: 'Recordatorio de impuestos: Traiga su tarjeta de Seguro Social y una identificación con foto. El IRS pregunta sobre ciudadanía y estatus en la declaración, y usted mismo responde esas preguntas.',
+    reminderEn: 'Tax reminder: Bring your Social Security card and photo ID. Schedule 3-A asks about citizenship and status, and you answer it yourself.',
+    reminderEs: 'Recordatorio de impuestos: Traiga su tarjeta de Seguro Social y una identificación con foto. El Anexo 3-A pregunta sobre ciudadanía y estatus, y usted mismo lo responde.',
     sources: [
       {
         label: 'T.D. 10064, 91 FR 85190-85212 (Dec. 23, 2026)',
