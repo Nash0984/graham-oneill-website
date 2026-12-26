@@ -15,10 +15,11 @@ function endDetail(snapText, expeditedText, coverageText, wicText, mealsText) {
   const amount = snapText.match(/\$[\d,]+/u)?.[0];
   const days = expeditedText.match(/may get SNAP within (\d+) days/u)?.[1];
   const snap = amount ? `${amount} a month in SNAP${days ? ` (${days}-day test)` : ''}` : snapText.replace(/\.$/u, '');
-  const coverage = coverageText.match(/^(\d+) of (\d+) people/u);
-  const health = coverage ? `Medicaid or CHIP for ${coverage[1] === coverage[2] ? coverage[2] : `${coverage[1]} of ${coverage[2]}`} people` : coverageText.replace(/\.$/u, '');
-  const wic = wicText.match(/^(?:.+ is the only person in the home WIC serves, and may qualify|All (\d+) people WIC serves here may qualify|(\d+) of the \d+ people WIC serves here may qualify)/u);
-  const wicCount = wic ? Number(wic[1] ?? wic[2] ?? 1) : 0;
+  const coverage = coverageText.match(/^(?:(\d+) of (\d+) people|(Both|All \d+) people)/u);
+  const everyoneCovered = coverage?.[3] === 'Both' ? '2' : coverage?.[3]?.slice('All '.length);
+  const health = coverage ? `Medicaid or CHIP for ${everyoneCovered ?? `${coverage[1]} of ${coverage[2]}`} people` : coverageText.replace(/\.$/u, '');
+  const wic = wicText.match(/^(?:.+ is the only person in the home WIC serves, and may qualify|(Both|All \d+) people WIC serves here may qualify|(\d+) of the \d+ people WIC serves here may qualify)/u);
+  const wicCount = wic ? Number(wic[1] === 'Both' ? 2 : wic[1]?.slice('All '.length) ?? wic[2] ?? 1) : 0;
   const wicWords = wic ? `WIC for ${wicCount} ${wicCount === 1 ? 'person' : 'people'}` : wicText.replace(/\.$/u, '');
   const meals = /: Free meals\./u.test(mealsText) ? 'free school meals' : mealsText.replace(/\.$/u, '');
   return `${snap}, ${health}, ${wicWords}, ${meals}.`;
