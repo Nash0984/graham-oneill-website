@@ -347,75 +347,6 @@
    "expect": false
   }
  ],
- "chip.param.conception-to-end-of-pregnancy-income-percent-by-jurisdiction": [
-  {
-   "name": "The table on December 25, 2026",
-   "on": "2026-12-25",
-   "facts": {},
-   "expect": {
-    "AK": 0,
-    "AL": 312,
-    "AR": 209,
-    "AS": 0,
-    "AZ": 0,
-    "CA": 317,
-    "CO": 260,
-    "CT": 258,
-    "DC": 319,
-    "DE": 0,
-    "FL": 0,
-    "GA": 0,
-    "GU": 0,
-    "HI": 0,
-    "IA": 0,
-    "ID": 0,
-    "IL": 208,
-    "IN": 0,
-    "KS": 0,
-    "KY": 0,
-    "LA": 209,
-    "MA": 200,
-    "MD": 259,
-    "ME": 208,
-    "MI": 195,
-    "MN": 278,
-    "MO": 300,
-    "MP": 0,
-    "MS": 0,
-    "MT": 0,
-    "NC": 0,
-    "ND": 0,
-    "NE": 197,
-    "NH": 0,
-    "NJ": 0,
-    "NM": 0,
-    "NV": 0,
-    "NY": 218,
-    "OH": 0,
-    "OK": 205,
-    "OR": 185,
-    "PA": 0,
-    "PR": 0,
-    "RI": 253,
-    "SC": 0,
-    "SD": 133,
-    "TN": 250,
-    "TX": 202,
-    "UT": 0,
-    "VA": 200,
-    "VI": 0,
-    "VT": 0,
-    "WA": 210,
-    "WI": 301,
-    "WV": 0,
-    "WY": 0,
-    "NYC": 218,
-    "CHI": 208,
-    "COOK": 208,
-    "PHL": 0
-   }
-  }
- ],
  "federal.ctc.additional-child-tax-credit": [
   {
    "name": "Hand-worked family 1: head_of_household, 2 children, wages $22,200",
@@ -1395,14 +1326,19 @@
    "expect": true
   },
   {
-   "name": "Married at the end of the year",
+   "name": "Married at the end of the year, still living together",
    "on": "2026-12-31",
    "facts": {
     "married_at_year_end": true,
     "surviving_spouse": false,
     "paid_over_half_cost_of_home": true,
     "qualifying_person_lived_in_home_over_half_year": true,
-    "parent_dependent_in_home_filer_pays_for": false
+    "parent_dependent_in_home_filer_pays_for": false,
+    "files_separate_return": true,
+    "own_child_lived_in_home_over_half_year": false,
+    "can_claim_own_child_or_only_custody_release_prevents_it": false,
+    "spouse_lived_in_home_in_last_6_months": true,
+    "spouse_nonresident_alien_and_not_treated_as_resident": false
    },
    "expect": false
   },
@@ -1443,14 +1379,137 @@
    "expect": true
   },
   {
-   "name": "Hand-worked, tax year 2027: married at the end of the year",
+   "name": "Hand-worked, tax year 2027: married at the end of the year, still living together",
    "on": "2027-12-31",
    "facts": {
     "married_at_year_end": true,
     "surviving_spouse": false,
     "paid_over_half_cost_of_home": true,
     "qualifying_person_lived_in_home_over_half_year": true,
-    "parent_dependent_in_home_filer_pays_for": false
+    "parent_dependent_in_home_filer_pays_for": false,
+    "files_separate_return": true,
+    "own_child_lived_in_home_over_half_year": false,
+    "can_claim_own_child_or_only_custody_release_prevents_it": false,
+    "spouse_lived_in_home_in_last_6_months": true,
+    "spouse_nonresident_alien_and_not_treated_as_resident": false
+   },
+   "expect": false
+  },
+  {
+   "name": "Tax year 2026: married, spouse gone since May, child at home",
+   "on": "2026-12-31",
+   "facts": {
+    "married_at_year_end": true,
+    "surviving_spouse": false,
+    "qualifying_person_lived_in_home_over_half_year": true,
+    "parent_dependent_in_home_filer_pays_for": false,
+    "files_separate_return": true,
+    "paid_over_half_cost_of_home": true,
+    "own_child_lived_in_home_over_half_year": true,
+    "can_claim_own_child_or_only_custody_release_prevents_it": true,
+    "spouse_lived_in_home_in_last_6_months": false,
+    "spouse_nonresident_alien_and_not_treated_as_resident": false
+   },
+   "expect": true
+  },
+  {
+   "name": "Tax year 2026: married, spouse was a nonresident alien, niece who is a dependent at home",
+   "on": "2026-12-31",
+   "facts": {
+    "married_at_year_end": true,
+    "surviving_spouse": false,
+    "qualifying_person_lived_in_home_over_half_year": true,
+    "parent_dependent_in_home_filer_pays_for": false,
+    "files_separate_return": true,
+    "paid_over_half_cost_of_home": true,
+    "own_child_lived_in_home_over_half_year": false,
+    "can_claim_own_child_or_only_custody_release_prevents_it": true,
+    "spouse_lived_in_home_in_last_6_months": true,
+    "spouse_nonresident_alien_and_not_treated_as_resident": true
+   },
+   "expect": true
+  },
+  {
+   "name": "Tax year 2027: married, spouse gone since May, child at home",
+   "on": "2027-12-31",
+   "facts": {
+    "married_at_year_end": true,
+    "surviving_spouse": false,
+    "qualifying_person_lived_in_home_over_half_year": true,
+    "parent_dependent_in_home_filer_pays_for": false,
+    "files_separate_return": true,
+    "paid_over_half_cost_of_home": true,
+    "own_child_lived_in_home_over_half_year": true,
+    "can_claim_own_child_or_only_custody_release_prevents_it": true,
+    "spouse_lived_in_home_in_last_6_months": false,
+    "spouse_nonresident_alien_and_not_treated_as_resident": false
+   },
+   "expect": true
+  },
+  {
+   "name": "Tax year 2027: married, spouse was a nonresident alien, niece who is a dependent at home",
+   "on": "2027-12-31",
+   "facts": {
+    "married_at_year_end": true,
+    "surviving_spouse": false,
+    "qualifying_person_lived_in_home_over_half_year": true,
+    "parent_dependent_in_home_filer_pays_for": false,
+    "files_separate_return": true,
+    "paid_over_half_cost_of_home": true,
+    "own_child_lived_in_home_over_half_year": false,
+    "can_claim_own_child_or_only_custody_release_prevents_it": true,
+    "spouse_lived_in_home_in_last_6_months": true,
+    "spouse_nonresident_alien_and_not_treated_as_resident": true
+   },
+   "expect": true
+  }
+ ],
+ "federal.filing-status.married-but-living-apart": [
+  {
+   "name": "Spouse moved out in May, child lives with the filer",
+   "on": "2026-12-31",
+   "facts": {
+    "files_separate_return": true,
+    "paid_over_half_cost_of_home": true,
+    "own_child_lived_in_home_over_half_year": true,
+    "can_claim_own_child_or_only_custody_release_prevents_it": true,
+    "spouse_lived_in_home_in_last_6_months": false
+   },
+   "expect": true
+  },
+  {
+   "name": "Spouse moved out in August",
+   "on": "2026-12-31",
+   "facts": {
+    "files_separate_return": true,
+    "paid_over_half_cost_of_home": true,
+    "own_child_lived_in_home_over_half_year": true,
+    "can_claim_own_child_or_only_custody_release_prevents_it": true,
+    "spouse_lived_in_home_in_last_6_months": true
+   },
+   "expect": false
+  },
+  {
+   "name": "Files a joint return",
+   "on": "2026-12-31",
+   "facts": {
+    "files_separate_return": false,
+    "paid_over_half_cost_of_home": true,
+    "own_child_lived_in_home_over_half_year": true,
+    "can_claim_own_child_or_only_custody_release_prevents_it": true,
+    "spouse_lived_in_home_in_last_6_months": false
+   },
+   "expect": false
+  },
+  {
+   "name": "The child who lives there is a grandchild",
+   "on": "2026-12-31",
+   "facts": {
+    "files_separate_return": true,
+    "paid_over_half_cost_of_home": true,
+    "own_child_lived_in_home_over_half_year": false,
+    "can_claim_own_child_or_only_custody_release_prevents_it": true,
+    "spouse_lived_in_home_in_last_6_months": false
    },
    "expect": false
   }
@@ -6900,6 +6959,110 @@
    }
   }
  ],
+ "medicaid.magi-income-standards.nv": [
+  {
+   "name": "Nevada on 2023-12-15",
+   "on": "2023-12-15",
+   "facts": {},
+   "expect": {
+    "as_of": "2023-12-01",
+    "medicaid_infants_under_1": 160,
+    "medicaid_children_1_to_5": 160,
+    "medicaid_children_6_to_18": 133,
+    "chip_children": 200,
+    "medicaid_pregnant_women": 160,
+    "chip_pregnant_women": null,
+    "medicaid_parents_and_caretaker_relatives": 26,
+    "medicaid_adult_group": 133,
+    "chip_children_from_age": 0,
+    "chip_children_under_age": 19,
+    "medicaid_infants_under_age": 1,
+    "parents_standard_is_dollar_amount_converted_by_cms": true
+   }
+  },
+  {
+   "name": "Nevada on 2024-06-01",
+   "on": "2024-06-01",
+   "facts": {},
+   "expect": {
+    "as_of": "2024-01-01",
+    "medicaid_infants_under_1": 160,
+    "medicaid_children_1_to_5": 160,
+    "medicaid_children_6_to_18": 133,
+    "chip_children": 200,
+    "medicaid_pregnant_women": 185,
+    "chip_pregnant_women": null,
+    "medicaid_parents_and_caretaker_relatives": 26,
+    "medicaid_adult_group": 133,
+    "chip_children_from_age": 0,
+    "chip_children_under_age": 19,
+    "medicaid_infants_under_age": 1,
+    "parents_standard_is_dollar_amount_converted_by_cms": true
+   }
+  },
+  {
+   "name": "Nevada on 2026-12-26",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "as_of": "2025-07-01",
+    "medicaid_infants_under_1": 160,
+    "medicaid_children_1_to_5": 160,
+    "medicaid_children_6_to_18": 133,
+    "chip_children": 200,
+    "medicaid_pregnant_women": 200,
+    "chip_pregnant_women": null,
+    "medicaid_parents_and_caretaker_relatives": 26,
+    "medicaid_adult_group": 133,
+    "chip_children_from_age": 0,
+    "chip_children_under_age": 19,
+    "medicaid_infants_under_age": 1,
+    "parents_standard_is_dollar_amount_converted_by_cms": true
+   }
+  }
+ ],
+ "medicaid.magi-income-standards.or": [
+  {
+   "name": "Oregon on 2023-12-15",
+   "on": "2023-12-15",
+   "facts": {},
+   "expect": {
+    "as_of": "2023-12-01",
+    "medicaid_infants_under_1": 185,
+    "medicaid_children_1_to_5": 133,
+    "medicaid_children_6_to_18": 133,
+    "chip_children": 300,
+    "medicaid_pregnant_women": 185,
+    "chip_pregnant_women": null,
+    "medicaid_parents_and_caretaker_relatives": 33,
+    "medicaid_adult_group": 133,
+    "chip_children_from_age": 0,
+    "chip_children_under_age": 19,
+    "medicaid_infants_under_age": 1,
+    "parents_standard_is_dollar_amount_converted_by_cms": true
+   }
+  },
+  {
+   "name": "Oregon on 2026-12-26",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "as_of": "2024-01-01",
+    "medicaid_infants_under_1": 300,
+    "medicaid_children_1_to_5": 300,
+    "medicaid_children_6_to_18": 300,
+    "chip_children": null,
+    "medicaid_pregnant_women": 185,
+    "chip_pregnant_women": null,
+    "medicaid_parents_and_caretaker_relatives": 33,
+    "medicaid_adult_group": 133,
+    "chip_children_from_age": 0,
+    "chip_children_under_age": 19,
+    "medicaid_infants_under_age": 1,
+    "parents_standard_is_dollar_amount_converted_by_cms": true
+   }
+  }
+ ],
  "medicaid.magi-income-standards.pr": [
   {
    "name": "The standards on December 25, 2026",
@@ -7189,6 +7352,845 @@
     "tanf_nm_income_eligible": false
    },
    "expect": true
+  }
+ ],
+ "pregnancy.coverage-beyond-medicaid.al": [
+  {
+   "name": "Alabama on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "programs": [
+     {
+      "program_name": "ALL Babies",
+      "kind": "chip_from_conception_to_end_of_pregnancy",
+      "income_above_percent_of_poverty": 0,
+      "income_up_to_percent_of_poverty": 312,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 317,
+      "immigration_status_rule": "sources_disagree",
+      "other_insurance_rule": "Cannot have comprehensive health coverage, and cannot be covered by or eligible for Medicaid.",
+      "cost": "No premium; some services need copays, most from $0 to $13.",
+      "months_covered_after_the_pregnancy": 2,
+      "apply_at": "ALL Babies online application, or the paper application to ALL Kids",
+      "takes_applications_only_before_the_birth": true
+     }
+    ]
+   }
+  }
+ ],
+ "pregnancy.coverage-beyond-medicaid.ar": [
+  {
+   "name": "Arkansas on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "programs": [
+     {
+      "program_name": "Unborn Child (Pregnant Woman)",
+      "kind": "chip_from_conception_to_end_of_pregnancy",
+      "income_above_percent_of_poverty": 0,
+      "income_up_to_percent_of_poverty": 209,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 214,
+      "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+      "other_insurance_rule": "Cannot have other insurance that covers pregnancy services.",
+      "cost": "No premiums or copays.",
+      "months_covered_after_the_pregnancy": 2,
+      "apply_at": "Access Arkansas, or a county office of the Department of Human Services",
+      "takes_applications_only_before_the_birth": false
+     }
+    ]
+   }
+  }
+ ],
+ "pregnancy.coverage-beyond-medicaid.ca": [
+  {
+   "name": "California on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "programs": [
+     {
+      "program_name": "Medi-Cal Access Program (MCAP)",
+      "kind": "chip_from_conception_to_end_of_pregnancy",
+      "income_above_percent_of_poverty": 208,
+      "income_up_to_percent_of_poverty": 317,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 322,
+      "immigration_status_rule": "any_status",
+      "other_insurance_rule": "Cannot have other health insurance, unless that plan does not cover maternity care or has a maternity-only deductible or copay above $500.",
+      "cost": "No cost: no premium, copay or deductible.",
+      "months_covered_after_the_pregnancy": 12,
+      "apply_at": "Covered California",
+      "takes_applications_only_before_the_birth": true
+     },
+     {
+      "program_name": "Medi-Cal pregnancy coverage, Population 2 (unborn option, lower income)",
+      "kind": "chip_from_conception_to_end_of_pregnancy",
+      "income_above_percent_of_poverty": 0,
+      "income_up_to_percent_of_poverty": 208,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 213,
+      "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+      "other_insurance_rule": "Having other insurance, such as a job plan, does not by itself rule out Medi-Cal; the other plan is billed first.",
+      "cost": "No premium during pregnancy and for one year after.",
+      "months_covered_after_the_pregnancy": 12,
+      "apply_at": "Covered California",
+      "takes_applications_only_before_the_birth": false
+     }
+    ]
+   }
+  }
+ ],
+ "pregnancy.coverage-beyond-medicaid.co": [
+  {
+   "name": "Colorado on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "programs": [
+     {
+      "program_name": "Child Health Plan Plus (CHP+) Prenatal Care Program",
+      "kind": "chip_for_pregnant_people",
+      "income_above_percent_of_poverty": 195,
+      "income_up_to_percent_of_poverty": 260,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 265,
+      "immigration_status_rule": "citizen_or_lawfully_residing",
+      "other_insurance_rule": "Cannot have other health insurance.",
+      "cost": "Free to join, with no copays for people in the pregnancy program.",
+      "months_covered_after_the_pregnancy": 12,
+      "apply_at": "Colorado PEAK",
+      "takes_applications_only_before_the_birth": null
+     },
+     {
+      "program_name": "Cover All Coloradans, pregnant people",
+      "kind": "chip_from_conception_to_end_of_pregnancy",
+      "income_above_percent_of_poverty": 0,
+      "income_up_to_percent_of_poverty": 260,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 265,
+      "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+      "other_insurance_rule": "At CHP+ income levels (above 195 percent) the person cannot have other health insurance; the pages read state no such test at Health First Colorado income levels.",
+      "cost": "Free: same as Health First Colorado and CHP+ pregnancy care.",
+      "months_covered_after_the_pregnancy": 12,
+      "apply_at": "Colorado PEAK",
+      "takes_applications_only_before_the_birth": false
+     }
+    ]
+   }
+  }
+ ],
+ "pregnancy.coverage-beyond-medicaid.ct": [
+  {
+   "name": "Connecticut on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "programs": [
+     {
+      "program_name": "HUSKY B Prenatal Care (coverage from conception to end of pregnancy)",
+      "kind": "chip_from_conception_to_end_of_pregnancy",
+      "income_above_percent_of_poverty": 0,
+      "income_up_to_percent_of_poverty": 258,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 263,
+      "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+      "other_insurance_rule": "Must be uninsured.",
+      "cost": "No premium and no copays for pregnancy care, but copays for some other services such as specialist and dental visits.",
+      "months_covered_after_the_pregnancy": 0,
+      "apply_at": "Access Health CT",
+      "takes_applications_only_before_the_birth": true
+     },
+     {
+      "program_name": "State Medical Postpartum Coverage",
+      "kind": "paid_by_the_jurisdiction",
+      "income_above_percent_of_poverty": 0,
+      "income_up_to_percent_of_poverty": 258,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 263,
+      "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+      "other_insurance_rule": null,
+      "cost": null,
+      "months_covered_after_the_pregnancy": 12,
+      "apply_at": "Access Health CT",
+      "takes_applications_only_before_the_birth": false
+     }
+    ]
+   }
+  }
+ ],
+ "pregnancy.coverage-beyond-medicaid.dc": [
+  {
+   "name": "District of Columbia on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "programs": [
+     {
+      "program_name": "CHIP From Conception to End of Pregnancy",
+      "kind": "chip_from_conception_to_end_of_pregnancy",
+      "income_above_percent_of_poverty": 0,
+      "income_up_to_percent_of_poverty": 319,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 324,
+      "immigration_status_rule": "any_status",
+      "other_insurance_rule": "Cannot be enrolled in or eligible for Medicaid or Medicare.",
+      "cost": null,
+      "months_covered_after_the_pregnancy": 2,
+      "apply_at": "District Direct",
+      "takes_applications_only_before_the_birth": false
+     }
+    ]
+   }
+  }
+ ],
+ "pregnancy.coverage-beyond-medicaid.il": [
+  {
+   "name": "Illinois on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "programs": [
+     {
+      "program_name": "Moms & Babies (unborn child group)",
+      "kind": "chip_from_conception_to_end_of_pregnancy",
+      "income_above_percent_of_poverty": 0,
+      "income_up_to_percent_of_poverty": 208,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 213,
+      "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+      "other_insurance_rule": null,
+      "cost": "No copays or premiums.",
+      "months_covered_after_the_pregnancy": 12,
+      "apply_at": "ABE, or an office of the Department of Human Services",
+      "takes_applications_only_before_the_birth": false
+     }
+    ]
+   }
+  }
+ ],
+ "pregnancy.coverage-beyond-medicaid.ky": [
+  {
+   "name": "Kentucky on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "programs": [
+     {
+      "program_name": "KCHIP Phase III for pregnant people",
+      "kind": "chip_for_pregnant_people",
+      "income_above_percent_of_poverty": 195,
+      "income_up_to_percent_of_poverty": 213,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 218,
+      "immigration_status_rule": "citizen_or_lawfully_residing",
+      "other_insurance_rule": "Cannot have creditable health coverage; limited plans called excepted benefits are allowed.",
+      "cost": null,
+      "months_covered_after_the_pregnancy": 12,
+      "apply_at": "kynect",
+      "takes_applications_only_before_the_birth": false
+     }
+    ]
+   }
+  }
+ ],
+ "pregnancy.coverage-beyond-medicaid.la": [
+  {
+   "name": "Louisiana on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "programs": [
+     {
+      "program_name": "LaCHIP Phase IV",
+      "kind": "chip_from_conception_to_end_of_pregnancy",
+      "income_above_percent_of_poverty": 0,
+      "income_up_to_percent_of_poverty": 209,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 214,
+      "immigration_status_rule": "any_status",
+      "other_insurance_rule": "Must be uninsured at application (no plan that covers prenatal care) and have no access to a state employee health plan that covers prenatal care.",
+      "cost": "No premiums or copays.",
+      "months_covered_after_the_pregnancy": 0,
+      "apply_at": "MyMedicaid.la.gov",
+      "takes_applications_only_before_the_birth": null
+     }
+    ]
+   }
+  }
+ ],
+ "pregnancy.coverage-beyond-medicaid.ma": [
+  {
+   "name": "Massachusetts on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "programs": [
+     {
+      "program_name": "MassHealth Standard for pregnant people (CHIP conception group)",
+      "kind": "chip_from_conception_to_end_of_pregnancy",
+      "income_above_percent_of_poverty": 0,
+      "income_up_to_percent_of_poverty": 200,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 205,
+      "immigration_status_rule": "any_status",
+      "other_insurance_rule": "The rule for pregnant people lists no test about other insurance.",
+      "cost": "No premium and no copays.",
+      "months_covered_after_the_pregnancy": 12,
+      "apply_at": "Massachusetts Health Connector, or a MassHealth Enrollment Center",
+      "takes_applications_only_before_the_birth": null
+     }
+    ]
+   }
+  }
+ ],
+ "pregnancy.coverage-beyond-medicaid.md": [
+  {
+   "name": "Maryland on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "programs": [
+     {
+      "program_name": "Healthy Babies (separate CHIP, coverage group X11, then X12 after birth)",
+      "kind": "chip_from_conception_to_end_of_pregnancy",
+      "income_above_percent_of_poverty": 0,
+      "income_up_to_percent_of_poverty": 259,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 264,
+      "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+      "other_insurance_rule": "A person with income from 133 percent of poverty up to the limit cannot be covered by an employer health plan; no test is printed below 133 percent.",
+      "cost": "Free.",
+      "months_covered_after_the_pregnancy": 4,
+      "apply_at": "Maryland Health Connection, or a local health or social services department",
+      "takes_applications_only_before_the_birth": false
+     }
+    ]
+   }
+  }
+ ],
+ "pregnancy.coverage-beyond-medicaid.me": [
+  {
+   "name": "Maine on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "programs": [
+     {
+      "program_name": "MaineCare for federally non-qualified pregnant people (CHIP)",
+      "kind": "chip_from_conception_to_end_of_pregnancy",
+      "income_above_percent_of_poverty": 0,
+      "income_up_to_percent_of_poverty": 208,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 213,
+      "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+      "other_insurance_rule": "Must be uninsured, meaning no health insurance that covers prenatal care.",
+      "cost": "No copays during pregnancy and for 12 months after.",
+      "months_covered_after_the_pregnancy": 12,
+      "apply_at": "My Maine Connection, or a district office of the Department of Health and Human Services",
+      "takes_applications_only_before_the_birth": null
+     }
+    ]
+   }
+  }
+ ],
+ "pregnancy.coverage-beyond-medicaid.mi": [
+  {
+   "name": "Michigan on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "programs": [
+     {
+      "program_name": "Maternity Outpatient Medical Services (MOMS)",
+      "kind": "chip_from_conception_to_end_of_pregnancy",
+      "income_above_percent_of_poverty": 0,
+      "income_up_to_percent_of_poverty": 195,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 200,
+      "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+      "other_insurance_rule": "The state plan says no employer health plan that covers prenatal care; the caseworker manual says private insurance is allowed and is billed first.",
+      "cost": null,
+      "months_covered_after_the_pregnancy": 2,
+      "apply_at": "MI Bridges, or a local health department",
+      "takes_applications_only_before_the_birth": false
+     }
+    ]
+   }
+  }
+ ],
+ "pregnancy.coverage-beyond-medicaid.mn": [
+  {
+   "name": "Minnesota on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "programs": [
+     {
+      "program_name": "CHIP-funded Medical Assistance for pregnant people",
+      "kind": "chip_from_conception_to_end_of_pregnancy",
+      "income_above_percent_of_poverty": 0,
+      "income_up_to_percent_of_poverty": 278,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 283,
+      "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+      "other_insurance_rule": "Cannot be enrolled in other health coverage; being offered a job plan does not matter.",
+      "cost": "No cost: no copays or monthly premiums.",
+      "months_covered_after_the_pregnancy": 12,
+      "apply_at": "The Department of Human Services online application, or MNsure",
+      "takes_applications_only_before_the_birth": false
+     }
+    ]
+   }
+  }
+ ],
+ "pregnancy.coverage-beyond-medicaid.mo": [
+  {
+   "name": "Missouri on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "programs": [
+     {
+      "program_name": "Show-Me Healthy Babies, coverage for the mother (targeted low-income pregnant women, ME 95)",
+      "kind": "chip_for_pregnant_people",
+      "income_above_percent_of_poverty": 196,
+      "income_up_to_percent_of_poverty": 300,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 305,
+      "immigration_status_rule": "federal_medicaid_status_rules",
+      "other_insurance_rule": "Must have no insurance that covers pregnancy care, and no access to affordable employer or private insurance that includes maternity benefits (the affordability test applies above 150 percent of poverty).",
+      "cost": "Free.",
+      "months_covered_after_the_pregnancy": 12,
+      "apply_at": "Missouri Family Support Division",
+      "takes_applications_only_before_the_birth": true
+     },
+     {
+      "program_name": "Show-Me Healthy Babies (SMHB)",
+      "kind": "chip_from_conception_to_end_of_pregnancy",
+      "income_above_percent_of_poverty": 0,
+      "income_up_to_percent_of_poverty": 300,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 305,
+      "immigration_status_rule": "any_status",
+      "other_insurance_rule": "Must have no insurance that covers pregnancy care, and no access to affordable employer or private insurance that includes maternity benefits; the manual says undocumented immigrants do not have access to affordable insurance.",
+      "cost": "Free.",
+      "months_covered_after_the_pregnancy": 0,
+      "apply_at": "Missouri Family Support Division",
+      "takes_applications_only_before_the_birth": true
+     }
+    ]
+   }
+  }
+ ],
+ "pregnancy.coverage-beyond-medicaid.ne": [
+  {
+   "name": "Nebraska on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "programs": [
+     {
+      "program_name": "599 CHIP",
+      "kind": "chip_from_conception_to_end_of_pregnancy",
+      "income_above_percent_of_poverty": 0,
+      "income_up_to_percent_of_poverty": 197,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 202,
+      "immigration_status_rule": "any_status",
+      "other_insurance_rule": "Not covered if the pregnant person has creditable health insurance; a plan with no prenatal or maternity care does not count.",
+      "cost": "No copays: Nebraska Medicaid exempts pregnant people (the page does not name 599 CHIP).",
+      "months_covered_after_the_pregnancy": 0,
+      "apply_at": "iServe Nebraska",
+      "takes_applications_only_before_the_birth": null,
+      "leaves_out_the_income_of_a_pregnant_minors_parents": true
+     }
+    ]
+   }
+  }
+ ],
+ "pregnancy.coverage-beyond-medicaid.nj": [
+  {
+   "name": "New Jersey on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "programs": [
+     {
+      "program_name": "NJ FamilyCare for pregnant people (CHIP)",
+      "kind": "chip_for_pregnant_people",
+      "income_above_percent_of_poverty": 194,
+      "income_up_to_percent_of_poverty": 200,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 205,
+      "immigration_status_rule": "citizen_or_lawfully_residing",
+      "other_insurance_rule": "Not covered if the person already has a group health plan or Medicare.",
+      "cost": "No premiums or copays.",
+      "months_covered_after_the_pregnancy": 12,
+      "apply_at": "NJ FamilyCare, njfamilycare.org",
+      "takes_applications_only_before_the_birth": null
+     },
+     {
+      "program_name": "New Jersey Supplemental Prenatal and Contraceptive Program (NJSPCP)",
+      "kind": "paid_by_the_jurisdiction",
+      "income_above_percent_of_poverty": 0,
+      "income_up_to_percent_of_poverty": 200,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 205,
+      "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+      "other_insurance_rule": "No separate insurance rule is printed; the person must meet every NJ FamilyCare rule except immigration status.",
+      "cost": null,
+      "months_covered_after_the_pregnancy": 0,
+      "apply_at": "A hospital, clinic or health center that takes part in the program",
+      "takes_applications_only_before_the_birth": false
+     }
+    ]
+   }
+  }
+ ],
+ "pregnancy.coverage-beyond-medicaid.ny": [
+  {
+   "name": "New York on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "programs": [
+     {
+      "program_name": "Medicaid for pregnant people, CHIP conception group",
+      "kind": "chip_from_conception_to_end_of_pregnancy",
+      "income_above_percent_of_poverty": 0,
+      "income_up_to_percent_of_poverty": 218,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 223,
+      "immigration_status_rule": "any_status",
+      "other_insurance_rule": "This CHIP group is for people with no insurance; New York says people with other insurance may still get Medicaid.",
+      "cost": "No cost.",
+      "months_covered_after_the_pregnancy": 12,
+      "apply_at": "NY State of Health",
+      "takes_applications_only_before_the_birth": false
+     }
+    ]
+   }
+  }
+ ],
+ "pregnancy.coverage-beyond-medicaid.ok": [
+  {
+   "name": "Oklahoma on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "programs": [
+     {
+      "program_name": "Soon-to-be-Sooners (STBS)",
+      "kind": "chip_from_conception_to_end_of_pregnancy",
+      "income_above_percent_of_poverty": 0,
+      "income_up_to_percent_of_poverty": 205,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 210,
+      "immigration_status_rule": "any_status",
+      "other_insurance_rule": "Not covered if the person has creditable health insurance, such as a group health plan.",
+      "cost": "No copays for pregnancy care.",
+      "months_covered_after_the_pregnancy": 0,
+      "apply_at": "mysoonercare.org",
+      "takes_applications_only_before_the_birth": true
+     }
+    ]
+   }
+  }
+ ],
+ "pregnancy.coverage-beyond-medicaid.or": [
+  {
+   "name": "Oregon on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "programs": [
+     {
+      "program_name": "Oregon Health Plan pregnancy coverage (unborn option), delivered through Healthier Oregon",
+      "kind": "chip_from_conception_to_end_of_pregnancy",
+      "income_above_percent_of_poverty": 0,
+      "income_up_to_percent_of_poverty": 185,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 190,
+      "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+      "other_insurance_rule": "No rule against other insurance is printed for pregnant people; the 2026 income guide bars it only for children.",
+      "cost": "Free.",
+      "months_covered_after_the_pregnancy": 12,
+      "apply_at": "ONE.Oregon.gov",
+      "takes_applications_only_before_the_birth": null
+     }
+    ]
+   }
+  }
+ ],
+ "pregnancy.coverage-beyond-medicaid.ri": [
+  {
+   "name": "Rhode Island on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "programs": [
+     {
+      "program_name": "RIte Care for pregnant people (CHIP)",
+      "kind": "chip_for_pregnant_people",
+      "income_above_percent_of_poverty": 190,
+      "income_up_to_percent_of_poverty": 253,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 258,
+      "immigration_status_rule": "citizen_or_lawfully_residing",
+      "other_insurance_rule": "Must have no other insurance; people under 253 percent who do have insurance and meet Medicaid's immigration rules get Medicaid instead.",
+      "cost": "Free.",
+      "months_covered_after_the_pregnancy": 12,
+      "apply_at": "HealthSource RI",
+      "takes_applications_only_before_the_birth": null
+     },
+     {
+      "program_name": "RIte Care for pregnant people (unborn child basis)",
+      "kind": "chip_from_conception_to_end_of_pregnancy",
+      "income_above_percent_of_poverty": 0,
+      "income_up_to_percent_of_poverty": 253,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 258,
+      "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+      "other_insurance_rule": "The rule prints no insurance test for this group.",
+      "cost": "Free.",
+      "months_covered_after_the_pregnancy": 12,
+      "apply_at": "HealthSource RI",
+      "takes_applications_only_before_the_birth": null
+     }
+    ]
+   }
+  }
+ ],
+ "pregnancy.coverage-beyond-medicaid.sd": [
+  {
+   "name": "South Dakota on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "programs": [
+     {
+      "program_name": "Unborn Children Prenatal Care Program (CHIP)",
+      "kind": "chip_from_conception_to_end_of_pregnancy",
+      "income_above_percent_of_poverty": 0,
+      "income_up_to_percent_of_poverty": 133,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 138,
+      "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+      "other_insurance_rule": "Must have no other health insurance.",
+      "cost": "Free.",
+      "months_covered_after_the_pregnancy": 0,
+      "apply_at": "South Dakota Department of Social Services",
+      "takes_applications_only_before_the_birth": null
+     }
+    ]
+   }
+  }
+ ],
+ "pregnancy.coverage-beyond-medicaid.tn": [
+  {
+   "name": "Tennessee on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "programs": [
+     {
+      "program_name": "CoverKids Pregnant Woman (HealthyTNBabies)",
+      "kind": "chip_from_conception_to_end_of_pregnancy",
+      "income_above_percent_of_poverty": 0,
+      "income_up_to_percent_of_poverty": 250,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 255,
+      "immigration_status_rule": "any_status",
+      "other_insurance_rule": "Must have no health insurance, unless the plan has no maternity benefits or they are used up.",
+      "cost": "Free: no premiums and no copays while pregnant.",
+      "months_covered_after_the_pregnancy": 2,
+      "apply_at": "TennCare Connect",
+      "takes_applications_only_before_the_birth": null
+     }
+    ]
+   }
+  }
+ ],
+ "pregnancy.coverage-beyond-medicaid.tx": [
+  {
+   "name": "Texas on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "programs": [
+     {
+      "program_name": "CHIP Perinatal",
+      "kind": "chip_from_conception_to_end_of_pregnancy",
+      "income_above_percent_of_poverty": 0,
+      "income_up_to_percent_of_poverty": 202,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 207,
+      "immigration_status_rule": "any_status",
+      "other_insurance_rule": "Not covered with any private health insurance, even a plan that does not cover maternity care.",
+      "cost": "Free: no enrollment fee and no copays.",
+      "months_covered_after_the_pregnancy": 0,
+      "apply_at": "YourTexasBenefits.com",
+      "takes_applications_only_before_the_birth": true,
+      "income_above_percent_for_people_who_meet_medicaid_immigration_rules": 198
+     }
+    ]
+   }
+  }
+ ],
+ "pregnancy.coverage-beyond-medicaid.va": [
+  {
+   "name": "Virginia on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "programs": [
+     {
+      "program_name": "FAMIS MOMS (section 1115 demonstration)",
+      "kind": "chip_for_pregnant_people",
+      "income_above_percent_of_poverty": 143,
+      "income_up_to_percent_of_poverty": 200,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 205,
+      "immigration_status_rule": "citizen_or_lawfully_residing",
+      "other_insurance_rule": "Must be uninsured when applying; a plan that does not cover pregnancy still counts as insurance.",
+      "cost": "Free: no enrollment fees, premiums or copays.",
+      "months_covered_after_the_pregnancy": 12,
+      "apply_at": "Cover Virginia",
+      "takes_applications_only_before_the_birth": false
+     },
+     {
+      "program_name": "FAMIS Prenatal Coverage",
+      "kind": "chip_from_conception_to_end_of_pregnancy",
+      "income_above_percent_of_poverty": 0,
+      "income_up_to_percent_of_poverty": 200,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 205,
+      "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+      "other_insurance_rule": "Must be uninsured when applying; a plan that does not cover pregnancy still counts as insurance.",
+      "cost": "Free: no premiums, copays or other costs.",
+      "months_covered_after_the_pregnancy": 2,
+      "apply_at": "Cover Virginia",
+      "takes_applications_only_before_the_birth": false
+     }
+    ]
+   }
+  }
+ ],
+ "pregnancy.coverage-beyond-medicaid.vt": [
+  {
+   "name": "Vermont on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "programs": [
+     {
+      "program_name": "Immigrant Health Insurance Plan (IHIP)",
+      "kind": "paid_by_the_jurisdiction",
+      "income_above_percent_of_poverty": 0,
+      "income_up_to_percent_of_poverty": 208,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 213,
+      "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+      "other_insurance_rule": "Must have no other health coverage.",
+      "cost": "Free: no premiums or copays.",
+      "months_covered_after_the_pregnancy": 12,
+      "apply_at": "Vermont Health Connect, with the program's own form",
+      "takes_applications_only_before_the_birth": false
+     }
+    ]
+   }
+  }
+ ],
+ "pregnancy.coverage-beyond-medicaid.wa": [
+  {
+   "name": "Washington State on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "programs": [
+     {
+      "program_name": "Apple Health for Pregnant Individuals (noncitizen group), then After-Pregnancy Coverage",
+      "kind": "chip_from_conception_to_end_of_pregnancy",
+      "income_above_percent_of_poverty": 0,
+      "income_up_to_percent_of_poverty": 210,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 215,
+      "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+      "other_insurance_rule": "The rule prints no test about other insurance.",
+      "cost": null,
+      "months_covered_after_the_pregnancy": 12,
+      "apply_at": "Washington Healthplanfinder",
+      "takes_applications_only_before_the_birth": false
+     },
+     {
+      "program_name": "After-Pregnancy Coverage for people not lawfully present (programs N24 and N27)",
+      "kind": "paid_by_the_jurisdiction",
+      "income_above_percent_of_poverty": 0,
+      "income_up_to_percent_of_poverty": 210,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 215,
+      "immigration_status_rule": "any_status",
+      "other_insurance_rule": "No rule about private insurance is printed; the person must not be on another Apple Health program.",
+      "cost": "Free.",
+      "months_covered_after_the_pregnancy": 12,
+      "apply_at": "Washington Healthplanfinder",
+      "takes_applications_only_before_the_birth": false
+     }
+    ]
+   }
+  }
+ ],
+ "pregnancy.coverage-beyond-medicaid.wi": [
+  {
+   "name": "Wisconsin on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "programs": [
+     {
+      "program_name": "BadgerCare Plus Prenatal Program",
+      "kind": "chip_from_conception_to_end_of_pregnancy",
+      "income_above_percent_of_poverty": 0,
+      "income_up_to_percent_of_poverty": 301,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 306,
+      "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+      "other_insurance_rule": "Must not have current health insurance that counts as minimum essential coverage.",
+      "cost": "No copays while pregnant.",
+      "months_covered_after_the_pregnancy": 0,
+      "apply_at": "Wisconsin ACCESS",
+      "takes_applications_only_before_the_birth": null
+     }
+    ]
+   }
+  }
+ ],
+ "pregnancy.coverage-beyond-medicaid.wv": [
+  {
+   "name": "West Virginia on December 26, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "programs": [
+     {
+      "program_name": "WVCHIP maternity coverage",
+      "kind": "chip_for_pregnant_people",
+      "income_above_percent_of_poverty": 185,
+      "income_up_to_percent_of_poverty": 300,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 305,
+      "immigration_status_rule": "citizen_or_lawfully_residing",
+      "other_insurance_rule": "Must have no other creditable health insurance when applying; insurance gained later does not end coverage before the 12 months are over.",
+      "cost": "No copays; a monthly premium of $35 (one member) or $71 (two or more) when household income is over 211 percent of poverty.",
+      "months_covered_after_the_pregnancy": 12,
+      "apply_at": "WV PATH",
+      "takes_applications_only_before_the_birth": false
+     }
+    ]
+   }
   }
  ],
  "snap.allotment": [

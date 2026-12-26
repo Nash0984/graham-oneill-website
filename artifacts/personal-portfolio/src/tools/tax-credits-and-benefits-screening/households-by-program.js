@@ -169,3 +169,10 @@ export function inMagiHousehold(x, y, married) {
     y_full_time_student: y.student,
   }) === true;
 }
+
+/** A count of people out of those checked, as it reads in a sentence: "the one person", "both people", "all 3 people" or "2 of 3 people". */
+export const someOf = (likely, of, who) => {
+  if (likely !== of) return `${likely} of ${of} ${who}`;
+  return `${{ 1: 'the one', 2: 'both' }[of] ?? `all ${of}`} ${who}`;
+};
+export const someOfPeople = (likely, of) => someOf(likely, of, of === 1 ? 'person' : 'people');

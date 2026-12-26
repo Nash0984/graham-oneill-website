@@ -7,6 +7,7 @@ import { longDate } from './tax-credits-and-benefits-screening-consents';
 import { inTaxpayerWords } from './tax-credits-and-benefits-screening-household';
 import { RuleList } from './tax-credits-and-benefits-screening-rule-list';
 import type { HouseholdEvaluation, HouseholdInput } from '@/tools/tax-credits-and-benefits-screening/household.js';
+import { someOfPeople } from '@/tools/tax-credits-and-benefits-screening/households-by-program.js';
 import { medicaidAndChip, type CoverageResult, type PersonCoverage } from '@/tools/tax-credits-and-benefits-screening/medicaid-and-chip.js';
 
 const COVERAGE_WORDS: Record<CoverageResult, string> = {
@@ -20,19 +21,18 @@ const coverageWords = ({ result, pregnancyProgram }: PersonCoverage) => (result 
   ? 'CHIP likely if they have no other insurance' : COVERAGE_WORDS[result]);
 const MEDICAID_AND_CHIP_HELP = { label: 'HealthCare.gov, Medicaid and CHIP', url: 'https://www.healthcare.gov/medicaid-chip/', detail: null };
 
+const upperFirst = (words: string) => `${words.charAt(0).toUpperCase()}${words.slice(1)}`;
+
 /** The line over the Medicaid and CHIP answers. */
 function coverageLead(likely: number, cantTell: number, people: number) {
-  if (likely > 0) return `${likely} of ${people} people may qualify for Medicaid or CHIP.`;
+  if (likely > 0) return `${upperFirst(someOfPeople(likely, people))} may qualify for Medicaid or CHIP.`;
   if (cantTell === 0) return 'No one is likely to qualify for Medicaid or CHIP on income alone.';
   if (cantTell === people) return people === 1 ? "The screen can't tell yet for the one person." : `The screen can't tell yet for any of the ${people} people.`;
   return `No one is likely to qualify for Medicaid or CHIP on income alone, and the screen can't tell yet for ${cantTell} of the ${people} people.`;
 }
 
 /** The line on the jurisdiction's Basic Health Program, when it may cover someone over the Medicaid limit. */
-function mayCover(name: string, count: number, people: number) {
-  const who = people === 1 ? 'the one person' : count === people ? `all ${people} people` : `${count} of the ${people} people`;
-  return `${name.charAt(0).toUpperCase()}${name.slice(1)} may cover ${who}.`;
-}
+const mayCover = (name: string, count: number, people: number) => `${upperFirst(name)} may cover ${someOfPeople(count, people)}.`;
 
 /** The day of CMS's newest table of Medicaid and CHIP limits, which most jurisdictions' limits come from. */
 const CMS_TABLE_DAY = '2023-12-01';
@@ -75,11 +75,11 @@ export default function HealthCoverage({ roster, who, jurisdiction, wagesCents, 
         <p>
           Each person's Medicaid household follows the tax return: the taxpayer, a spouse and the children they claim. Their 2026 wages
           divided by 12 stand in for current monthly income when the intake says no one had other income. {limitsFrom(coverage.jurisdiction.name, coverage.asOf)},
-          with the 2026 poverty guidelines.{coverage.newerLimit && <> {coverage.newerLimit.words} (<SourceLink source={coverage.newerLimit.source} />).</>} The highest limit a person could use adds
+          with the 2026 poverty guidelines. The highest limit a person could use adds
           5 percent of the poverty guideline. Pregnant women's limits apply for 60 days after a pregnancy ends, to the end of that
           month, and for 12 months where the jurisdiction chose 12 and the person had Medicaid or CHIP while pregnant, which the
           screen does not ask. CHIP is for children and pregnant women whose income is over the Medicaid limits. In some
-          jurisdictions it covers the pregnancy from conception to its end, at a limit of its own. The screen reads
+          jurisdictions it covers the pregnancy from conception to its end, at a limit of its own or whatever the person's immigration status. The screen reads
           the answer to the citizenship and status question, if it was asked, and not which immigration status a person has. It does
           not ask about Medicare or anyone's other coverage. The agency checks all of these.
         </p>

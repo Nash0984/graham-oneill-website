@@ -720,6 +720,17 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
       assert.equal(await page.getByTestId('group-after-the-wait').count(), 0, 'nothing is left to wait for');
       assert.match(await page.getByTestId('group-now').getByTestId('row-program-snap').innerText(), /The five-year wait is over/);
 
+      // A jurisdiction with its own answer only for green card holders says so. Colorado covers children and pregnant people during the wait.
+      await page.getByTestId('select-place').selectOption('co');
+      await page.getByTestId('text-place-only-read').filter({ hasText: "For Colorado, this page has the jurisdiction's own answer on Medicaid and CHIP for green card holders." }).waitFor();
+      assert.match(await page.getByTestId('lead-mcd').innerText(), /Some states, such as Texas, also ask for 40 work quarters after the wait\./, 'the release does not say what Colorado asks after the wait');
+      await page.getByTestId('select-place').selectOption('nd');
+      assert.match(await page.getByTestId('lead-mcd').innerText(), /Pregnant people, or others with 40 work quarters after five years/);
+      await page.getByTestId('row-program-mcd').getByRole('button').first().click();
+      await page.getByTestId('row-program-mcd').getByRole('link', { name: /North Dakota Medicaid policy manual 510-03-35-58/ }).waitFor();
+      await page.getByTestId('select-place').selectOption('');
+      assert.equal(await page.getByTestId('text-place-only-read').count(), 0);
+
       // The card step takes the date beside the code, checks it, and the next card starts with none.
       await page.getByTestId('button-another-card').click();
       await title.filter({ hasText: 'What papers does the person have?' }).waitFor();
@@ -890,6 +901,8 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     assert.match(await row('plan-schoolMeals'), /Once you get SNAP, your child gets free school meals\. You do not need to apply\. Nothing to bring for that\.$/);
     assert.match(await row('plan-liheap'), /Ask what to bring\. Each office sets its own list\.$/);
     assert.equal(await page.getByTestId('plan-tanf').count(), 0, 'a program not likely is not in the plan');
+    // Some programs in the plan are "can't tell yet", so its first line does not say the checks found each one.
+    assert.match(await row('family-plan'), /What to do next for each program the family may get or that the checks can't tell yet\. Each agency decides\./);
     await page.getByTestId('button-print-plan').waitFor();
     // How the results were checked: both cross-checks agree, the consent rule, and nothing sent.
     assert.match(await row('checked-tax'), /both give the same amount/);
@@ -905,6 +918,7 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     assert.match(await row('basis-snap'), /^Rests on the consent to use, signed [A-Z][a-z]+ \d{1,2}, \d{4}, for SNAP screening\.$/);
     await page.getByTestId('medicaid-and-chip').waitFor();
     assert.match(await page.getByTestId('medicaid-and-chip').innerText(), /The taxpayer, age 34: Medicaid likely/, 'the rules\' "filer" reads as the taxpayer');
+    assert.equal(await row('text-coverage-count'), 'All 3 people may qualify for Medicaid or CHIP.');
     // WIC: only the 4-year-old is someone WIC serves, and $1,850 a month is under the $4,212 limit for 3. The sample names the children.
     await page.getByTestId('wic').waitFor();
     assert.match(await row('wic-person-0'), /^Maya, age 4, a child under 5: WIC likely\./);

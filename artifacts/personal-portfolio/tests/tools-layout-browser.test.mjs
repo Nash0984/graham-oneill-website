@@ -120,7 +120,7 @@ test('the immigration status start page says when the federal answers and the st
     await page.goto(`${site.baseURL}/tools/benefits-by-immigration-status`);
     await page.getByRole('heading', { level: 1, name: 'Benefits by Immigration Status' }).waitFor();
     const byline = await page.locator('.status-byline').textContent();
-    assert.match(byline, /Each answer comes from its law, rule or court order, as of December 25, 2026\./u);
+    assert.match(byline, /Each answer comes from its law, rule or court order, as of December 26, 2026\./u);
     // Dec 25, 2026: the start page keeps one line; the note on Pennsylvania's memos sits under How this tool works.
     assert.doesNotMatch(byline, /Pennsylvania/u);
     await page.locator('#tool-about-title').click();
@@ -148,7 +148,7 @@ test('the immigration status tool fetches its bundled rules asset when the rules
     await page.goto(`${site.baseURL}/tools/benefits-by-immigration-status?step=table`);
     await page.getByRole('heading', { level: 1, name: 'Every status and program' }).waitFor();
     const records = await (await bundledResponse).json();
-    assert.equal(records.length, 53, 'the fallback returns the pinned rule list');
+    assert.equal(records.length, 101, 'the fallback returns the pinned rule list');
     assert.ok(await page.locator('tbody tr').count() > 0, 'the table renders answers from the bundled records');
   } finally {
     await context.close();
@@ -299,9 +299,9 @@ test('a pregnant parent in Alabama over the Medicaid limit is told of ALL Babies
     // $5,000 a month for 4 with the baby is over 146 percent of $33,000 ($4,015) and under 317 percent ($8,717.50).
     const parent = page.getByTestId('coverage-filer');
     await parent.filter({ hasText: 'CHIP likely if they have no other insurance.' }).waitFor();
-    assert.match(await parent.innerText(), /limit for ALL Babies, Alabama's CHIP coverage in pregnancy\. It is only for someone with no comprehensive health coverage\.[\s\S]*Apply at the ALL Babies website\./u);
+    assert.match(await parent.innerText(), /limit for ALL Babies, Alabama's CHIP coverage in pregnancy\. It is only for someone with no comprehensive health coverage\.[\s\S]*Apply at the ALL Babies online application, or the paper application to ALL Kids\./u);
     assert.equal(await parent.getByRole('link', { name: 'Alabama Department of Public Health, ALL Babies' }).getAttribute('href'), 'https://www.alabamapublichealth.gov/allbabies/about.html');
-    assert.match(await page.getByTestId('plan-medicaidAndChip').innerText(), /apply for ALL Babies at the ALL Babies website and say what other health insurance you have\./iu);
+    assert.match(await page.getByTestId('plan-medicaidAndChip').innerText(), /apply for ALL Babies at the ALL Babies online application, or the paper application to ALL Kids\. Say what other health insurance you have\. Ask the agency how immigration status counts/iu);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'the results fit a phone');
     assert.deepEqual(errors, []);
   } finally {

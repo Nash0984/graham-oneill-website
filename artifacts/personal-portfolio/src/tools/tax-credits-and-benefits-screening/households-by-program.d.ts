@@ -19,3 +19,6 @@ export interface SnapHousehold { size: number; members: string[]; memberKeys: st
 /** Each person in the household, the filer first, with what the program rules read; `key` matches SnapHousehold.memberKeys. */
 export function membersOf(input: HouseholdInput, evaluation: HouseholdEvaluation): { key: string; label: string; age: number }[];
 export function snapHousehold(input: HouseholdInput, evaluation: HouseholdEvaluation): SnapHousehold;
+/** A count of people out of those checked, as it reads in a sentence: "the one person", "both people", "all 3 people" or "2 of 3 people". */
+export function someOf(likely: number, of: number, who: string): string;
+export function someOfPeople(likely: number, of: number): string;

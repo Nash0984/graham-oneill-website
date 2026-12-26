@@ -102,7 +102,7 @@ function childTests(person, filerAges) {
     relationship: test('relationship', 'Is the filer\'s child, brother, sister or a descendant of one', kin.child,
       kin.child ? kin.label : `${kin.label}: not a relationship the child test accepts`, cite(source, '152(c)(2)')),
     home: test('home', 'Lived with the filer in the United States for more than half the year', homeMet,
-      person.bornOrDied ? `${person.monthsInHome} of the ${monthsAlive} months alive in 2026; more than half the months alive counts for a child born or who died during the year`
+      person.bornOrDied ? `${monthsAlive === 1 ? `${person.monthsInHome === 1 ? 'The' : 'Not in the'} one month alive in 2026` : `${person.monthsInHome} of the ${monthsAlive} months alive in 2026`}; more than half the months alive counts for a child born or who died during the year`
         : `${person.monthsInHome} of 12 months; more than half means 7 or more`, cite(source, '152(c)(1)(B); 32(c)(3)(C); Publication 501, death or birth of child')),
     age: test('age', 'Is younger than the filer, and under 19, or a student under 24, or permanently and totally disabled', ageLimitMet,
       `Age ${person.age} on December 31, 2026${person.student ? ', full-time student' : ''}${person.disabled ? ', permanently and totally disabled' : ''}; the filer is ${filerAges.join(' and the spouse is ')}`,
@@ -206,10 +206,10 @@ export function evaluateHousehold(input) {
     {
       id: 'head_of_household', label: 'Head of household',
       allowed: !married && Boolean(keepsUpHome) && qualifyingChildLivedHere,
-      reason: married ? 'Not open: the filer was married at the end of the year. A spouse who lived apart for the last 6 months may count as unmarried; this screen does not work that out'
+      reason: married ? 'Not worked out here for a married filer. The filer may still qualify if the spouse lived apart for the last 6 months of the year or was a nonresident alien; Publication 4012 has the test'
         : !qualifyingChildLivedHere ? 'Needs a qualifying child who lived with the filer for more than half the year'
           : !keepsUpHome ? 'The filer must pay more than half the cost of keeping up the home' : 'Qualifying child lived here for more than half the year and the filer paid over half the cost of the home',
-      source: cite(sources.hoh, '2(b)(1)(A)(i)'),
+      source: cite(sources.hoh, married ? '2(b)(2)(B) and 2(c); 7703(b)' : '2(b)(1)(A)(i)'),
     },
     { id: 'married_filing_jointly', label: 'Married filing jointly', allowed: married, reason: married ? 'Married at the end of the year, so one return with the spouse' : 'Not open: only for a filer who was married at the end of the year', source: cite(SOURCE.jointReturnStatute, '6013(a)') },
   ];
