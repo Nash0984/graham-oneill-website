@@ -17,7 +17,7 @@ export default function DidTheErrorRateMoveOrDidTheRuler() {
   return (
     <NotePage
       slug="did-the-error-rate-move-or-did-the-ruler"
-      checkedOn="December 25, 2026"
+      checkedOn="December 26, 2026"
       lede={
         <>
           The SNAP payment error rate is hard to compare across years because the way it is measured keeps changing. It went from
@@ -38,7 +38,8 @@ export default function DidTheErrorRateMoveOrDidTheRuler() {
         <Cite href={SOURCES.snapFy2025Caper}>FNS, FY 2025 case and procedural error rates</Cite>,
         <>
           <Cite href={SOURCES.usc7Section2025}>7 U.S.C. 2025</Cite>, <Cite href={cfr7('273.2')}>7 CFR 273.2</Cite>,{' '}
-          <Cite href={SOURCES.pl11921}>P.L. 119-21</Cite>
+          <Cite href={SOURCES.pl11921}>P.L. 119-21</Cite>,{' '}
+          <Cite href={SOURCES.hr11270}>Farm, Food, and National Security Act of 2026</Cite>
         </>,
       ]}
     >
@@ -58,6 +59,11 @@ export default function DidTheErrorRateMoveOrDidTheRuler() {
         year 1999. Since then it's been reset or indexed more than ten times. It was $50 in 2013, dropped to $37 in
         2014, and climbed back to $57 in 2025. A higher threshold leaves out more small errors, so the same work can
         produce a different rate depending on the year.
+      </p>
+      <p>
+        Congress has now asked to see the small errors too. By September 30, 2030, USDA has to report them for fiscal
+        years 2027 through 2029, whatever the dollar amount. They still won't count toward the rate
+        (<Cite href={SOURCES.hr11270}>Farm, Food, and National Security Act of 2026, sec. 4113</Cite>).
       </p>
       <p>
         Some years have no reading at all. USDA reviews that began in 2014 found data quality problems in 42 of 53 state agencies, so there is no

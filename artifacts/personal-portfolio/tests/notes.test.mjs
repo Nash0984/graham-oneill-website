@@ -94,6 +94,22 @@ test('every piece cites primary sources over HTTPS and keeps the site rules', ()
   for (const [, url] of data.matchAll(/`(https?:\/\/[^`$]+)/g)) assert.ok(url.startsWith('https://'), url);
 });
 
+// Dec 26, 2026: the December 23 executive order on SNAP directs USDA to propose rules (secs. 5(a) and 5(c)). It
+// changes no requirement by itself, so the note says what it directs and that today's verification rule stands.
+test('the pre-release note says what the SNAP executive order directs and that it changes nothing yet', () => {
+  const prose = noteSource('pre-release-tax-and-benefits-continuity').replace(/\s+/g, ' ');
+  assert.match(prose, /executive order tells USDA to propose new rules/);
+  assert.ok(prose.includes('within 90 days') && prose.includes('within 180 days'));
+  assert.ok(prose.includes("The order doesn't change what a person has to prove today."));
+  assert.equal(prose.match(/SOURCES\.snapIntegrityOrder/g)?.length, 2, 'cited in the text and in the sources');
+});
+
+test('the error rate note says the small errors get reported but not counted', () => {
+  const prose = noteSource('did-the-error-rate-move-or-did-the-ruler').replace(/\s+/g, ' ');
+  assert.ok(prose.includes('By September 30, 2030, USDA has to report them for fiscal years 2027 through 2029'));
+  assert.ok(prose.includes("They still won't count toward the rate"));
+});
+
 test('Missing is not no keeps CMS\'s words apart from my design rule', () => {
   const source = noteSource('missing-is-not-no');
   assert.match(source, /may not be used to determine ineligibility for the\s+exclusion based on medical frailty/);

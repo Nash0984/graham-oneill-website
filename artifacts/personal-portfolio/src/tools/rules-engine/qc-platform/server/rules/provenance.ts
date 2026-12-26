@@ -13,7 +13,7 @@ export interface RuleSourceOccurrence {
   sourceId: string;
   sourcePath: string;
   exportName?: string;
-  sourcePointer?: string | {sheet: string; row: number};
+  sourcePointer?: string | { sheet: string; row: number };
   revision?: string;
   revisions?: string[];
   branches: string[];
@@ -23,11 +23,11 @@ export interface RuleSourceOccurrence {
 }
 
 export interface RuleSourceCopy {
-  family: 'registry_z3' | 'workbook_z3';
+  family: "registry_z3" | "workbook_z3";
   sourceKey: string;
   sourceId: string;
   sourcePath: string;
-  sourcePointer?: string | {sheet: string; row: number};
+  sourcePointer?: string | { sheet: string; row: number };
   sourcePayloadSha256: string;
   captureRecordSha256: string;
   payloadJson: string;
@@ -40,7 +40,7 @@ export interface RuleOrigin {
   locator: string;
   versionSha256: string;
   sourceTaxYear?: number;
-  effectiveDateBasis?: 'source_date' | 'source_tax_year';
+  effectiveDateBasis?: "source_date" | "source_tax_year";
   sourcePayloadSha256?: string;
   captureSourceRecordSha256?: string;
   sourceRecordJson?: string;

@@ -4,14 +4,14 @@
 /**
  * @file Works out the State share of SNAP benefit costs from a payment error rate and tier table, returning the share, tier and State cost in cents.
  * @module domain/costshare
- * @see H.R.1 section 10105
+ * @see 7 USC 2013(a)(2)(B)
  * @remarks
  * Data handled: none - aggregate rates and dollars only.
  * Access: none - pure computation.
  */
 /**
  * Tier cutoffs and shares come from the `costShareTiers` parameter (fiscal-year versioned).
- * NOT MODELLED (unverified here): which fiscal year's PER applies, and the delayed-implementation provision for high-PER states.
+ * NOT MODELLED: the caller passes the rate. The statute uses the rate of the third fiscal year before the year being shared (FY2030 uses FY2027).
  */
 export interface CostShare {
   per: number;
@@ -33,12 +33,12 @@ export function costShare(
   benefitCosts: number,
   tiers: CostShareTier[],
 ): CostShare {
-  if (!tiers.length) throw new RangeError('No cost-share tiers are defined');
+  if (!tiers.length) throw new RangeError("No cost-share tiers are defined");
   if (!Number.isFinite(perPercent) || perPercent < 0)
-    throw new RangeError('PER must be a non-negative number of percent');
+    throw new RangeError("PER must be a non-negative number of percent");
   if (!Number.isInteger(benefitCosts) || benefitCosts < 0)
     throw new RangeError(
-      'Benefit costs must be a non-negative whole number of cents',
+      "Benefit costs must be a non-negative whole number of cents",
     );
   const sorted = [...tiers].sort((a, b) => a.minPer - b.minPer);
   const i = sorted.reduce((hit, t, k) => (perPercent >= t.minPer ? k : hit), 0);

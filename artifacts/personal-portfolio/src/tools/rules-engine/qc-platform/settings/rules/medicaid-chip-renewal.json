@@ -776,6 +776,535 @@
       }
     },
     {
+      "jurisdiction": "US",
+      "program": "Medicaid",
+      "status": "active",
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "id": "medicaid.qc.renewal.noncompliance.response_days",
+      "kind": "parameter",
+      "unit": "days",
+      "title": "Work requirement notice response period",
+      "value": 30,
+      "notes": "Calendar days an individual has to make a satisfactory showing after the notice is received. Applies to the 50 States and the District of Columbia, not the territories (42 CFR 435.550). The work requirement (community engagement) starts no later than January 1, 2027. Source copies read 2026-12-06 from eCFR (rule published June 3, 2026, 91 FR 33348, corrected 91 FR 39028). Source approved by the owner's subject matter expert on 2026-12-06.",
+      "source": {
+        "citation": "42 CFR 435.558(a)(2)",
+        "snippet": "Provide such individual with a period of 30 calendar days beginning on the date on which such notice of noncompliance is received by the individual",
+        "snippetHash": "097bcaf6f9831cc9e5b5d1e9f95d199d297b9ca8f9f77159547cb37fd933346d",
+        "url": "https://www.ecfr.gov/current/title-42/section-435.558",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "42cfr435-558",
+            "citation": "42 CFR 435.558",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.558",
+            "retrievedAt": "2026-12-06",
+            "reviewedBy": "Owner's subject matter expert, approved 2026-12-06",
+            "role": "defines_procedure",
+            "roleExplanation": "Sets the noncompliance notice, the 30 calendar day response period and the duties after no satisfactory showing.",
+            "sha256": "sha256:b279c11d570f0fcd86aedffad1b523b9d087b402e615a6e19fb55fa3af7fc298"
+          }
+        ],
+        "verifiedBy": "Owner's subject matter expert, approved 2026-12-06",
+        "verifiedAt": "2026-12-06"
+      }
+    },
+    {
+      "jurisdiction": "US",
+      "program": "Medicaid",
+      "status": "active",
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "id": "medicaid.qc.renewal.noncompliance.receipt_days",
+      "kind": "parameter",
+      "unit": "days",
+      "title": "Work requirement notice notice presumed received",
+      "value": 5,
+      "notes": "The notice counts as received this many days after the date on the notice, unless the individual shows it came later. Applies to the 50 States and the District of Columbia, not the territories (42 CFR 435.550). The work requirement (community engagement) starts no later than January 1, 2027. Source copies read 2026-12-06 from eCFR (rule published June 3, 2026, 91 FR 33348, corrected 91 FR 39028). Source approved by the owner's subject matter expert on 2026-12-06.",
+      "source": {
+        "citation": "42 CFR 435.558(c)(4)",
+        "snippet": "Is considered to be received 5 days after the date on the notice, unless the applicant or beneficiary shows that he or she did not receive the notice within the 5-day period",
+        "snippetHash": "9fd76f6882156162c6e7fed79154845f49cb733ff8ac65e4fb5d932a8f2f1e0e",
+        "url": "https://www.ecfr.gov/current/title-42/section-435.558",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "42cfr435-558",
+            "citation": "42 CFR 435.558",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.558",
+            "retrievedAt": "2026-12-06",
+            "reviewedBy": "Owner's subject matter expert, approved 2026-12-06",
+            "role": "defines_procedure",
+            "roleExplanation": "Sets the noncompliance notice, the 30 calendar day response period and the duties after no satisfactory showing.",
+            "sha256": "sha256:b279c11d570f0fcd86aedffad1b523b9d087b402e615a6e19fb55fa3af7fc298"
+          }
+        ],
+        "verifiedBy": "Owner's subject matter expert, approved 2026-12-06",
+        "verifiedAt": "2026-12-06"
+      }
+    },
+    {
+      "jurisdiction": "US",
+      "program": "Medicaid",
+      "status": "active",
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "id": "medicaid.qc.renewal.noncompliance.data_check",
+      "kind": "test",
+      "unit": "bool",
+      "title": "Check all reliable data before a work requirement notice notice",
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "fact": "noncompliance_notice_sent"
+              }
+            ]
+          },
+          {
+            "fact": "all_reliable_data_checked"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:noncompliance_notice_sent",
+        "fact:all_reliable_data_checked"
+      ],
+      "notes": "Passes when no noncompliance notice was sent, or when the agency checked all reliable information for all relevant months first. Does not test whether the data check was complete, only that the agency recorded one. Applies to the 50 States and the District of Columbia, not the territories (42 CFR 435.550). The work requirement (community engagement) starts no later than January 1, 2027. Source copies read 2026-12-06 from eCFR (rule published June 3, 2026, 91 FR 33348, corrected 91 FR 39028). Source approved by the owner's subject matter expert on 2026-12-06.",
+      "source": {
+        "citation": "42 CFR 435.557(c)(1)(i)(A)",
+        "snippet": "Only after checking all reliable information available to the State without successfully verifying compliance, deemed compliance, or specified excluded individual status may the agency request additional information from the individual and initiate the noncompliance procedures under section 435.558, as appropriate.",
+        "snippetHash": "28fe083f9b793cda3b465b78704e5fdeb7b733e586bfd741295fa34ce381f45c",
+        "url": "https://www.ecfr.gov/current/title-42/section-435.557",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "42cfr435-557",
+            "citation": "42 CFR 435.557(b), (c)(1)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.557",
+            "retrievedAt": "2026-12-06",
+            "reviewedBy": "Owner's subject matter expert, approved 2026-12-06",
+            "role": "establishes_requirement",
+            "roleExplanation": "Requires the agency to check all reliable data before it asks the individual for more information or starts noncompliance steps.",
+            "sha256": "sha256:fee3d3649353e426979cd6a4811236069d0a9214d926a80078748becc103aed2"
+          },
+          {
+            "identity": "42cfr435-558",
+            "citation": "42 CFR 435.558",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.558",
+            "retrievedAt": "2026-12-06",
+            "reviewedBy": "Owner's subject matter expert, approved 2026-12-06",
+            "role": "defines_procedure",
+            "roleExplanation": "Sets the noncompliance notice, the 30 calendar day response period and the duties after no satisfactory showing.",
+            "sha256": "sha256:b279c11d570f0fcd86aedffad1b523b9d087b402e615a6e19fb55fa3af7fc298"
+          }
+        ],
+        "verifiedBy": "Owner's subject matter expert, approved 2026-12-06",
+        "verifiedAt": "2026-12-06"
+      }
+    },
+    {
+      "jurisdiction": "US",
+      "program": "Medicaid",
+      "status": "active",
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "id": "medicaid.qc.renewal.noncompliance.response_period",
+      "kind": "test",
+      "unit": "bool",
+      "title": "Give 30 calendar days after a work requirement notice before ending coverage",
+      "expr": {
+        "op": "and",
+        "args": [
+          {
+            "op": "ge",
+            "args": [
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "sub",
+                    "args": [
+                      {
+                        "fact": "days_from_notice_to_deadline"
+                      },
+                      {
+                        "ref": "medicaid.qc.renewal.noncompliance.receipt_days"
+                      }
+                    ]
+                  },
+                  1
+                ]
+              },
+              {
+                "ref": "medicaid.qc.renewal.noncompliance.response_days"
+              }
+            ]
+          },
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "fact": "coverage_ended"
+                  }
+                ]
+              },
+              {
+                "op": "gt",
+                "args": [
+                  {
+                    "op": "sub",
+                    "args": [
+                      {
+                        "fact": "days_from_notice_to_action"
+                      },
+                      {
+                        "ref": "medicaid.qc.renewal.noncompliance.receipt_days"
+                      }
+                    ]
+                  },
+                  {
+                    "ref": "medicaid.qc.renewal.noncompliance.response_days"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "fact:days_from_notice_to_deadline",
+        "fact:coverage_ended",
+        "fact:days_from_notice_to_action",
+        "medicaid.qc.renewal.noncompliance.receipt_days",
+        "medicaid.qc.renewal.noncompliance.response_days"
+      ],
+      "notes": "The 30 days begin on the day the notice is received, which is the notice date plus 5 days, so the deadline is at least notice date plus 34 days. Coverage may not end until after the 30th day (435.558(d)). When the individual shows the notice came later, the period runs from that date, so a short result needs a reviewer. Applies to the 50 States and the District of Columbia, not the territories (42 CFR 435.550). The work requirement (community engagement) starts no later than January 1, 2027. Source copies read 2026-12-06 from eCFR (rule published June 3, 2026, 91 FR 33348, corrected 91 FR 39028). Source approved by the owner's subject matter expert on 2026-12-06.",
+      "source": {
+        "citation": "42 CFR 435.558(a)(2), (c)(4), (d)",
+        "snippet": "Provide such individual with a period of 30 calendar days beginning on the date on which such notice of noncompliance is received by the individual",
+        "snippetHash": "097bcaf6f9831cc9e5b5d1e9f95d199d297b9ca8f9f77159547cb37fd933346d",
+        "url": "https://www.ecfr.gov/current/title-42/section-435.558",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "42cfr435-558",
+            "citation": "42 CFR 435.558",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.558",
+            "retrievedAt": "2026-12-06",
+            "reviewedBy": "Owner's subject matter expert, approved 2026-12-06",
+            "role": "defines_procedure",
+            "roleExplanation": "Sets the noncompliance notice, the 30 calendar day response period and the duties after no satisfactory showing.",
+            "sha256": "sha256:b279c11d570f0fcd86aedffad1b523b9d087b402e615a6e19fb55fa3af7fc298"
+          }
+        ],
+        "verifiedBy": "Owner's subject matter expert, approved 2026-12-06",
+        "verifiedAt": "2026-12-06"
+      }
+    },
+    {
+      "jurisdiction": "US",
+      "program": "Medicaid",
+      "status": "active",
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "id": "medicaid.qc.renewal.noncompliance.other_bases",
+      "kind": "test",
+      "unit": "bool",
+      "title": "Consider all other bases of eligibility before a work requirement denial",
+      "expr": {
+        "op": "or",
+        "args": [
+          {
+            "op": "not",
+            "args": [
+              {
+                "fact": "denied_for_noncompliance"
+              }
+            ]
+          },
+          {
+            "fact": "other_bases_considered"
+          }
+        ]
+      },
+      "inputs": [
+        "fact:denied_for_noncompliance",
+        "fact:other_bases_considered"
+      ],
+      "notes": "Passes when the application was not denied and coverage was not ended for noncompliance, or when the agency considered all other bases first. Applies to the 50 States and the District of Columbia, not the territories (42 CFR 435.550). The work requirement (community engagement) starts no later than January 1, 2027. Source copies read 2026-12-06 from eCFR (rule published June 3, 2026, 91 FR 33348, corrected 91 FR 39028). Source approved by the owner's subject matter expert on 2026-12-06.",
+      "source": {
+        "citation": "42 CFR 435.558(d)(1)",
+        "snippet": "Consider all other bases of eligibility for medical assistance under the State plan (or waiver of such plan) in accordance with sections 435.911 and 435.916(f) prior to denying coverage at application or determining that an individual is ineligible",
+        "snippetHash": "1b701098792e0cb72a7d2f24f2deb5c93646cc1590b7ca5065b592089cfd873b",
+        "url": "https://www.ecfr.gov/current/title-42/section-435.558",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "42cfr435-558",
+            "citation": "42 CFR 435.558",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.558",
+            "retrievedAt": "2026-12-06",
+            "reviewedBy": "Owner's subject matter expert, approved 2026-12-06",
+            "role": "defines_procedure",
+            "roleExplanation": "Sets the noncompliance notice, the 30 calendar day response period and the duties after no satisfactory showing.",
+            "sha256": "sha256:b279c11d570f0fcd86aedffad1b523b9d087b402e615a6e19fb55fa3af7fc298"
+          },
+          {
+            "identity": "42cfr435-916",
+            "citation": "42 CFR 435.916(f)",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.916",
+            "retrievedAt": "2026-12-06",
+            "reviewedBy": "Owner's subject matter expert, approved 2026-12-06",
+            "role": "implements_requirement",
+            "roleExplanation": "Named by 42 CFR 435.558(d)(1) as the section that governs the check of other bases of eligibility.",
+            "sha256": "sha256:5653ce7d467b115b01a13f0868b01495b42e656afc1ec9a4148bf94127ada88c"
+          }
+        ],
+        "verifiedBy": "Owner's subject matter expert, approved 2026-12-06",
+        "verifiedAt": "2026-12-06"
+      }
+    },
+    {
+      "id": "medicaid.qc.renewal.noncompliance.applies",
+      "jurisdiction": "US",
+      "program": "Medicaid",
+      "kind": "parameter",
+      "unit": "bool",
+      "status": "active",
+      "title": "Work requirement rules apply in this jurisdiction",
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "value": true,
+      "notes": "The work requirement sections apply to the 50 States and the District of Columbia. A territory has its own rule below this one.",
+      "source": {
+        "citation": "42 CFR 435.550",
+        "snippet": "apply to the 50 States and the District of Columbia. These sections do not apply to the territories.",
+        "snippetHash": "d80b41a55288ab2309cc8013a016080f9bd3d7e653af9e6087e238c7fdbfee0f",
+        "url": "https://www.ecfr.gov/current/title-42/section-435.550",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "42cfr435-550",
+            "citation": "42 CFR 435.550",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.550",
+            "retrievedAt": "2026-12-06",
+            "reviewedBy": "Owner's subject matter expert, approved 2026-12-06",
+            "role": "establishes_requirement",
+            "roleExplanation": "States that the work requirement sections cover the 50 States and DC and not the territories.",
+            "sha256": "sha256:e7359cb0b9de214e66cc39e92d83e3b7bb0876217e8c4ab48faee6835be2a210"
+          }
+        ],
+        "verifiedBy": "Owner's subject matter expert, approved 2026-12-06",
+        "verifiedAt": "2026-12-06"
+      }
+    },
+    {
+      "id": "medicaid.qc.renewal.noncompliance.applies",
+      "jurisdiction": "AS",
+      "program": "Medicaid",
+      "kind": "parameter",
+      "unit": "bool",
+      "status": "active",
+      "title": "Work requirement rules apply in this jurisdiction",
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "value": false,
+      "notes": "The work requirement sections do not apply to this territory, so the noncompliance checks are not applicable here.",
+      "source": {
+        "citation": "42 CFR 435.550",
+        "snippet": "apply to the 50 States and the District of Columbia. These sections do not apply to the territories.",
+        "snippetHash": "d80b41a55288ab2309cc8013a016080f9bd3d7e653af9e6087e238c7fdbfee0f",
+        "url": "https://www.ecfr.gov/current/title-42/section-435.550",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "42cfr435-550",
+            "citation": "42 CFR 435.550",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.550",
+            "retrievedAt": "2026-12-06",
+            "reviewedBy": "Owner's subject matter expert, approved 2026-12-06",
+            "role": "establishes_requirement",
+            "roleExplanation": "States that the work requirement sections cover the 50 States and DC and not the territories.",
+            "sha256": "sha256:e7359cb0b9de214e66cc39e92d83e3b7bb0876217e8c4ab48faee6835be2a210"
+          }
+        ],
+        "verifiedBy": "Owner's subject matter expert, approved 2026-12-06",
+        "verifiedAt": "2026-12-06"
+      },
+      "authority": "jurisdiction_only"
+    },
+    {
+      "id": "medicaid.qc.renewal.noncompliance.applies",
+      "jurisdiction": "GU",
+      "program": "Medicaid",
+      "kind": "parameter",
+      "unit": "bool",
+      "status": "active",
+      "title": "Work requirement rules apply in this jurisdiction",
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "value": false,
+      "notes": "The work requirement sections do not apply to this territory, so the noncompliance checks are not applicable here.",
+      "source": {
+        "citation": "42 CFR 435.550",
+        "snippet": "apply to the 50 States and the District of Columbia. These sections do not apply to the territories.",
+        "snippetHash": "d80b41a55288ab2309cc8013a016080f9bd3d7e653af9e6087e238c7fdbfee0f",
+        "url": "https://www.ecfr.gov/current/title-42/section-435.550",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "42cfr435-550",
+            "citation": "42 CFR 435.550",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.550",
+            "retrievedAt": "2026-12-06",
+            "reviewedBy": "Owner's subject matter expert, approved 2026-12-06",
+            "role": "establishes_requirement",
+            "roleExplanation": "States that the work requirement sections cover the 50 States and DC and not the territories.",
+            "sha256": "sha256:e7359cb0b9de214e66cc39e92d83e3b7bb0876217e8c4ab48faee6835be2a210"
+          }
+        ],
+        "verifiedBy": "Owner's subject matter expert, approved 2026-12-06",
+        "verifiedAt": "2026-12-06"
+      },
+      "authority": "jurisdiction_only"
+    },
+    {
+      "id": "medicaid.qc.renewal.noncompliance.applies",
+      "jurisdiction": "MP",
+      "program": "Medicaid",
+      "kind": "parameter",
+      "unit": "bool",
+      "status": "active",
+      "title": "Work requirement rules apply in this jurisdiction",
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "value": false,
+      "notes": "The work requirement sections do not apply to this territory, so the noncompliance checks are not applicable here.",
+      "source": {
+        "citation": "42 CFR 435.550",
+        "snippet": "apply to the 50 States and the District of Columbia. These sections do not apply to the territories.",
+        "snippetHash": "d80b41a55288ab2309cc8013a016080f9bd3d7e653af9e6087e238c7fdbfee0f",
+        "url": "https://www.ecfr.gov/current/title-42/section-435.550",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "42cfr435-550",
+            "citation": "42 CFR 435.550",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.550",
+            "retrievedAt": "2026-12-06",
+            "reviewedBy": "Owner's subject matter expert, approved 2026-12-06",
+            "role": "establishes_requirement",
+            "roleExplanation": "States that the work requirement sections cover the 50 States and DC and not the territories.",
+            "sha256": "sha256:e7359cb0b9de214e66cc39e92d83e3b7bb0876217e8c4ab48faee6835be2a210"
+          }
+        ],
+        "verifiedBy": "Owner's subject matter expert, approved 2026-12-06",
+        "verifiedAt": "2026-12-06"
+      },
+      "authority": "jurisdiction_only"
+    },
+    {
+      "id": "medicaid.qc.renewal.noncompliance.applies",
+      "jurisdiction": "PR",
+      "program": "Medicaid",
+      "kind": "parameter",
+      "unit": "bool",
+      "status": "active",
+      "title": "Work requirement rules apply in this jurisdiction",
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "value": false,
+      "notes": "The work requirement sections do not apply to this territory, so the noncompliance checks are not applicable here.",
+      "source": {
+        "citation": "42 CFR 435.550",
+        "snippet": "apply to the 50 States and the District of Columbia. These sections do not apply to the territories.",
+        "snippetHash": "d80b41a55288ab2309cc8013a016080f9bd3d7e653af9e6087e238c7fdbfee0f",
+        "url": "https://www.ecfr.gov/current/title-42/section-435.550",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "42cfr435-550",
+            "citation": "42 CFR 435.550",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.550",
+            "retrievedAt": "2026-12-06",
+            "reviewedBy": "Owner's subject matter expert, approved 2026-12-06",
+            "role": "establishes_requirement",
+            "roleExplanation": "States that the work requirement sections cover the 50 States and DC and not the territories.",
+            "sha256": "sha256:e7359cb0b9de214e66cc39e92d83e3b7bb0876217e8c4ab48faee6835be2a210"
+          }
+        ],
+        "verifiedBy": "Owner's subject matter expert, approved 2026-12-06",
+        "verifiedAt": "2026-12-06"
+      },
+      "authority": "jurisdiction_only"
+    },
+    {
+      "id": "medicaid.qc.renewal.noncompliance.applies",
+      "jurisdiction": "VI",
+      "program": "Medicaid",
+      "kind": "parameter",
+      "unit": "bool",
+      "status": "active",
+      "title": "Work requirement rules apply in this jurisdiction",
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "value": false,
+      "notes": "The work requirement sections do not apply to this territory, so the noncompliance checks are not applicable here.",
+      "source": {
+        "citation": "42 CFR 435.550",
+        "snippet": "apply to the 50 States and the District of Columbia. These sections do not apply to the territories.",
+        "snippetHash": "d80b41a55288ab2309cc8013a016080f9bd3d7e653af9e6087e238c7fdbfee0f",
+        "url": "https://www.ecfr.gov/current/title-42/section-435.550",
+        "tier": 0,
+        "governing": [
+          {
+            "identity": "42cfr435-550",
+            "citation": "42 CFR 435.550",
+            "documentType": "regulation",
+            "url": "https://www.ecfr.gov/current/title-42/section-435.550",
+            "retrievedAt": "2026-12-06",
+            "reviewedBy": "Owner's subject matter expert, approved 2026-12-06",
+            "role": "establishes_requirement",
+            "roleExplanation": "States that the work requirement sections cover the 50 States and DC and not the territories.",
+            "sha256": "sha256:e7359cb0b9de214e66cc39e92d83e3b7bb0876217e8c4ab48faee6835be2a210"
+          }
+        ],
+        "verifiedBy": "Owner's subject matter expert, approved 2026-12-06",
+        "verifiedAt": "2026-12-06"
+      },
+      "authority": "jurisdiction_only"
+    },
+    {
       "id": "medicaid.qc.renewal.role.eligibility_agency",
       "jurisdiction": "US",
       "program": "Medicaid",

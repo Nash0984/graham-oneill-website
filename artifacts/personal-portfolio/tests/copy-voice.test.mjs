@@ -85,6 +85,10 @@ test('public VITA references distinguish an acknowledgment from webinar hosting'
   assert.equal(selfPreparation.length, 1);
   assert.match(selfPreparation[0].meta, /Prosperity Now webinar.*Host/);
   assert.equal(selfPreparation[0].href, 'https://www.youtube.com/watch?v=ZBdgMOqs_J8');
+
+  const childTaxCredit = TALKS.filter(({ title }) => title.startsWith('All You Need to Know About the Child Tax Credit'));
+  assert.equal(childTaxCredit.length, 1);
+  assert.match(childTaxCredit[0].meta, /January 19, 2023\. Speaker on free tax sites for Prosperity Now/);
 });
 
 test('the portfolio page list preserves distinct metadata descriptions', () => {
@@ -95,7 +99,12 @@ test('the portfolio page list preserves distinct metadata descriptions', () => {
 
 test('portfolio copy keeps public evidence and contribution limits visible', () => {
   // A case without a public record shows no source line; every source shown must be a public HTTPS link.
-  assert.ok(CASES.every((study) => !study.source || study.source.href.startsWith('https://')));
+  assert.ok(CASES.every((study) => [study.source, study.secondSource].every((source) => !source || source.href.startsWith('https://'))));
+  assert.ok(CASES.every((study) => !study.secondSource || study.source), 'a second source follows a first');
+  // Dec 26, 2026: the public report counts Campaign for Working Families' returns, so the outcome names it, not me.
+  const reentry = CASES.find((study) => study.id === 'reentry');
+  assert.match(reentry.outcome, /Campaign for Working Families completed more than 400 stimulus-only returns/);
+  assert.match(reentry.secondSource.href, /files\.codeforamerica\.org\/2022\/03\//);
   // Nov 30, 2026: a source label is the source's name; what the source does and does not confirm stays in the claim register.
   const virtualReturns = CASES.find((study) => study.id === 'virtual');
   assert.equal(virtualReturns.source.label, 'GetYourRefund archived partner list');

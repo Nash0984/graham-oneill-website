@@ -44,7 +44,7 @@ export default function PreReleaseTaxAndBenefitsContinuity() {
   return (
     <NotePage
       slug="pre-release-tax-and-benefits-continuity"
-      checkedOn="December 25, 2026"
+      checkedOn="December 26, 2026"
       lede="People leave jail and prison without ID, health coverage or food money, and sometimes with a tax refund they never claimed. Much of that paperwork can start before release. Each program has its own timeline, and tax papers have their own privacy rule."
       sources={[
         <Cite href={SOURCES.cmsReentrySmd}>CMS, SMD 23-003, section 1115 reentry demonstrations (April 17, 2023)</Cite>,
@@ -52,6 +52,7 @@ export default function PreReleaseTaxAndBenefitsContinuity() {
         <Cite href={SOURCES.cmsIncarcerationBulletin}>CMS, Prohibition on Termination of Enrollment Due to Incarceration (December 23, 2025)</Cite>,
         <><Cite href={cfr7('273.2')}>7 CFR 273.2</Cite> and <Cite href={SOURCES.cfr7_273_11}>7 CFR 273.11</Cite>, SNAP applications and special circumstances</>,
         <Cite href={SOURCES.snapCertificationWaivers}>USDA, SNAP certification waivers (October 1, 2026)</Cite>,
+        <Cite href={SOURCES.snapIntegrityOrder}>Executive order, Protecting the Integrity of the Supplemental Nutrition Assistance Program (December 23, 2026)</Cite>,
         <Cite href={SOURCES.cfr26_301_7216_3}>26 CFR 301.7216-3, use or disclosure with the taxpayer's consent</Cite>,
         <Cite href={SOURCES.irsPub4299}>IRS, Publication 4299, Privacy, Confidentiality, and Civil Rights (October 2026)</Cite>,
         <Cite href={SOURCES.reentryBill}>House Bill 224 (2026), departmental reentry bill</Cite>,
@@ -79,6 +80,17 @@ export default function PreReleaseTaxAndBenefitsContinuity() {
         Check one more SNAP rule early. A drug felony conviction can bar a person from SNAP unless their state's
         legislature has lifted the ban or shortened it (<Cite href={cfr7('273.11', '(m)')}>7 CFR 273.11(m)</Cite>). Find
         out which applies before anyone promises food benefits.
+      </p>
+      <p>
+        SNAP may ask for more proof later. A December 23, 2026 executive order tells USDA to propose new rules. One, due
+        within 90 days, would stop agencies from accepting a person's own statement as proof of any fact unless federal
+        law requires it. Another, due within 180 days, would apply federal digital identity guidelines to SNAP decisions
+        and EBT cards (<Cite href={SOURCES.snapIntegrityOrder}>executive order, sec. 5</Cite>).
+      </p>
+      <p>
+        The order doesn't change what a person has to prove today. An agency still has to accept any document that
+        reasonably shows who someone is (<Cite href={cfr7('273.2', '(f)(1)(vii)')}>7 CFR 273.2(f)(1)(vii)</Cite>).
+        Gathering ID and other papers before release helps either way.
       </p>
 
       <h2 id="tax-papers-stay-with-the-tax-site">Privacy rules for tax information</h2>

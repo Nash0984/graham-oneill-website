@@ -9,26 +9,27 @@
  * Data handled: household facts passed in by the caller become constants in the script text, held in memory only; the script is hashed, never stored here. Callers that save a result handle it as case data.
  * Access: none - pure computation; callers enforce access.
  */
-import {createHash} from 'node:crypto';
-import {init, type Z3_context} from 'z3-solver';
-import type {RuleSet} from './ruleset.js';
-import {compile} from './smt.js';
-import type {Facts, Scope} from './types.js';
+import { createHash } from "node:crypto";
+import { init, type Z3_context } from "z3-solver";
+import type { RuleSet } from "./ruleset.js";
+import { compile } from "./smt.js";
+import type { Facts, Scope } from "./types.js";
+import { comparePaths } from "../reference_data_storage/reference_manifest.js";
 
 /** The case lacks facts the rules read. Nothing is decided; the reviewer supplies them. */
 export class FactsNeeded extends Error {
   constructor(public facts: string[]) {
     super(
-      `The rules need ${facts.length === 1 ? 'this fact' : 'these facts'} before the case can be decided: ${facts.join(', ')}`,
+      `The rules need ${facts.length === 1 ? "this fact" : "these facts"} before the case can be decided: ${facts.join(", ")}`,
     );
-    this.name = 'FactsNeeded';
+    this.name = "FactsNeeded";
   }
 }
 /** The solver gave no answer (time limit, error) or an answer that fails a check. Nothing is decided. */
 export class SolverFailed extends Error {
   constructor(message: string) {
     super(message);
-    this.name = 'SolverFailed';
+    this.name = "SolverFailed";
   }
 }
 
@@ -57,12 +58,12 @@ interface Engine {
   z3: Z3;
   ptr: Z3_context;
 }
-const RULE = 'rule:';
-const FACT = 'fact:';
+const RULE = "rule:";
+const FACT = "fact:";
 
 async function start(): Promise<Engine> {
   const z3 = await init();
-  return {z3, ptr: new z3.Context('main').ptr};
+  return { z3, ptr: new z3.Context("main").ptr };
 }
 let engine: Promise<Engine> | undefined;
 // Z3's calls are not safe to run at the same time, so every query waits for the one before it.
@@ -72,7 +73,7 @@ let last: Promise<void> = Promise.resolve();
 async function turn<T>(job: () => Promise<T>): Promise<T> {
   const before = last;
   let done = (): void => undefined;
-  last = new Promise<void>(resolve => {
+  last = new Promise<void>((resolve) => {
     done = resolve;
   });
   try {
@@ -109,9 +110,9 @@ async function evalScript(
   try {
     return await em.async_call(() =>
       em.ccall(
-        'async_Z3_eval_smtlib2_string',
+        "async_Z3_eval_smtlib2_string",
         null,
-        ['number', 'number'],
+        ["number", "number"],
         [ctx as unknown as number, at],
       ),
     );
@@ -124,9 +125,9 @@ async function evalScript(
 function run(script: string): Promise<string[]> {
   return turn(async () => {
     engine ??= start();
-    const {z3, ptr} = await engine;
+    const { z3, ptr } = await engine;
     const out = await evalScript(z3, ptr, script);
-    if (out.includes('(error'))
+    if (out.includes("(error"))
       throw new SolverFailed(`The solver refused the script: ${out.trim()}`);
     return tokens(out);
   });
@@ -136,61 +137,61 @@ function run(script: string): Promise<string[]> {
 export function stopSolver(): Promise<void> {
   return turn(async () => {
     if (!engine) return;
-    const {z3} = await engine;
+    const { z3 } = await engine;
     // z3-solver 5.3.3 types its Emscripten module as any; this is the one call used here.
     (
-      z3.em as {PThread: {terminateAllThreads(): void}}
+      z3.em as { PThread: { terminateAllThreads(): void } }
     ).PThread.terminateAllThreads();
   });
 }
 
 const setup = (timeoutMs: number, cores = false): string[] => [
-  '(reset)',
+  "(reset)",
   `(set-option :timeout ${Math.max(1, Math.floor(timeoutMs))})`,
-  ...(cores ? ['(set-option :produce-unsat-cores true)'] : []),
+  ...(cores ? ["(set-option :produce-unsat-cores true)"] : []),
 ];
 
 /** The solver's output split into words and brackets. Z3 separates words with spaces and new lines only. */
 const tokens = (out: string): string[] =>
   out
-    .replaceAll('(', ' ( ')
-    .replaceAll(')', ' ) ')
-    .replaceAll('\n', ' ')
-    .split(' ')
+    .replaceAll("(", " ( ")
+    .replaceAll(")", " ) ")
+    .replaceAll("\n", " ")
+    .split(" ")
     .filter(Boolean);
 
 type Sx = string | Sx[];
 /** Reads one bracketed expression starting at `at`; returns it and the index after it. */
 function read(t: string[], at: number): [Sx, number] {
-  return t[at] === '(' ? readList(t, at + 1, []) : [t[at] ?? '', at + 1];
+  return t[at] === "(" ? readList(t, at + 1, []) : [t[at] ?? "", at + 1];
 }
 function readList(t: string[], at: number, acc: Sx[]): [Sx, number] {
   if (at >= t.length)
-    throw new SolverFailed('The solver output ended inside brackets');
-  if (t[at] === ')') return [acc, at + 1];
+    throw new SolverFailed("The solver output ended inside brackets");
+  if (t[at] === ")") return [acc, at + 1];
   const [x, next] = read(t, at);
   return readList(t, next, [...acc, x]);
 }
 
 const OPS: Record<string, (a: number[]) => number> = {
-  '-': a => (a.length === 1 ? -a[0] : a[0] - a[1]),
-  '/': a => a[0] / a[1],
+  "-": (a) => (a.length === 1 ? -a[0] : a[0] - a[1]),
+  "/": (a) => a[0] / a[1],
 };
 /** A printed value: whole numbers, decimals, `(- n)`, `(/ a b)`, true and false. */
 function value(x: Sx): number | boolean {
-  if (x === 'true') return true;
-  if (x === 'false') return false;
+  if (x === "true") return true;
+  if (x === "false") return false;
   if (Array.isArray(x)) {
     const [op, ...args] = x;
-    const f = typeof op === 'string' ? OPS[op] : undefined;
+    const f = typeof op === "string" ? OPS[op] : undefined;
     if (!f)
       throw new SolverFailed(
         `The solver printed an unknown value form: ${JSON.stringify(x)}`,
       );
-    return f(args.map(a => value(a) as number));
+    return f(args.map((a) => value(a) as number));
   }
   const n = Number(x);
-  if (x === '' || !Number.isFinite(n))
+  if (x === "" || !Number.isFinite(n))
     throw new SolverFailed(
       `The solver printed a value that cannot be read: ${x}`,
     );
@@ -198,7 +199,7 @@ function value(x: Sx): number | boolean {
 }
 
 const literal = (v: number | boolean): string => {
-  if (typeof v === 'boolean') return String(v);
+  if (typeof v === "boolean") return String(v);
   return v < 0 ? `(- ${-v})` : String(v);
 };
 
@@ -221,23 +222,26 @@ export async function solve(
     ...setup(opt.timeoutMs),
     ...c.head,
     ...c.body,
-    '(check-sat)',
-    `(get-value (${targets.map(name).join(' ')}))`,
-    '',
-  ].join('\n');
+    "(check-sat)",
+    `(get-value (${targets.map(name).join(" ")}))`,
+    "",
+  ].join("\n");
   const out = await run(script);
-  if (out[0] !== 'sat')
+  if (out[0] !== "sat")
     throw new SolverFailed(
-      out[0] === 'unknown'
+      out[0] === "unknown"
         ? `The solver gave no answer within ${opt.timeoutMs} ms`
-        : 'The rules and facts contradict each other, so no answer fits them',
+        : "The rules and facts contradict each other, so no answer fits them",
     );
   const [pairs] = read(out, 1);
   const got = new Map(
-    (pairs as Sx[]).map(p => [(p as Sx[])[0] as string, value((p as Sx[])[1])]),
+    (pairs as Sx[]).map((p) => [
+      (p as Sx[])[0] as string,
+      value((p as Sx[])[1]),
+    ]),
   );
   const raw = Object.fromEntries(
-    targets.map(t => {
+    targets.map((t) => {
       const v = got.get(name(t));
       if (v === undefined)
         throw new SolverFailed(`The solver printed no value for "${t}"`);
@@ -251,37 +255,37 @@ export async function solve(
       ...setup(opt.timeoutMs),
       ...c.head,
       ...c.body,
-      `(assert (not (and ${targets.map(t => `(= ${name(t)} ${literal(raw[t])})`).join(' ')})))`,
-      '(check-sat)',
-      '',
-    ].join('\n'),
+      `(assert (not (and ${targets.map((t) => `(= ${name(t)} ${literal(raw[t])})`).join(" ")})))`,
+      "(check-sat)",
+      "",
+    ].join("\n"),
   );
-  if (other[0] !== 'unsat')
+  if (other[0] !== "unsat")
     throw new SolverFailed(
-      `The rules allow more than one answer for ${targets.join(', ')}, so none is given`,
+      `The rules allow more than one answer for ${targets.join(", ")}, so none is given`,
     );
 
-  const why = (opt.explain ?? []).filter(t => raw[t] === false);
+  const why = (opt.explain ?? []).filter((t) => raw[t] === false);
   const because = Object.fromEntries(
     await Promise.all(
       why.map(
-        async t => [t, await explain(rules, facts, scope, t, opt)] as const,
+        async (t) => [t, await explain(rules, facts, scope, t, opt)] as const,
       ),
     ),
   );
   const text = new Map([...c.codes].map(([k, v]) => [v, k]));
   const values = Object.fromEntries(
-    targets.map(t => {
+    targets.map((t) => {
       const v = raw[t];
       const isText =
-        typeof v === 'number' && rules.resolve(t, scope).rule.unit === 'text';
+        typeof v === "number" && rules.resolve(t, scope).rule.unit === "text";
       return [t, isText ? (text.get(v) ?? v) : v];
     }),
   );
   return {
     values,
     ruleSetHash: c.ruleSetHash,
-    scriptSha256: createHash('sha256').update(script).digest('hex'),
+    scriptSha256: createHash("sha256").update(script).digest("hex"),
     rulesUsed: c.rulesUsed,
     because,
   };
@@ -295,30 +299,30 @@ async function explain(
   target: string,
   opt: SolveOptions,
 ): Promise<Because> {
-  const c = compile(rules, facts, scope, [target], {named: true});
+  const c = compile(rules, facts, scope, [target], { named: true });
   const out = await run(
     [
       ...setup(opt.timeoutMs, true),
       ...c.head,
       ...c.body,
       `(assert ${c.targets[target].name})`,
-      '(check-sat)',
-      '(get-unsat-core)',
-      '',
-    ].join('\n'),
+      "(check-sat)",
+      "(get-unsat-core)",
+      "",
+    ].join("\n"),
   );
-  if (out[0] !== 'unsat')
+  if (out[0] !== "unsat")
     throw new SolverFailed(
       `"${target}" came out false, but the solver could not show which rules force it`,
     );
   const [core] = read(out, 1);
   const named = (core as Sx[])
-    .map(n => c.named[n as string])
+    .map((n) => c.named[n as string])
     .filter((x): x is string => !!x);
   const pick = (prefix: string): string[] =>
     named
-      .filter(x => x.startsWith(prefix))
-      .map(x => x.slice(prefix.length))
-      .sort();
-  return {rules: pick(RULE), facts: pick(FACT)};
+      .filter((x) => x.startsWith(prefix))
+      .map((x) => x.slice(prefix.length))
+      .sort(comparePaths);
+  return { rules: pick(RULE), facts: pick(FACT) };
 }

@@ -74,6 +74,12 @@ export const TALKS: Entry[] = [
     idea: 'Assisted self-preparation lets one volunteer help more filers at the same site.',
   },
   {
+    title: 'All You Need to Know About the Child Tax Credit and Other Credits This Tax Season',
+    href: 'https://www.youtube.com/watch?v=OliSQL2CRnM',
+    meta: 'National webinar, January 19, 2023. Speaker on free tax sites for Prosperity Now, with the Coalition on Human Needs, Center on Budget and Policy Priorities, Code for America and Partnership for America\'s Children',
+    idea: 'Groups that refer families should get to know the staff at their local free tax site, so people they send get seen.',
+  },
+  {
     title: 'Prosperity Now Summit, September 2022',
     meta: 'Panel on alternative tax-refund products with CASH Campaign of Maryland and partners',
     idea: 'Free tax sites can offer safe refund options in place of costly ones.',

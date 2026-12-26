@@ -29,6 +29,14 @@ test('the rule set builds with the delivered jurisdiction tree', () => {
   assert.ok(loadQcRuleSet());
 });
 
+// Dec 26, 2026: H.R. 11270, sec. 4102 moved the State cost share from fiscal year 2028 to fiscal year 2030.
+test('the SNAP State cost share starts October 1, 2029', () => {
+  const tiers = QC_RULE_FILES['snap-qc-liability.json'].rules.filter((r) => JSON.stringify(r).includes('"sharePct"'));
+  assert.equal(tiers.length, 1);
+  assert.equal(tiers[0].effective.from, '2029-10-01');
+  assert.match(tiers[0].source.citation, /H\.R\. 11270 section 4102/);
+});
+
 test('the 20% earned income deduction cites 7 CFR 273.9(d)(2)', () => {
   const rule = QC_RULE_RECORDS.find((r) => r.id === 'snap.param.earned_ded_pct');
   assert.match(rule.source.citation, /^7 CFR 273\.9\(d\)\(2\);/);
