@@ -7,7 +7,7 @@
     }
   },
   "files": {
-    "README.md": "b8f22f9a4b39829d11809d667063022084b9926944820b2103079ab4728ad86e",
+    "README.md": "4d58104a4229b711cfd7d168dd5a9ece2010190dadaa4133dc76cfcf018a9779",
     "benefit-and-tax-rules/medicaid-and-chip-rules.json": "3eedbb84ec33f798a74525cb2bc444de963a572e62aa1efa5c810c41d74adb7e",
     "benefit-and-tax-rules/pinned-pack.d.ts": "ecbd0ac6a0701d856905112ddcd9effb86655672e289437b4a4cdf3c8f0c27ac",
     "benefit-and-tax-rules/pinned-pack.js": "25678df4ab96944d341fc05c930b2110a7a7c8b344877594d2b7528275a6a660",
@@ -249,7 +249,7 @@
     "tax-credits-and-benefits-screening/state-eitc.d.ts": "a7c3939b0a86435ab149e5814c738eedcd7d4a38556b509b4bab6265ce37ffc1",
     "tax-credits-and-benefits-screening/state-eitc.js": "39a0b2b162ebc79b7069d139bbeccf624092e1d4d74f07f034f5f1004a3521d1",
     "tax-credits-and-benefits-screening/tanf.d.ts": "45f6ef40d37bc91cdeed51bdadb1825899d6a45d7e810199df5442af961243bd",
-    "tax-credits-and-benefits-screening/tanf.js": "bb596f5785791ec17848f0052657dfc463e674d07d09071bc3be172be8972657",
+    "tax-credits-and-benefits-screening/tanf.js": "f54e2c0761726f7d14d5ca24c674a87afae397c7e89728c39459185ce5af6297",
     "tax-credits-and-benefits-screening/wic-and-liheap.d.ts": "9d42ef56c07351f0e11d4952ba366669e309a939545750a8ef40d168d74da175",
     "tax-credits-and-benefits-screening/wic-and-liheap.js": "008bf9531a263d938f325ffce229c77d2badeb534699a8f90fdeca0e80e4ef8a"
   }

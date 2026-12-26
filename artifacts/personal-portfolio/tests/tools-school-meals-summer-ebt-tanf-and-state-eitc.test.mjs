@@ -228,10 +228,12 @@ test('TANF: a cost on the intake that the test leaves out turns "not likely" int
   assert.deepEqual(both('DC', 110000, { childCareCents: 35000 }), ['not_likely', 'cant_tell']);
   assert.deepEqual(both('DC', 140000, { childCareCents: 90000 }), ['not_likely', 'not_likely']);
   assert.match(at('DC', 110000, { childCareCents: 35000 }).reason, /may also count what the family pays for child care\. That could bring the family under the limit/);
-  // Maine adds $300 when housing costs reach half of income: $2,400 of pay with $1,200 of rent, and not with $1,100.
-  assert.equal(at('ME', 240000, { rentCents: 120000 }).result, 'cant_tell');
-  assert.equal(at('ME', 240000, { rentCents: 110000 }).result, 'not_likely');
-  assert.match(at('ME', 240000, { rentCents: 110000 }).reason, /housing costs reach half of its income has a higher limit/);
+  // Maine adds $300 when rent reaches half of the income it counts. $2,400 less $108 is $2,292; half comes off the first $2,277 of
+  // it, the monthly poverty level for 3, which leaves about $1,154: over the $1,078 standard, and rent of $577 or more is half of it.
+  assert.deepEqual([60000, 58000, 57000].map((rentCents) => at('ME', 240000, { rentCents }).result), ['cant_tell', 'cant_tell', 'not_likely']);
+  assert.match(at('ME', 240000, { rentCents: 57000 }).reason, /housing costs reach half of its income has a higher limit/);
+  // $2,700 leaves about $1,454, over $1,378, so the $300 does not reach it.
+  assert.equal(at('ME', 270000, { rentCents: 200000 }).result, 'not_likely');
   // New York City: $950 less $150 is over $789, and under it with up to $90 for heat, the most there for 3 people. $1,200 is over both.
   const heat = (cents) => at('NY', cents, { ...RENT, newYorkArea: 'new-york-city', utilityKind: 'heating-and-cooling' }).result;
   assert.deepEqual([heat(95000), heat(120000)], ['cant_tell', 'not_likely']);
@@ -253,7 +255,7 @@ test('TANF: the most each agency takes off for child care is its own, by the chi
 });
 
 test('TANF: Maine counts rent or mortgage, not utilities, toward half of income, and New York\'s heat goes by family size', () => {
-  assert.equal(at('ME', 240000, { rentCents: 110000, utilityCostsCents: 20000 }).result, 'not_likely');
+  assert.equal(at('ME', 240000, { rentCents: 55000, utilityCostsCents: 20000 }).result, 'not_likely');
   // $1,040 less $150 is $890, over $789 by $101: over New York City's $90 for heat for 3 and under the $140 upstate counties can reach.
   const heat = (cents, newYorkArea) => at('NY', cents, { ...RENT, newYorkArea, utilityKind: 'heating-and-cooling' }).result;
   assert.equal(heat(104000, 'new-york-city'), 'not_likely');

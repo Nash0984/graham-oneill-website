@@ -214,10 +214,18 @@ export function mostForChildCare(code, ages) {
     return sum + caps[cap.key];
   }, 0);
 }
-/** What Maine adds to its standard for a family whose rent or mortgage reaches its share of income, or 0. */
-function maineHousing(monthlyEarningsCents, rentCents) {
+/**
+ * What Maine adds to its standard for a family whose rent or mortgage reaches its share of income, or 0. The income is what the
+ * agency counts after its deductions, so it is read from how far that is over the standard: the least that, taken off, passes the
+ * test. A family more than the addition over the standard is over the limit with it too.
+ */
+function maineHousing(size, rentCents, passesWithLess) {
   const need = value('tanf.special-housing-need.me', {});
-  return rentCents * 100 >= monthlyEarningsCents * need.housing_costs_at_least_percent_of_income ? need.addition_to_standard_of_need_cents : 0;
+  const most = need.addition_to_standard_of_need_cents;
+  if (!passesWithLess(most)) return 0;
+  const overBy = most - highestPassing((cents) => cents <= most && passesWithLess(most - cents));
+  const countedCents = value('tanf.standard-of-need.me', { tanf_budget_group_size: size, caretaker_included_in_unit: true }) + overBy;
+  return rentCents * 100 >= countedCents * need.housing_costs_at_least_percent_of_income ? most : 0;
 }
 /**
  * The most New York adds for a family that pays for its own heat: the highest of its three fuel tables for the family's size, in
@@ -234,10 +242,11 @@ function newYorkHeat(familySize, area) {
  * the limit that these could bring under it gets "can't tell", with the cost named. Vermont takes no child care off: it pays for
  * care another way.
  */
-function costsLeftOut(code, group, monthlyEarningsCents, { childCareCents = 0, rentCents = null, utilityKind = 'none', newYorkArea = null }) {
+function costsLeftOut(code, group, passesWithLess, { childCareCents = 0, rentCents = null, utilityKind = 'none', newYorkArea = null }) {
+  const care = code === 'VT' ? 0 : Math.min(childCareCents, mostForChildCare(code, group.filter(isMinorChild).map((child) => child.age)));
   return [
-    { cents: code === 'VT' ? 0 : Math.min(childCareCents, mostForChildCare(code, group.filter(isMinorChild).map((child) => child.age))), words: 'what the family pays for child care' },
-    { cents: code === 'ME' ? maineHousing(monthlyEarningsCents, rentCents ?? 0) : 0, words: "housing costs that reach half of the family's income" },
+    { cents: care, words: 'what the family pays for child care' },
+    { cents: code === 'ME' ? maineHousing(group.length, rentCents ?? 0, (cents) => passesWithLess(care + cents)) : 0, words: "housing costs that reach half of the family's income" },
     { cents: code === 'NY' && utilityKind === 'heating-and-cooling' ? newYorkHeat(group.length, newYorkArea) : 0, words: 'what the family pays for its own heat' },
   ].filter((cost) => cost.cents > 0);
 }
@@ -406,7 +415,7 @@ function newApplicantAnswer({ base, group, code, id, adults, monthlyFplCents, in
   const { jurisdiction, familySize } = base;
   const { sureCents, mostCents, turnsOn, passesWith } = newApplicantBounds(code, id, { size: familySize, adults, monthlyFplCents, input });
   const over = monthlyEarningsCents > mostCents;
-  const leftOut = over ? costsLeftOut(code, group, monthlyEarningsCents, input) : [];
+  const leftOut = over ? costsLeftOut(code, group, (cents) => passesWith(monthlyEarningsCents, cents), input) : [];
   let result; let reason;
   if (leftOut.length > 0 && passesWith(monthlyEarningsCents, leftOut.reduce((sum, cost) => sum + cost.cents, 0))) {
     result = 'cant_tell';

@@ -148,7 +148,7 @@ test('the immigration status tool fetches its bundled rules asset when the rules
     await page.goto(`${site.baseURL}/tools/benefits-by-immigration-status?step=table`);
     await page.getByRole('heading', { level: 1, name: 'Every status and program' }).waitFor();
     const records = await (await bundledResponse).json();
-    assert.equal(records.length, 51, 'the fallback returns the pinned rule list');
+    assert.equal(records.length, 53, 'the fallback returns the pinned rule list');
     assert.ok(await page.locator('tbody tr').count() > 0, 'the table renders answers from the bundled records');
   } finally {
     await context.close();

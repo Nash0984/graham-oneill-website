@@ -4,6 +4,7 @@
 // guideline and USDA's chart (typed here apart from them), then hand-worked households on each side of a limit.
 import './support/qc-platform-hooks.mjs';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 const { payCurve, snapNotLikely, snapScreen } = await import('../src/tools/tax-credits-and-benefits-screening/run-screening.js');
@@ -180,6 +181,14 @@ test('the screen applies a net income test wherever the shared record says the a
   // Georgia and Vermont are added from their own pages: the record says no for Georgia and leaves Vermont open.
   const applied = JURISDICTIONS.map((entry) => entry.code).filter((code) => limitsFor(code).netTest);
   assert.deepEqual(applied, ['AL', 'AR', 'GA', 'LA', 'NE', 'NM', 'OK', 'RI', 'VT']);
+});
+
+test('the page\'s count of jurisdictions with a limit above 130 percent is the shared records\' count', () => {
+  const page = readFileSync(new URL('../src/pages/tax-credits-and-benefits-screening.tsx', import.meta.url), 'utf8');
+  const records = JURISDICTIONS.map((entry) => limitsRecord(entry.code)).filter(Boolean);
+  const above = records.filter((record) => record.groups.some((group) => group.gross_income_limit_percent_of_poverty > 130));
+  assert.ok(page.includes(`${records.length} of the 50 States and DC let a household qualify`));
+  assert.ok(page.includes(`and ${above.length} of them set a limit above the federal 130 percent`));
 });
 
 test('the asset limit is the agency\'s own, the federal one or none', () => {
