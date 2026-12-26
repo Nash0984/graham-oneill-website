@@ -82,3 +82,14 @@ export function tablesOn(date, records = IMMIGRATION_RULES) {
 
 /** The federal answer for a program and a status on a day: { answer, basis[], proposed }, or undefined when the rules have none. */
 export const federalAnswerOn = (programId, statusId, date) => tablesOn(date).federal.get(`${programId}/${statusId}`);
+
+/**
+ * Whether a program opens once the federal five-year wait is over. With no rule of the jurisdiction's own, the federal answer says so.
+ * A jurisdiction can cover some people during the wait, so its answer reads "some people" though the program opens to everyone in the
+ * status afterward (Pennsylvania and Virginia Medicaid); its entry in jurisdiction-rules.json then carries opensAfterWait. Texas asks
+ * for 40 work quarters even after five years, so its entries do not carry it.
+ */
+export function opensAfterTheWait(federalAnswer, placeRule) {
+  if (!placeRule) return federalAnswer === 'W';
+  return placeRule.answer === 'W' || (federalAnswer === 'W' && placeRule.answer === 'S' && placeRule.opensAfterWait === true);
+}

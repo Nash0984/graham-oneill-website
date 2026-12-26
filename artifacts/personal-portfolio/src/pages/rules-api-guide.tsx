@@ -1,11 +1,14 @@
 import type { ReactNode } from 'react';
 import { Link } from 'wouter';
+import { ToolWalkthrough } from '@/components/tool-parts';
 import { ReadingPage } from '@/components/reading-page';
 import { NoteTable } from '@/pages/notes/note-parts';
 import { EVALUATE_ANSWER, EVALUATE_REQUEST, EXPLAIN_ANSWER, EXPLAIN_PATH, RULES_API } from '@/data/rules-api';
 import { EMAIL } from '@/data/site';
+import { RULES_CATALOG_VIDEO } from '@/data/tool-videos';
 
 const SECTIONS = [
+  { id: 'catalog', label: 'See the rule catalog' },
   { id: 'first-request', label: 'Make a first request' },
   { id: 'run-a-rule', label: 'Run a rule on facts' },
   { id: 'addresses', label: 'Main addresses' },
@@ -42,6 +45,9 @@ export default function RulesApiGuide() {
         jurisdictions or see how a rule works before talking about using it. To look around without writing code, open
         the <a href={`${RULES_API.origin}/`}>rule catalog</a>.
       </p>
+
+      <h2 id="catalog">See the rule catalog</h2>
+      <ToolWalkthrough video={RULES_CATALOG_VIDEO} name="the rule catalog" />
 
       <h2 id="first-request">Make a first request</h2>
       <p>

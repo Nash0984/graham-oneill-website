@@ -1,47 +1,8 @@
-A clinic checks a SNAP and Medicaid exemption form. Does the patient need it, and does it ask too much?
-
-Federal SNAP and Medicaid rules.
-
-First: is a form needed?
-
-Each exemption links to its rule.
-
-Next: check the form against both rules.
-
-Read a form photo locally; nothing is uploaded.
-
-Reading the photo in the browser.
-
-The checker picked answers for 7 of 8 questions.
-
-Each answer cites its line.
-
-Requires a diagnosis.
-
-Asks beyond ability to work.
-
-Nothing found; clinic picks.
-
-Requires proof up front.
-
-Optional records release.
-
-Medicaid: asks about job tasks.
-
-No condition list.
-
-7 of 8 parts of this form don't fully match the federal rule.
-
-Federal minimum for each program.
-
-Diagnosis rule and source.
-
-Model form following federal rules.
-
-Or a one-page provider letter.
-
-Add program, condition, and duration.
-
-Meets each rule; prints on one page.
-
-7 of 8 parts of this form don't fully match the federal rule. The clinic has a model form and a one-page letter that ask for no more.
+A patient brings you this form so they can keep SNAP. Does it ask for more than the rule does?
+Pick the program the form is for. This one covers both.
+Then answer short questions about the form. Does it ask for a diagnosis? Yes, and it must be filled in.
+Seven of eight parts don't fully match the federal rule.
+Take the diagnosis. For SNAP, the signer only has to say the person can't work.
+The rule itself is one click away.
+The checker also gives you a model form. On it, a diagnosis is not required.
+Every part checked, every rule linked, and a model form to start from.

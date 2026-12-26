@@ -6,7 +6,7 @@ import { ProgramCaseVideos } from './program-case-videos';
 import { QcPlatformVideos } from './qc-platform-videos';
 import { RelatedReading } from '@/components/related-reading';
 import { PageWithIndex } from '@/components/on-this-page';
-import { toolVideoBase, videoLength } from '@/components/tool-parts';
+import { toolVideoBase, videoLength, videoWords } from '@/components/tool-parts';
 import { WalkthroughVideo } from '@/components/walkthrough-video';
 import { TOOL_VIDEOS, type ToolVideo } from '@/data/tool-videos';
 import { APS_GUIDE, note, notePath, readingFor, type Reading } from '@/data/notes';
@@ -221,6 +221,7 @@ const BLUEPRINT = note('where-ai-touches-a-benefits-case');
 function ToolRowVideo({ video, name }: { video: ToolVideo; name: string }) {
   const base = toolVideoBase(video);
   const title = `Walkthrough of ${name}`;
+  const { note, ...words } = videoWords(video, base);
   return (
     <details className="tools-video">
       <summary>Watch walkthrough: {name}</summary>
@@ -229,18 +230,16 @@ function ToolRowVideo({ video, name }: { video: ToolVideo; name: string }) {
         title={title}
         src={`${base}.mp4`}
         poster={`${base}-poster.jpg`}
-        descriptionsSrc={`${base}.vtt`}
         transcriptSrc={`${base}.txt`}
         transcriptLabel={`Read the scene descriptions: ${name}`}
         downloadLabel={`Download the walkthrough of ${name}`}
-        width={1280}
-        height={800}
+        {...words}
         preload="none"
         testId={`video-row-${video.file}`}
         captionId={`tools-video-${video.file}`}
         caption={(
           <>
-            <strong>{title}.</strong> {videoLength(video.seconds)}, no sound. Scene descriptions are enabled in the player; a plain-text transcript is linked below.
+            <strong>{title}.</strong> {videoLength(video.seconds)}. {note}
           </>
         )}
       />

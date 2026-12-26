@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { chromium } from 'playwright';
 import { PARTNER_CHANGE_REPORTING_VIDEOS } from '../src/data/partner-change-reporting-videos.ts';
+import { TOOL_VIDEOS } from '../src/data/tool-videos.ts';
 import { PROGRAM_CASE_VIDEOS } from '../src/data/program-case-videos.ts';
 import { clearOldDescriptionPause } from '../src/components/video-player-settings.ts';
 import { chromiumExecutablePath } from './chromium-path.mjs';
@@ -241,10 +242,7 @@ test('Partner Change Reporting videos play and posters, captions and transcripts
         `${id} exposes a named play control`);
       assert.equal(await player.getByRole('slider', { name: 'video timeline' }).count(), 1,
         `${id} exposes a named seek control`);
-      assert.equal(await player.getByRole('button', { name: 'Turn off descriptions', exact: true }).count(), 1,
-        `${id} starts with its scene-description control enabled`);
-      assert.equal(await player.getByRole('button', { name: 'Turn off descriptions', exact: true }).getAttribute('aria-pressed'), null,
-        `${id} uses the action label without an inconsistent pressed state`);
+      assert.equal(await video.locator('track').count(), 0, 'no text track repeats the words burned into the picture');
       assert.equal(await video.getAttribute('aria-label'), title, `${id} keeps its accessible title`);
       assert.equal(new URL(await video.getAttribute('poster'), baseURL).pathname, `${expectedBase}.jpg`, `${id} uses its poster`);
       assert.equal(await video.isVisible(), true, `${id} video is visible with its poster`);
@@ -257,8 +255,8 @@ test('Partner Change Reporting videos play and posters, captions and transcripts
       assert.equal(decodedPoster.src, new URL(`${expectedBase}.jpg`, baseURL).href, `${id} decodes the poster attached to its video`);
       assert.deepEqual(
         { width: decodedPoster.width, height: decodedPoster.height },
-        { width: 2560, height: 1440 },
-        `${id} poster decodes at the expected 2560×1440 landscape dimensions`,
+        { width: 1920, height: 1080 },
+        `${id} poster decodes at the expected 1920×1080 landscape dimensions`,
       );
       assert.deepEqual(
         await video.evaluate((element) => ({ paused: element.paused, currentTime: element.currentTime })),
@@ -267,24 +265,11 @@ test('Partner Change Reporting videos play and posters, captions and transcripts
       );
 
       const source = video.locator('source');
-      const track = video.locator('track');
       assert.equal(new URL(await source.getAttribute('src'), baseURL).pathname, `${expectedBase}.mp4`, `${id} uses its MP4`);
       assert.equal(await source.getAttribute('type'), 'video/mp4');
-      assert.equal(new URL(await track.getAttribute('src'), baseURL).pathname, `${expectedBase}.vtt`, `${id} uses its caption track`);
-      assert.equal(await track.getAttribute('kind'), 'descriptions');
-      assert.equal(await track.getAttribute('srclang'), 'en');
-      assert.equal(await track.getAttribute('label'), 'Scene descriptions');
 
       const transcriptLink = section.getByRole('link', { name: `Read the scene descriptions: ${title}` });
       assert.equal(new URL(await transcriptLink.getAttribute('href'), baseURL).pathname, `${expectedBase}.txt`, `${id} links its transcript`);
-
-      const descriptionsButton = player.getByRole('button', { name: 'Turn off descriptions', exact: true });
-      await descriptionsButton.click();
-      assert.equal(await player.getByRole('button', { name: 'Turn on descriptions', exact: true }).count(), 1,
-        `${id} can turn scene descriptions off`);
-      await player.getByRole('button', { name: 'Turn on descriptions', exact: true }).click();
-      assert.equal(await player.getByRole('button', { name: 'Turn off descriptions', exact: true }).count(), 1,
-        `${id} can turn scene descriptions back on`);
 
       for (const extension of ['mp4', 'jpg', 'vtt', 'txt']) {
         const response = await page.request.get(`${baseURL}${expectedBase}.${extension}`);
@@ -656,14 +641,16 @@ for (const width of [390, 1280]) {
         assert.ok((await figure.ariaSnapshot()).includes(`figure "Walkthrough of ${name}"`), `${file} figure is labeled by its title`);
         assert.equal(await player.getByRole('button', { name: 'Play', exact: true }).count(), 1, `${file} exposes a named play control`);
         assert.equal(await player.getByRole('slider', { name: 'video timeline' }).count(), 1, `${file} exposes a named seek control`);
-        assert.equal(await player.getByRole('button', { name: 'Turn off descriptions', exact: true }).count(), 1, `${file} enables scene descriptions`);
+        const { narrated } = TOOL_VIDEOS[file];
+        assert.equal(await player.getByRole('button', { name: 'Turn off descriptions', exact: true }).count(), narrated ? 0 : 1, `${file} enables scene descriptions when it has no voice`);
         assert.equal(await video.getAttribute('preload'), 'none', `${file} loads only when played`);
-        for (const asset of [await video.getAttribute('poster'), await video.locator('source').getAttribute('src'), await video.locator('track').getAttribute('src')]) {
+        const trackFile = narrated ? [] : [await video.locator('track').getAttribute('src')];
+        for (const asset of [await video.getAttribute('poster'), await video.locator('source').getAttribute('src'), ...trackFile]) {
           const response = await page.request.get(`${baseURL}${asset}`);
           assert.ok(response.ok(), `${asset} is served`);
           assert.doesNotMatch(response.headers()['content-type'] ?? '', /text\/html/u, `${asset} is the file, not the app page`);
         }
-        assert.match(await row.locator('figcaption').innerText(), /no sound\./u);
+        assert.match(await row.locator('figcaption').innerText(), narrated ? /A voice explains each step/u : /No sound\./u);
         const box = await video.boundingBox();
         assert.ok(box && box.x >= 0 && box.x + box.width <= width + 1, `${file} stays inside the page`);
       }
@@ -697,7 +684,7 @@ test('every individual tool page uses the shared accessible video player with de
       assert.ok((await figure.ariaSnapshot()).includes(`figure "Walkthrough of ${name}"`), `${route} figure is labeled by its title`);
       assert.equal(await player.getByRole('button', { name: 'Play', exact: true }).count(), 1, `${route} exposes a named play control`);
       assert.equal(await player.getByRole('slider', { name: 'video timeline' }).count(), 1, `${route} exposes a named seek control`);
-      assert.equal(await player.getByRole('button', { name: 'Turn off descriptions', exact: true }).count(), 1, `${route} enables scene descriptions`);
+      assert.equal(await player.getByRole('button', { name: 'Turn off descriptions', exact: true }).count(), TOOL_VIDEOS[file].narrated ? 0 : 1, `${route} enables scene descriptions when it has no voice`);
       assert.equal(await figure.getByRole('link', { name: `Read the scene descriptions: ${name}` }).count(), 1, `${route} names its transcript link`);
     }
     assert.deepEqual(errors, []);

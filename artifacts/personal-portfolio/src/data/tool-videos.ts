@@ -1,9 +1,9 @@
 /**
  * The walkthrough video for each tool, made by scripts/record-tool-videos. Each follows one person's task from the
- * Tools page to the outcome and describes what happens on screen, because the videos have no sound. Re-run the
- * recording after a tool changes, then update its seconds here.
+ * Tools page to the outcome and describes what happens on screen. A narrated video has a voice and burned-in captions,
+ * and is 1920 by 1080; the others have no sound. Record again after a tool changes, then update its seconds here.
  */
-export interface ToolVideo { file: string; seconds: number; shows: string }
+export interface ToolVideo { file: string; seconds: number; shows: string; /** A voice and burned-in captions carry the words. */ narrated?: true }
 
 export const TOOL_VIDEOS = {
   'tax-credits-and-benefits-screening': {
@@ -20,15 +20,17 @@ export const TOOL_VIDEOS = {
   },
   'medical-exemption-form-checker': {
     file: 'medical-exemption-form-checker',
-    seconds: 106,
+    seconds: 42,
+    narrated: true,
     shows:
-      'A clinic gets a medical exemption form for SNAP and Medicaid, starting from the Tools page. "Do I need a form?" shows the ways the federal rules skip a medical form, each linked to its rule. Then the form is checked against both rules. The checker reads a photo of the form in the browser, with nothing uploaded, and picks answers for 7 of 8 questions, each with the line of the form it came from: who can sign, a diagnosis, what the doctor or nurse decides, clear cases, agency records first, a medical records release, how it asks about medical frailty and a way to ask when a condition is not on a list. The clinic confirms each one. The review finds 7 of 8 parts don\'t fully match, gives one line for each program, opens what the rule says about a diagnosis with its source, and ends on the model form and a one-page letter a provider can sign.',
+      'A clinic gets a medical form that asks for a diagnosis. The clinic picks SNAP and Medicaid and answers short questions about the form. The review finds that 7 of 8 parts don\'t fully match the federal rule, opens what the SNAP rule says about a diagnosis with its source, and ends on a model form where a diagnosis is not required.',
   },
   'plain-language-public-benefits-glossary': {
     file: 'plain-language-public-benefits-glossary',
-    seconds: 86,
+    seconds: 44,
+    narrated: true,
     shows:
-      'An agency writer in Pennsylvania must tell a household its SNAP will end, starting from the Tools page. "Fair hearing" is looked up with Pennsylvania picked, showing plain words, an example and the primary source, then eCIS, Pennsylvania\'s benefit system. Then the draft notice is checked, one click swaps in 6 plain words, and the result lists what is left to fix, each with a plain fix and its source. The office\'s text message about the notice is checked too: it takes one message, and 3 checks need a fix, a short link, a text that calls itself a notice and a link that is not an official site.',
+      'An agency writer in Pennsylvania checks a notice that ends a family\'s SNAP. It reads at grade 18.4 in one 39-word sentence. Each hard phrase comes with plain words and a source, and one click swaps six of them. After the writer\'s own rewrite, the notice reads at grade 3.5 with nothing left to fix.',
   },
   'tax-and-benefits-policy-navigator': {
     file: 'tax-and-benefits-policy-navigator',
@@ -37,3 +39,12 @@ export const TOOL_VIDEOS = {
       'A benefits navigator in Philadelphia helps a parent of two, starting from the Tools page and opening the policy navigator. The 40-program household screener runs on Philadelphia, Pennsylvania and federal rules with explanations written for a caseworker: one parent and two children in the household roster, wages of $2,300 a month, rent of $1,100 and heat paid, the homeowner box cleared, and the IRC section 7216 tax consent form checked. Running all programs at once estimates $3,002.87 a month in recurring benefits and $11,628.76 a year in tax credits and forgiveness, shows how SNAP, tax and Medicaid rules each group the same household differently, and displays the SNAP calculation worksheet with primary sources.',
   },
 } satisfies Record<string, ToolVideo>;
+
+/** The rules catalog runs on its own address, so its video sits on the Rules API guide. */
+export const RULES_CATALOG_VIDEO: ToolVideo = {
+  file: 'benefit-and-tax-rules-catalog',
+  seconds: 42,
+  narrated: true,
+  shows:
+    'A policy analyst looks for the most SNAP can pay three people. A search finds one rule: $808 a month in the 48 States and DC, in force from October 1, 2026 through September 30, 2027, with the line from the USDA memo quoted and linked.',
+};

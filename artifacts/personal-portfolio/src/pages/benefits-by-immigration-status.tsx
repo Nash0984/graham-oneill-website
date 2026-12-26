@@ -6,7 +6,7 @@ import { SourceLink, ToolAbout, ToolBar, ToolFacts, ToolWalkthrough } from '@/co
 import { TOOL_VIDEOS } from '@/data/tool-videos';
 import CROSSWALK from '@/tools/benefits-by-immigration-status/crosswalk.json' with { type: 'json' };
 import JURISDICTION_RULES from '@/tools/benefits-by-immigration-status/jurisdiction-rules.json' with { type: 'json' };
-import { federalAnswerOn, tablesOn, RULES_LOADED, RELEASE_COMMIT, type Basis } from '@/tools/benefits-by-immigration-status/rules-release.js';
+import { federalAnswerOn, opensAfterTheWait, tablesOn, RULES_LOADED, RELEASE_COMMIT, type Basis } from '@/tools/benefits-by-immigration-status/rules-release.js';
 import sampleGreenCard from '@/tools/benefits-by-immigration-status/sample-green-card.webp';
 import sampleI94 from '@/tools/benefits-by-immigration-status/sample-i94.webp';
 import sampleWorkPermit from '@/tools/benefits-by-immigration-status/sample-work-permit.webp';
@@ -17,9 +17,9 @@ type Status = (typeof CROSSWALK.statuses)[number];
 
 /** A source a jurisdiction's rule rests on, with its exact words and the day they were read. */
 type QuotedSource = { label: string; url: string; quote?: string; read?: string; archivedCopy?: boolean };
-type PlaceRule = { program: string; statuses: string[]; answer: string; word: string; rule: string; sources: QuotedSource[] };
+type PlaceRule = { program: string; statuses: string[]; answer: string; word: string; rule: string; opensAfterWait?: boolean; sources: QuotedSource[] };
 /** A jurisdiction rule's page words and the quotes this page holds for its sources; the statuses, the answer and the law come from the rules release. */
-type PlaceText = { id: string; word: string; rule: string; sources: QuotedSource[] };
+type PlaceText = { id: string; word: string; rule: string; opensAfterWait?: boolean; sources: QuotedSource[] };
 type Unconfirmed = { program: string; statuses: string[]; reason: string };
 type SameAsFederal = { program: string; reason: string; sources: QuotedSource[] };
 type Place =
@@ -217,7 +217,7 @@ function rulesOf(book: RuleBook, date: string): PlaceRule[] {
   const live = new Map((tablesOn(date).places.get(book.id) ?? []).map((rule) => [rule.id, rule]));
   return book.rules.flatMap((text) => {
     const rule = live.get(text.id);
-    return rule ? [{ program: rule.program, statuses: rule.statuses, answer: rule.answer, word: text.word, rule: text.rule, sources: withQuotes(rule.sources, text.sources) }] : [];
+    return rule ? [{ program: rule.program, statuses: rule.statuses, answer: rule.answer, word: text.word, rule: text.rule, opensAfterWait: text.opensAfterWait, sources: withQuotes(rule.sources, text.sources) }] : [];
   });
 }
 const placeById = (id: string | undefined) => PLACES.find((place) => place.id === id);
@@ -247,6 +247,12 @@ function codeFor(status: Status, index: number, placeId: string) {
   const local = placeId ? placeAnswer(placeId, PROGRAMS[index].id, status.id) : null;
   if (local?.kind === 'rule') return local.rule.answer;
   return federalAnswerOn(PROGRAMS[index].id, status.id, today())?.answer ?? 'U';
+}
+
+/** Whether the program opens to this status once the five-year wait is over, where the person lives. */
+function opensLater(status: Status, index: number, placeId: string) {
+  const local = placeId ? placeAnswer(placeId, PROGRAMS[index].id, status.id) : null;
+  return opensAfterTheWait(federalAnswerOn(PROGRAMS[index].id, status.id, today())?.answer, local?.kind === 'rule' ? local.rule : undefined);
 }
 
 /** A jurisdiction's source as the shared source line takes it: checked on the day it was read. */
@@ -1161,7 +1167,8 @@ function StatusTool() {
             </dd>
             <dt>Five-year wait</dt>
             <dd>
-              Many green card holders must wait five years from the day they got that status, under <a href={FIVE_YEAR}>8 U.S.C. 1613</a>.
+              Many green card holders must wait five years from the day they got that status, under <a href={FIVE_YEAR}>8 U.S.C. 1613</a>. For
+              Medicare, the five years count time living in the United States, and enough Social Security work credits end the wait.
             </dd>
             <dt>SAVE</dt>
             <dd>
@@ -1313,8 +1320,11 @@ function AnswerSheet({
     const pick = (codes: string[]) => PROGRAMS.filter((_, index) => codes.includes(codeFor(status, index, place)));
     const yes = pick(['Y', 'E']).length;
     const no = pick(['N']).map((program) => inSentence(program.shortName));
-    const wait = pick(['W']).length;
-    const some = pick(['S', 'U', 'C']).length;
+    const opening = PROGRAMS.filter((_, index) => opensLater(status, index, place));
+    const wait = opening.length;
+    // A program that covers some people during the wait and everyone after it is named once, in the line about the wait.
+    const soonerForSome = opening.filter((program) => pick(['S']).includes(program)).map((program) => inSentence(program.shortName));
+    const some = pick(['S', 'U', 'C']).filter((program) => !opening.includes(program)).length;
     let noLine = '';
     if (no.length > NAMED_NOES) noLine = `No to ${no.length}, including ${spoken(no.slice(0, NAMED_NOES))}.`;
     else if (no.length > 0) noLine = `No to ${spoken(no)}.`;
@@ -1348,7 +1358,9 @@ function AnswerSheet({
           {noLine && <li>{noLine}</li>}
           {wait > 0 && (
             <li>
-              {wait} more {wait === 1 ? 'opens' : 'open'} after the five-year wait. If the wait is over, count {wait === 1 ? 'it' : 'them'} too.
+              {wait} more {wait === 1 ? 'opens' : 'open'} after the five-year wait: {spoken(opening.map((program) => inSentence(program.shortName)))}. If the
+              wait is over, count {wait === 1 ? 'it' : 'them'} too.
+              {soonerForSome.length > 0 && ` Some people can get ${spoken(soonerForSome)} sooner.`}
             </li>
           )}
           {some > 0 && (
@@ -1400,8 +1412,9 @@ function AnswerSheet({
     const at = (entry: Status) => codeFor(entry, index, place);
     const rows = ANSWER_ORDER.flatMap((mark) => STATUSES.filter((entry) => at(entry) === mark));
     const count = (codes: string[]) => STATUSES.filter((entry) => codes.includes(at(entry))).length;
-    const wait = count(['W']);
-    const some = count(['S', 'U', 'C']);
+    const opening = STATUSES.filter((entry) => opensLater(entry, index, place));
+    const wait = opening.length;
+    const some = STATUSES.filter((entry) => ['S', 'U', 'C'].includes(at(entry)) && !opening.includes(entry)).length;
     sheet = (
       <>
         <h1 id={STEP_TITLE} tabIndex={-1} data-testid="text-detail-title">

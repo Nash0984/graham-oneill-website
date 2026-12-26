@@ -35,17 +35,20 @@ Shown together on `/tools` through `QcPlatformVideos` (`src/pages/qc-platform-vi
 
 Each has `.jpg` (poster), `.vtt` and `.txt` files. The page links the `.txt`. `videos.json` lists the clips for the browser test.
 
-## Partner change reporting walkthroughs (3)
+## Narrated product videos (4), December 25, 2026
 
-Shown together on `/tools` in the Partner change reporting row through `PartnerChangeReportingVideos` (`src/pages/partner-change-reporting-videos.tsx`). Re-recorded on 2026-12-14 from `Nash0984/partner-change-reporting` main `797b7ce` with the single-sign-in recorder update, against a local staging copy of the service with sample records, by `docs/videos/record.mjs` (`docs/videos/README.md` there is the runbook). Encoded with ffmpeg at 25 frames per second, constant rate factor 28, no sound, 1280 by 720. `01-review-a-report` shows staff sign-in and approves a partner's report on the sample SNAP case before issuing a one-time code; `02-your-consent` shows the person entering that one-time code to manage consents; `03-run-the-service` signs in off-camera and starts on the signed-in administrator workspace. Each has a `.jpg` poster (the title card), a `.vtt` and a `.txt` file, loaded as a scene-description track and linked, like the QC videos. The `.vtt` times include the 3.6 second title card.
+These four follow one shared standard: 1920 by 1080 at 30 frames per second, a computer-generated voice (Kokoro, voice `af_heart`) at -16 LUFS, one-line captions burned into a navy band under the page, a zoom on each figure, an opening that names the problem and a closing card with the result. They are built from close-up pictures of the live sites taken on December 25, 2026, with the pointer, typing and camera added in the edit. The player gets no text track, because the words are already in the picture.
 
-| File | Title on the page | Seconds | Size |
+| File | Shown on | Seconds | Filmed from |
 | --- | --- | --- | --- |
-| `01-review-a-report` | Caseworker: review a report and give a code | 65 | 1776 KB |
-| `02-your-consent` | Person: choose who can send your information | 66 | 1864 KB |
-| `03-run-the-service` | Administrator: partners, keys, accounts and the audit log | 87 | 5192 KB |
+| `medical-exemption-form-checker` | its tool page and Tools | 42 | grahamoneill.com before and after pull request 275; the changed heading was filmed again |
+| `plain-language-public-benefits-glossary` | its tool page and Tools | 44 | grahamoneill.com after pull request 275 |
+| `partner-change-reporting/01-apply-once-for-six-programs` | Tools | 52 | verify.appliedpolicysystems.com, partner-change-reporting main `2db45b7` |
+| `benefit-and-tax-rules-catalog` | Rules API guide | 42 | rules.appliedpolicysystems.com, catalog dated 2026-12-25 |
 
-The "Send a report" and "Report Medicaid hours" clips were taken off on 2026-12-12. They showed a web form that the app has retired: partners now send reports through the signed API. The Applied Policy Systems site does not show partner videos.
+The recording scripts for the first two in `scripts/record-tool-videos` make the older silent versions. Do not run them for these two tools. The immigration tool still shows its silent video until the tool's answers are checked and it is filmed again.
+
+The three older partner clips came off the page. They ended on a local test address, used the old product name and showed the old sign-in screen.
 
 ## Program case walkthroughs (4)
 
