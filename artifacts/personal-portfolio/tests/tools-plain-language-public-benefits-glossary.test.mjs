@@ -135,9 +135,9 @@ test('the offline copy holds the same terms, data and engine as the page', () =>
   assert.doesNotMatch(page, /<link[^>]+stylesheet/i, 'loads no outside stylesheet');
 });
 
-test('the six new rule, court and sign-in terms are found by everyday words, with their facts and links from the shared file', () => {
+test('the new rule, court and sign-in terms are found by everyday words, with their facts and links from the shared file', () => {
   const expected = {
-    'rule-schedule-3-a': 'schedule 3-a', 'rule-stay-of-a-rule': 'stay', 'rule-filing-deadline-waiver': 'backdate',
+    'rule-schedule-3-a': 'schedule 3-a', 'rule-form-1040-work-authorization-question': 'citizenship question', 'rule-stay-of-a-rule': 'stay', 'rule-filing-deadline-waiver': 'backdate',
     'rule-ebt-card-lock': 'freeze card', 'rule-passkey': 'security questions', 'rule-ex-parte-verification': 'ex parte',
   };
   assert.deepEqual(newRules.entries.map((entry) => entry.entry_id), Object.keys(expected));

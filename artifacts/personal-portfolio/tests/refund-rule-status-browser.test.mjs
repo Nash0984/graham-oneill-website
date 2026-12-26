@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { FACTS, REFUND_RULE_STATUS, SEASON_FACTS, SOURCES, TWO_CHECKS } from '../src/tools/shared-policy-facts/policy-facts.ts';
+import { FACTS, FORM_1040_QUESTION, REFUND_RULE_STATUS, SEASON_FACTS, SOURCES, TWO_CHECKS } from '../src/tools/shared-policy-facts/policy-facts.ts';
 import { startSite } from './support/site-in-browser.mjs';
 
 const SCREENING = '/tools/tax-credits-and-benefits-screening';
@@ -44,7 +44,7 @@ for (const path of [SCREENING, IMMIGRATION]) {
 
 test('the screening shows the largest credit for both years and the earliest refund date', async () => {
   await onPage(SCREENING, async (page) => {
-    holdsParts(await textOf(page, 'filing-season-facts'), SEASON_FACTS);
+    holdsParts(await textOf(page, 'filing-season-facts'), [...SEASON_FACTS, FORM_1040_QUESTION]);
     assert.match(await textOf(page, 'filing-season-facts'), /\$8,231 for tax year 2026[\s\S]*\$8,496[\s\S]*February 15, 2027/);
   });
 });
@@ -82,7 +82,7 @@ test('the filing season note names both lawsuits as of a day', async () => {
   await onPage('/notes/filing-season-2027-and-td-10064', async (page) => {
     const text = (await page.locator('main').innerText()).replaceAll(/\s+/g, ' ');
     assert.match(text, /As of December 26, 2026, two federal lawsuits ask a court to block the rule/);
-    for (const name of ['cambridge', 'taxpayer-rights']) assert.ok(await page.locator(`main a[href="${SOURCES[name].url}"]`).count() > 0, name);
+    for (const name of ['cambridge', 'taxpayer-rights', 'form-1040-question-case', 'form-1040']) assert.ok(await page.locator(`main a[href="${SOURCES[name].url}"]`).count() > 0, name);
   });
 });
 

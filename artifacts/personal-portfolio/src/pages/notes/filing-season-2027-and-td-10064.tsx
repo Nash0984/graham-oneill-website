@@ -1,5 +1,5 @@
 import { APS_GUIDE, SOURCES, readingFor } from '@/data/notes';
-import { STATUS_AS_OF, fillFacts, sourceFor } from '@/tools/shared-policy-facts/policy-facts';
+import { FORM_1040_QUESTION, STATUS_AS_OF, fillFacts, sourceFor } from '@/tools/shared-policy-facts/policy-facts';
 import { Cite, NotePage, NoteTable } from './note-parts';
 
 /** What a filer is likely to ask, and the answer the rule gives. */
@@ -14,8 +14,11 @@ const QUESTIONS = [
   [
     'Do I have to answer a question about my status?',
     <>
-      No. The new form, Schedule 3-A, lets you skip it if you give up the refunded part of your credits
-      (<Cite href={SOURCES.td10064}>91 FR 85201</Cite>).
+      The return has two questions, on two forms. Schedule 3-A lets you skip its status question if you give up the
+      refunded part of your credits (<Cite href={SOURCES.td10064}>91 FR 85201</Cite>).{' '}
+      {FORM_1040_QUESTION.paragraphs.slice(0, 2).join(' ')}{' '}
+      (<Cite href={sourceFor('form-1040').url}>{sourceFor('form-1040').label}</Cite>;{' '}
+      <Cite href={sourceFor('form-1040-draft-instructions').url}>draft instructions</Cite>)
     </>,
   ],
   [
@@ -45,6 +48,9 @@ export default function FilingSeason2027AndTd10064() {
         <Cite href={SOURCES.schedule3aDraft}>IRS, draft 2026 Schedule 3-A (Form 1040), Federal Public Benefit</Cite>,
         <Cite href={sourceFor('cambridge').url}>{sourceFor('cambridge').label}, court docket</Cite>,
         <Cite href={sourceFor('taxpayer-rights').url}>{sourceFor('taxpayer-rights').label}, court docket</Cite>,
+        <Cite href={sourceFor('form-1040-question-case').url}>{sourceFor('form-1040-question-case').label}, court docket</Cite>,
+        <Cite href={sourceFor('form-1040').url}>{sourceFor('form-1040').label}</Cite>,
+        <Cite href={sourceFor('form-1040-draft-instructions').url}>{sourceFor('form-1040-draft-instructions').label}</Cite>,
         <Cite href={SOURCES.formW42027}>IRS, 2027 Form W-4, Employee's Withholding Certificate</Cite>,
         <Cite href={SOURCES.usc26Section6409}>26 U.S.C. 6409, refunds disregarded in federally funded programs</Cite>,
       ]}
@@ -80,7 +86,9 @@ export default function FilingSeason2027AndTd10064() {
       <p>
         As of {STATUS_AS_OF}, two federal lawsuits ask a court to block the rule, and no court had ruled:{' '}
         <Cite href={sourceFor('cambridge').url}>{sourceFor('cambridge').label}</Cite> and{' '}
-        <Cite href={sourceFor('taxpayer-rights').url}>{sourceFor('taxpayer-rights').label}</Cite>.
+        <Cite href={sourceFor('taxpayer-rights').url}>{sourceFor('taxpayer-rights').label}</Cite>. A third lawsuit,{' '}
+        <Cite href={sourceFor('form-1040-question-case').url}>{sourceFor('form-1040-question-case').label}</Cite>, is about a
+        question on Form 1040 and not this rule. Its hearing is set for {fillFacts('{{form-1040-question.hearing}}')}.
       </p>
 
       <h2 id="four-questions-to-be-ready-for">Questions filers may ask</h2>

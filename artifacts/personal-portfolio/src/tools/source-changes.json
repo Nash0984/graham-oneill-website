@@ -15,6 +15,12 @@
     },
     {
       "date": "2026-12-26",
+      "tool": "Tax Help and Benefits in One Visit",
+      "change": "The page now sets apart the new question on page 1 of Form 1040, about citizenship or permission to work, from the question on Schedule 3-A.",
+      "reason": "The two questions cover different people. A separate lawsuit, {{form-1040-question.case}}, {{form-1040-question.number}}, is about the Form 1040 question."
+    },
+    {
+      "date": "2026-12-26",
       "tool": "Benefits by Immigration Status",
       "change": "The page now shows the same note on the tax refund rule, its form and the lawsuits.",
       "reason": "The rule is {{refund-rule.short-name}} ({{refund-rule.citation}}). The newest lawsuit is {{cambridge.case}}, {{cambridge.number}}."
@@ -28,8 +34,8 @@
     {
       "date": "2026-12-26",
       "tool": "Plain Language Benefits Glossary",
-      "change": "Seven new terms: Schedule 3-A, stay of a rule, filing-deadline waiver, chip-and-tap EBT card lock, passkey, ex parte verification and administrative churn. The glossary now has 266 terms.",
-      "reason": "They come from {{refund-rule.short-name}} ({{refund-rule.citation}}), {{cambridge.case}} ({{cambridge.number}}), {{kansas-order.name}}, USDA's proposed EBT card rule ({{ebt-proposal.printed-number}} / {{ebt-proposal.impact-analysis}}), {{sign-in-guideline.name}}, 42 CFR 435.557, and USDA and HHS studies of churn."
+      "change": "Eight new terms: Schedule 3-A, the Form 1040 work authorization question, stay of a rule, filing-deadline waiver, chip-and-tap EBT card lock, passkey, ex parte verification and administrative churn. The glossary now has 267 terms.",
+      "reason": "They come from {{refund-rule.short-name}} ({{refund-rule.citation}}), {{cambridge.case}} ({{cambridge.number}}), {{kansas-order.name}}, USDA's proposed EBT card rule ({{ebt-proposal.printed-number}} / {{ebt-proposal.impact-analysis}}), {{sign-in-guideline.name}}, 42 CFR 435.557, and USDA and HHS studies of churn. The Form 1040 question comes from the 2026 form."
     },
     {
       "date": "2026-12-26",

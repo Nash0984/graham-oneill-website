@@ -23,6 +23,11 @@
     "taxpayer-rights.case": "Center for Taxpayer Rights v. IRS",
     "taxpayer-rights.number": "No. 1:26-cv-04508 (D.D.C.)",
     "taxpayer-rights.filed": "2026-12-22",
+    "form-1040-question.words": "At the time you file your return, are you, and your spouse if filing jointly, a U.S. citizen, U.S. national, or an alien lawfully authorized to work in the U.S.?",
+    "form-1040-question.case": "League of United Latin American Citizens v. IRS",
+    "form-1040-question.number": "No. 1:26-cv-04317 (D.D.C.)",
+    "form-1040-question.case-filed": "2026-12-09",
+    "form-1040-question.hearing": "2027-01-04",
     "eitc.shared-rule": "register.eitc-max-credit-cents.children-3.us",
     "eitc.maximum-dollars-2026": 8231,
     "eitc.maximum-dollars-2027": 8496,
@@ -69,6 +74,21 @@
     "taxpayer-rights": {
       "label": "Center for Taxpayer Rights v. IRS, No. 1:26-cv-04508 (D.D.C.)",
       "url": "https://www.courtlistener.com/docket/75563620/center-for-taxpayer-rights-v-internal-revenue-service/",
+      "checkedOn": "2026-12-26"
+    },
+    "form-1040": {
+      "label": "IRS, 2026 Form 1040, page 1",
+      "url": "https://www.irs.gov/pub/irs-pdf/f1040.pdf",
+      "checkedOn": "2026-12-26"
+    },
+    "form-1040-draft-instructions": {
+      "label": "IRS, draft 2026 Form 1040 instructions, Work Authorization Status",
+      "url": "https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf",
+      "checkedOn": "2026-12-26"
+    },
+    "form-1040-question-case": {
+      "label": "League of United Latin American Citizens v. IRS, No. 1:26-cv-04317 (D.D.C.)",
+      "url": "https://www.courtlistener.com/docket/75477384/league-of-united-latin-american-citizens-v-internal-revenue-service/",
       "checkedOn": "2026-12-26"
     },
     "stay-statute": {
@@ -197,6 +217,18 @@
       "sources": ["refund-hold-statute", "refund-hold-irs"]
     }
   ],
+  "form1040Question": [
+    {
+      "id": "form-1040-question",
+      "heading": "The separate question on Form 1040",
+      "paragraphs": [
+        "Page 1 of the 2026 Form 1040 asks every filer a different question: \"{{form-1040-question.words}}\" It has Yes and No boxes.",
+        "The IRS draft instructions say when to check Yes. They do not say what happens if a filer checks No or leaves it blank. The answer does not settle who can get the refunded part of the credits. {{schedule-3a.name}} asks about that.",
+        "A lawsuit over this question is separate from the two over the refund rule. In {{form-1040-question.case}}, {{form-1040-question.number}}, a hearing on pausing the question is set for {{form-1040-question.hearing}}."
+      ],
+      "sources": ["form-1040", "form-1040-draft-instructions", "form-1040-question-case"]
+    }
+  ],
   "twoChecks": [
     {
       "id": "agency-checks-documents",
@@ -211,7 +243,7 @@
       "id": "taxpayer-answers",
       "heading": "Free tax help (VITA and TCE): the taxpayer answers",
       "paragraphs": [
-        "For the refund, the tax return asks about status on {{schedule-3a.name}}. The taxpayer answers for themselves and signs the return under penalty of perjury.",
+        "For the refund, the tax return asks about status on {{schedule-3a.name}}. The taxpayer answers for themselves and signs the return under penalty of perjury. Page 1 of Form 1040 asks a separate question about citizenship or permission to work.",
         "The rule does not ask a volunteer to check immigration papers or decide anyone's status. If the IRS questions the answer later, the taxpayer can send documents then."
       ],
       "sources": ["refund-rule"]

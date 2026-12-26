@@ -47,5 +47,7 @@ export const STATUS_AS_OF = fillFacts('{{status.as-of}}');
 export const SEASON_FACTS = filled(DATA.seasonFacts);
 /** The earliest day the IRS can send a refund on a return with the EITC or the Additional Child Tax Credit. */
 export const REFUND_DATE = filled(DATA.seasonFacts.filter((part) => part.id === 'refund-date'))[0];
+/** Form 1040's own question about citizenship or work authorization, which is not Schedule 3-A's question. */
+export const FORM_1040_QUESTION = filled(DATA.form1040Question)[0];
 /** Who checks what: the agency's document check for SNAP and Medicaid, and the taxpayer's own answer on the return. */
 export const TWO_CHECKS = filled(DATA.twoChecks);

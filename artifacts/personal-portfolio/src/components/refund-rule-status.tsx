@@ -2,7 +2,7 @@
 // links all come from src/tools/shared-policy-facts, so every page says the same thing.
 import { useId } from 'react';
 import { Sources } from '@/components/tool-parts';
-import { REFUND_RULE_STATUS, SEASON_FACTS, STATUS_AS_OF, TWO_CHECKS, type FactPart } from '@/tools/shared-policy-facts/policy-facts';
+import { FORM_1040_QUESTION, REFUND_RULE_STATUS, SEASON_FACTS, STATUS_AS_OF, TWO_CHECKS, type FactPart } from '@/tools/shared-policy-facts/policy-facts';
 
 /** Each part under its own heading, with its sources on a line below it. */
 function Parts({ parts }: { parts: FactPart[] }) {
@@ -31,8 +31,8 @@ export const RefundRuleStatus = () => (
   <Note title="Where the tax refund rule stands" testId="refund-rule-status" asOf parts={REFUND_RULE_STATUS} />
 );
 
-/** The largest credit and the earliest refund date for this filing season. */
-export const FilingSeasonFacts = () => <Note title="For the 2027 filing season" testId="filing-season-facts" parts={SEASON_FACTS} />;
+/** The largest credit, the earliest refund date and the new question on Form 1040 for this filing season. */
+export const FilingSeasonFacts = () => <Note title="For the 2027 filing season" testId="filing-season-facts" parts={[...SEASON_FACTS, FORM_1040_QUESTION]} />;
 
 /** Two checks that are easy to mix up: an agency checking documents, and a taxpayer answering on a return. */
 export const TwoStatusChecks = () => <Note title="Two separate checks of status" testId="two-status-checks" parts={TWO_CHECKS} />;

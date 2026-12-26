@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { FACTS, REFUND_RULE_STATUS, SEASON_FACTS, SOURCES, TWO_CHECKS, fillFacts, sourceFor } from '../src/tools/shared-policy-facts/policy-facts.ts';
+import { FACTS, FORM_1040_QUESTION, REFUND_RULE_STATUS, SEASON_FACTS, SOURCES, TWO_CHECKS, fillFacts, sourceFor } from '../src/tools/shared-policy-facts/policy-facts.ts';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const readJson = (path) => JSON.parse(read(path));
@@ -52,7 +52,7 @@ test('document checks for SNAP and Medicaid stay apart from the tax return answe
 });
 
 test('every shared sentence is plain ASCII, has a source and leaves no blank to fill', () => {
-  [...REFUND_RULE_STATUS, ...SEASON_FACTS, ...TWO_CHECKS].forEach((part) => {
+  [...REFUND_RULE_STATUS, ...SEASON_FACTS, FORM_1040_QUESTION, ...TWO_CHECKS].forEach((part) => {
     assert.ok(part.sources.length > 0, part.id);
     [part.heading, ...part.paragraphs].forEach((text) => {
       assert.doesNotMatch(text, TOKEN, part.id);
@@ -92,4 +92,15 @@ test('nothing in the glossary or IRS letter help tells people to fill out Schedu
   // An instruction to fill out or file the schedule: matches "fill out Schedule 3-A with", not "the final Schedule 3-A".
   // https://regex101.com/?regex=(%3F%3Afill%20out%7Cfile%7Cllene%20el)%20(%3F%3ASchedule%7CAnexo)%203-A&flags=i&testString=fill%20out%20Schedule%203-A%20with
   texts.forEach((text) => assert.doesNotMatch(text, /(?:fill out|file|llene el) (?:Schedule|Anexo) 3-A/i));
+});
+
+test('the Form 1040 question and its lawsuit stay apart from Schedule 3-A and the refund rule suits', () => {
+  const text = FORM_1040_QUESTION.paragraphs.join(' ');
+  assert.match(text, /asks every filer a different question: "At the time you file your return.*lawfully authorized to work in the U\.S\.\?"/);
+  assert.match(text, /do not say what happens if a filer checks No or leaves it blank/);
+  assert.match(text, /No\. 1:26-cv-04317 \(D\.D\.C\.\).*January 4, 2027/);
+  assert.doesNotMatch(REFUND_RULE_STATUS.flatMap((part) => part.paragraphs).join(' '), /04317|Form 1040/);
+  const note = read('../src/pages/notes/filing-season-2027-and-td-10064.tsx');
+  assert.match(note, /two questions, on two forms/);
+  assert.match(note, /FORM_1040_QUESTION\.paragraphs/);
 });
