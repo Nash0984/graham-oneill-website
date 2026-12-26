@@ -142,10 +142,13 @@ test('child care has an answer and a quoted source for all 23 statuses, held her
   assert.match(crosswalk.programs.find((program) => program.id === 'ccdf').goesBy, /child's status/);
 });
 
-test('every program says where to apply, and every jurisdiction names its own application', () => {
+test('every program says where to apply, and the jurisdictions with one application name it', () => {
   assert.deepEqual(Object.keys(apply.programs).sort(), crosswalk.programs.map((program) => program.id).sort());
   Object.entries(apply.programs).forEach(([id, link]) => assert.match(new URL(link.url).hostname, /\.gov$/, id));
-  assert.deepEqual(Object.keys(apply.places).sort(), readJson('jurisdiction-rules').jurisdictions.map((place) => place.id).sort());
+  // A jurisdiction with no entry here keeps each program's own federal finder.
+  const listed = readJson('jurisdiction-rules').jurisdictions.map((place) => place.id);
+  Object.keys(apply.places).forEach((id) => assert.ok(listed.includes(id), id));
+  ['ca', 'dc', 'nm', 'ny', 'nyc', 'pa', 'phl', 'tx', 'va'].forEach((id) => assert.ok(apply.places[id], id));
   Object.entries(apply.places).forEach(([id, place]) => {
     assert.match(new URL(place.url).hostname, /(\.gov|^benefitscal\.com|^www\.yourtexasbenefits\.com)$/, id);
     place.programs.forEach((program) => assert.ok(['snap', 'mcd', 'tanf'].includes(program), `${id} ${program}`));
