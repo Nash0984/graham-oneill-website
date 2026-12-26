@@ -13,8 +13,11 @@ import { WalkthroughVideo } from './walkthrough-video';
 export interface Source { label: string; url: string; detail?: string | null; checkedOn?: string | null; archivedCopy?: boolean }
 /** A shared rule a line reads: its id in Nash0984/benefit-and-tax-rules and the day its version starts. */
 export interface LineRule { id: string; title: string; versionFrom: string }
-/** A worksheet line. `entered` marks an amount the visitor typed, which has no rule behind it. */
-export interface Line { label: string; cents: number; sources: Source[]; entered?: boolean; rule?: LineRule }
+/**
+ * A worksheet line. `entered` marks an amount the visitor typed, which has no rule behind it. `basis` says how a line with
+ * no source was worked out, where that is not from the lines above it.
+ */
+export interface Line { label: string; cents: number; sources: Source[]; entered?: boolean; basis?: string; rule?: LineRule }
 
 /** A day written out, such as January 1, 2026. */
 export const writtenDay = (day: string) => new Date(`${day}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
@@ -136,7 +139,7 @@ export function LinesTable({ caption, lines }: { caption: string; lines: Line[] 
             <tr key={line.label}>
               <th scope="row" data-label="Line">{line.label}</th>
               <td data-label="Amount">{money(line.cents)}</td>
-              <td data-label="Source">{line.entered ? 'Entered above' : <Sources sources={line.sources} />}</td>
+              <td data-label="Source">{line.entered ? 'Entered above' : <Sources sources={line.sources} empty={line.basis} />}</td>
             </tr>
           ))}
         </tbody>

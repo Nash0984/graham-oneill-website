@@ -1,12 +1,16 @@
 // The cross-enrollment summary in cross-enrollment.js: every program the one visit checks, side by side, and the
 // federal links where one program's result opens another. Each answer must be the same program check's answer the
 // results screen shows, and a check the taxpayer did not consent to must stay unchecked.
+import './support/qc-platform-hooks.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import { crossEnrollment, planStep, summaryLead, PROGRAMS } from '../src/tools/tax-credits-and-benefits-screening/cross-enrollment.js';
 import { evaluateHousehold } from '../src/tools/tax-credits-and-benefits-screening/household.js';
 import { snapHousehold } from '../src/tools/tax-credits-and-benefits-screening/households-by-program.js';
+import { SAMPLE_HOUSEHOLD } from '../src/tools/tax-credits-and-benefits-screening/sample-family.js';
+
+const { snapNotLikely, snapScreen } = await import('../src/tools/tax-credits-and-benefits-screening/run-screening.js');
 
 const child = (age, extra) => ({
   relationship: 'child', age, monthsInHome: 12, number: 'ssn_work', citizenOrResident: true,
@@ -18,7 +22,7 @@ const who = evaluateHousehold(roster);
 const input = { ...roster, wagesCents: 2220000, otherIncome: false };
 const memberKeys = snapHousehold(roster, who).memberKeys;
 const ALL = Object.fromEntries(PROGRAMS.map(({ id }) => [id, true]));
-const snapLikely = { likely: true, benefitCents: 53900, otherIncome: false, expeditedDays: null, memberKeys };
+const snapLikely = { likely: true, notLikely: null, benefitCents: 53900, otherIncome: false, expeditedDays: null, memberKeys };
 const visit = (overrides) => ({ input, who, jurisdiction: 'PA', county: 'philadelphia', uses: ALL, snap: snapLikely, referralAgency: null, ...overrides });
 const row = (summary, id) => summary.rows.find((entry) => entry.id === id);
 
@@ -108,11 +112,18 @@ test('the family\'s plan tells the family what to do for each program, with no a
   assert.equal(planStep(row(noSnap, 'schoolMeals')), "Fill out the school meals form from your child's school.");
 });
 
-test('pay over the federal SNAP limit says many jurisdictions use a higher one', () => {
-  const over = row(crossEnrollment(visit({ snap: { ...snapLikely, likely: false, benefitCents: 0 } })), 'snap');
-  assert.equal(over.outcome, 'not_likely');
-  assert.match(over.answer, /federal SNAP limit, but many jurisdictions use a higher one/);
-  assert.match(over.nextStep, /^Apply anyway/);
+test('when SNAP is not likely, the summary gives the SNAP check\'s own reason and next step', () => {
+  const at = (extra) => {
+    const snap = snapScreen({ ...SAMPLE_HOUSEHOLD, ...extra });
+    return row(crossEnrollment(visit({ snap: { ...snapLikely, likely: snap.eligible, notLikely: snapNotLikely(snap), benefitCents: snap.benefitCents } })), 'snap');
+  };
+  const over = at({ wagesCents: 6000000 });
+  assert.deepEqual([over.outcome, over.answer, over.nextStep], ['not_likely', 'wages are over Pennsylvania\'s SNAP limit', 'The SNAP agency decides.']);
+  assert.equal(at({ wagesCents: 4500000 }).answer, 'income after costs is too high for a SNAP amount');
+  assert.equal(at({ jurisdiction: 'KS', liquidResourcesCents: 500000 }).answer, 'cash and bank accounts are over the SNAP limit');
+  const unplaced = at({ wagesCents: 4500000, jurisdiction: '' });
+  assert.match(unplaced.answer, /federal SNAP limit, but many jurisdictions use a higher one/);
+  assert.match(unplaced.nextStep, /^Apply anyway/);
 });
 
 test('where the rules hold no TANF income limit, TANF is not checked, and the lead does not count it as can\'t tell', () => {

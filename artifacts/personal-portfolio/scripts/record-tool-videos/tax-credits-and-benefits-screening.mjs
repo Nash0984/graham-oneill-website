@@ -52,7 +52,7 @@ export const video = {
     await r.say('California; parent, 34, valid work SSN', [place, filerAge, filerNumber]);
     await r.choose(place, 'California');
     await r.type(filerAge, '34');
-    await r.choose(filerNumber, 'Social Security number that is valid for work');
+    await r.choose(filerNumber, 'Social Security number valid for work');
     await r.show(page.getByTestId('button-marital-single'));
     await r.say('Single on December 31', page.getByTestId('button-marital-single'));
     await r.check(page.getByTestId('button-marital-single'));
@@ -65,9 +65,9 @@ export const video = {
       await r.show(relation.nth(index));
       // Each child's caption shows while that child's answers are on screen.
       if (index === 0) await r.say('Children ages 4 and 7 live there year-round', [relation.nth(index), personAge.nth(index), personNumber.nth(index)]);
-      await r.choose(relation.nth(index), 'Son or daughter, including adopted, step and eligible foster children');
+      await r.choose(relation.nth(index), 'Son or daughter');
       await r.type(personAge.nth(index), age);
-      await r.choose(personNumber.nth(index), 'Social Security number that is valid for work');
+      await r.choose(personNumber.nth(index), 'Social Security number valid for work');
     }
     const lunch = page.getByTestId('check-person-1-inSchoolWithMeals');
     await r.show(lunch);

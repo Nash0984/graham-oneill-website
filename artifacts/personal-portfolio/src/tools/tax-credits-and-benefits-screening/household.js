@@ -9,20 +9,22 @@ const SOURCE = RULES.sources;
 const cite = (source, detail) => ({ label: source.label, url: source.url, detail, checkedOn: RULES.checkedOn });
 
 /** How a person is related, as the qualifying child test words it (26 U.S.C. 152(c)(2)). */
+/** The labels fit a phone's menu; RELATIONSHIP_HINT says who else each one covers. */
 export const RELATIONSHIPS = [
-  { id: 'child', label: 'Son or daughter, including adopted, step and eligible foster children', child: true },
-  { id: 'descendant', label: 'Grandchild or another descendant of a child', child: true },
-  { id: 'sibling', label: 'Brother, sister, stepbrother or stepsister', child: true },
-  { id: 'sibling_descendant', label: 'Niece, nephew or another descendant of a brother or sister', child: true },
+  { id: 'child', label: 'Son or daughter', child: true },
+  { id: 'descendant', label: 'Grandchild or great-grandchild', child: true },
+  { id: 'sibling', label: 'Brother or sister', child: true },
+  { id: 'sibling_descendant', label: 'Niece or nephew', child: true },
   { id: 'parent', label: 'Parent or grandparent', child: false },
-  { id: 'other_relative', label: 'Another relative, such as an aunt, uncle or in-law', child: false },
+  { id: 'other_relative', label: 'Another relative', child: false },
   { id: 'not_related', label: 'Not related', child: false },
 ];
+export const RELATIONSHIP_HINT = "Son or daughter includes adopted, step and eligible foster children. Brother or sister includes stepbrothers and stepsisters. A grandchild's, niece's or nephew's own children count with them. An aunt, uncle or in-law is another relative.";
 
 /** The number a person has, as the credits word it. Only a Social Security number valid for work counts. */
 export const NUMBER_TYPES = [
-  { id: 'ssn_work', label: 'Social Security number that is valid for work' },
-  { id: 'ssn_no_work', label: 'Social Security number marked "not valid for employment"' },
+  { id: 'ssn_work', label: 'Social Security number valid for work' },
+  { id: 'ssn_no_work', label: 'Social Security number, not for work' },
   { id: 'itin', label: 'ITIN only' },
   { id: 'none', label: 'No number yet' },
 ];

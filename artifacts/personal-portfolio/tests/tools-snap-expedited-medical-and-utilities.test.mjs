@@ -8,7 +8,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-const { ALASKA_AREAS, ALASKA_UTILITY_REGIONS, SNAP_RULES_DAY, SNAP_RULE_BOOK, elderlyAge, elderlyOrDisabled, expeditedService, farmworkerNewSource, medicalDeduction, snapPlace, utilityAllowance } = await import('../src/tools/tax-credits-and-benefits-screening/snap-rules.js');
+const { ALASKA_AREAS, ALASKA_UTILITY_REGIONS, SNAP_RULES_DAY, SNAP_RULE_BOOK, elderlyAge, elderlyOrDisabled, expeditedService, farmworkerNewSource, medicalDeduction, shownRule, snapPlace, utilityAllowance, UTILITY_KINDS } = await import('../src/tools/tax-credits-and-benefits-screening/snap-rules.js');
+const { JURISDICTIONS } = await import('../src/tools/tax-credits-and-benefits-screening/jurisdictions.js');
 const { snapScreen } = await import('../src/tools/tax-credits-and-benefits-screening/run-screening.js');
 const EXAMPLES = JSON.parse(readFileSync(new URL('../src/tools/benefit-and-tax-rules/worked-examples.json', import.meta.url), 'utf8'));
 
@@ -166,6 +167,27 @@ test('every area and region of Alaska the intake offers is one the shared rules 
   for (const [place, area] of [['Nenana, Skwentna', 'alaska-rural-1'], ['Bethel', 'alaska-rural-2'], ['Cold Bay and Adak.', 'alaska-urban'], ['Seldovia', 'alaska-rural-1'], ['North Slope', 'alaska-rural-2']]) {
     assert.ok(ALASKA_AREAS.find((entry) => entry.id === area).places.includes(place), `${place}: ${area}`);
   }
+});
+
+test('the utility allowance names the federal rule and the household\'s own agency, and no other jurisdiction\'s', () => {
+  // Until December 26, 2026 Pennsylvania's allowance listed 16 other jurisdictions' notices.
+  const pages = SNAP_RULE_BOOK.explain('snap.standard-utility-allowance', SNAP_RULES_DAY).sources.map((source) => source.url).filter((url) => !url.startsWith('https://www.ecfr.gov/'));
+  assert.ok(pages.length > 10, 'the shared rule itself lists many agencies');
+  const seen = new Map();
+  for (const { code } of JURISDICTIONS) {
+    for (const { id: kind } of UTILITY_KINDS) {
+      const { published, facts } = utilityAllowance({ jurisdiction: code, newYorkArea: 'rest-of-state', alaskaUtilityRegion: 'central', kind, size: 3 });
+      if (!published) continue;
+      const own = shownRule('snap.standard-utility-allowance', facts).sources.map((source) => source.url).filter((url) => !url.startsWith('https://www.ecfr.gov/'));
+      assert.ok(own.length > 0 && own.length <= 3, `${code} ${kind} names its own agency: ${own.length}`);
+      for (const url of own) {
+        const host = new URL(url).hostname;
+        assert.ok(!seen.has(host) || seen.get(host) === code || host.endsWith('usda.gov'), `${host} is shown for ${seen.get(host)} and ${code}`);
+        seen.set(host, code);
+      }
+    }
+  }
+  assert.ok(seen.size > 30);
 });
 
 test('an elderly or disabled member lifts the gross income test, as rule snap.gross-fail says', () => {

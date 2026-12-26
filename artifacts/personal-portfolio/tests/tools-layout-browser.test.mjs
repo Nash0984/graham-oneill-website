@@ -283,3 +283,89 @@ test('a DC parent over the Medicaid limit is told of the Healthy DC Plan and whe
     await context.close();
   }
 });
+
+test('a family between the federal SNAP limit and Pennsylvania\'s own may get SNAP, at phone width', async () => {
+  // Until December 26, 2026 this family was told it was not likely to get SNAP, and the pay chart stopped at $35,000.
+  const { page, context, errors, next, review } = await sampleFamilyIn('PA', { width: 390, height: 844 }, 'Quality review');
+  try {
+    await page.goto(`${site.baseURL}/tools/tax-credits-and-benefits-screening?step=income&change=1`);
+    await page.getByTestId('input-wages').fill('39600');
+    await next();
+    await review();
+    await page.goto(`${site.baseURL}/tools/tax-credits-and-benefits-screening?step=expenses&change=1`);
+    await page.getByTestId('button-utility-kind-heating-and-cooling').check();
+    await next();
+    await review();
+    await page.getByRole('button', { name: 'See the results' }).click();
+    // $3,300 - $660 - $217 = $2,423; half $1,211.50; $1,000 rent and the $887 allowance - $1,211.50 = $675.50; net $1,747.50, rounded to $1,748; 30% is $525; $808 - $525.
+    await page.getByTestId('text-snap-estimate').filter({ hasText: '$283' }).waitFor();
+    assert.match(await page.getByTestId('text-snap-own-limit').innerText(), /over the federal limit of \$2,960 for 3 people and under Pennsylvania's own limit of \$4,554/u);
+    assert.match(await page.getByTestId('year-total').innerText(), /SNAP is counted at its February 2027 amount for 12 months/u);
+    assert.doesNotMatch(await page.locator('figcaption').innerText(), /SNAP stops after about \$35,000/u);
+    await page.getByTestId('tip-snap').locator(':scope > summary').click();
+    const tip = page.getByTestId('tip-snap');
+    await tip.getByText('Gross income limit for 3 people in Pennsylvania (200% of poverty)').waitFor();
+    await tip.getByText('The wages for the year, divided by 12').first().waitFor();
+    assert.match(await page.getByTestId('text-snap-household').innerText(), /Rule: people who live together and buy food and make meals together are one SNAP household/u);
+    // The allowance's row links the federal rule and Pennsylvania's handbook, and no other jurisdiction's page.
+    const hosts = await tip.locator('tr').filter({ hasText: 'Standard utility allowance' }).locator('a').evaluateAll((links) => links.map((link) => new URL(link.href).hostname));
+    assert.ok(hosts.length >= 2 && hosts.every((host) => host === 'www.ecfr.gov' || host.endsWith('.state.pa.us')), hosts.join(', '));
+    await page.getByTestId('tip-coverage').locator(':scope > summary').click();
+    await page.getByTestId('tip-coverage').getByText('reads the answer to the citizenship and status question').waitFor();
+    // The three buttons at the end stand at least 8 px apart, side by side or stacked.
+    const boxes = await page.locator('.screener-actions button').evaluateAll((buttons) => buttons.map((button) => button.getBoundingClientRect().toJSON()));
+    assert.equal(boxes.length, 3);
+    for (const [index, box] of boxes.slice(1).entries()) {
+      const before = boxes[index];
+      assert.ok(box.left - before.right >= 8 || box.top - before.bottom >= 8, `button ${index + 2} is apart from the one before it`);
+    }
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'the results fit a phone');
+    assert.deepEqual(errors, []);
+  } finally {
+    await context.close();
+  }
+});
+
+test('every choice in the household step\'s menus fits its menu on a 360 px phone', async () => {
+  const { page, context } = await site.openPage();
+  try {
+    await page.setViewportSize({ width: 360, height: 780 });
+    await page.goto(`${site.baseURL}/tools/tax-credits-and-benefits-screening`);
+    await page.getByTestId('button-sample-signed').click();
+    await page.getByTestId('text-snap-estimate').waitFor();
+    await page.goto(`${site.baseURL}/tools/tax-credits-and-benefits-screening?step=household&change=1`);
+    await page.getByRole('heading', { level: 1, name: 'The taxpayer and the household' }).waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    const cut = await page.locator('select').evaluateAll((menus) => menus.flatMap((menu) => {
+      const style = getComputedStyle(menu);
+      const pen = document.createElement('canvas').getContext('2d');
+      pen.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      const room = menu.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      return [...menu.options].filter((option) => pen.measureText(option.label).width > room).map((option) => `${option.label} needs ${Math.ceil(pen.measureText(option.label).width)} of ${Math.floor(room)} px`);
+    }));
+    assert.deepEqual(cut, []);
+  } finally {
+    await context.close();
+  }
+});
+
+test('the immigration status answer names each program that depends on the person, so the count matches the rows', async () => {
+  const { page, context } = await site.openPage();
+  try {
+    await page.goto(`${site.baseURL}/tools/benefits-by-immigration-status?step=table`);
+    await page.getByRole('heading', { level: 1, name: 'Every status and program' }).waitFor();
+    await page.locator('tbody th a').filter({ hasText: 'Green card' }).first().click();
+    await page.getByLabel('Where do they live?').selectOption('pa');
+    const lines = page.locator('.status-lead-lines');
+    await lines.filter({ hasText: 'Some people can get Medicaid sooner.' }).waitFor();
+    assert.match(await lines.innerText(), /1 more depends on the person or the place: SSI\./u);
+    // The two rows that read as depending on the person are the two the lines name.
+    const rows = await page.locator('.status-row').filter({ has: page.locator('.status-mark-S') }).locator('.status-row-name').allInnerTexts();
+    assert.equal(rows.length, 2);
+    // Medicare's work credits have a plain page behind them.
+    await page.getByTestId('row-program-mcr').getByRole('button').click();
+    await page.getByTestId('row-program-mcr').getByRole('link', { name: 'SSA, How You Earn Credits' }).waitFor();
+  } finally {
+    await context.close();
+  }
+});

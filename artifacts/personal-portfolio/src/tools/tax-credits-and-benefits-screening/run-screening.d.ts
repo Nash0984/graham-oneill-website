@@ -1,5 +1,6 @@
 // Types for run-screening.js, so the site's pages type-check without compiling the copied qc_platform code.
 import type { StatusAnswer } from './household.js';
+import type { SnapLimits } from './snap-income-and-asset-limits.js';
 
 export type FilingStatus = 'single' | 'head_of_household' | 'married_filing_jointly';
 export interface Household {
@@ -93,10 +94,18 @@ export interface SnapScreen {
   eligible: boolean;
   grossFail: boolean;
   netFail: boolean;
-  ineligibleReason: string | null;
+  /** The first test the household did not pass, or null when it is eligible. */
+  failedTest: 'gross' | 'assets' | 'net' | 'amount' | null;
+  /** The jurisdiction's name, or '' when the intake does not say where the household lives. */
+  placeName: string;
+  /** The agency's own income and asset limits (snap-income-and-asset-limits.js). */
+  limits: SnapLimits;
   benefitCents: number;
   maximumBenefitCents: number;
+  /** The gross income limit used: the agency's own where it has one, or the federal one. */
   grossLimitCents: number;
+  federalGrossLimitCents: number;
+  liquidResourcesCents: number | null;
   netLimitCents: number;
   /** Whether a member is at or over the elderly age (rule snap.elig.elderly-age) or gets disability benefits. */
   elderlyOrDisabled: { elderlyOrDisabled: boolean; elderly: number; disabilityBenefits: boolean; age: number };
@@ -129,6 +138,7 @@ export function refundedPortion(amounts: Pick<TaxReturn, 'taxCents' | 'childCred
 export const CREDIT_REFUND_SOURCES: Source[];
 export function taxReturn(household: Household): TaxReturn;
 export function snapScreen(household: Household): SnapScreen;
+export function snapNotLikely(snap: SnapScreen): { lead: string; answer: string; nextStep: string } | null;
 export function payCurve(household: Household, options?: { stepCents?: number; topCents?: number }): PayPoint[];
 export const LINKS: { refundNotCounted: Source; consentToShare: Source; refundNotCountedMonths: number };
 export const FILING_STATUSES: { id: FilingStatus; label: string; needsChild: boolean }[];

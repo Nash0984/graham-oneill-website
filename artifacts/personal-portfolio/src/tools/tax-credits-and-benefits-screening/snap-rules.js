@@ -141,11 +141,24 @@ export function shownRule(id, facts = {}, keep = () => true) {
   const explained = SNAP_RULE_BOOK.explain(id, SNAP_RULES_DAY);
   const picked = pickedRules(id, facts).map((ref) => SNAP_RULE_BOOK.explain(ref, SNAP_RULES_DAY));
   const seen = new Set();
-  const sources = [explained, ...picked].flatMap((rule) => rule.sources)
+  // A rule with a figure for each jurisdiction lists every jurisdiction's notice beside the federal rule. This household needs
+  // the federal rule and its own agency's notice, which is either on the rule its figure comes from or in that list.
+  const ownPage = AGENCY_PAGES[facts.jurisdiction_code];
+  const general = facts.jurisdiction_code
+    ? { ...explained, sources: explained.sources.filter((source) => isFederalRegulation(source) || (ownPage && new URL(source.url).hostname.endsWith(ownPage))) }
+    : explained;
+  const sources = [general, ...picked].flatMap((rule) => rule.sources)
     .map((source) => ({ label: source.label.replace(/ \(eCFR, .*\)$/u, ''), url: source.url, detail: null }))
     .filter((source) => keep(source) && !seen.has(source.url) && seen.add(source.url));
   return { rule: { id: explained.id, title: explained.title, versionFrom: explained.inForceFrom }, sources };
 }
+
+const isFederalRegulation = (source) => source.label.startsWith('7 CFR');
+/** Whose page each agency notice is, for the jurisdictions whose allowance the rule holds itself, with no rule of its own. */
+const AGENCY_PAGES = {
+  AK: 'health.alaska.gov', CO: 'coloradosos.gov', DC: 'dhs.dc.gov', IN: 'in.gov', MI: 'michigan.gov', MN: 'state.mn.us', MO: 'mo.gov', MT: 'mt.gov',
+  NC: 'ncdhhs.gov', ND: 'nd.gov', NE: 'ne.gov', NH: 'nh.gov', OR: 'oregon.gov', SD: 'sd.gov', WV: 'wv.gov',
+};
 
 /** The rules a case rule's matching case reads its figure from, such as snap.state.hcsua.ca for California. */
 function pickedRules(id, facts) {

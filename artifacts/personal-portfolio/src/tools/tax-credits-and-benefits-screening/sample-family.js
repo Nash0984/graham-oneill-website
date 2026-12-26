@@ -51,7 +51,7 @@ export const WAGE_CHOICES = [
   { cents: 2220000, label: '$22,200', note: 'The sample family' },
   { cents: 900000, label: '$9,000', note: 'Part of the year' },
   { cents: 3000000, label: '$30,000', note: 'The credit gets smaller' },
-  { cents: 4500000, label: '$45,000', note: 'Over the federal SNAP limit' },
+  { cents: 4500000, label: '$45,000', note: 'SNAP has stopped' },
 ];
 
 /** Highest monthly rent, child care, medical costs or utilities a visitor can enter. */

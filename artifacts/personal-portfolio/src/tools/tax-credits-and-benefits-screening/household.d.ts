@@ -79,6 +79,8 @@ export interface HouseholdEvaluation {
   notes: string[];
 }
 export const RELATIONSHIPS: { id: RelationshipId; label: string; child: boolean }[];
+/** Who else each relationship covers, for the hint over the menu. */
+export const RELATIONSHIP_HINT: string;
 export const NUMBER_TYPES: { id: NumberTypeId; label: string }[];
 export const STATUS_ANSWERS: { id: StatusAnswer; label: string }[];
 export function isStatusAnswer(value: unknown): value is StatusAnswer;

@@ -1324,7 +1324,7 @@ function AnswerSheet({
     const wait = opening.length;
     // A program that covers some people during the wait and everyone after it is named once, in the line about the wait.
     const soonerForSome = opening.filter((program) => pick(['S']).includes(program)).map((program) => inSentence(program.shortName));
-    const some = pick(['S', 'U', 'C']).filter((program) => !opening.includes(program)).length;
+    const depends = pick(['S', 'U', 'C']).filter((program) => !opening.includes(program)).map((program) => inSentence(program.shortName));
     let noLine = '';
     if (no.length > NAMED_NOES) noLine = `No to ${no.length}, including ${spoken(no.slice(0, NAMED_NOES))}.`;
     else if (no.length > 0) noLine = `No to ${spoken(no)}.`;
@@ -1363,9 +1363,10 @@ function AnswerSheet({
               {soonerForSome.length > 0 && ` Some people can get ${spoken(soonerForSome)} sooner.`}
             </li>
           )}
-          {some > 0 && (
+          {depends.length > 0 && (
             <li>
-              {some} {some === 1 ? 'depends' : 'depend'} on the person or the place.
+              {depends.length} {wait > 0 && soonerForSome.length > 0 ? 'more ' : ''}{depends.length === 1 ? 'depends' : 'depend'} on the person or the place
+              {depends.length <= NAMED_NOES ? `: ${spoken(depends)}` : ''}.
             </li>
           )}
         </ul>
@@ -1414,6 +1415,7 @@ function AnswerSheet({
     const count = (codes: string[]) => STATUSES.filter((entry) => codes.includes(at(entry))).length;
     const opening = STATUSES.filter((entry) => opensLater(entry, index, place));
     const wait = opening.length;
+    const soonerForSome = opening.filter((entry) => at(entry) === 'S').length;
     const some = STATUSES.filter((entry) => ['S', 'U', 'C'].includes(at(entry)) && !opening.includes(entry)).length;
     sheet = (
       <>
@@ -1428,10 +1430,10 @@ function AnswerSheet({
           <span>{where ? `immigration statuses can get it now in ${where}` : 'immigration statuses can get it now'}</span>
         </p>
         <ul className="status-lead-lines">
-          {wait > 0 && <li>{wait} more can after the five-year wait.</li>}
+          {wait > 0 && <li>{wait} more can after the five-year wait.{soonerForSome > 0 ? ` Some people in ${soonerForSome === wait ? (wait === 1 ? 'it' : 'them') : `${soonerForSome} of them`} can get it sooner.` : ''}</li>}
           {some > 0 && (
             <li>
-              {some} {some === 1 ? 'depends' : 'depend'} on the person or the place.
+              {some} {soonerForSome > 0 ? 'more ' : ''}{some === 1 ? 'depends' : 'depend'} on the person or the place.
             </li>
           )}
         </ul>

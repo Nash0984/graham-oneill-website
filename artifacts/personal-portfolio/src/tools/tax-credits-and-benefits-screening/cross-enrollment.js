@@ -79,7 +79,7 @@ const wicAnswer = (likely, served) => namedOr(likely, `${likely.length} of the $
  *   jurisdiction: string,
  *   county: string,
  *   uses: Record<string, boolean> | null,
- *   snap: { likely: boolean, benefitCents: number, otherIncome: boolean, expeditedDays: number | null, memberKeys: string[], noncitizen?: boolean },
+ *   snap: { likely: boolean, notLikely: { answer: string, nextStep: string } | null, benefitCents: number, otherIncome: boolean, expeditedDays: number | null, memberKeys: string[], noncitizen?: boolean },
  *   referralAgency: string | null,
  * }} visit
  */
@@ -102,7 +102,7 @@ export function crossEnrollment({ input, who, jurisdiction, county, uses, snap, 
   function rowFor(id) {
     if (id === 'snap') {
       if (snap.noncitizen) return { id, outcome: 'cant_tell', answer: 'a member may not be an eligible non-citizen, which changes who and what SNAP counts', nextStep: referred('SNAP'), opensFrom: null };
-      if (!snap.likely) return unchecked(id, 'not_likely', 'wages are over the federal SNAP limit, but many jurisdictions use a higher one', 'Apply anyway: the limit where the family lives may be higher. The SNAP agency decides.');
+      if (!snap.likely) return unchecked(id, 'not_likely', snap.notLikely.answer, snap.notLikely.nextStep);
       const amount = `${snap.otherIncome ? 'on wages alone, about' : 'about'} ${dollars(snap.benefitCents)} a month`;
       const fast = snap.expeditedDays ? `, possibly within ${snap.expeditedDays} days` : '';
       return { id, outcome: snap.otherIncome ? 'cant_tell' : 'likely', answer: `${amount}${fast}`, nextStep: referred('SNAP'), opensFrom: null };
