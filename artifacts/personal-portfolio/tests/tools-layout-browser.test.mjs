@@ -251,6 +251,9 @@ test('a family in New York gives where it lives, and the TANF answer says what i
     await page.getByTestId('button-new-york-area-rest-of-state').check();
     await next();
     await review();
+    // A changed answer clears the results worked from the old one, so their address opens the quality review.
+    await page.goto(`${site.baseURL}/tools/tax-credits-and-benefits-screening?step=results`);
+    await review();
     await page.getByRole('button', { name: 'See the results' }).click();
     await page.getByTestId('text-tanf-answer').filter({ hasText: "Can't tell yet." }).waitFor();
     await page.getByTestId('tanf').getByText("New York's TANF income test turns on which county the family lives in").waitFor();

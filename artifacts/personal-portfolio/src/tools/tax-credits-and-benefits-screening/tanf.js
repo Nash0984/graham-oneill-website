@@ -170,13 +170,15 @@ const OPEN_FACT_WORDS = {
  * so an answer it gives holds whichever is true, and an answer that rests on one is "can't tell".
  */
 function openFacts(code, adults, { rentCents = null, newYorkArea = null }) {
+  // Massachusetts uses its lower standard for a family that pays no rent, which the intake says.
+  const lowerStandard = code === 'MA' && rentCents === 0 ? [true] : [true, false];
   const eitherForCouple = adults > 1 ? [true, false] : [false];
   const rentCounted = { NY: [rentCents], VT: [rentCents, Math.max(rentCents ?? 0, VERMONT_HOUSING_COUNTED_CENTS)] }[code] ?? [];
   return {
     tanf_employed_members: adults > 1 ? [1, 2] : [1],
     tanf_both_parents_able_to_work: eitherForCouple,
     two_parent_family: eitherForCouple,
-    tanf_lower_housing_standard_applies: [true, false],
+    tanf_lower_housing_standard_applies: lowerStandard,
     virginia_tanf_group_iii_locality: [true, false],
     vermont_chittenden_county: [true, false],
     new_york_social_services_district: code === 'NY' ? districtsFor(newYorkArea) : [],
@@ -185,9 +187,36 @@ function openFacts(code, adults, { rentCents = null, newYorkArea = null }) {
 }
 
 /**
+ * The most an agency takes off pay for one child's care, in cents a month, as the shared rules' notes give it for Alaska and
+ * Montana, with DC's lower figure for a child 2 or older. The other tests leave child care out with no figure, so the first
+ * stands in for theirs. Vermont takes none off: it pays for care another way.
+ */
+const CHILD_CARE_CENTS = 20000;
+const DC_OLDER_CHILD_CARE_CENTS = 17500;
+const DC_OLDER_CHILD_AGE = 2;
+/** What Maine adds to its standard for a family whose housing costs reach half of its income. */
+const MAINE_HOUSING_CENTS = 30000;
+/** The most New York adds to its standard for a family that pays for its own heat. */
+const NEW_YORK_HEAT_CENTS = 18600;
+
+/**
+ * Costs on the intake that a new applicant's test leaves out, as the notes of the shared rules name them, each with the most it
+ * could lift the family's limit. A family over the limit that these could bring under it gets "can't tell", with the cost named.
+ */
+function costsLeftOut(code, group, monthlyEarningsCents, { childCareCents = 0, rentCents = null, utilityCostsCents = 0, utilityKind = 'none' }) {
+  const mostForCare = group.filter(isMinorChild).reduce((sum, child) => sum + (code === 'DC' && child.age >= DC_OLDER_CHILD_AGE ? DC_OLDER_CHILD_CARE_CENTS : CHILD_CARE_CENTS), 0);
+  return [
+    { cents: code === 'VT' ? 0 : Math.min(childCareCents, mostForCare), words: 'what the family pays for child care' },
+    { cents: code === 'ME' && ((rentCents ?? 0) + utilityCostsCents) * 2 >= monthlyEarningsCents ? MAINE_HOUSING_CENTS : 0, words: "housing costs that reach half of the family's income" },
+    { cents: code === 'NY' && utilityKind === 'heating-and-cooling' ? NEW_YORK_HEAT_CENTS : 0, words: 'what the family pays for its own heat' },
+  ].filter((cost) => cost.cents > 0);
+}
+
+/**
  * The jurisdiction's screening test for a new applicant, which takes the agency's deductions off earnings itself. Returns the
  * highest pay that passes whatever the open facts are (`sureCents`), the highest that passes for some mix of them
- * (`mostCents`), and `turnsOn`, the words for the open facts that decide it at a given pay.
+ * (`mostCents`), `turnsOn`, the words for the open facts that decide it at a given pay, and `passesWith`, whether a given pay
+ * passes for some mix once a further amount comes off countable income. A test of gross pay takes nothing further off.
  */
 function newApplicantBounds(code, id, { size, adults, monthlyFplCents, input }) {
   const read = factsRead(id);
@@ -207,7 +236,15 @@ function newApplicantBounds(code, id, { size, adults, monthlyFplCents, input }) 
     const first = passes(mix, earnedCents);
     return values.some((each) => each !== mix[fact] && passes({ ...mix, [fact]: each }, earnedCents) !== first);
   })).map(([fact]) => OPEN_FACT_WORDS[fact](code));
-  return { sureCents: Math.min(...highest), mostCents: Math.max(...highest), turnsOn };
+  const grossLimit = `tanf.gross-income-limit.${code.toLowerCase()}`;
+  const passesWith = (earnedCents, lessCents) => mixes.some((mix) => {
+    const facts = { ...known, ...mix };
+    if (RULES_BY_ID.has(grossLimit) && earnedCents > value(grossLimit, facts)) return false;
+    return value(id, read.has('tanf_monthly_unearned_income')
+      ? { ...facts, tanf_monthly_gross_earned_income: earnedCents, tanf_monthly_unearned_income: -lessCents }
+      : { ...facts, tanf_monthly_gross_earned_income: Math.max(0, earnedCents - lessCents) }) === true;
+  });
+  return { sureCents: Math.min(...highest), mostCents: Math.max(...highest), turnsOn, passesWith };
 }
 
 /** Phrases as one: "a", "a and b", "a, b and c". */
@@ -298,7 +335,7 @@ export function tanf(input, evaluation, jurisdictionCode, county) {
   const annualFplCents = value('fpl.annual.guideline-for-household', { household_size: group.length, lives_in_alaska: code === 'AK', lives_in_hawaii: code === 'HI' });
   const adults = Math.max(1, group.filter(isTaxUnitAdult).length);
   const monthlyFplCents = Math.round(annualFplCents / MONTHS_PER_YEAR);
-  if (testForNew) return newApplicantAnswer({ base, code, id: testForNew, adults, monthlyFplCents, input, monthlyEarningsCents, incomeNotKnown, grant, grantLine });
+  if (testForNew) return newApplicantAnswer({ base, group, code, id: testForNew, adults, monthlyFplCents, input, monthlyEarningsCents, incomeNotKnown, grant, grantLine });
 
   const { rules: ruleIds, takesOff } = INCOME_TESTS[code];
   const { sureCents, mostCents } = earningsBounds(code, group.length, adults, monthlyFplCents, maximumGrantCents);
@@ -335,13 +372,20 @@ export function tanf(input, evaluation, jurisdictionCode, county) {
 }
 
 /** The answer where the shared rules hold the jurisdiction's screening test for a new applicant, deductions included. */
-function newApplicantAnswer({ base, code, id, adults, monthlyFplCents, input, monthlyEarningsCents, incomeNotKnown, grant, grantLine }) {
+function newApplicantAnswer({ base, group, code, id, adults, monthlyFplCents, input, monthlyEarningsCents, incomeNotKnown, grant, grantLine }) {
   const { jurisdiction, familySize } = base;
-  const { sureCents, mostCents, turnsOn } = newApplicantBounds(code, id, { size: familySize, adults, monthlyFplCents, input });
+  const { sureCents, mostCents, turnsOn, passesWith } = newApplicantBounds(code, id, { size: familySize, adults, monthlyFplCents, input });
+  const over = monthlyEarningsCents > mostCents;
+  const leftOut = over ? costsLeftOut(code, group, monthlyEarningsCents, input) : [];
   let result; let reason;
-  if (monthlyEarningsCents > mostCents) {
+  if (leftOut.length > 0 && passesWith(monthlyEarningsCents, leftOut.reduce((sum, cost) => sum + cost.cents, 0))) {
+    result = 'cant_tell';
+    reason = `Pay alone is over ${jurisdiction.name}'s TANF income limit for a family of ${familySize}. The agency may also count ${listOf(leftOut.map((cost) => cost.words))}. That could bring the family under the limit, and this screen does not work it out.${incomeNotKnown ? ` ${incomeNotKnown}` : ''}`;
+  } else if (over) {
     result = 'not_likely';
-    reason = `${input.otherIncome === true ? 'Wages alone are' : 'Earnings are'} over ${jurisdiction.name}'s TANF income limit for a family of ${familySize}, after the deductions the agency takes off pay.${code === 'NY' ? ' A family that pays for its own heat has a higher limit.' : ''} This check leaves out some costs and special cases, so a family near the limit can still apply.`;
+    reason = `${input.otherIncome === true ? 'Wages alone are' : 'Earnings are'} over ${jurisdiction.name}'s TANF income limit for a family of ${familySize}, after the deductions the agency takes off pay.${{
+      NY: ' A family that pays for its own heat has a higher limit.', ME: ' A family whose housing costs reach half of its income has a higher limit.',
+    }[code] ?? ''} This check leaves out ${code === 'VT' ? '' : 'child care costs and '}special cases, so a family near the limit can still apply.`;
   } else if (incomeNotKnown) {
     result = 'cant_tell';
     reason = `Wages alone are not over a TANF limit the screen knows for ${jurisdiction.name}. ${incomeNotKnown}`;

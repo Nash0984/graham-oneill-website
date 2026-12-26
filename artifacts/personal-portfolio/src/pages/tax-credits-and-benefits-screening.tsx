@@ -178,11 +178,11 @@ function problemsOn(question: Question, answers: Answers): Errors {
   if (question === 'income' && answers.otherIncome === null) errors.otherIncome = 'Select whether anyone in the household had income other than wages.';
   if (question === 'income' && answers.disabilityBenefits === null) errors.disabilityBenefits = 'Select whether anyone in the household gets disability benefits.';
   if (question === 'income' && answers.destituteFarmworker === null) errors.destituteFarmworker = 'Select whether the household is a destitute migrant or seasonal farmworker household.';
-  if (question === 'expenses' && answers.utilityKind === null) errors.utilityKind = 'Select the utilities the household pays apart from rent or mortgage.';
   if (question === 'expenses' && answers.household.jurisdiction === NEW_YORK && answers.newYorkArea === null) errors.newYorkArea = 'Select where in New York the household lives.';
-  if (question === 'expenses' && answers.household.jurisdiction === ALASKA) {
-    if (answers.alaskaArea === null) errors.alaskaArea = 'Select the SNAP area of Alaska the household lives in.';
-    if (answers.utilityKind !== null && answers.utilityKind !== 'none' && answers.alaskaUtilityRegion === null) errors.alaskaUtilityRegion = 'Select the utility region of Alaska the household lives in.';
+  if (question === 'expenses' && answers.household.jurisdiction === ALASKA && answers.alaskaArea === null) errors.alaskaArea = 'Select the SNAP area of Alaska the household lives in.';
+  if (question === 'expenses' && answers.utilityKind === null) errors.utilityKind = 'Select the utilities the household pays apart from rent or mortgage.';
+  if (question === 'expenses' && answers.household.jurisdiction === ALASKA && answers.utilityKind !== null && answers.utilityKind !== 'none' && answers.alaskaUtilityRegion === null) {
+    errors.alaskaUtilityRegion = 'Select the utility region of Alaska the household lives in.';
   }
   if (question === 'income' && !errors.wagesCents && !errors.withheldCents) {
     if ((readAmount('withheldCents', answers.texts.withheldCents) ?? 0) > (readAmount('wagesCents', answers.texts.wagesCents) ?? 0)) {
@@ -306,9 +306,9 @@ function saved(): Saved | null {
         alaskaUtilityRegion: answers.alaskaUtilityRegion ?? null,
         consents: restoredConsents(answers.consents),
       },
-      // Results saved before the intake asked about other income, the SNAP questions, the status question or where in Alaska are worked out again once those are answered.
+      // Results saved before the intake asked about other income, the SNAP questions, the status question or where in Alaska, or for another place, are worked out again once those are answered.
       results: typeof raw?.results?.otherIncome === 'boolean' && raw.results.liquidResourcesCents !== undefined && raw.results.statusAtFiling !== undefined
-        && !(raw.results.jurisdiction === ALASKA && !raw.results.alaskaArea) ? raw.results : null,
+        && raw.results.jurisdiction === (answers.household?.jurisdiction ?? '') && !(raw.results.jurisdiction === ALASKA && !raw.results.alaskaArea) ? raw.results : null,
     };
   } catch {
     return null;
@@ -442,13 +442,12 @@ function Radios<T extends string | number>({ title, headingRef, hint, name, opti
                   name={name}
                   checked={value === option.value}
                   disabled={option.disabled}
-                  aria-describedby={option.hint ? `${optionId}-hint` : undefined}
                   onChange={() => { onChange(option.value); }}
                   data-testid={`${testId}-${option.value}`}
                 />
                 <label className="usa-radio__label" htmlFor={optionId}>
                   {option.label}
-                  {option.hint && <span id={`${optionId}-hint`} className="usa-checkbox__label-description screener-radio-hint">{option.hint}</span>}
+                  {option.hint && <span className="usa-checkbox__label-description screener-radio-hint">{option.hint}</span>}
                 </label>
               </div>
             );
@@ -551,8 +550,8 @@ const MONEY_TIPS: Partial<Record<Question, { summary: string; body: ReactNode }>
       <>
         <p>
           Form 13614-C asks about child care but not rent. This site adds rent, utilities, medical costs, and cash and
-          bank accounts for the SNAP check, as a partner site may add questions without changing the form. They change
-          only the SNAP answers, never the return. Cash and bank accounts tell whether the household may get SNAP within
+          bank accounts for the benefits checks, as a partner site may add questions without changing the form. They change
+          the SNAP answers, and TANF where its limit counts rent, heat or child care. They never change the return. Cash and bank accounts tell whether the household may get SNAP within
           days of applying.
         </p>
         <p>
@@ -662,7 +661,12 @@ export default function TaxCreditsAndBenefitsScreening() {
     document.title = name ? `${hasErrors ? 'Error: ' : ''}${name} | ${baseTitle.current}` : baseTitle.current;
   }, [question, screen, hasErrors]);
 
-  const setText = (field: AmountKey, text: string) => { setAnswers((current) => ({ ...current, texts: { ...current.texts, [field]: text } })); };
+  // Results worked from the old answers are cleared, so the browser's Back button cannot show one place's figures beside another's.
+  const changeAnswers = useCallback((change: (current: Answers) => Answers) => {
+    setResults(null);
+    setAnswers(change);
+  }, []);
+  const setText = (field: AmountKey, text: string) => { changeAnswers((current) => ({ ...current, texts: { ...current.texts, [field]: text } })); };
 
   const continueFrom = (event: FormEvent, from: Question) => {
     event.preventDefault();
@@ -768,7 +772,7 @@ export default function TaxCreditsAndBenefitsScreening() {
                   answers={answers.household}
                   errors={errors}
                   fieldId={fieldId}
-                  onChange={(household) => { setAnswers((current) => ({ ...current, household })); }}
+                  onChange={(household) => { changeAnswers((current) => ({ ...current, household })); }}
                 />
               )}
               {question.id === 'filing' && (
@@ -787,7 +791,7 @@ export default function TaxCreditsAndBenefitsScreening() {
                     }))}
                     value={answers.filingStatus}
                     error={errors.filingStatus}
-                    onChange={(filingStatus) => { setAnswers((current) => ({ ...current, filingStatus })); }}
+                    onChange={(filingStatus) => { changeAnswers((current) => ({ ...current, filingStatus })); }}
                     testId="button-filing-status"
                     firstId={fieldId('filingStatus')}
                     tip={(
@@ -806,9 +810,7 @@ export default function TaxCreditsAndBenefitsScreening() {
                   <StatusQuestion
                     id={fieldId('statusAtFiling')} joint={answers.household.maritalStatus === 'married'} value={answers.household.statusAtFiling} error={errors.statusAtFiling}
                     onChange={(statusAtFiling) => {
-                      // Results worked with the old answer are cleared, so the browser's Back button cannot show the old refund.
-                      setResults(null);
-                      setAnswers((current) => ({ ...current, household: { ...current.household, statusAtFiling } }));
+                      changeAnswers((current) => ({ ...current, household: { ...current.household, statusAtFiling } }));
                     }}
                     tip={<Tip summary="Who is a qualified alien?" testId="tip-qualified-alien"><QualifiedAlienWords /></Tip>}
                   />
@@ -830,10 +832,10 @@ export default function TaxCreditsAndBenefitsScreening() {
                           legend={`Did anyone in the household have income other than wages in ${TAX_YEAR}?`}
                           hint="For example Social Security, SSI, unemployment, child support, self-employment, a pension or disability payments."
                           formWords={INCOME_QUESTION_WORDS}
-                          onChange={(otherIncome) => { setAnswers((current) => ({ ...current, otherIncome })); }}
+                          onChange={(otherIncome) => { changeAnswers((current) => ({ ...current, otherIncome })); }}
                         />
                         <Suspense fallback={<p className="screener-loading" role="status">Loading the SNAP questions...</p>}>
-                          <SnapIncomeQuestions answers={answers} errors={errors} fieldId={fieldId} onChange={(change) => { setAnswers((current) => ({ ...current, ...change })); }} />
+                          <SnapIncomeQuestions answers={answers} errors={errors} fieldId={fieldId} onChange={(change) => { changeAnswers((current) => ({ ...current, ...change })); }} />
                         </Suspense>
                       </>
                     )}
@@ -842,7 +844,7 @@ export default function TaxCreditsAndBenefitsScreening() {
                         <Suspense fallback={<p className="screener-loading" role="status">Loading the SNAP questions...</p>}>
                           <SnapCostQuestions
                             answers={answers} errors={errors} fieldId={fieldId}
-                            onChange={(change) => { setAnswers((current) => ({ ...current, ...change })); }}
+                            onChange={(change) => { changeAnswers((current) => ({ ...current, ...change })); }}
                             onText={setText}
                           />
                         </Suspense>

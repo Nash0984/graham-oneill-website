@@ -217,6 +217,34 @@ test('TANF where the rule reads something the intake does not ask: the answer ho
   assert.match(at('VT', 148000, { rentCents: 30000 }).reason, /what the family pays for housing/);
 });
 
+test('TANF: a cost on the intake that the test leaves out turns "not likely" into "can\'t tell" only where it could matter', () => {
+  const both = (place, cents, more) => [at(place, cents).result, at(place, cents, more).result];
+  // DC takes $175 off for each of two children 2 or older: $1,100 less $160 and $350 is under $803, and $1,400 is not.
+  assert.deepEqual(both('DC', 110000, { childCareCents: 35000 }), ['not_likely', 'cant_tell']);
+  assert.deepEqual(both('DC', 140000, { childCareCents: 90000 }), ['not_likely', 'not_likely']);
+  assert.match(at('DC', 110000, { childCareCents: 35000 }).reason, /may also count what the family pays for child care\. That could bring the family under the limit/);
+  // Maine adds $300 when housing costs reach half of income: $2,400 of pay with $1,200 of rent, and not with $1,100.
+  assert.equal(at('ME', 240000, { rentCents: 120000 }).result, 'cant_tell');
+  assert.equal(at('ME', 240000, { rentCents: 110000 }).result, 'not_likely');
+  assert.match(at('ME', 240000, { rentCents: 110000 }).reason, /housing costs reach half of its income has a higher limit/);
+  // New York City: $950 less $150 is over $789, and under it with up to $186 for heat. $1,200 is over both.
+  const heat = (cents) => at('NY', cents, { ...RENT, newYorkArea: 'new-york-city', utilityKind: 'heating-and-cooling' }).result;
+  assert.deepEqual([heat(95000), heat(120000)], ['cant_tell', 'not_likely']);
+  // Pay over Utah's gross limit fails whatever comes off after it. Vermont takes no child care off.
+  assert.equal(at('UT', 200000, { childCareCents: 200000 }).result, 'not_likely');
+  assert.equal(at('VT', 200000, { ...RENT, childCareCents: 40000 }).result, 'not_likely');
+  assert.doesNotMatch(at('VT', 200000, RENT).reason, /child care/);
+});
+
+test('TANF in Massachusetts: a family that pays no rent has the lower standard', () => {
+  // $743 for 3 with no rent, after $200 off pay; with rent, public or subsidized housing decides.
+  const limit = at('MA', 50000, { rentCents: 0 });
+  const highest = limit.lines.find((entry) => entry.label.startsWith('Highest earnings a month that can pass')).cents;
+  assert.equal(at('MA', highest, { rentCents: 0 }).result, 'may_be_eligible');
+  assert.equal(at('MA', highest + 100, { rentCents: 0 }).result, 'not_likely');
+  assert.equal(at('MA', highest + 100, RENT).result, 'cant_tell');
+});
+
 test('TANF for two adults: the screen tries one and two earners', () => {
   const roster = { maritalStatus: 'married', taxpayer: { age: 34, number: 'ssn_work' }, spouse: { age: 34, number: 'ssn_work' }, keepsUpHome: true, people: [child(4)] };
   const pay = (cents, place) => tanf({ ...roster, wagesCents: cents * MONTHS, otherIncome: false }, evaluateHousehold(roster), place, '');

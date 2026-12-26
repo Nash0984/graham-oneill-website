@@ -72,8 +72,8 @@ function RadioList<T extends string>({ id, legend, hint, options, value, error, 
               />
               <label className="usa-radio__label" htmlFor={optionId}>
                 {option.words}
-                {option.places && <span id={`${optionId}-places`} className="usa-checkbox__label-description screener-radio-hint">{option.places}</span>}
               </label>
+              {option.places && <p id={`${optionId}-places`} className="usa-checkbox__label-description screener-radio-hint screener-radio-places">{option.places}</p>}
             </div>
           );
         })}

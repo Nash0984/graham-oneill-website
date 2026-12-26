@@ -222,7 +222,7 @@
     "tax-credits-and-benefits-screening/federal-tax-rules-2026.json": "81b04c93b7bd82ee4d70c49e0da84020e17250cd098fc5913b1f73c17388de57",
     "tax-credits-and-benefits-screening/household.d.ts": "60f67fc4d56e180bb1d1a5e583f49e9b40d257949f494fad1bf52f1f872dc55f",
     "tax-credits-and-benefits-screening/household.js": "638aa589d9b52072d17200dcbcb24dd86784e39b05cbbd07c1793a6a98cfe671",
-    "tax-credits-and-benefits-screening/households-by-program.d.ts": "d5947ddf9f764ea57119806e2e81bc23346cec217962f972a538322ebfb70dda",
+    "tax-credits-and-benefits-screening/households-by-program.d.ts": "504865fa75223ea2f749cead7fcdbe3414431e35c2b661fc4984cb44fde450b0",
     "tax-credits-and-benefits-screening/households-by-program.js": "5dcfd2ee410c41da02cf739c5d3849b209029b623f8d70c8a90d1e27d33181a0",
     "tax-credits-and-benefits-screening/jurisdictions.d.ts": "e18ee921c3bf322b2799a61b2f88339f3203f9d3c54e3df345e07bfcb8e2a968",
     "tax-credits-and-benefits-screening/jurisdictions.js": "eec3fbe6d2967d774dcc904b265e3640f306b602e166747e0277cbfedce8a473",
@@ -243,7 +243,7 @@
     "tax-credits-and-benefits-screening/state-eitc.d.ts": "a7c3939b0a86435ab149e5814c738eedcd7d4a38556b509b4bab6265ce37ffc1",
     "tax-credits-and-benefits-screening/state-eitc.js": "39a0b2b162ebc79b7069d139bbeccf624092e1d4d74f07f034f5f1004a3521d1",
     "tax-credits-and-benefits-screening/tanf.d.ts": "8d5636e94df852d08460fc30e4459cbc306c58857dd7ab0afc2a63ac56c8612b",
-    "tax-credits-and-benefits-screening/tanf.js": "d84449feeedd5498a0386ca67496a8cf4444e7d1f43de792e852a87df0aadf97",
+    "tax-credits-and-benefits-screening/tanf.js": "fcf980e10b3c81f88eae36676b9e15b453de678e227b6d84b4a2cf9c6b81bfeb",
     "tax-credits-and-benefits-screening/wic-and-liheap.d.ts": "9d42ef56c07351f0e11d4952ba366669e309a939545750a8ef40d168d74da175",
     "tax-credits-and-benefits-screening/wic-and-liheap.js": "008bf9531a263d938f325ffce229c77d2badeb534699a8f90fdeca0e80e4ef8a"
   }

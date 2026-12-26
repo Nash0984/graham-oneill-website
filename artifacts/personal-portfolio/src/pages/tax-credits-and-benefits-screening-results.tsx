@@ -381,8 +381,12 @@ export default function Results({ household: input, who, roster, jurisdiction, c
     () => ({ likely: snap.eligible, benefitCents: snap.benefitCents, otherIncome, expeditedDays: snap.expedited?.entitled ? snap.expedited.issueDays : null, memberKeys: snapGroup?.memberKeys ?? [], noncitizen: snapCantTell }),
     [snap, otherIncome, snapGroup, snapCantTell],
   );
+  const { rentCents, childCareCents, utilityKind = 'none', utilityCostsCents = 0, newYorkArea = null } = household;
+  const tanfCosts = useMemo(
+    () => ({ rentCents, childCareCents, utilityKind, utilityCostsCents, newYorkArea }), [rentCents, childCareCents, utilityKind, utilityCostsCents, newYorkArea],
+  );
   const summaryProps = {
-    roster, who, jurisdiction, county, wagesCents: household.wagesCents, otherIncome, rentCents: household.rentCents, newYorkArea: household.newYorkArea ?? null, uses: consentToUse?.uses ?? null,
+    roster, who, jurisdiction, county, wagesCents: household.wagesCents, otherIncome, tanfCosts, uses: consentToUse?.uses ?? null,
     snap: snapSummary, referralAgency: referral && agency ? agency : null, onChangeConsents,
   };
   const months = monthsFrom(SAMPLE_FAMILY.refundMonth, LINKS.refundNotCountedMonths);
@@ -731,7 +735,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
                   <Suspense fallback={<p className="screener-loading" role="status">Checking {loading}...</p>}>
                     <SchoolMealsAndTanf
                       check={check} roster={roster} who={who} jurisdiction={jurisdiction} county={county}
-                      wagesCents={household.wagesCents} otherIncome={otherIncome} rentCents={household.rentCents} newYorkArea={household.newYorkArea ?? null} snap={snapForOthers}
+                      wagesCents={household.wagesCents} otherIncome={otherIncome} tanfCosts={tanfCosts} snap={snapForOthers}
                     />
                   </Suspense>
                 ) : (

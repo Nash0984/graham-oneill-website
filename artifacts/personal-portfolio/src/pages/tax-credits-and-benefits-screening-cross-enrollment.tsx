@@ -5,7 +5,7 @@
 import { useEffect, useMemo } from 'react';
 import { SourceLink, money, toWholeDollars } from '@/components/tool-parts';
 import type { HouseholdEvaluation, HouseholdInput } from '@/tools/tax-credits-and-benefits-screening/household.js';
-import type { NewYorkArea } from '@/tools/tax-credits-and-benefits-screening/run-screening.js';
+import type { TanfCosts } from '@/tools/tax-credits-and-benefits-screening/households-by-program.js';
 import { crossEnrollment, needsNoApplication, planStep, summaryLead, type CrossEnrollmentId, type CrossEnrollmentOutcome } from '@/tools/tax-credits-and-benefits-screening/cross-enrollment.js';
 import { hasDependentUnderThree, stateEitc } from '@/tools/tax-credits-and-benefits-screening/state-eitc.js';
 
@@ -28,9 +28,8 @@ interface SummaryProps {
   county: string;
   wagesCents: number;
   otherIncome: boolean;
-  /** Rent a month and where in New York, for the TANF check. */
-  rentCents: number;
-  newYorkArea: NewYorkArea | null;
+  /** The costs a month and where in New York, for the TANF check. */
+  tanfCosts: TanfCosts;
   /** The checks the signed consent to use allows, or null when none is in effect. */
   uses: Record<string, boolean> | null;
   snap: { likely: boolean; benefitCents: number; otherIncome: boolean; expeditedDays: number | null; memberKeys: string[]; noncitizen?: boolean };
@@ -40,10 +39,10 @@ interface SummaryProps {
 }
 
 /** Every program the visit checks, worked from the same answers the sections below use. */
-function useSummary({ roster, who, jurisdiction, county, wagesCents, otherIncome, rentCents, newYorkArea, uses, snap, referralAgency }: SummaryProps) {
+function useSummary({ roster, who, jurisdiction, county, wagesCents, otherIncome, tanfCosts, uses, snap, referralAgency }: SummaryProps) {
   return useMemo(
-    () => crossEnrollment({ input: roster ? { ...roster, wagesCents, otherIncome, rentCents, newYorkArea } : null, who, jurisdiction, county, uses, snap, referralAgency }),
-    [roster, who, jurisdiction, county, wagesCents, otherIncome, rentCents, newYorkArea, uses, snap, referralAgency],
+    () => crossEnrollment({ input: roster ? { ...roster, wagesCents, otherIncome, ...tanfCosts } : null, who, jurisdiction, county, uses, snap, referralAgency }),
+    [roster, who, jurisdiction, county, wagesCents, otherIncome, tanfCosts, uses, snap, referralAgency],
   );
 }
 
