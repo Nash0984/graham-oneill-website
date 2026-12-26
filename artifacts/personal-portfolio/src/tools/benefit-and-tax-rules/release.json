@@ -1,10 +1,10 @@
 {
   "repository": "Nash0984/rules-jawn",
-  "commit": "03049cd2c6c83f62c1aa8d9e39ed31100604484f",
+  "commit": "5c676df6c9ec7bdd96a77d9dc8c63f54b8da9cb3",
   "branch": "main",
   "version": "1.2.0-pre",
   "api": "https://benefit-and-tax-rules-api.graham-oneill.workers.dev",
-  "manifestSha256": "be598cd03769e5071871ef1e3b492eb408623c3324ce90b775e19c73c7e09e87",
+  "manifestSha256": "1be3ef8a5e50b889391d7ed6505722cbab4ed4dce735bbaec0b5dc691cc2237f",
   "prefixes": [
     "medicaid.magi-income-standards.",
     "snap.categorical-eligibility-limits.",

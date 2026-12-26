@@ -38,6 +38,10 @@
     {
       "name": "Puerto Rico",
       "reason": "Puerto Rico runs the Nutrition Assistance Program, a block grant under 7 U.S.C. 2028, in place of SNAP, so the SNAP answers here do not apply there."
+    },
+    {
+      "name": "The U.S. Virgin Islands",
+      "reason": "SSI and the Marketplace credit do not run in the U.S. Virgin Islands, so the answers here on those two do not apply there."
     }
   ],
   "jurisdictions": [
@@ -325,6 +329,25 @@
               "label": "CDSS ACIN I-15-26 (Apr 24, 2026)",
               "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-15_26.pdf",
               "quote": "individuals paroled into the U.S. under INA § 212(d)(5) meet the qualified noncitizen requirements under CalWORKs and are eligible for assistance if all other program eligibility criteria are met.",
+              "read": "2026-12-26"
+            }
+          ]
+        },
+        {
+          "id": "immigration.tanf.status-answer-u.ca",
+          "word": "Yes, CalWORKs, paid by California",
+          "rule": "People who have filed for or hold a U visa can get CalWORKs, paid by California.",
+          "sources": [
+            {
+              "label": "CDSS CalWORKs ParaRegs 042-7 (added 12/17)",
+              "url": "https://www.cdss.ca.gov/Portals/13/Benefits%20and%20Services/Hearings%20and%20Appeals/ParaRegs%20Text/CalWORKs/ParaRegs-CalWORKs-Citizenship-Immigration-Residency.pdf",
+              "quote": "Eligible noncitizen trafficking, domestic violence or other serious crime victims who meet all other eligibility criteria for cash assistance shall be aided under the CalWORKs program.",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "CDSS CalWORKs ParaRegs 042-7B (added 12/17)",
+              "url": "https://www.cdss.ca.gov/Portals/13/Benefits%20and%20Services/Hearings%20and%20Appeals/ParaRegs%20Text/CalWORKs/ParaRegs-CalWORKs-Citizenship-Immigration-Residency.pdf",
+              "quote": "State-funded services for noncitizen victims of domestic violence or other serious crimes are available only when a request with USCIS for a U Visa has been filed.",
               "read": "2026-12-26"
             }
           ]
@@ -1593,32 +1616,72 @@
               "read": "2026-12-26"
             }
           ]
-        }
-      ],
-      "notConfirmed": []
-    },
-    {
-      "id": "vi",
-      "name": "U.S. Virgin Islands",
-      "agency": "U.S. Virgin Islands Medicaid agency",
-      "onlyRead": "Medicaid and CHIP for green card holders",
-      "rules": [
+        },
         {
-          "id": "immigration.mcd.status-answer-lpr.vi",
-          "opensAfterWait": true,
-          "word": "Children under 21 and pregnant people",
-          "rule": "The U.S. Virgin Islands covers green card holders under 21 and pregnant people with no five-year wait. This page has not checked whether the U.S. Virgin Islands pays for others during the wait.",
+          "id": "immigration.tanf.status-answer-lprh-and-7-more.tx",
+          "word": "For the first five years after entry, or four years for a trafficking survivor",
+          "rule": "Texas gives TANF to refugees, asylees, people with deportation withheld, Cuban and Haitian entrants, Amerasians and Afghan and Iraqi special immigrants for the first five years after their legal date of entry, and to trafficking survivors for up to four years. After that they need a green card with 40 quarters of work, or another exception such as a military tie.",
           "sources": [
             {
-              "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",
-              "url": "https://www.medicaid.gov/medicaid/enrollment-strategies/medicaid-and-chip-coverage-of-lawfully-residing-children-pregnant-women",
-              "quote": "|U.S. Virgin Islands*** | |Children and pregnant women |",
+              "label": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+              "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+              "quote": "eligible for TANF for the first five years after the legal date of entry; and",
               "read": "2026-12-26"
             },
             {
-              "label": "42 U.S.C. 1396b(v)(4)(A)",
-              "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title42-section1396b&num=0&edition=prelim",
-              "quote": "to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+              "label": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+              "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+              "quote": "Qualified aliens keep this eligibility even if they have adjusted to LPR status.",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "Texas Works Handbook A-342, Chart C (Revision 25-1, effective January 1, 2025)",
+              "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+              "quote": "meets the 40 qualifying quarters requirements and five years have passed since the alien's legal date of entry.",
+              "read": "2026-12-26"
+            }
+          ]
+        },
+        {
+          "id": "immigration.mcd.status-answer-lprh-che-siv.tx",
+          "word": "Children, and adults for the first seven years after entry",
+          "rule": "Texas gives Medicaid to adults in these groups for the first seven years after their legal date of entry. After that a green card holder needs 40 quarters of work or another exception, such as a military tie. Children who live here lawfully are covered whatever their date of entry.",
+          "sources": [
+            {
+              "label": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+              "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+              "quote": "eligible for Medicaid, including Parents and Caretaker Relatives Medicaid, for the first seven years after the legal date of entry.",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+              "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+              "quote": "LPRs must have 40 qualifying quarters of Social Security coverage.",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026)",
+              "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+              "quote": "A lawfully residing child with a satisfactory immigration status continues to qualify for MAGI Medicaid and CHIP under the CHIPRA 214 option, regardless of their date of entry, if all other eligibility criteria are met on or after Oct. 1, 2026.",
+              "read": "2026-12-26"
+            }
+          ]
+        },
+        {
+          "id": "immigration.tanf.status-answer-cofa.tx",
+          "word": "Not settled. The Texas handbook lists only Medicaid",
+          "rule": "The Texas handbook lists citizens of Micronesia, the Marshall Islands and Palau as eligible for Medicaid and says nothing about TANF for them. Federal law lets Texas pay them TANF, so ask the agency.",
+          "sources": [
+            {
+              "label": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+              "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+              "quote": "Compact of Free Association (COFA) citizens residing in the U.S.",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "Texas Works Handbook A-342, Chart B (Revision 25-1, effective January 1, 2025)",
+              "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+              "quote": "Eligible for Medicaid",
               "read": "2026-12-26"
             }
           ]
@@ -1865,9 +1928,8 @@
       "rules": [
         {
           "id": "immigration.mcd.status-answer-lpr.wy",
-          "opensAfterWait": true,
-          "word": "Pregnant people",
-          "rule": "Wyoming covers pregnant green card holders with no five-year wait. This page has not checked whether Wyoming pays for others during the wait.",
+          "word": "Pregnant people now. Ask the agency about others after five years",
+          "rule": "Wyoming covers pregnant green card holders with no five-year wait. This page has not confirmed whether Wyoming asks others for 40 quarters of work after five years, as North Dakota and Texas do.",
           "sources": [
             {
               "label": "CMS, Medicaid and CHIP Coverage of Lawfully Residing Children & Pregnant Women, updated April 2, 2026",

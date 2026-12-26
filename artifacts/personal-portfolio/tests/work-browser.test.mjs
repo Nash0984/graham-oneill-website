@@ -723,8 +723,11 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
       // A jurisdiction with its own answer only for green card holders says so. Colorado covers children and pregnant people during the wait.
       await page.getByTestId('select-place').selectOption('co');
       await page.getByTestId('text-place-only-read').filter({ hasText: "For Colorado, this page has the jurisdiction's own answer on Medicaid and CHIP for green card holders." }).waitFor();
+      assert.match(await page.getByTestId('lead-mcd').innerText(), /Some states, such as Texas, also ask for 40 work quarters after the wait\./, 'the release does not say what Colorado asks after the wait');
       await page.getByTestId('select-place').selectOption('nd');
       assert.match(await page.getByTestId('lead-mcd').innerText(), /Pregnant people, or others with 40 work quarters after five years/);
+      await page.getByTestId('row-program-mcd').getByRole('button').first().click();
+      await page.getByTestId('row-program-mcd').getByRole('link', { name: /North Dakota Medicaid policy manual 510-03-35-58/ }).waitFor();
       await page.getByTestId('select-place').selectOption('');
       assert.equal(await page.getByTestId('text-place-only-read').count(), 0);
 

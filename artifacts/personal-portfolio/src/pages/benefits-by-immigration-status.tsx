@@ -31,7 +31,8 @@ type Place =
 type RuleBook = Place & { rules: PlaceText[] };
 /** What a jurisdiction says for one status and one program: its own answer, or that its rule could not be confirmed. */
 type PlaceAnswer =
-  | { kind: 'rule'; where: string; rule: PlaceRule }
+  /** `onlyRead` is true where the release answers only one thing for the jurisdiction. */
+  | { kind: 'rule'; where: string; rule: PlaceRule; onlyRead: boolean }
   | { kind: 'unconfirmed'; where: string; reason: string }
   | { kind: 'same'; where: string; same: SameAsFederal };
 
@@ -246,7 +247,7 @@ function placeAnswer(placeId: string, programId: string, statusId: string): Plac
   // Texas TANF for parolees: the jurisdiction's own source says what the federal rule says.
   const asFederal = rule?.answer === 'W' && federalAnswerOn(programId, statusId, today())?.answer === 'W';
   if (rule && asFederal) return { kind: 'same', where: book.name, same: { program: programId, reason: rule.rule, sources: rule.sources } };
-  if (rule) return { kind: 'rule', where: book.name, rule };
+  if (rule) return { kind: 'rule', where: book.name, rule, onlyRead: 'onlyRead' in book };
   const open = book.notConfirmed.find((entry) => entry.program === programId && entry.statuses.includes(statusId));
   if (open) return { kind: 'unconfirmed', where: book.name, reason: open.reason };
   // A program the jurisdiction's own law or manual says it runs on the federal rule: no change, but the tip says so.
@@ -278,9 +279,12 @@ function wordsFor(status: Status, program: Program, placeId: string, startDay = 
 /** "No wait for people who...": the people a program's five-year wait leaves out, or nothing where the page names none. */
 const noWaitLine = (program: Program) => ('noWaitForPeopleWho' in program ? `No wait for people who ${program.noWaitForPeopleWho}.` : null);
 
-/** What a state can ask for on top of the federal wait, shown unless this page holds that place's own rule for the person. */
+/**
+ * What a state can ask for on top of the federal wait, shown unless this page holds that place's own rule for the person. Where the
+ * release says only who has no wait, it does not say what the place asks of everyone else afterward, so the note stays.
+ */
 const stateNote = (program: Program, local: PlaceAnswer | null, answered: AnswerWords) =>
-  'statesCanAskMore' in program && !local && (answered.waitOver || answered.group === 'after-the-wait') ? program.statesCanAskMore : null;
+  'statesCanAskMore' in program && (!local || (local.kind === 'rule' && local.onlyRead && local.rule.opensAfterWait)) && (answered.waitOver || answered.group === 'after-the-wait' || answered.later) ? program.statesCanAskMore : null;
 
 /** A sentence with its full stop: most of the page's answer words are fragments that stand alone in a table cell. */
 const sentence = (words: string) => (words.endsWith('.') ? words : `${words}.`);
@@ -655,11 +659,14 @@ function PlacePicker({ value, onChange }: { value: string; onChange: (id: string
           </option>
         ))}
       </select>
-      {place && onlyRead && (
-        <p className="usa-hint" data-testid="text-place-only-read">
-          For {place.name}, this page has the jurisdiction's own answer on {onlyRead}. Its other answers are the federal ones.
-        </p>
-      )}
+      {/* The status region is always on the page, so a screen reader reads the line when a choice fills it. */}
+      <div role="status">
+        {place && onlyRead && (
+          <p className="usa-hint" data-testid="text-place-only-read">
+            For {place.name}, this page has the jurisdiction's own answer on {onlyRead}. Its other answers are the federal ones.
+          </p>
+        )}
+      </div>
       <Tip label="Why ask?" testId="button-place-why">
         <p>
           Federal law lets each jurisdiction add to {PLACE_PROGRAMS}: it may cover lawfully residing children and pregnant people
@@ -1561,7 +1568,7 @@ function LeadAnswers({ status, place, startDay, headingRef }: { status: Status; 
           const program = PROGRAMS[programIndexById(id)];
           const answered = wordsFor(status, program, place, startDay);
           const fromState = stateNote(program, place ? placeAnswer(place, id, status.id) : null, answered);
-          let more = answered.later ?? fromState ?? null;
+          let more = [answered.later && sentence(answered.later), fromState].filter(Boolean).join(' ') || null;
           if (answered.group === 'after-the-wait') more = [noWaitLine(program), fromState].filter(Boolean).join(' ');
           if (id === 'mcd' && answered.group === 'no') more = 'Emergency Medicaid is open to them';
           return (

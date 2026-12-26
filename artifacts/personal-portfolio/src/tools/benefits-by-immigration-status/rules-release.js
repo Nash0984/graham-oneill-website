@@ -105,7 +105,8 @@ export const federalAnswerOn = (programId, statusId, date) => tablesOn(date).fed
  * Whether a program opens once the federal five-year wait is over. With no rule of the jurisdiction's own, the federal answer says so.
  * A jurisdiction can cover some people during the wait, so its answer reads "some people" though the program opens to everyone in the
  * status afterward (Pennsylvania and Virginia Medicaid); its entry in jurisdiction-rules.json then carries opensAfterWait. Texas, North
- * Dakota and South Carolina ask for 40 work quarters even after five years, so their entries do not carry it.
+ * Dakota and South Carolina ask for 40 work quarters even after five years, and Wyoming's answer on that is not confirmed, so their
+ * entries do not carry it.
  */
 export function opensAfterTheWait(federalAnswer, placeRule) {
   if (!placeRule) return federalAnswer === 'W';
