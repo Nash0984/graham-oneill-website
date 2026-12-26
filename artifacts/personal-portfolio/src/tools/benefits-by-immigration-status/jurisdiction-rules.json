@@ -125,6 +125,7 @@
         {
           "id": "immigration.snap.status-answer-par-ce.ca",
           "word": "Adults in the five-year wait, through CFAP",
+          "onlyDuringTheWait": true,
           "rule": "Parolees and conditional entrants who are still in the five-year wait can get CFAP, paid by California. Children under 18 in these groups cannot get CalFresh or CFAP. Afghan and Ukrainian humanitarian parolees who lost CalFresh under H.R. 1 cannot get CFAP, even with a new period of parole.",
           "sources": [
             {

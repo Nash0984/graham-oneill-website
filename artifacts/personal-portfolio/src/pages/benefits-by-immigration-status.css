@@ -62,7 +62,7 @@
 .has-error .status-input { border-color: var(--accent); }
 .status-error-message { margin-left: 0; }
 .has-error fieldset, .has-error .status-error-message ~ .status-input { border-color: var(--accent); }
-.has-error .status-input { border-color: var(--accent); }
+.status-page.uswds-tool .has-error .usa-input[aria-invalid="true"] { border-color: var(--accent); }
 .has-error fieldset, .has-error > .status-error-message, .has-error > .status-input { padding-left: 1rem; border-left: 4px solid var(--accent); }
 .has-error > .status-input { padding-left: .75rem; border-left-width: 2px; box-shadow: -1rem 0 0 -12px var(--accent); }
 
@@ -88,43 +88,56 @@
 .status-tip-panel p:last-child { margin-bottom: 0; }
 .status-tip-panel.is-closed { display: none; }
 
-/* The answer: title, then one large figure, two or three short lines, the next step, then the rows. */
+/* The answer: title, where they live, then food, health and cash help in words, when the wait ends, the next step and the groups. */
 .tool-answer.status-sheet { position: static; padding-top: 0; border-top: 0; }
 .status-from { margin: -.5rem 0 1rem; color: var(--muted); font-size: 1rem; }
 .status-from strong { color: var(--text); }
 .status-from a { color: var(--link); font-weight: 700; }
-.status-lead { display: grid; margin: 1rem 0 .5rem; }
-.status-figure { font-family: var(--sans); font-size: 2.25rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
-@media (min-width: 40em) { .status-figure { font-size: 3rem; } }
-.status-lead-lines { margin: 0 0 1rem; padding: 0; list-style: none; }
-.status-lead-lines li { margin: 0; }
+.status-lead { margin: 1rem 0 1.5rem; padding: 1rem 1.25rem; background: var(--surface); border: 1px solid var(--control-border); border-left-width: 8px; }
+.status-lead h2 { margin: 0 0 .75rem; font-family: var(--sans); font-size: var(--text-lg); font-weight: 700; line-height: 1.25; }
+.status-lead dl { margin: 0; }
+.status-lead dl > div { padding: .625rem 0; border-top: 1px solid var(--rule); }
+.status-lead dl > div:last-child { padding-bottom: 0; }
+.status-lead dt { font-weight: 700; }
+.status-lead dt span { color: var(--muted); font-weight: 400; }
+.status-lead dd { margin: 0; }
+@media (min-width: 40em) {
+  .status-lead dl > div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0 1rem; }
+  .status-lead dt span { display: block; }
+}
+.status-lead-line { margin: 1rem 0 0; font-weight: 700; }
+
+/* When the five-year wait ends: the question with its three fields, then the day in a sentence. */
+.status-wait { margin: 0 0 1.5rem; }
+.status-page.uswds-tool .status-wait-change { min-height: 24px; padding: 0; font-size: inherit; vertical-align: baseline; }
+.status-page.uswds-tool .status-wait-form .usa-button { margin-top: 1rem; }
+.status-day-hint { margin: .25rem 0 .75rem; color: var(--muted); font-size: 1rem; }
+.status-day-fields { display: flex; flex-wrap: wrap; gap: 1rem; }
+.status-day-fields label { display: block; margin: 0 0 .25rem; font-size: 1rem; }
+.status-page.uswds-tool .status-day .usa-input { width: 4rem; margin-top: 0; }
+.status-page.uswds-tool .status-day .usa-input.status-day-year { width: 6rem; }
+.status-question .status-day { margin-top: 1.5rem; }
 .status-next { margin: 0; font-weight: 700; }
 .status-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; margin: 1.5rem 0 2rem; }
 .status-actions .status-primary { margin: 0; }
 
-/* Rows: a two-column list with hairline rules. The tip opens across the full row. */
-.status-group { margin: 0 0 2rem; }
-.status-group h2, .status-rows-title { margin: 0 0 .5rem; font-family: var(--sans); font-size: var(--text-lg); font-weight: 700; }
+/* Groups of rows, by what the answer means for the person. A row is a name, its words under it, and "Why?" beside them;
+   the tip opens across the full row. A colored bar marks each group, and its heading says the same in words. */
+.status-group { margin: 0 0 2.5rem; }
+.status-group h2 { margin: 0 0 .5rem; padding-left: .75rem; border-left: 6px solid var(--control-border); font-family: var(--sans); font-size: var(--text-lg); font-weight: 700; line-height: 1.25; }
+.status-group-now h2 { border-left-color: #2f4f2e; }
+.status-group-after-the-wait h2 { border-left-color: #8a6a00; }
+.status-group-depends h2 { border-left-color: #004c84; }
+.status-group-no h2 { border-left-color: #8a2f20; }
+.status-group-intro { margin: 0 0 .75rem; }
 .status-rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
-.status-rows > li, .status-lead-lines li, .status-rules li, .status-key li { max-width: none; }
-.status-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0 1rem;
-  padding: .25rem 0;
-  border-bottom: 1px solid var(--rule);
-}
-.status-row-name { padding: .5rem 0; }
-.status-row-answer { grid-row: 2; padding-bottom: .25rem; font-weight: 700; }
-.status-row .status-tip-button { grid-row: 1 / span 2; grid-column: 2; align-self: center; }
+.status-rows > li, .status-rules li, .status-key li { max-width: none; }
+.status-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 1rem; border-bottom: 1px solid var(--rule); }
+.status-row-name { padding: .625rem 0; }
+.status-row-name > strong { display: block; }
+.status-row-answer, .status-row-note { display: block; }
+.status-row-note { color: var(--muted); font-size: 1rem; }
 .status-row-panel { grid-column: 1 / -1; }
-@media (min-width: 40em) {
-  .status-row { grid-template-columns: minmax(0, 1fr) minmax(0, 14rem) 5rem; }
-  .status-row-answer { grid-row: auto; padding: .5rem 0; }
-  .status-row .status-tip-button { grid-row: auto; grid-column: auto; justify-self: start; }
-}
-.status-row-answer .status-mark { margin-right: .5rem; }
 .status-sources { color: var(--muted); }
 .status-sources a { color: var(--link); }
 
@@ -192,7 +205,7 @@
 
 @media print {
   .status-head, .status-back, .status-progress, .status-actions, .status-aside, .status-tip-button,
-  .status-from a, .status-key, .status-program-links, .status-place .status-tip { display: none !important; }
+  .status-from a, .status-key, .status-program-links, .status-place .status-tip, .status-wait-form, .status-wait-change { display: none !important; }
   .status-place label { font-size: 10pt; }
   .status-place select { min-height: 0; height: auto; padding: 0; border: 0; font-size: 10pt; appearance: none; }
   .status-flow { max-width: none; margin: 0; font-size: 10pt; animation: none; }
@@ -201,15 +214,17 @@
   .tool-answer.status-sheet { padding-top: 4pt; border-top: 3pt solid #000; }
   .status-flow > .status-tip { display: none; }
   .status-flow h1 { font-size: 16pt; }
-  .status-figure { font-size: 22pt; }
   .status-group { margin-bottom: 6pt; break-inside: auto; }
   .status-group h2 { font-size: 11pt; break-after: avoid; }
-  .status-row { grid-template-columns: 1.7in 1.5in minmax(0, 1fr); gap: 0 10pt; padding: 0; break-inside: avoid; }
+  .status-row { grid-template-columns: 2.6in minmax(0, 1fr); gap: 0 10pt; padding: 0; break-inside: avoid; }
   /* A row a jurisdiction changes can quote more sources than one page holds, so it may split across pages, with its name and answer at the top. */
   .status-row.has-place { align-items: start; break-inside: auto; }
-  .status-row-answer { grid-row: auto; }
-  .status-row-panel { grid-column: 3; grid-row: 1; margin: 2pt 0; }
-  .status-row-name, .status-row-answer { padding: 2pt 0; }
+  .status-row-panel { grid-column: 2; grid-row: 1; margin: 2pt 0; }
+  .status-row-name { padding: 2pt 0; }
+  .status-row-note { font-size: 8.5pt; }
+  .status-lead { margin: 6pt 0; padding: 4pt 8pt; break-inside: avoid; }
+  .status-lead h2 { margin-bottom: 2pt; font-size: 11pt; }
+  .status-lead dl > div { grid-template-columns: 1.7in minmax(0, 1fr); padding: 2pt 0; }
   .status-sources, .status-sources a, .status-flow a { color: #000; }
   .status-grid-wrap { max-height: none; overflow: visible; border: 0; }
   .status-grid { font-size: 7.5pt; }
