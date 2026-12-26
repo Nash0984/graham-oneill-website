@@ -1,0 +1,46 @@
+{
+  "$comment": "Alaska's and Hawaii's SNAP figures for October 1, 2026 to September 30, 2027, in cents, typed from the USDA memorandum below on the day in checkedOn, apart from the shared rules. qc_platform's snap.json holds the 48-State figures alone, so qc-platform-snap-worksheet-rules.js puts these in their place when the second SNAP check works a household in Alaska or Hawaii. The two readings must agree. USDA's web page prints $1,306 as Hawaii's shelter deduction limit; the signed memorandum prints $1,036, which is used here.",
+  "checkedOn": "2026-12-26",
+  "source": { "citation": "USDA, SNAP Fiscal Year 2027 Cost-of-Living Adjustments memorandum (August 21, 2026), pages 3 to 6", "url": "https://health.alaska.gov/media/apzdxrwr/snap-fy-2027-cola-memo.pdf" },
+  "effective": { "from": "2026-10-01", "to": "2027-09-30" },
+  "areas": {
+    "alaska": {
+      "snap.param.gross_limit": { "1": 216200, "2": 293100, "3": 370000, "4": 446900, "5": 523800, "6": 600800, "7": 677700, "8": 754600 },
+      "snap.param.gross_addl": 77000,
+      "snap.param.net_limit": { "1": 166300, "2": 225500, "3": 284600, "4": 343800, "5": 403000, "6": 462100, "7": 521300, "8": 580500 },
+      "snap.param.net_addl": 59200,
+      "snap.param.std_ded": { "1": 37100, "2": 37100, "3": 37100, "4": 37100, "5": 37100, "6": 38500 },
+      "snap.param.shelter_cap": 122900
+    },
+    "alaska-urban": {
+      "snap.param.tfp": { "1": 39200, "2": 71800, "3": 103200, "4": 130600, "5": 155500, "6": 186800, "7": 206400, "8": 235200 },
+      "snap.param.tfp_addl": 28700,
+      "snap.param.tfp_18_plus": 496500,
+      "snap.param.min_benefit": 3100
+    },
+    "alaska-rural-1": {
+      "snap.param.tfp": { "1": 49900, "2": 91600, "3": 131600, "4": 166600, "5": 198200, "6": 238200, "7": 263200, "8": 299900 },
+      "snap.param.tfp_addl": 36600,
+      "snap.param.tfp_18_plus": 633100,
+      "snap.param.min_benefit": 4000
+    },
+    "alaska-rural-2": {
+      "snap.param.tfp": { "1": 60800, "2": 111500, "3": 160200, "4": 202700, "5": 241300, "6": 290000, "7": 320400, "8": 365000 },
+      "snap.param.tfp_addl": 44600,
+      "snap.param.tfp_18_plus": 770500,
+      "snap.param.min_benefit": 4900
+    },
+    "hawaii": {
+      "snap.param.gross_limit": { "1": 198900, "2": 269700, "3": 340400, "4": 411200, "5": 481900, "6": 552700, "7": 623400, "8": 694100 },
+      "snap.param.gross_addl": 70800,
+      "snap.param.net_limit": { "1": 153000, "2": 207500, "3": 261900, "4": 316300, "5": 370700, "6": 425100, "7": 479500, "8": 534000 },
+      "snap.param.net_addl": 54500,
+      "snap.param.std_ded": { "1": 30600, "2": 30600, "3": 30600, "4": 30600, "5": 30900, "6": 35400 },
+      "snap.param.shelter_cap": 103600,
+      "snap.param.tfp": { "1": 49600, "2": 91000, "3": 130700, "4": 165500, "5": 196900, "6": 236700, "7": 261500, "8": 297900 },
+      "snap.param.tfp_addl": 36400,
+      "snap.param.tfp_18_plus": 628900,
+      "snap.param.min_benefit": 4000
+    }
+  }
+}

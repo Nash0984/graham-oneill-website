@@ -1,15 +1,15 @@
 {
  "repository": "Nash0984/benefit-and-tax-rules",
- "commit": "385cf9ea30e0c14383c49422bd5cd02aa907531c",
+ "commit": "d95dabc3c07ccba4e9e42bf7548ae28d34b82b1a",
  "sourceFiles": {
-  "rules/US/snap/snap-abawd-medically-unfit-exception.json": "52474d0f6cd89fa4ae7c394ca8e1217c7a2086d684bb89c40f7b05f23d9c336d",
-  "rules/US/snap/snap-abawd-medical-statement-signers.json": "0c839d45c7c09786e5083698d651daf73a5401c4b5ce31320b54e5f61360d968",
-  "rules/US/snap/snap-abawd-verify-exception-records-first.json": "91105582ffccf73d19b15b10e4c9019e9fcbe4cd3856f237d37604ebeeeb19c1",
-  "rules/US/medicaid/medicaid-community-engagement-medically-frail.json": "450db567eecae27ce8b28c83cfd5d6ef159743796a90d336eac38fa1c20d5419",
-  "rules/US/medicaid/medicaid-community-engagement-specified-excluded-individual.json": "3cb6780b7d89d593caee12ebf8f4e953787b09cde2a12da6a20df02686e10ab8",
-  "rules/US/medicaid/medicaid-community-engagement-frailty-list-and-request-route.json": "92505610b3f3eec9aa1f4c3cc7f16fa36ad389bdd9941a7046979a2274fde68a",
-  "rules/US/medicaid/medicaid-community-engagement-frailty-verification.json": "95e546377d705469adcd553690942813d7ccddbbf32aa52faa8e87c42bd3df12",
-  "rules/US/medicaid/medicaid-community-engagement-good-faith-exemption-duration.json": "f93aca6ac299ce83a2ccae405bcaa8316080e2bd8975ddff78e5705b3be87328"
+  "rules/US/snap/snap-abawd-medically-unfit-exception.json": "f1764ad4ec8c5b1b19043c45a1239319cda3a449fc8007f720bca9e616157e9d",
+  "rules/US/snap/snap-abawd-medical-statement-signers.json": "75b13592309b4f4abc94365cba990f25a57e69fa1622777f867f5f0bb2110c4e",
+  "rules/US/snap/snap-abawd-verify-exception-records-first.json": "e729d25ffc46fc67f6374170b77fb0ff9ffe71e5243e4c9c4e37c004d0ed8e55",
+  "rules/US/medicaid/medicaid-community-engagement-medically-frail.json": "5a4fb5d4301f36a41b83e7df25d52184ff9e237a10c6205a59a38543351943c1",
+  "rules/US/medicaid/medicaid-community-engagement-specified-excluded-individual.json": "b92fa6cb01d60055a05eef68eabb4d7593c0267ab838b55737024501a204f36c",
+  "rules/US/medicaid/medicaid-community-engagement-frailty-list-and-request-route.json": "0fcbff82ade2caccb64ada689262d6c2f7b97c6bf5bd633609587a85af31373b",
+  "rules/US/medicaid/medicaid-community-engagement-frailty-verification.json": "0611cc536e16cbe5abd210e262a985e861020e2f52580640350b07ab15324baa",
+  "rules/US/medicaid/medicaid-community-engagement-good-faith-exemption-duration.json": "a617310d0c07ed6fc576e1a1c88a0214a6f1d7607747180f55592b5bd2466f12"
  },
  "rules": [
   {
@@ -179,7 +179,7 @@
   {
    "id": "medicaid-community-engagement-specified-excluded-individual",
    "title": "Medicaid community engagement: specified excluded individuals",
-   "statement": "A person is a specified excluded individual, and community engagement is not a condition of eligibility, if the person is in one of ten groups: former foster care, Indian, parent or caregiver, veteran rated 100 percent, medically frail, compliant with section 407 requirements, in a SNAP household not exempt from its work requirement, in a drug or alcohol treatment program, an inmate of a public institution, or pregnant or postpartum.",
+   "statement": "A person is a specified excluded individual, and community engagement is not a condition of eligibility, if the person is in one of ten groups: former foster care, Indian, a qualifying parent or caregiver, veteran rated 100 percent, medically frail, compliant with section 407 requirements, in a SNAP household not exempt from its work requirement, in a drug or alcohol treatment program, an inmate of a public institution, or pregnant or postpartum. The dependent-child caregiver exclusion applies to a child 13 years of age or under.",
    "jurisdiction": "US",
    "program": "medicaid",
    "kind": "test",
@@ -196,6 +196,13 @@
        "url": "https://www.ecfr.gov/current/title-42/section-435.554",
        "quote": "(b) An individual who meets the criteria for one or more of the categories described in paragraph (c) of this section is excluded from the definition of an applicable individual as defined at section 435.551. Community engagement is not a condition of eligibility for specified excluded individuals.",
        "quote_sha256": "6e1c554ae87061a70697bb195b424a4fd9f0c39ac00d8cc6a44e64092716d058"
+      },
+      {
+       "citation": "42 CFR 435.554(a), definition of dependent child",
+       "locator": "42 CFR 435.554(a)",
+       "url": "https://www.ecfr.gov/current/title-42/section-435.554",
+       "quote": "Dependent child means a child 13 years of age or under who relies on another individual for care.",
+       "quote_sha256": "aa5ba1baea6b5570c6cdf4dc28f8d1bc1763951405b7aba02c1979bb8deab26a"
       },
       {
        "citation": "42 CFR 435.554 (eCFR, up to date as of 2026-12-02), 42 CFR 435.554(c)(5)",

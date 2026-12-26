@@ -4,11 +4,12 @@
 // the IRS Tax Table, EIC Table and Schedule 8812 figures in federal-tax-rules-2026.json, and the two must
 // agree line for line; any difference is listed in `crossCheck`. The SNAP screen works the FNS-380
 // worksheet from the shared SNAP rules (../benefit-and-tax-rules/snap-worksheet-rules.json) with the federal
-// figures for the 48 States and DC, and shows its lines with the sources in snap-sources.json. The medical deduction
+// figures for the 48 States and DC, Alaska or Hawaii, by where the household lives, and shows its lines with the sources in
+// snap-sources.json. The medical deduction
 // for an elderly or disabled member, the jurisdiction's standard utility allowance and expedited service within 7 days
 // come from the shared rules too, through snap-rules.js. qc_platform's calc(), copied unchanged into
-// ../rules-engine/qc-platform, works the same worksheet as the second way, and any line where the two differ is
-// listed in the screen's `crossCheck`.
+// ../rules-engine/qc-platform, works the same worksheet as the second way, with Alaska's and Hawaii's figures read apart from
+// the shared rules (../rules-engine/snap-figures-alaska-and-hawaii.json), and any line where the two differ is listed in the screen's `crossCheck`.
 import { calc } from '../rules-engine/qc-platform/server/domain/calc.ts';
 import { loadSnapWorksheetRuleSet } from '../rules-engine/qc-platform-snap-worksheet-rules.js';
 import { RULE_BOOK } from '../benefit-and-tax-rules/rule-book.js';
@@ -17,7 +18,8 @@ import RULES from './federal-tax-rules-2026.json' with { type: 'json' };
 import SNAP_SOURCES from './snap-sources.json' with { type: 'json' };
 import { MAXIMUM_MONTHLY_COST_CENTS, SAMPLE_FAMILY } from './sample-family.js';
 import {
-  NEW_YORK_AREAS, SNAP_RULES_DAY, SNAP_RULE_BOOK, elderlyOrDisabled, expeditedService, isUtilityKind, medicalDeduction, shownRule, utilityAllowance,
+  ALASKA, ALASKA_AREAS, ALASKA_UTILITY_REGIONS, NEW_YORK_AREAS, SNAP_RULES_DAY, SNAP_RULE_BOOK, elderlyOrDisabled, expeditedService, isUtilityKind, medicalDeduction,
+  shownRule, snapBenefitArea, snapPlace, utilityAllowance,
 } from './snap-rules.js';
 
 const CENTS_PER_DOLLAR = 100;
@@ -64,6 +66,8 @@ export function checkHousehold(household) {
   if (household.liquidResourcesCents !== undefined && !isWholeCents(household.liquidResourcesCents, RULES.limits.maximumWagesCents)) throw new RangeError('Cash and bank accounts must be from $0 to $100,000.');
   if (household.utilityKind !== undefined && !isUtilityKind(household.utilityKind)) throw new RangeError('Choose the utilities the household pays.');
   if (household.newYorkArea != null && !NEW_YORK_AREAS.some((area) => area.id === household.newYorkArea)) throw new RangeError('Choose where in New York the household lives.');
+  if (household.alaskaArea != null && !ALASKA_AREAS.some((area) => area.id === household.alaskaArea)) throw new RangeError('Choose which SNAP area of Alaska the household lives in.');
+  if (household.alaskaUtilityRegion != null && !ALASKA_UTILITY_REGIONS.some((region) => region.id === household.alaskaUtilityRegion)) throw new RangeError('Choose which utility region of Alaska the household lives in.');
   if (household.snapMemberAges !== undefined && !(Array.isArray(household.snapMemberAges) && household.snapMemberAges.every((age) => Number.isInteger(age) && age >= 0))) {
     throw new RangeError('Ages must be whole numbers.');
   }
@@ -135,7 +139,8 @@ function tableReturn(household, eicChildren, ctcChildren, otherDependents) {
  * The refunded portion of the credits (26 CFR 1.24-3(c)(2) and 1.32-4(c)(2)): the refundable credits this screen works,
  * added up, over the income tax left after the credits that can only lower tax. The IRS pays it only when the filer, or
  * one spouse on a joint return, is a U.S. citizen, U.S. national or qualified alien on the day the return is filed. Tax
- * withheld from pay is not part of it (Example 8). Schedule 3-A works the same amount on lines 2, 5 and 6.
+ * withheld from pay is not part of it (Example 8). Schedule 3-A works the same amount on lines 2, 5 and 6. This is the second
+ * way, worked from the IRS tables' lines; the return shows the shared rule federal.refundable-credits.refunded-portion.
  */
 export function refundedPortion({ taxCents, childCreditUsedCents, refundableChildCreditCents, eitcCents }) {
   return Math.max(0, eitcCents + refundableChildCreditCents - (taxCents - childCreditUsedCents));
@@ -153,7 +158,10 @@ export const TAX_RULE_IDS = {
   childCreditUsedCents: 'federal.ctc.credit-used-against-tax',
   refundableChildCreditCents: 'federal.ctc.additional-child-tax-credit',
   eitcCents: 'federal.eitc.credit-amount',
+  refundedPortionCents: 'federal.refundable-credits.refunded-portion',
 };
+/** The rule on how much of the refunded portion the IRS leaves out (26 CFR 1.24-3 and 1.32-4). */
+const NOT_PAID_RULE_ID = 'federal.refundable-credits.refunded-portion-not-paid';
 
 /** The final rule on the refunded portion, who is a qualified alien, and the schedule that asks. */
 export const CREDIT_REFUND_SOURCES = [
@@ -163,8 +171,8 @@ export const CREDIT_REFUND_SOURCES = [
 ];
 
 /** A line's rule: its id and the day its version starts, and its quoted sources as links. */
-function ruleLine(key) {
-  const explained = RULE_BOOK.explain(TAX_RULE_IDS[key], TAX_RULES_DAY);
+function ruleLine(id) {
+  const explained = RULE_BOOK.explain(id, TAX_RULES_DAY);
   const seen = new Set();
   const sources = explained.sources
     .filter((source) => !seen.has(`${source.label}|${source.url}`) && seen.add(`${source.label}|${source.url}`))
@@ -188,21 +196,31 @@ export function taxReturn(input) {
     eitc_qualifying_children: eicChildren,
     ctc_qualifying_children: ctcChildren,
     other_dependents: otherDependents,
+    earned_income_credit_claimed: household.earnedCreditOpen !== false,
+    // Credits and taxes this screen does not work.
+    refundable_american_opportunity_credit: 0,
+    refundable_adoption_credit: 0,
+    other_nonrefundable_credits: 0,
+    other_taxes_imposed_by_subtitle_a: 0,
   };
   const read = (key) => RULE_BOOK.value(TAX_RULE_IDS[key], facts, TAX_RULES_DAY);
   const worked = Object.fromEntries(Object.keys(TAX_RULE_IDS).map((key) => [key, read(key)]));
   if (household.earnedCreditOpen === false) worked.eitcCents = 0;
-  const second = tableReturn(household, eicChildren, ctcChildren, otherDependents);
+  const tables = tableReturn(household, eicChildren, ctcChildren, otherDependents);
+  const second = { ...tables, refundedPortionCents: refundedPortion(tables) };
   const differences = Object.keys(second).filter((key) => second[key] !== worked[key]);
-  const { standardDeductionCents, taxableCents, taxCents, childCreditCents, childCreditUsedCents, refundableChildCreditCents, eitcCents } = worked;
+  const { standardDeductionCents, taxableCents, taxCents, childCreditCents, childCreditUsedCents, refundableChildCreditCents, eitcCents, refundedPortionCents } = worked;
   const taxOwedCents = taxCents - childCreditUsedCents;
   // Schedule 3-A: the refunded portion is paid on a yes. On a no it is not. While the answer is open it is left out of the
   // refund, and refundIfPaidCents says what the refund would be with it.
-  const refundedPortionCents = refundedPortion(worked);
-  if (refundedPortion(second) !== refundedPortionCents) differences.push('refundedPortionCents');
   const statusAtFiling = household.statusAtFiling ?? null;
   if (refundedPortionCents > 0 && statusAtFiling === null) throw new RangeError('Say whether the filer, or a spouse on a joint return, will be a U.S. citizen, U.S. national or qualified alien when the return is filed.');
-  const notPaidCents = statusAtFiling === 'yes' ? 0 : refundedPortionCents;
+  // The one question covers a citizen, a national or a qualified alien, and either spouse, and the rule gives each the same
+  // answer, so a yes is read as the first. The taxpayer declares it on the return; an open answer declares nothing yet.
+  const notPaidCents = RULE_BOOK.value(NOT_PAID_RULE_ID, {
+    ...facts, declares_eligibility_for_refunded_portion: statusAtFiling === 'yes', us_citizen_or_national: statusAtFiling === 'yes', qualified_alien: false,
+    spouse_us_citizen_or_national: false, spouse_qualified_alien: false,
+  }, TAX_RULES_DAY);
   const refundIfPaidCents = eitcCents + refundableChildCreditCents + withheldCents - taxOwedCents;
   const refundCents = refundIfPaidCents - notPaidCents;
   const creditName = otherDependents ? 'Child Tax Credit and credit for other dependents' : 'Child Tax Credit';
@@ -230,23 +248,30 @@ export function taxReturn(input) {
     crossCheck: { agrees: differences.length === 0, differences },
     lines: [
       { label: 'W-2 wages', cents: wagesCents, sources: [], entered: true },
-      { label: `Standard deduction, ${status.label.toLowerCase()}`, cents: standardDeductionCents, ...ruleLine('standardDeductionCents') },
-      { label: 'Taxable income', cents: taxableCents, ...ruleLine('taxableCents') },
-      { label: 'Income tax', cents: taxCents, ...ruleLine('taxCents') },
-      { label: `${creditName} used against the tax`, cents: childCreditUsedCents, ...ruleLine('childCreditUsedCents') },
+      { label: `Standard deduction, ${status.label.toLowerCase()}`, cents: standardDeductionCents, ...ruleLine(TAX_RULE_IDS.standardDeductionCents) },
+      { label: 'Taxable income', cents: taxableCents, ...ruleLine(TAX_RULE_IDS.taxableCents) },
+      { label: 'Income tax', cents: taxCents, ...ruleLine(TAX_RULE_IDS.taxCents) },
+      { label: `${creditName} used against the tax`, cents: childCreditUsedCents, ...ruleLine(TAX_RULE_IDS.childCreditUsedCents) },
       { label: 'Tax owed after credits', cents: taxOwedCents, sources: [] },
-      { label: 'Child Tax Credit paid as a refund', cents: refundableChildCreditCents, ...ruleLine('refundableChildCreditCents') },
-      { label: 'Earned Income Tax Credit', cents: eitcCents, ...ruleLine('eitcCents') },
-      ...(refundedPortionCents > 0 ? [{ label: 'Refunded portion of these two credits (Schedule 3-A, line 6)', cents: refundedPortionCents, sources: CREDIT_REFUND_SOURCES }] : []),
+      { label: 'Child Tax Credit paid as a refund', cents: refundableChildCreditCents, ...ruleLine(TAX_RULE_IDS.refundableChildCreditCents) },
+      { label: 'Earned Income Tax Credit', cents: eitcCents, ...ruleLine(TAX_RULE_IDS.eitcCents) },
+      ...(refundedPortionCents > 0 ? [{ label: 'Refunded portion of these two credits (Schedule 3-A, line 6)', cents: refundedPortionCents, ...ruleLine(TAX_RULE_IDS.refundedPortionCents), sources: CREDIT_REFUND_SOURCES }] : []),
       { label: 'Federal tax withheld', cents: withheldCents, sources: [], entered: true },
-      ...(notPaidCents > 0 ? [{ label: statusAtFiling === 'no' ? 'Refunded portion the IRS does not pay' : 'Refunded portion left out until the status question is answered', cents: notPaidCents, sources: [] }] : []),
+      ...(notPaidCents > 0 ? [{ label: statusAtFiling === 'no' ? 'Refunded portion the IRS does not pay' : 'Refunded portion left out until the status question is answered', cents: notPaidCents, ...ruleLine(NOT_PAID_RULE_ID), sources: CREDIT_REFUND_SOURCES }] : []),
       { label: refundCents >= 0 ? 'Refund' : 'Amount owed', cents: Math.abs(refundCents), sources: [] },
     ],
   };
 }
 
 export { SNAP_RULES_DAY };
-const SNAP_CONTEXT = { rules: loadSnapWorksheetRuleSet(), scope: { jurisdiction: 'US', rulesInForceOn: SNAP_RULES_DAY } };
+const snapContexts = new Map();
+/** What qc_platform's calc() reads for an area: the 48-State figures it holds, or Alaska's or Hawaii's in their place. */
+function snapContext(area) {
+  if (!snapContexts.has(area)) snapContexts.set(area, { rules: loadSnapWorksheetRuleSet(area), scope: { jurisdiction: 'US', rulesInForceOn: SNAP_RULES_DAY } });
+  return snapContexts.get(area);
+}
+/** The words for each set of SNAP figures (rule snap.benefit-area). */
+const SNAP_FIGURES_FOR = { alaska: 'Alaska', hawaii: 'Hawaii' };
 const S = SNAP_SOURCES;
 const snapCite = (source) => cite(source, null, SNAP_SOURCES.checkedOn);
 
@@ -290,10 +315,13 @@ export function snapScreen(input) {
   const size = household.snapHouseholdSize ?? household.householdSize;
   const monthlyPayCents = Math.round(household.wagesCents / MONTHS_PER_YEAR);
   const jurisdiction = household.jurisdiction ?? '';
+  if (jurisdiction === ALASKA && !household.alaskaArea) throw new RangeError('Choose which SNAP area of Alaska the household lives in.');
+  const place = snapPlace({ jurisdiction, alaskaArea: household.alaskaArea });
+  const area = snapBenefitArea(jurisdiction);
   const ed = elderlyOrDisabled({ memberAges: household.snapMemberAges, disabilityBenefits: household.disabilityBenefits === true });
   const medical = medicalDeduction({ jurisdiction, elderlyOrDisabled: ed.elderlyOrDisabled, medicalCents: household.medicalCents ?? 0 });
   const kind = household.utilityKind ?? 'none';
-  const allowance = utilityAllowance({ jurisdiction, newYorkArea: household.newYorkArea ?? '', kind, size });
+  const allowance = utilityAllowance({ jurisdiction, newYorkArea: household.newYorkArea ?? '', alaskaUtilityRegion: household.alaskaUtilityRegion ?? '', kind, size });
   // Where the shared rules hold the jurisdiction's allowance, the worksheet takes it in place of the costs; elsewhere
   // the household's own utility costs, which the intake asks for only then.
   const utilCents = kind === 'none' ? 0 : allowance.published ? allowance.allowanceCents : household.utilityCostsCents ?? 0;
@@ -313,11 +341,11 @@ export function snapScreen(input) {
     homeless_actual: false,
     initial: false,
   };
-  const read = (id) => SNAP_RULE_BOOK.value(id, facts, SNAP_RULES_DAY);
+  const read = (id) => SNAP_RULE_BOOK.value(id, { ...facts, ...place }, SNAP_RULES_DAY);
   const worked = Object.fromEntries([...SNAP_LINES.map((n) => `snap.l${n}`), ...Object.keys(SNAP_OUTCOMES)].map((id) => [id, read(id)]));
   // The second way: qc_platform's calc() on the same facts and the same day.
   const { homeless_actual: homelessActual, ...calcInputs } = facts;
-  const second = calc({ ...calcInputs, homelessActual }, SNAP_CONTEXT);
+  const second = calc({ ...calcInputs, homelessActual }, snapContext(place.alaska_allotment_area ?? area));
   const secondById = {
     ...Object.fromEntries(SNAP_LINES.map((n) => [`snap.l${n}`, second.L[n]])),
     ...Object.fromEntries(Object.entries(SNAP_OUTCOMES).map(([id, field]) => [id, second[field]])),
@@ -396,6 +424,7 @@ export function snapScreen(input) {
   return {
     householdSize: size,
     monthlyPayCents,
+    figuresFor: SNAP_FIGURES_FOR[area] ?? 'the 48 States and DC',
     eligible,
     grossFail,
     netFail: worked['snap.net-fail'],

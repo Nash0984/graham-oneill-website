@@ -1,22 +1,24 @@
 // The SNAP questions the site adds to the intake, on the income and expenses screens: disability benefits and the
-// destitute farmworker test (the income step), and medical costs, utilities and where in New York (expenses). They read the
+// destitute farmworker test (the income step), and medical costs, utilities and where in Alaska or New York (expenses). They read the
 // shared SNAP rules through snap-rules.js, so they load on their own, beside the results screen: who counts as elderly
 // decides whether medical costs are asked, the farmworker test's figures come from the rules, and the utility
 // allowance rule decides whether the screen can use the jurisdiction's allowance or asks what the household pays.
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, type ReactNode } from 'react';
 import { RuleDetails, SourceLink, Sources, money } from '@/components/tool-parts';
 import { SAMPLE_FAMILY } from '@/tools/tax-credits-and-benefits-screening/sample-family.js';
 import { membersOf, snapHousehold } from '@/tools/tax-credits-and-benefits-screening/households-by-program.js';
 import {
-  NEW_YORK, NEW_YORK_AREAS, UTILITY_KINDS, elderlyOrDisabled, farmworkerNewSource, medicalDeduction, shownRule, utilityAllowance,
+  ALASKA, ALASKA_AREAS, ALASKA_UTILITY_REGIONS, NEW_YORK, NEW_YORK_AREAS, UTILITY_KINDS, elderlyOrDisabled, farmworkerNewSource, medicalDeduction, shownRule, utilityAllowance,
 } from '@/tools/tax-credits-and-benefits-screening/snap-rules.js';
-import type { NewYorkArea, UtilityKind } from '@/tools/tax-credits-and-benefits-screening/run-screening.js';
+import type { AlaskaArea, AlaskaUtilityRegion, NewYorkArea, UtilityKind } from '@/tools/tax-credits-and-benefits-screening/run-screening.js';
 import { FieldError, MoneyField, YesNoQuestion, type AmountKey, type Answers, type Errors } from './tax-credits-and-benefits-screening';
 import { INCOME_QUESTION_WORDS, SITE_QUESTION_WORDS, evaluationFrom, householdInput, jurisdictionName } from './tax-credits-and-benefits-screening-household';
 
-type Change = Partial<Pick<Answers, 'disabilityBenefits' | 'destituteFarmworker' | 'utilityKind' | 'newYorkArea'>>;
+type Change = Partial<Pick<Answers, 'disabilityBenefits' | 'destituteFarmworker' | 'utilityKind' | 'newYorkArea' | 'alaskaArea' | 'alaskaUtilityRegion'>>;
 
 const DESTITUTE_SOURCE = { label: '7 CFR 273.10(e)(3)', url: 'https://www.ecfr.gov/current/title-7/section-273.10#p-273.10(e)(3)' };
+const ALASKA_AREA_SOURCE = { label: '7 CFR 272.7(b)', url: 'https://www.ecfr.gov/current/title-7/section-272.7#p-272.7(b)' };
+const ALASKA_REGION_SOURCE = { label: 'Alaska Department of Health, SNAP standards', url: 'https://health.alaska.gov/media/wzalr0op/alaska-snap-standards.pdf' };
 const MEDICAL_SOURCE = { label: '7 CFR 273.9(d)(3)', url: 'https://www.ecfr.gov/current/title-7/section-273.9#p-273.9(d)(3)' };
 
 /** Whether anyone gets disability benefits, and whether the household is a destitute farmworker household. */
@@ -48,9 +50,9 @@ export function SnapIncomeQuestions({ answers, errors, fieldId, onChange }: { an
   );
 }
 
-/** One question answered by a list of radios, smaller than the tile radios of the screen's main questions. */
+/** One question answered by a list of radios, smaller than the tile radios of the screen's main questions. An option's `places` sits under it. */
 function RadioList<T extends string>({ id, legend, hint, options, value, error, onChange, testId }: {
-  id: string; legend: string; hint?: string; options: { id: T; words: string }[]; value: T | null; error?: string; onChange: (value: T) => void; testId: string;
+  id: string; legend: string; hint?: ReactNode; options: { id: T; words: string; places?: string }[]; value: T | null; error?: string; onChange: (value: T) => void; testId: string;
 }) {
   const described = [hint ? `${id}-hint` : '', error ? `${id}-error` : ''].filter(Boolean).join(' ') || undefined;
   return (
@@ -65,9 +67,13 @@ function RadioList<T extends string>({ id, legend, hint, options, value, error, 
             <div className="usa-radio screener-radio screener-radio-compact" key={option.id}>
               <input
                 className="usa-radio__input" type="radio" id={optionId} name={testId} checked={value === option.id}
+                aria-describedby={option.places ? `${optionId}-places` : undefined}
                 onChange={() => { onChange(option.id); }} data-testid={`button-${testId}-${option.id}`}
               />
-              <label className="usa-radio__label" htmlFor={optionId}>{option.words}</label>
+              <label className="usa-radio__label" htmlFor={optionId}>
+                {option.words}
+              </label>
+              {option.places && <p id={`${optionId}-places`} className="usa-checkbox__label-description screener-radio-hint screener-radio-places">{option.places}</p>}
             </div>
           );
         })}
@@ -78,8 +84,8 @@ function RadioList<T extends string>({ id, legend, hint, options, value, error, 
 
 /**
  * Expenses: medical costs, when the SNAP household has a member at or over the elderly age or one who gets disability
- * benefits; the utilities the household pays; where in New York, for New York's allowance; and what the household pays
- * for utilities, only where the shared rules hold no allowance for the jurisdiction.
+ * benefits; where in Alaska or New York, whose figures differ by area; the utilities the household pays; and what the
+ * household pays for utilities, only where the shared rules hold no allowance for the jurisdiction.
  */
 export function SnapCostQuestions({ answers, errors, fieldId, onChange, onText }: {
   answers: Answers; errors: Errors; fieldId: (key: string) => string; onChange: (change: Change) => void; onText: (field: AmountKey, text: string) => void;
@@ -98,10 +104,12 @@ export function SnapCostQuestions({ answers, errors, fieldId, onChange, onText }
   const ed = elderlyOrDisabled({ memberAges: snap?.ages ?? [], disabilityBenefits: answers.disabilityBenefits === true });
   const thresholdCents = medicalDeduction({ jurisdiction, elderlyOrDisabled: true, medicalCents: 0 }).thresholdCents;
   const kind = answers.utilityKind;
-  const needsArea = jurisdiction === NEW_YORK && kind !== null && kind !== 'none';
-  const allowance = kind === null || kind === 'none' || (needsArea && answers.newYorkArea === null) || !snap
+  const inNewYork = jurisdiction === NEW_YORK;
+  const inAlaska = jurisdiction === ALASKA;
+  const needsRegion = inAlaska && kind !== null && kind !== 'none';
+  const allowance = kind === null || kind === 'none' || (inNewYork && answers.newYorkArea === null) || (needsRegion && answers.alaskaUtilityRegion === null) || !snap
     ? null
-    : utilityAllowance({ jurisdiction, newYorkArea: answers.newYorkArea, kind, size: snap.size });
+    : utilityAllowance({ jurisdiction, newYorkArea: answers.newYorkArea, alaskaUtilityRegion: answers.alaskaUtilityRegion, kind, size: snap.size });
   const asksCosts = allowance !== null && !allowance.published;
   const allowanceShown = allowance?.published && allowance.facts ? shownRule('snap.standard-utility-allowance', allowance.facts) : null;
   const allowanceRule = allowanceShown?.rule ?? null;
@@ -127,18 +135,34 @@ export function SnapCostQuestions({ answers, errors, fieldId, onChange, onText }
           <MoneyField id={fieldId('medicalCents')} field="medicalCents" text={answers.texts.medicalCents} error={errors.medicalCents} onChange={(text) => { onText('medicalCents', text); }} />
         </>
       )}
+      {inAlaska && (
+        <RadioList<AlaskaArea>
+          id={fieldId('alaskaArea')} testId="alaska-area" options={ALASKA_AREAS} value={answers.alaskaArea} error={errors.alaskaArea}
+          legend="Which SNAP area of Alaska does the household live in?"
+          hint={<>The most SNAP pays a month differs in each area. Source: <SourceLink source={ALASKA_AREA_SOURCE} />.</>}
+          onChange={(alaskaArea) => { onChange({ alaskaArea }); }}
+        />
+      )}
+      {inNewYork && (
+        <RadioList<NewYorkArea>
+          id={fieldId('newYorkArea')} testId="new-york-area" options={NEW_YORK_AREAS} value={answers.newYorkArea} error={errors.newYorkArea}
+          legend="Where in New York does the household live?"
+          hint="SNAP utility allowances differ for New York City, for Nassau and Suffolk Counties, and for the rest of the State. TANF limits count rent up to a cap set by county."
+          onChange={(newYorkArea) => { onChange({ newYorkArea }); }}
+        />
+      )}
       <RadioList<UtilityKind>
         id={fieldId('utilityKind')} testId="utility-kind" options={UTILITY_KINDS} value={kind} error={errors.utilityKind}
         legend="Which utilities does the household pay apart from rent or mortgage?"
         hint="SNAP uses the jurisdiction's standard utility allowance for these, in place of the bills."
         onChange={(utilityKind) => { onChange({ utilityKind }); }}
       />
-      {needsArea && (
-        <RadioList<NewYorkArea>
-          id={fieldId('newYorkArea')} testId="new-york-area" options={NEW_YORK_AREAS} value={answers.newYorkArea} error={errors.newYorkArea}
-          legend="Where in New York does the household live?"
-          hint="New York's allowances differ for New York City, for Nassau and Suffolk Counties, and for the rest of the State."
-          onChange={(newYorkArea) => { onChange({ newYorkArea }); }}
+      {needsRegion && (
+        <RadioList<AlaskaUtilityRegion>
+          id={fieldId('alaskaUtilityRegion')} testId="alaska-utility-region" options={ALASKA_UTILITY_REGIONS} value={answers.alaskaUtilityRegion} error={errors.alaskaUtilityRegion}
+          legend="Which utility region of Alaska does the household live in?"
+          hint={<>Alaska's allowances differ by region. Source: <SourceLink source={ALASKA_REGION_SOURCE} />.</>}
+          onChange={(alaskaUtilityRegion) => { onChange({ alaskaUtilityRegion }); }}
         />
       )}
       {allowance && allowanceRule && (

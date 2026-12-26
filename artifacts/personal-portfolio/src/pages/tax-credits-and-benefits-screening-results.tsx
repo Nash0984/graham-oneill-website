@@ -39,8 +39,6 @@ function childCreditCovers(usedCents: number, taxCents: number): string {
 const HealthCoverage = lazy(() => import('./tax-credits-and-benefits-screening-coverage'));
 const WicAndLiheap = lazy(() => import('./tax-credits-and-benefits-screening-wic-and-liheap'));
 const SchoolMealsAndTanf = lazy(() => import('./tax-credits-and-benefits-screening-school-meals-and-tanf'));
-/** Where USDA sets SNAP figures of their own, apart from the 48 States and DC that the screen's SNAP rules hold. */
-const SNAP_HIGHER_FIGURES: Record<string, string> = { AK: 'Alaska', HI: 'Hawaii' };
 const StateEitcRow = lazy(async () => ({ default: (await import('./tax-credits-and-benefits-screening-state-eitc')).StateEitcRow }));
 const CrossEnrollmentSummary = lazy(() => import('./tax-credits-and-benefits-screening-cross-enrollment'));
 const YearTotal = lazy(async () => ({ default: (await import('./tax-credits-and-benefits-screening-cross-enrollment')).YearTotal }));
@@ -383,8 +381,12 @@ export default function Results({ household: input, who, roster, jurisdiction, c
     () => ({ likely: snap.eligible, benefitCents: snap.benefitCents, otherIncome, expeditedDays: snap.expedited?.entitled ? snap.expedited.issueDays : null, memberKeys: snapGroup?.memberKeys ?? [], noncitizen: snapCantTell }),
     [snap, otherIncome, snapGroup, snapCantTell],
   );
+  const { rentCents, childCareCents, utilityKind = 'none', utilityCostsCents = 0, newYorkArea = null } = household;
+  const tanfCosts = useMemo(
+    () => ({ rentCents, childCareCents, utilityKind, utilityCostsCents, newYorkArea }), [rentCents, childCareCents, utilityKind, utilityCostsCents, newYorkArea],
+  );
   const summaryProps = {
-    roster, who, jurisdiction, county, wagesCents: household.wagesCents, otherIncome, uses: consentToUse?.uses ?? null,
+    roster, who, jurisdiction, county, wagesCents: household.wagesCents, otherIncome, tanfCosts, uses: consentToUse?.uses ?? null,
     snap: snapSummary, referralAgency: referral && agency ? agency : null, onChangeConsents,
   };
   const months = monthsFrom(SAMPLE_FAMILY.refundMonth, LINKS.refundNotCountedMonths);
@@ -638,12 +640,6 @@ export default function Results({ household: input, who, roster, jurisdiction, c
                 That is the federal limit. Many jurisdictions use a higher one, so the household may still qualify where they live.
               </p>
             )}
-            {SNAP_HIGHER_FIGURES[jurisdiction.toUpperCase()] && !snapCantTell && (
-              <p data-testid="text-snap-alaska-hawaii">
-                This uses the SNAP figures for the 48 States and DC. {SNAP_HIGHER_FIGURES[jurisdiction.toUpperCase()]} has its own
-                higher income limits, deductions and benefit amounts, so the SNAP agency there may find a higher amount.
-              </p>
-            )}
             {otherIncome && snap.eligible && !snapCantTell && (
               <p data-testid="text-snap-other-income">
                 {OTHER_INCOME_NOT_ADDED} SNAP counts most income, such as Social Security, unemployment and child support, so
@@ -667,8 +663,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
             {!snapCantTell && <p>{snapNextStep(snap.eligible)}</p>}
             <Tip summary="How is this worked out?" testId="tip-snap">
               <p>
-                {snapCantTell ? 'Counting every member in full, which the SNAP agency would not do here: ' : ''}SNAP for {peopleIn(snap.householdSize)} on {money(snap.monthlyPayCents)} of pay a month, with the federal figures for
-                the 48 States and DC in {SAMPLE_FAMILY.filedMonthName}. The refund is not counted.
+                {snapCantTell ? 'Counting every member in full, which the SNAP agency would not do here: ' : ''}SNAP for {peopleIn(snap.householdSize)} on {money(snap.monthlyPayCents)} of pay a month, with the federal figures for {snap.figuresFor} in {SAMPLE_FAMILY.filedMonthName}. The refund is not counted.
               </p>
               {snap.eligible && (
                 <div className="screener-bar">
@@ -740,7 +735,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
                   <Suspense fallback={<p className="screener-loading" role="status">Checking {loading}...</p>}>
                     <SchoolMealsAndTanf
                       check={check} roster={roster} who={who} jurisdiction={jurisdiction} county={county}
-                      wagesCents={household.wagesCents} otherIncome={otherIncome} snap={snapForOthers}
+                      wagesCents={household.wagesCents} otherIncome={otherIncome} tanfCosts={tanfCosts} snap={snapForOthers}
                     />
                   </Suspense>
                 ) : (

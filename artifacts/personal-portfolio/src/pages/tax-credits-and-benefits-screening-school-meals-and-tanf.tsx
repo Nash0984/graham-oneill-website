@@ -7,7 +7,7 @@ import { Tip } from './tax-credits-and-benefits-screening';
 import { inTaxpayerWords } from './tax-credits-and-benefits-screening-household';
 import { RuleList } from './tax-credits-and-benefits-screening-rule-list';
 import type { HouseholdEvaluation, HouseholdInput } from '@/tools/tax-credits-and-benefits-screening/household.js';
-import type { ScreeningIncome } from '@/tools/tax-credits-and-benefits-screening/households-by-program.js';
+import type { ScreeningIncome, TanfCosts } from '@/tools/tax-credits-and-benefits-screening/households-by-program.js';
 import {
   schoolMeals, summerEbt, type DirectCertification, type KnownSnap, type MealsResult, type SummerEbtResult,
 } from '@/tools/tax-credits-and-benefits-screening/school-meals-and-summer-ebt.js';
@@ -46,13 +46,15 @@ interface Props {
   county: string;
   wagesCents: number;
   otherIncome: boolean;
+  /** The costs a month and where in New York, for the TANF check. */
+  tanfCosts: TanfCosts;
   /** The SNAP check, when the taxpayer consented to it: whether it found the household likely to qualify and who is in it. Null when not consented. */
   snap: { likely: boolean; memberKeys: string[] } | null;
 }
 
 /** School meals, Summer EBT or TANF for the household. */
-export default function SchoolMealsAndTanf({ check, roster, who, jurisdiction, county, wagesCents, otherIncome, snap }: Props) {
-  const input = useMemo(() => ({ ...roster, wagesCents, otherIncome }), [roster, wagesCents, otherIncome]);
+export default function SchoolMealsAndTanf({ check, roster, who, jurisdiction, county, wagesCents, otherIncome, tanfCosts, snap }: Props) {
+  const input = useMemo(() => ({ ...roster, wagesCents, otherIncome, ...tanfCosts }), [roster, wagesCents, otherIncome, tanfCosts]);
   const known = useMemo((): KnownSnap => {
     if (!snap) return { snapKeys: null };
     return { snapKeys: snap.likely ? snap.memberKeys : [] };
@@ -179,9 +181,12 @@ function TanfAnswer({ input, who, jurisdiction, county }: { input: ScreeningInco
           <p>
             The TANF family is the taxpayer, a spouse and each of their children in the home under 18, or 18 and a full-time
             student: {inTaxpayerWords(result.family.join(', '))}. The {TAX_YEAR_WORDS} wages divided by 12 stand in for earnings a month.
-            {result.county
+            {/* With no child or pregnant woman in the family, no income test runs. */}
+            {result.result === 'no_minor_child' ? '' : result.county
               ? " The screen runs Pennsylvania's income tests both for a new applicant and for a family that got TANF in any of the 4 months before applying, since the intake does not ask which."
-              : ` The screen runs ${result.jurisdiction.name}'s own TANF income test for a new applicant on those earnings, once with no deductions and once with every deduction the family could get. When the two disagree, the answer is that the screen can't tell.`}
+              : ` The screen runs ${result.jurisdiction.name}'s own TANF income test for a new applicant on those earnings, ${result.deductionsWorked
+                ? "with the deductions the agency takes off pay. Where the test reads something the intake does not ask, the screen runs it each way it could be. When the answers disagree, the screen can't tell."
+                : "once with no deductions and once with every deduction the family could get. When the two disagree, the screen can't tell."}`}
             {' '}It leaves out resources, special allowances, work rules, the federal 60-month limit and any shorter State time limit, and other conditions the agency checks.
           </p>
           {result.lines.length > 0 && <LinesTable caption="Lines of the TANF check" lines={result.lines} />}

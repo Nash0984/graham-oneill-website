@@ -259,6 +259,14 @@ test('an answer that the law changes on a set day flips on that day and not befo
   assert.equal(answerAt('snap', 'che', '2027-01-01'), answerAt('snap', 'che', '2026-12-31'), 'another program keeps its answer');
 });
 
+test('Medicare opens to every kind of green card holder after five years, because work credits are the only way around the wait', () => {
+  // 42 U.S.C. 1395o(a)(2)(B) and 42 CFR 406.20(b)(2)(ii). The quote sits beside the answer, and the page names the credits.
+  for (const day of ['2026-12-31', '2027-01-01']) {
+    assert.deepEqual(['lpr', 'lprh', 'siv', 'am'].map((id) => answerAt('mcr', id, day)), ['W', 'W', 'W', 'W'], day);
+  }
+  assert.match(crosswalk.programs.find((program) => program.id === 'mcr').rule, /five years of living in the United States first, unless they have enough Social Security work credits/);
+});
+
 test('from January 1, 2027 the Marketplace credit is open only to green card holders, Cuban and Haitian entrants and COFA citizens', () => {
   // 26 U.S.C. 36B(e)(2), as amended by Pub. L. 119-21 sec. 71301.
   const open = crosswalk.statuses.filter((status) => answerAt('ptc', status.id, '2027-01-01') !== 'N').map((status) => status.id);
@@ -283,8 +291,8 @@ test('the Medicare, Marketplace credit, T.D. 10064 and California Medi-Cal rules
 });
 
 test('the tool loads the rules of the pinned release: 51 rules, each with the SHA-256 the pin records', () => {
-  assert.equal(release.commit, 'a11ad5ae88b2de2e093e61d72f6d468911721caa');
-  assert.equal(release.manifestSha256, '315dd4f80d03be54643d9c822c4789644a1ecc8f56a39819303a4ec7032533d5');
+  assert.equal(release.commit, 'd95dabc3c07ccba4e9e42bf7548ae28d34b82b1a');
+  assert.equal(release.manifestSha256, '54d93956b413a59ab6c08449e1da753b434fb0f48d90fd64e5c3e1ad842df9d8');
   assert.deepEqual(release.prefixes, ['immigration']);
   assert.equal(RULES_SOURCE, 'bundled copy', 'the tests read the bundled copy');
   assert.doesNotMatch(readFileSync(new URL('../src/tools/benefits-by-immigration-status/rules.json', import.meta.url), 'utf8'), /[^\x00-\x7f]/u, 'the bundled file is plain ASCII, its marks written as escapes that parse back to the pinned text');

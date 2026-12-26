@@ -426,6 +426,45 @@
     "other_dependents": 0
    },
    "expect": 0
+  },
+  {
+   "name": "Hand-worked, tax year 2027: head_of_household, 2 children, wages $45,000: $4,600 less the $2,044 used against tax",
+   "on": "2027-12-31",
+   "facts": {
+    "adjusted_gross_income": 4500000,
+    "modified_adjusted_gross_income": 4500000,
+    "earned_income": 4500000,
+    "filing_status": "head_of_household",
+    "ctc_qualifying_children": 2,
+    "other_dependents": 0
+   },
+   "expect": 255600
+  },
+  {
+   "name": "Hand-worked, tax year 2027: head_of_household, 2 children, wages $9,000: 15% of $6,500",
+   "on": "2027-12-31",
+   "facts": {
+    "adjusted_gross_income": 900000,
+    "modified_adjusted_gross_income": 900000,
+    "earned_income": 900000,
+    "filing_status": "head_of_household",
+    "ctc_qualifying_children": 2,
+    "other_dependents": 0
+   },
+   "expect": 97500
+  },
+  {
+   "name": "Hand-worked, tax year 2027: head_of_household, 2 children, wages $26,600: 2 times $1,800 is the smallest",
+   "on": "2027-12-31",
+   "facts": {
+    "adjusted_gross_income": 2660000,
+    "modified_adjusted_gross_income": 2660000,
+    "earned_income": 2660000,
+    "filing_status": "head_of_household",
+    "ctc_qualifying_children": 2,
+    "other_dependents": 0
+   },
+   "expect": 360000
   }
  ],
  "federal.ctc.credit-before-tax-limit": [
@@ -549,6 +588,39 @@
     "filing_status": "single"
    },
    "expect": 165000
+  },
+  {
+   "name": "Hand-worked, tax year 2027: head_of_household, 2 children: 2 times $2,300",
+   "on": "2027-12-31",
+   "facts": {
+    "ctc_qualifying_children": 2,
+    "other_dependents": 0,
+    "modified_adjusted_gross_income": 4500000,
+    "filing_status": "head_of_household"
+   },
+   "expect": 460000
+  },
+  {
+   "name": "Hand-worked, tax year 2027: one child and one other dependent: $2,300 plus $500",
+   "on": "2027-12-31",
+   "facts": {
+    "ctc_qualifying_children": 1,
+    "other_dependents": 1,
+    "modified_adjusted_gross_income": 6000000,
+    "filing_status": "single"
+   },
+   "expect": 280000
+  },
+  {
+   "name": "Hand-worked, tax year 2027: joint return $1 over $400,000 with 2 children loses $50",
+   "on": "2027-12-31",
+   "facts": {
+    "ctc_qualifying_children": 2,
+    "other_dependents": 0,
+    "modified_adjusted_gross_income": 40000100,
+    "filing_status": "married_filing_jointly"
+   },
+   "expect": 455000
   }
  ],
  "federal.ctc.credit-used-against-tax": [
@@ -683,6 +755,42 @@
     "other_dependents": 0
    },
    "expect": 0
+  },
+  {
+   "name": "Hand-worked, tax year 2027: head_of_household, 2 children, wages $45,000: the tax is $2,044, so $2,044 of the $4,600 is used",
+   "on": "2027-12-31",
+   "facts": {
+    "adjusted_gross_income": 4500000,
+    "modified_adjusted_gross_income": 4500000,
+    "filing_status": "head_of_household",
+    "ctc_qualifying_children": 2,
+    "other_dependents": 0
+   },
+   "expect": 204400
+  },
+  {
+   "name": "Hand-worked, tax year 2027: head_of_household, 2 children, wages $9,000: no tax, so none is used",
+   "on": "2027-12-31",
+   "facts": {
+    "adjusted_gross_income": 900000,
+    "modified_adjusted_gross_income": 900000,
+    "filing_status": "head_of_household",
+    "ctc_qualifying_children": 2,
+    "other_dependents": 0
+   },
+   "expect": 0
+  },
+  {
+   "name": "Hand-worked, tax year 2027: single, 1 child, wages $60,000: the tax is $4,955, so all $2,300 is used",
+   "on": "2027-12-31",
+   "facts": {
+    "adjusted_gross_income": 6000000,
+    "modified_adjusted_gross_income": 6000000,
+    "filing_status": "single",
+    "ctc_qualifying_children": 1,
+    "other_dependents": 0
+   },
+   "expect": 230000
   }
  ],
  "federal.dependents.qualifying-child": [
@@ -907,6 +1015,48 @@
     "citizen_national_or_resident_of_us_canada_or_mexico": true
    },
    "expect": false
+  },
+  {
+   "name": "Hand-worked, tax year 2027: a mother with $5,400 of income whom the filer supports: over the 2026 limit, under the 2027 limit",
+   "on": "2027-12-31",
+   "facts": {
+    "relationship": "parent",
+    "months_lived_with_filer": 0,
+    "was_spouse_during_year": false,
+    "qualifying_child_of_any_taxpayer": false,
+    "gross_income": 540000,
+    "filer_provided_over_half_support": true,
+    "citizen_national_or_resident_of_us_canada_or_mexico": true
+   },
+   "expect": true
+  },
+  {
+   "name": "Hand-worked, tax year 2027: gross income of exactly $5,500 is not under the limit",
+   "on": "2027-12-31",
+   "facts": {
+    "relationship": "parent",
+    "months_lived_with_filer": 0,
+    "was_spouse_during_year": false,
+    "qualifying_child_of_any_taxpayer": false,
+    "gross_income": 550000,
+    "filer_provided_over_half_support": true,
+    "citizen_national_or_resident_of_us_canada_or_mexico": true
+   },
+   "expect": false
+  },
+  {
+   "name": "Hand-worked, tax year 2027: a friend with $3,000 of income who lived with the filer 11 months",
+   "on": "2027-12-31",
+   "facts": {
+    "relationship": "not_related",
+    "months_lived_with_filer": 11,
+    "was_spouse_during_year": false,
+    "qualifying_child_of_any_taxpayer": false,
+    "gross_income": 300000,
+    "filer_provided_over_half_support": true,
+    "citizen_national_or_resident_of_us_canada_or_mexico": true
+   },
+   "expect": false
   }
  ],
  "federal.eitc.credit-amount": [
@@ -1041,6 +1191,61 @@
     "eitc_qualifying_children": 1
    },
    "expect": 424600
+  },
+  {
+   "name": "Hand-worked, tax year 2027: head_of_household, 2 children, wages $22,200: the full $7,552",
+   "on": "2027-12-31",
+   "facts": {
+    "earned_income": 2220000,
+    "adjusted_gross_income": 2220000,
+    "filing_status": "head_of_household",
+    "eitc_qualifying_children": 2
+   },
+   "expect": 755200
+  },
+  {
+   "name": "Hand-worked, tax year 2027: head_of_household, 2 children, wages $45,000: $7,552 less 21.06% of ($45,025 less $24,660)",
+   "on": "2027-12-31",
+   "facts": {
+    "earned_income": 4500000,
+    "adjusted_gross_income": 4500000,
+    "filing_status": "head_of_household",
+    "eitc_qualifying_children": 2
+   },
+   "expect": 326300
+  },
+  {
+   "name": "Hand-worked, tax year 2027: single, no children, wages $12,000: $685 less 7.65% of ($12,025 less $11,210)",
+   "on": "2027-12-31",
+   "facts": {
+    "earned_income": 1200000,
+    "adjusted_gross_income": 1200000,
+    "filing_status": "single",
+    "eitc_qualifying_children": 0
+   },
+   "expect": 62300
+  },
+  {
+   "name": "Hand-worked, tax year 2027: married_filing_jointly, 3 children, wages $9,000: 45% of $9,025",
+   "on": "2027-12-31",
+   "facts": {
+    "earned_income": 900000,
+    "adjusted_gross_income": 900000,
+    "filing_status": "married_filing_jointly",
+    "eitc_qualifying_children": 3
+   },
+   "expect": 406100
+  },
+  {
+   "name": "Hand-worked, tax year 2027: single, 1 child, wages $20,000, AGI $25,000: $4,573 less 15.98% of ($25,025 less $24,660)",
+   "on": "2027-12-31",
+   "facts": {
+    "earned_income": 2000000,
+    "adjusted_gross_income": 2500000,
+    "filing_status": "single",
+    "eitc_qualifying_children": 1
+   },
+   "expect": 451500
   }
  ],
  "federal.filing-status.head-of-household": [
@@ -1087,6 +1292,30 @@
     "married_at_year_end": false,
     "surviving_spouse": false,
     "paid_over_half_cost_of_home": false,
+    "qualifying_person_lived_in_home_over_half_year": true,
+    "parent_dependent_in_home_filer_pays_for": false
+   },
+   "expect": false
+  },
+  {
+   "name": "Hand-worked, tax year 2027: a single parent who pays for the home where the child lives",
+   "on": "2027-12-31",
+   "facts": {
+    "married_at_year_end": false,
+    "surviving_spouse": false,
+    "paid_over_half_cost_of_home": true,
+    "qualifying_person_lived_in_home_over_half_year": true,
+    "parent_dependent_in_home_filer_pays_for": false
+   },
+   "expect": true
+  },
+  {
+   "name": "Hand-worked, tax year 2027: married at the end of the year",
+   "on": "2027-12-31",
+   "facts": {
+    "married_at_year_end": true,
+    "surviving_spouse": false,
+    "paid_over_half_cost_of_home": true,
     "qualifying_person_lived_in_home_over_half_year": true,
     "parent_dependent_in_home_filer_pays_for": false
    },
@@ -1210,6 +1439,42 @@
     "filing_status": "married_filing_separately"
    },
    "expect": 10908200
+  },
+  {
+   "name": "Hand-worked, tax year 2027: head_of_household, wages $45,000: $1,825 plus 12% of ($20,075 less $18,250)",
+   "on": "2027-12-31",
+   "facts": {
+    "adjusted_gross_income": 4500000,
+    "filing_status": "head_of_household"
+   },
+   "expect": 204400
+  },
+  {
+   "name": "Hand-worked, tax year 2027: single, wages $60,000: $1,280 plus 12% of ($43,425 less $12,800)",
+   "on": "2027-12-31",
+   "facts": {
+    "adjusted_gross_income": 6000000,
+    "filing_status": "single"
+   },
+   "expect": 495500
+  },
+  {
+   "name": "Hand-worked, tax year 2027: married_filing_jointly, $149,000 taxable: $11,974 plus 22% of $44,950",
+   "on": "2027-12-31",
+   "facts": {
+    "adjusted_gross_income": 18220000,
+    "filing_status": "married_filing_jointly"
+   },
+   "expect": 2186300
+  },
+  {
+   "name": "Hand-worked, tax year 2027: married_filing_separately, $400,000 taxable: $106,645.25 plus 37% of $3,175",
+   "on": "2027-12-31",
+   "facts": {
+    "adjusted_gross_income": 41660000,
+    "filing_status": "married_filing_separately"
+   },
+   "expect": 10782000
   }
  ],
  "federal.income-tax.standard-deduction": [
@@ -1244,6 +1509,59 @@
     "filing_status": "married_filing_separately"
    },
    "expect": 1610000
+  },
+  {
+   "name": "Hand-worked, tax year 2027: head_of_household gets $24,925",
+   "on": "2027-12-31",
+   "facts": {
+    "filing_status": "head_of_household"
+   },
+   "expect": 2492500
+  },
+  {
+   "name": "Hand-worked, tax year 2027: married_filing_jointly gets $33,200",
+   "on": "2027-12-31",
+   "facts": {
+    "filing_status": "married_filing_jointly"
+   },
+   "expect": 3320000
+  },
+  {
+   "name": "Hand-worked, tax year 2027: married_filing_separately gets $16,600",
+   "on": "2027-12-31",
+   "facts": {
+    "filing_status": "married_filing_separately"
+   },
+   "expect": 1660000
+  }
+ ],
+ "federal.income-tax.tax-table-amount": [
+  {
+   "name": "Hand-worked, tax year 2027: head_of_household, wages $45,000: taxable income $20,075 is in the $20,050 to $20,100 row, middle $20,075",
+   "on": "2027-12-31",
+   "facts": {
+    "adjusted_gross_income": 4500000,
+    "filing_status": "head_of_household"
+   },
+   "expect": 2007500
+  },
+  {
+   "name": "Hand-worked, tax year 2027: single, wages $60,000: taxable income $43,400 is in the $43,400 to $43,450 row, middle $43,425",
+   "on": "2027-12-31",
+   "facts": {
+    "adjusted_gross_income": 6000000,
+    "filing_status": "single"
+   },
+   "expect": 4342500
+  },
+  {
+   "name": "Hand-worked, tax year 2027: married_filing_jointly, AGI $182,200: taxable income $149,000 is over $100,000, so it is used as it is",
+   "on": "2027-12-31",
+   "facts": {
+    "adjusted_gross_income": 18220000,
+    "filing_status": "married_filing_jointly"
+   },
+   "expect": 14900000
   }
  ],
  "federal.income-tax.taxable-income": [
@@ -1345,6 +1663,1031 @@
     "filing_status": "single"
    },
    "expect": 4390000
+  },
+  {
+   "name": "Hand-worked, tax year 2027: head_of_household, wages $45,000: $45,000 less $24,925",
+   "on": "2027-12-31",
+   "facts": {
+    "adjusted_gross_income": 4500000,
+    "filing_status": "head_of_household"
+   },
+   "expect": 2007500
+  },
+  {
+   "name": "Hand-worked, tax year 2027: married_filing_jointly, wages $30,000: less than the $33,200 deduction, so zero",
+   "on": "2027-12-31",
+   "facts": {
+    "adjusted_gross_income": 3000000,
+    "filing_status": "married_filing_jointly"
+   },
+   "expect": 0
+  }
+ ],
+ "federal.refundable-credits.eligible-to-receive-refunded-portion": [
+  {
+   "name": "Single U.S. citizen who declares it: yes",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "single",
+    "us_citizen_or_national": true,
+    "qualified_alien": false,
+    "spouse_us_citizen_or_national": false,
+    "spouse_qualified_alien": false,
+    "declares_eligibility_for_refunded_portion": true
+   },
+   "expect": true
+  },
+  {
+   "name": "Single green card holder: yes",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "single",
+    "us_citizen_or_national": false,
+    "qualified_alien": true,
+    "spouse_us_citizen_or_national": false,
+    "spouse_qualified_alien": false,
+    "declares_eligibility_for_refunded_portion": true
+   },
+   "expect": true
+  },
+  {
+   "name": "Single filer who is not a citizen, national or qualified alien, such as a person with DACA: no",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "single",
+    "us_citizen_or_national": false,
+    "qualified_alien": false,
+    "spouse_us_citizen_or_national": false,
+    "spouse_qualified_alien": false,
+    "declares_eligibility_for_refunded_portion": true
+   },
+   "expect": false
+  },
+  {
+   "name": "Joint return, one spouse a U.S. citizen and the other not a qualified alien: yes",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "married_filing_jointly",
+    "us_citizen_or_national": false,
+    "qualified_alien": false,
+    "spouse_us_citizen_or_national": true,
+    "spouse_qualified_alien": false,
+    "declares_eligibility_for_refunded_portion": true
+   },
+   "expect": true
+  },
+  {
+   "name": "Joint return, only the spouse is a qualified alien: yes",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "married_filing_jointly",
+    "us_citizen_or_national": false,
+    "qualified_alien": false,
+    "spouse_us_citizen_or_national": false,
+    "spouse_qualified_alien": true,
+    "declares_eligibility_for_refunded_portion": true
+   },
+   "expect": true
+  },
+  {
+   "name": "Joint return, neither spouse a citizen, national or qualified alien: no",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "married_filing_jointly",
+    "us_citizen_or_national": false,
+    "qualified_alien": false,
+    "spouse_us_citizen_or_national": false,
+    "spouse_qualified_alien": false,
+    "declares_eligibility_for_refunded_portion": true
+   },
+   "expect": false
+  },
+  {
+   "name": "Married filing separately, only the other spouse is a U.S. citizen: no",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "married_filing_separately",
+    "us_citizen_or_national": false,
+    "qualified_alien": false,
+    "spouse_us_citizen_or_national": true,
+    "spouse_qualified_alien": false,
+    "declares_eligibility_for_refunded_portion": true
+   },
+   "expect": false
+  },
+  {
+   "name": "U.S. citizen who does not make the declaration, or asks not to receive the amount: no",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "single",
+    "us_citizen_or_national": true,
+    "qualified_alien": false,
+    "spouse_us_citizen_or_national": false,
+    "spouse_qualified_alien": false,
+    "declares_eligibility_for_refunded_portion": false
+   },
+   "expect": false
+  },
+  {
+   "name": "26 CFR 1.24-3(f)(4), Example 4: status gained after the return that first claimed the credit, so the status on that first day counts: no",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "single",
+    "us_citizen_or_national": false,
+    "qualified_alien": false,
+    "spouse_us_citizen_or_national": false,
+    "spouse_qualified_alien": false,
+    "declares_eligibility_for_refunded_portion": true
+   },
+   "expect": false
+  },
+  {
+   "name": "26 CFR 1.24-3(f)(5), Example 5: credit first claimed on an amended return filed after status was gained: yes",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "single",
+    "us_citizen_or_national": false,
+    "qualified_alien": true,
+    "spouse_us_citizen_or_national": false,
+    "spouse_qualified_alien": false,
+    "declares_eligibility_for_refunded_portion": true
+   },
+   "expect": true
+  }
+ ],
+ "federal.refundable-credits.refunded-portion": [
+  {
+   "name": "Head of household, 2 children, wages $30,000: the Child Tax Credit covers the $588 tax, so all $9,424 is refunded portion",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "head_of_household",
+    "adjusted_gross_income": 3000000,
+    "modified_adjusted_gross_income": 3000000,
+    "earned_income": 3000000,
+    "eitc_qualifying_children": 2,
+    "ctc_qualifying_children": 2,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": true,
+    "refundable_american_opportunity_credit": 0,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 0
+   },
+   "expect": 942400
+  },
+  {
+   "name": "Single, no children, wages $17,000: $192 of Earned Income Tax Credit less $91 of tax",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "single",
+    "adjusted_gross_income": 1700000,
+    "modified_adjusted_gross_income": 1700000,
+    "earned_income": 1700000,
+    "eitc_qualifying_children": 0,
+    "ctc_qualifying_children": 0,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": true,
+    "refundable_american_opportunity_credit": 0,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 0
+   },
+   "expect": 10100
+  },
+  {
+   "name": "Joint return, 1 child, wages $28,000: no tax, so $4,427 + $1,700",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "married_filing_jointly",
+    "adjusted_gross_income": 2800000,
+    "modified_adjusted_gross_income": 2800000,
+    "earned_income": 2800000,
+    "eitc_qualifying_children": 1,
+    "ctc_qualifying_children": 1,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": true,
+    "refundable_american_opportunity_credit": 0,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 0
+   },
+   "expect": 612700
+  },
+  {
+   "name": "Head of household, 2 children, wages $60,000: only $449 of the Child Tax Credit is left after the $3,951 tax",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "head_of_household",
+    "adjusted_gross_income": 6000000,
+    "modified_adjusted_gross_income": 6000000,
+    "earned_income": 6000000,
+    "eitc_qualifying_children": 2,
+    "ctc_qualifying_children": 2,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": true,
+    "refundable_american_opportunity_credit": 0,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 0
+   },
+   "expect": 44900
+  },
+  {
+   "name": "Amounts of 26 CFR 1.24-3(f)(6), Example 6: $955 refundable child tax credit less $706 of tax",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "head_of_household",
+    "adjusted_gross_income": 886700,
+    "modified_adjusted_gross_income": 886700,
+    "earned_income": 886700,
+    "eitc_qualifying_children": 0,
+    "ctc_qualifying_children": 1,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": false,
+    "refundable_american_opportunity_credit": 0,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 70600
+   },
+   "expect": 24900
+  },
+  {
+   "name": "Amounts of 26 CFR 1.32-4(f)(6), Example 6: $2,272 earned income credit less $1,451 of tax",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "head_of_household",
+    "adjusted_gross_income": 3737500,
+    "modified_adjusted_gross_income": 3737500,
+    "earned_income": 3737500,
+    "eitc_qualifying_children": 1,
+    "ctc_qualifying_children": 0,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": true,
+    "refundable_american_opportunity_credit": 0,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 12800
+   },
+   "expect": 82100
+  },
+  {
+   "name": "Amounts of 26 CFR 1.25A-7(f)(6), Example 6: $1,000 refundable American opportunity credit less $148 of tax",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "single",
+    "adjusted_gross_income": 800000,
+    "modified_adjusted_gross_income": 800000,
+    "earned_income": 800000,
+    "eitc_qualifying_children": 0,
+    "ctc_qualifying_children": 0,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": false,
+    "refundable_american_opportunity_credit": 100000,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 14800
+   },
+   "expect": 85200
+  },
+  {
+   "name": "Amounts of 26 CFR 1.25A-7(f)(7), Example 7: $1,000 and $1,110 of credits less $812 of tax",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "head_of_household",
+    "adjusted_gross_income": 277500,
+    "modified_adjusted_gross_income": 277500,
+    "earned_income": 277500,
+    "eitc_qualifying_children": 2,
+    "ctc_qualifying_children": 0,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": true,
+    "refundable_american_opportunity_credit": 100000,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 81200
+   },
+   "expect": 129800
+  },
+  {
+   "name": "Amounts of 26 CFR 1.23-2(f)(6), Example 6: $5,120 refundable adoption credit less $648 of tax",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "single",
+    "adjusted_gross_income": 2257500,
+    "modified_adjusted_gross_income": 2257500,
+    "earned_income": 2257500,
+    "eitc_qualifying_children": 0,
+    "ctc_qualifying_children": 0,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": false,
+    "refundable_american_opportunity_credit": 0,
+    "refundable_adoption_credit": 512000,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 0
+   },
+   "expect": 447200
+  },
+  {
+   "name": "Amounts of 26 CFR 1.23-2(f)(7), Example 7: $5,120 and $1,054 of credits less $648 of tax",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "head_of_household",
+    "adjusted_gross_income": 5362500,
+    "modified_adjusted_gross_income": 5362500,
+    "earned_income": 5362500,
+    "eitc_qualifying_children": 2,
+    "ctc_qualifying_children": 0,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": true,
+    "refundable_american_opportunity_credit": 0,
+    "refundable_adoption_credit": 512000,
+    "other_nonrefundable_credits": 253500,
+    "other_taxes_imposed_by_subtitle_a": 0
+   },
+   "expect": 552600
+  },
+  {
+   "name": "Single, $1,000 refundable American opportunity credit, wages $40,000: the $1,123 of tax left is more than the credit, so no refunded portion",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "single",
+    "adjusted_gross_income": 4000000,
+    "modified_adjusted_gross_income": 4000000,
+    "earned_income": 4000000,
+    "eitc_qualifying_children": 0,
+    "ctc_qualifying_children": 0,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": false,
+    "refundable_american_opportunity_credit": 100000,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 150000,
+    "other_taxes_imposed_by_subtitle_a": 0
+   },
+   "expect": 0
+  }
+ ],
+ "federal.refundable-credits.refunded-portion-not-paid": [
+  {
+   "name": "Head of household, 2 children, wages $30,000, not a qualified alien: all $9,424 is left out",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "head_of_household",
+    "adjusted_gross_income": 3000000,
+    "modified_adjusted_gross_income": 3000000,
+    "earned_income": 3000000,
+    "eitc_qualifying_children": 2,
+    "ctc_qualifying_children": 2,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": true,
+    "refundable_american_opportunity_credit": 0,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 0,
+    "us_citizen_or_national": false,
+    "qualified_alien": false,
+    "spouse_us_citizen_or_national": false,
+    "spouse_qualified_alien": false,
+    "declares_eligibility_for_refunded_portion": true
+   },
+   "expect": 942400
+  },
+  {
+   "name": "The same family with a taxpayer who is a U.S. citizen: nothing is left out",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "head_of_household",
+    "adjusted_gross_income": 3000000,
+    "modified_adjusted_gross_income": 3000000,
+    "earned_income": 3000000,
+    "eitc_qualifying_children": 2,
+    "ctc_qualifying_children": 2,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": true,
+    "refundable_american_opportunity_credit": 0,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 0,
+    "us_citizen_or_national": true,
+    "qualified_alien": false,
+    "spouse_us_citizen_or_national": false,
+    "spouse_qualified_alien": false,
+    "declares_eligibility_for_refunded_portion": true
+   },
+   "expect": 0
+  },
+  {
+   "name": "Single, no children, wages $17,000, not a qualified alien: $101 is left out and $91 still pays the tax",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "single",
+    "adjusted_gross_income": 1700000,
+    "modified_adjusted_gross_income": 1700000,
+    "earned_income": 1700000,
+    "eitc_qualifying_children": 0,
+    "ctc_qualifying_children": 0,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": true,
+    "refundable_american_opportunity_credit": 0,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 0,
+    "us_citizen_or_national": false,
+    "qualified_alien": false,
+    "spouse_us_citizen_or_national": false,
+    "spouse_qualified_alien": false,
+    "declares_eligibility_for_refunded_portion": true
+   },
+   "expect": 10100
+  },
+  {
+   "name": "Joint return, 1 child, wages $28,000, one spouse a U.S. citizen: nothing is left out",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "married_filing_jointly",
+    "adjusted_gross_income": 2800000,
+    "modified_adjusted_gross_income": 2800000,
+    "earned_income": 2800000,
+    "eitc_qualifying_children": 1,
+    "ctc_qualifying_children": 1,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": true,
+    "refundable_american_opportunity_credit": 0,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 0,
+    "us_citizen_or_national": false,
+    "qualified_alien": false,
+    "spouse_us_citizen_or_national": true,
+    "spouse_qualified_alien": false,
+    "declares_eligibility_for_refunded_portion": true
+   },
+   "expect": 0
+  },
+  {
+   "name": "Joint return, 1 child, wages $28,000, neither spouse qualified: $6,127 is left out",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "married_filing_jointly",
+    "adjusted_gross_income": 2800000,
+    "modified_adjusted_gross_income": 2800000,
+    "earned_income": 2800000,
+    "eitc_qualifying_children": 1,
+    "ctc_qualifying_children": 1,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": true,
+    "refundable_american_opportunity_credit": 0,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 0,
+    "us_citizen_or_national": false,
+    "qualified_alien": false,
+    "spouse_us_citizen_or_national": false,
+    "spouse_qualified_alien": false,
+    "declares_eligibility_for_refunded_portion": true
+   },
+   "expect": 612700
+  },
+  {
+   "name": "26 CFR 1.32-4(f)(6), Example 6: $821 is left out for a taxpayer who is not a qualified alien",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "head_of_household",
+    "adjusted_gross_income": 3737500,
+    "modified_adjusted_gross_income": 3737500,
+    "earned_income": 3737500,
+    "eitc_qualifying_children": 1,
+    "ctc_qualifying_children": 0,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": true,
+    "refundable_american_opportunity_credit": 0,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 12800,
+    "us_citizen_or_national": false,
+    "qualified_alien": false,
+    "spouse_us_citizen_or_national": false,
+    "spouse_qualified_alien": false,
+    "declares_eligibility_for_refunded_portion": true
+   },
+   "expect": 82100
+  },
+  {
+   "name": "26 CFR 1.25A-7(f)(6), Example 6: $852 is left out for a taxpayer who is not a qualified alien",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "single",
+    "adjusted_gross_income": 800000,
+    "modified_adjusted_gross_income": 800000,
+    "earned_income": 800000,
+    "eitc_qualifying_children": 0,
+    "ctc_qualifying_children": 0,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": false,
+    "refundable_american_opportunity_credit": 100000,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 14800,
+    "us_citizen_or_national": false,
+    "qualified_alien": false,
+    "spouse_us_citizen_or_national": false,
+    "spouse_qualified_alien": false,
+    "declares_eligibility_for_refunded_portion": true
+   },
+   "expect": 85200
+  },
+  {
+   "name": "26 CFR 1.23-2(f)(6), Example 6: $4,472 is left out for a taxpayer who is not a qualified alien",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "single",
+    "adjusted_gross_income": 2257500,
+    "modified_adjusted_gross_income": 2257500,
+    "earned_income": 2257500,
+    "eitc_qualifying_children": 0,
+    "ctc_qualifying_children": 0,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": false,
+    "refundable_american_opportunity_credit": 0,
+    "refundable_adoption_credit": 512000,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 0,
+    "us_citizen_or_national": false,
+    "qualified_alien": false,
+    "spouse_us_citizen_or_national": false,
+    "spouse_qualified_alien": false,
+    "declares_eligibility_for_refunded_portion": true
+   },
+   "expect": 447200
+  },
+  {
+   "name": "Credits no more than the tax left, not a qualified alien: nothing is left out",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "single",
+    "adjusted_gross_income": 4000000,
+    "modified_adjusted_gross_income": 4000000,
+    "earned_income": 4000000,
+    "eitc_qualifying_children": 0,
+    "ctc_qualifying_children": 0,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": false,
+    "refundable_american_opportunity_credit": 100000,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 150000,
+    "other_taxes_imposed_by_subtitle_a": 0,
+    "us_citizen_or_national": false,
+    "qualified_alien": false,
+    "spouse_us_citizen_or_national": false,
+    "spouse_qualified_alien": false,
+    "declares_eligibility_for_refunded_portion": true
+   },
+   "expect": 0
+  },
+  {
+   "name": "U.S. citizen who asks not to receive the $6,127 on a joint return: $6,127 is left out",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "married_filing_jointly",
+    "adjusted_gross_income": 2800000,
+    "modified_adjusted_gross_income": 2800000,
+    "earned_income": 2800000,
+    "eitc_qualifying_children": 1,
+    "ctc_qualifying_children": 1,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": true,
+    "refundable_american_opportunity_credit": 0,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 0,
+    "us_citizen_or_national": true,
+    "qualified_alien": false,
+    "spouse_us_citizen_or_national": false,
+    "spouse_qualified_alien": false,
+    "declares_eligibility_for_refunded_portion": false
+   },
+   "expect": 612700
+  }
+ ],
+ "federal.refundable-credits.remaining-tax-liability": [
+  {
+   "name": "Head of household, 2 children, wages $30,000: the Child Tax Credit covers the $588 tax, so all $9,424 is refunded portion",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "head_of_household",
+    "adjusted_gross_income": 3000000,
+    "modified_adjusted_gross_income": 3000000,
+    "earned_income": 3000000,
+    "eitc_qualifying_children": 2,
+    "ctc_qualifying_children": 2,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": true,
+    "refundable_american_opportunity_credit": 0,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 0
+   },
+   "expect": 0
+  },
+  {
+   "name": "Single, no children, wages $17,000: $192 of Earned Income Tax Credit less $91 of tax",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "single",
+    "adjusted_gross_income": 1700000,
+    "modified_adjusted_gross_income": 1700000,
+    "earned_income": 1700000,
+    "eitc_qualifying_children": 0,
+    "ctc_qualifying_children": 0,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": true,
+    "refundable_american_opportunity_credit": 0,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 0
+   },
+   "expect": 9100
+  },
+  {
+   "name": "Joint return, 1 child, wages $28,000: no tax, so $4,427 + $1,700",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "married_filing_jointly",
+    "adjusted_gross_income": 2800000,
+    "modified_adjusted_gross_income": 2800000,
+    "earned_income": 2800000,
+    "eitc_qualifying_children": 1,
+    "ctc_qualifying_children": 1,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": true,
+    "refundable_american_opportunity_credit": 0,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 0
+   },
+   "expect": 0
+  },
+  {
+   "name": "Head of household, 2 children, wages $60,000: only $449 of the Child Tax Credit is left after the $3,951 tax",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "head_of_household",
+    "adjusted_gross_income": 6000000,
+    "modified_adjusted_gross_income": 6000000,
+    "earned_income": 6000000,
+    "eitc_qualifying_children": 2,
+    "ctc_qualifying_children": 2,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": true,
+    "refundable_american_opportunity_credit": 0,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 0
+   },
+   "expect": 0
+  },
+  {
+   "name": "Amounts of 26 CFR 1.24-3(f)(6), Example 6: $955 refundable child tax credit less $706 of tax",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "head_of_household",
+    "adjusted_gross_income": 886700,
+    "modified_adjusted_gross_income": 886700,
+    "earned_income": 886700,
+    "eitc_qualifying_children": 0,
+    "ctc_qualifying_children": 1,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": false,
+    "refundable_american_opportunity_credit": 0,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 70600
+   },
+   "expect": 70600
+  },
+  {
+   "name": "Amounts of 26 CFR 1.32-4(f)(6), Example 6: $2,272 earned income credit less $1,451 of tax",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "head_of_household",
+    "adjusted_gross_income": 3737500,
+    "modified_adjusted_gross_income": 3737500,
+    "earned_income": 3737500,
+    "eitc_qualifying_children": 1,
+    "ctc_qualifying_children": 0,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": true,
+    "refundable_american_opportunity_credit": 0,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 12800
+   },
+   "expect": 145100
+  },
+  {
+   "name": "Amounts of 26 CFR 1.25A-7(f)(6), Example 6: $1,000 refundable American opportunity credit less $148 of tax",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "single",
+    "adjusted_gross_income": 800000,
+    "modified_adjusted_gross_income": 800000,
+    "earned_income": 800000,
+    "eitc_qualifying_children": 0,
+    "ctc_qualifying_children": 0,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": false,
+    "refundable_american_opportunity_credit": 100000,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 14800
+   },
+   "expect": 14800
+  },
+  {
+   "name": "Amounts of 26 CFR 1.25A-7(f)(7), Example 7: $1,000 and $1,110 of credits less $812 of tax",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "head_of_household",
+    "adjusted_gross_income": 277500,
+    "modified_adjusted_gross_income": 277500,
+    "earned_income": 277500,
+    "eitc_qualifying_children": 2,
+    "ctc_qualifying_children": 0,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": true,
+    "refundable_american_opportunity_credit": 100000,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 81200
+   },
+   "expect": 81200
+  },
+  {
+   "name": "Amounts of 26 CFR 1.23-2(f)(6), Example 6: $5,120 refundable adoption credit less $648 of tax",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "single",
+    "adjusted_gross_income": 2257500,
+    "modified_adjusted_gross_income": 2257500,
+    "earned_income": 2257500,
+    "eitc_qualifying_children": 0,
+    "ctc_qualifying_children": 0,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": false,
+    "refundable_american_opportunity_credit": 0,
+    "refundable_adoption_credit": 512000,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 0
+   },
+   "expect": 64800
+  },
+  {
+   "name": "Amounts of 26 CFR 1.23-2(f)(7), Example 7: $5,120 and $1,054 of credits less $648 of tax",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "head_of_household",
+    "adjusted_gross_income": 5362500,
+    "modified_adjusted_gross_income": 5362500,
+    "earned_income": 5362500,
+    "eitc_qualifying_children": 2,
+    "ctc_qualifying_children": 0,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": true,
+    "refundable_american_opportunity_credit": 0,
+    "refundable_adoption_credit": 512000,
+    "other_nonrefundable_credits": 253500,
+    "other_taxes_imposed_by_subtitle_a": 0
+   },
+   "expect": 64800
+  },
+  {
+   "name": "Single, $1,000 refundable American opportunity credit, wages $40,000: the $1,123 of tax left is more than the credit, so no refunded portion",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "single",
+    "adjusted_gross_income": 4000000,
+    "modified_adjusted_gross_income": 4000000,
+    "earned_income": 4000000,
+    "eitc_qualifying_children": 0,
+    "ctc_qualifying_children": 0,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": false,
+    "refundable_american_opportunity_credit": 100000,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 150000,
+    "other_taxes_imposed_by_subtitle_a": 0
+   },
+   "expect": 112300
+  }
+ ],
+ "federal.refundable-credits.sum-of-affected-refundable-tax-credits": [
+  {
+   "name": "Head of household, 2 children, wages $30,000: the Child Tax Credit covers the $588 tax, so all $9,424 is refunded portion",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "head_of_household",
+    "adjusted_gross_income": 3000000,
+    "modified_adjusted_gross_income": 3000000,
+    "earned_income": 3000000,
+    "eitc_qualifying_children": 2,
+    "ctc_qualifying_children": 2,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": true,
+    "refundable_american_opportunity_credit": 0,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 0
+   },
+   "expect": 942400
+  },
+  {
+   "name": "Single, no children, wages $17,000: $192 of Earned Income Tax Credit less $91 of tax",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "single",
+    "adjusted_gross_income": 1700000,
+    "modified_adjusted_gross_income": 1700000,
+    "earned_income": 1700000,
+    "eitc_qualifying_children": 0,
+    "ctc_qualifying_children": 0,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": true,
+    "refundable_american_opportunity_credit": 0,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 0
+   },
+   "expect": 19200
+  },
+  {
+   "name": "Joint return, 1 child, wages $28,000: no tax, so $4,427 + $1,700",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "married_filing_jointly",
+    "adjusted_gross_income": 2800000,
+    "modified_adjusted_gross_income": 2800000,
+    "earned_income": 2800000,
+    "eitc_qualifying_children": 1,
+    "ctc_qualifying_children": 1,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": true,
+    "refundable_american_opportunity_credit": 0,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 0
+   },
+   "expect": 612700
+  },
+  {
+   "name": "Head of household, 2 children, wages $60,000: only $449 of the Child Tax Credit is left after the $3,951 tax",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "head_of_household",
+    "adjusted_gross_income": 6000000,
+    "modified_adjusted_gross_income": 6000000,
+    "earned_income": 6000000,
+    "eitc_qualifying_children": 2,
+    "ctc_qualifying_children": 2,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": true,
+    "refundable_american_opportunity_credit": 0,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 0
+   },
+   "expect": 44900
+  },
+  {
+   "name": "Amounts of 26 CFR 1.24-3(f)(6), Example 6: $955 refundable child tax credit less $706 of tax",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "head_of_household",
+    "adjusted_gross_income": 886700,
+    "modified_adjusted_gross_income": 886700,
+    "earned_income": 886700,
+    "eitc_qualifying_children": 0,
+    "ctc_qualifying_children": 1,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": false,
+    "refundable_american_opportunity_credit": 0,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 70600
+   },
+   "expect": 95500
+  },
+  {
+   "name": "Amounts of 26 CFR 1.32-4(f)(6), Example 6: $2,272 earned income credit less $1,451 of tax",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "head_of_household",
+    "adjusted_gross_income": 3737500,
+    "modified_adjusted_gross_income": 3737500,
+    "earned_income": 3737500,
+    "eitc_qualifying_children": 1,
+    "ctc_qualifying_children": 0,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": true,
+    "refundable_american_opportunity_credit": 0,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 12800
+   },
+   "expect": 227200
+  },
+  {
+   "name": "Amounts of 26 CFR 1.25A-7(f)(6), Example 6: $1,000 refundable American opportunity credit less $148 of tax",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "single",
+    "adjusted_gross_income": 800000,
+    "modified_adjusted_gross_income": 800000,
+    "earned_income": 800000,
+    "eitc_qualifying_children": 0,
+    "ctc_qualifying_children": 0,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": false,
+    "refundable_american_opportunity_credit": 100000,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 14800
+   },
+   "expect": 100000
+  },
+  {
+   "name": "Amounts of 26 CFR 1.25A-7(f)(7), Example 7: $1,000 and $1,110 of credits less $812 of tax",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "head_of_household",
+    "adjusted_gross_income": 277500,
+    "modified_adjusted_gross_income": 277500,
+    "earned_income": 277500,
+    "eitc_qualifying_children": 2,
+    "ctc_qualifying_children": 0,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": true,
+    "refundable_american_opportunity_credit": 100000,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 81200
+   },
+   "expect": 211000
+  },
+  {
+   "name": "Amounts of 26 CFR 1.23-2(f)(6), Example 6: $5,120 refundable adoption credit less $648 of tax",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "single",
+    "adjusted_gross_income": 2257500,
+    "modified_adjusted_gross_income": 2257500,
+    "earned_income": 2257500,
+    "eitc_qualifying_children": 0,
+    "ctc_qualifying_children": 0,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": false,
+    "refundable_american_opportunity_credit": 0,
+    "refundable_adoption_credit": 512000,
+    "other_nonrefundable_credits": 0,
+    "other_taxes_imposed_by_subtitle_a": 0
+   },
+   "expect": 512000
+  },
+  {
+   "name": "Amounts of 26 CFR 1.23-2(f)(7), Example 7: $5,120 and $1,054 of credits less $648 of tax",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "head_of_household",
+    "adjusted_gross_income": 5362500,
+    "modified_adjusted_gross_income": 5362500,
+    "earned_income": 5362500,
+    "eitc_qualifying_children": 2,
+    "ctc_qualifying_children": 0,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": true,
+    "refundable_american_opportunity_credit": 0,
+    "refundable_adoption_credit": 512000,
+    "other_nonrefundable_credits": 253500,
+    "other_taxes_imposed_by_subtitle_a": 0
+   },
+   "expect": 617400
+  },
+  {
+   "name": "Single, $1,000 refundable American opportunity credit, wages $40,000: the $1,123 of tax left is more than the credit, so no refunded portion",
+   "on": "2026-12-31",
+   "facts": {
+    "filing_status": "single",
+    "adjusted_gross_income": 4000000,
+    "modified_adjusted_gross_income": 4000000,
+    "earned_income": 4000000,
+    "eitc_qualifying_children": 0,
+    "ctc_qualifying_children": 0,
+    "other_dependents": 0,
+    "earned_income_credit_claimed": false,
+    "refundable_american_opportunity_credit": 100000,
+    "refundable_adoption_credit": 0,
+    "other_nonrefundable_credits": 150000,
+    "other_taxes_imposed_by_subtitle_a": 0
+   },
+   "expect": 100000
   }
  ],
  "fpl.annual.guideline-for-household": [
@@ -1593,6 +2936,24 @@
     "tanf_received_in_last_4_months": true,
     "federal_poverty_level": 227667,
     "tanfPaymentStandard": 40500
+   },
+   "expect": false
+  }
+ ],
+ "fr-fed-tanf-lifetime-limit": [
+  {
+   "name": "Month 60, 59 already received: within the limit",
+   "on": "2026-06-01",
+   "facts": {
+    "tanf_countable_months": 60
+   },
+   "expect": true
+  },
+  {
+   "name": "Month 61, 60 already received: over the limit",
+   "on": "2026-06-01",
+   "facts": {
+    "tanf_countable_months": 61
    },
    "expect": false
   }
@@ -5590,6 +6951,183 @@
    "expect": true
   }
  ],
+ "snap.allotment": [
+  {
+   "name": "Alaska rural 1, 3 people, no income: the full $1,316",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 3,
+    "earned": 0,
+    "unearned": 0,
+    "cat": false,
+    "ed": false,
+    "depcare": 0,
+    "child": 0,
+    "medical": 0,
+    "rent": 0,
+    "util": 0,
+    "homeless": false,
+    "homeless_actual": false,
+    "jurisdiction_code": "AK",
+    "alaska_allotment_area": "alaska-rural-1",
+    "initial": false
+   },
+   "expect": 131600
+  },
+  {
+   "name": "Guam, 1 person who qualifies through another program at $2,300: the $36 minimum",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 1,
+    "earned": 230000,
+    "unearned": 0,
+    "cat": true,
+    "ed": false,
+    "depcare": 0,
+    "child": 0,
+    "medical": 0,
+    "rent": 0,
+    "util": 0,
+    "homeless": false,
+    "homeless_actual": false,
+    "jurisdiction_code": "GU",
+    "initial": false
+   },
+   "expect": 3600
+  },
+  {
+   "name": "Hawaii, 3 people, elderly member, $2,000 income, $1,800 rent",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 3,
+    "earned": 200000,
+    "unearned": 0,
+    "cat": false,
+    "ed": true,
+    "depcare": 0,
+    "child": 0,
+    "medical": 0,
+    "rent": 180000,
+    "util": 0,
+    "homeless": false,
+    "homeless_actual": false,
+    "jurisdiction_code": "HI",
+    "initial": false
+   },
+   "expect": 126400
+  },
+  {
+   "name": "Pennsylvania, 3 people, no income: the full $808",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 3,
+    "earned": 0,
+    "unearned": 0,
+    "cat": false,
+    "ed": false,
+    "depcare": 0,
+    "child": 0,
+    "medical": 0,
+    "rent": 0,
+    "util": 0,
+    "homeless": false,
+    "homeless_actual": false,
+    "jurisdiction_code": "PA",
+    "initial": false
+   },
+   "expect": 80800
+  },
+  {
+   "name": "Hawaii, 3 people, no elderly member, $2,000 income, $1,800 rent: the $1,036 cap applies",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 3,
+    "earned": 200000,
+    "unearned": 0,
+    "cat": false,
+    "ed": false,
+    "depcare": 0,
+    "child": 0,
+    "medical": 0,
+    "rent": 180000,
+    "util": 0,
+    "homeless": false,
+    "homeless_actual": false,
+    "jurisdiction_code": "HI",
+    "initial": false
+   },
+   "expect": 122900
+  }
+ ],
+ "snap.allotment-area": [
+  {
+   "name": "Alaska, rural 2",
+   "on": "2026-12-01",
+   "facts": {
+    "jurisdiction_code": "AK",
+    "alaska_allotment_area": "alaska-rural-2"
+   },
+   "expect": "alaska-rural-2"
+  },
+  {
+   "name": "Hawaii: the Alaska fact is not needed",
+   "on": "2026-12-01",
+   "facts": {
+    "jurisdiction_code": "HI"
+   },
+   "expect": "hawaii"
+  }
+ ],
+ "snap.benefit-area": [
+  {
+   "name": "Pennsylvania",
+   "on": "2026-12-01",
+   "facts": {
+    "jurisdiction_code": "PA"
+   },
+   "expect": "48-states-and-dc"
+  },
+  {
+   "name": "Philadelphia",
+   "on": "2026-12-01",
+   "facts": {
+    "jurisdiction_code": "PHL"
+   },
+   "expect": "48-states-and-dc"
+  },
+  {
+   "name": "AK",
+   "on": "2026-12-01",
+   "facts": {
+    "jurisdiction_code": "AK"
+   },
+   "expect": "alaska"
+  },
+  {
+   "name": "HI",
+   "on": "2026-12-01",
+   "facts": {
+    "jurisdiction_code": "HI"
+   },
+   "expect": "hawaii"
+  },
+  {
+   "name": "GU",
+   "on": "2026-12-01",
+   "facts": {
+    "jurisdiction_code": "GU"
+   },
+   "expect": "guam"
+  },
+  {
+   "name": "VI",
+   "on": "2026-12-01",
+   "facts": {
+    "jurisdiction_code": "VI"
+   },
+   "expect": "virgin-islands"
+  }
+ ],
  "snap.eligible": [
   {
    "name": "Four-person household passes the federal financial worksheet",
@@ -5606,7 +7144,8 @@
     "rent": 80000,
     "util": 0,
     "homeless": false,
-    "homeless_actual": false
+    "homeless_actual": false,
+    "jurisdiction_code": "PA"
    },
    "expect": true
   },
@@ -5625,7 +7164,70 @@
     "rent": 80000,
     "util": 0,
     "homeless": false,
-    "homeless_actual": false
+    "homeless_actual": false,
+    "jurisdiction_code": "PA"
+   },
+   "expect": false
+  },
+  {
+   "name": "Alaska, 4 people one cent over the gross limit of $4,469",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 4,
+    "earned": 446901,
+    "unearned": 0,
+    "cat": false,
+    "ed": false,
+    "depcare": 0,
+    "child": 0,
+    "medical": 0,
+    "rent": 0,
+    "util": 0,
+    "homeless": false,
+    "homeless_actual": false,
+    "jurisdiction_code": "AK",
+    "alaska_allotment_area": "alaska-urban"
+   },
+   "expect": false
+  },
+  {
+   "name": "Alaska, 4 people at $3,600, over the 48-State limit but within Alaska's",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 4,
+    "earned": 360000,
+    "unearned": 0,
+    "cat": false,
+    "ed": false,
+    "depcare": 0,
+    "child": 0,
+    "medical": 0,
+    "rent": 0,
+    "util": 0,
+    "homeless": false,
+    "homeless_actual": false,
+    "jurisdiction_code": "AK",
+    "alaska_allotment_area": "alaska-urban"
+   },
+   "expect": true
+  },
+  {
+   "name": "Pennsylvania, 4 people at $3,600, over the 48-State limit",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 4,
+    "earned": 360000,
+    "unearned": 0,
+    "cat": false,
+    "ed": false,
+    "depcare": 0,
+    "child": 0,
+    "medical": 0,
+    "rent": 0,
+    "util": 0,
+    "homeless": false,
+    "homeless_actual": false,
+    "jurisdiction_code": "PA"
    },
    "expect": false
   }
@@ -5875,6 +7477,127 @@
    "expect": false
   }
  ],
+ "snap.l10": [
+  {
+   "name": "Pennsylvania, 4 people",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 4,
+    "jurisdiction_code": "PA"
+   },
+   "expect": 357500
+  },
+  {
+   "name": "Alaska, 4 people",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 4,
+    "jurisdiction_code": "AK"
+   },
+   "expect": 446900
+  },
+  {
+   "name": "Hawaii, 4 people",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 4,
+    "jurisdiction_code": "HI"
+   },
+   "expect": 411200
+  },
+  {
+   "name": "Hawaii, 10 people",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 10,
+    "jurisdiction_code": "HI"
+   },
+   "expect": 835700
+  },
+  {
+   "name": "Guam uses the 48-State limit",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 4,
+    "jurisdiction_code": "GU"
+   },
+   "expect": 357500
+  },
+  {
+   "name": "Virgin Islands uses the 48-State limit",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 4,
+    "jurisdiction_code": "VI"
+   },
+   "expect": 357500
+  },
+  {
+   "name": "Alaska, 4 people, September 2026",
+   "on": "2026-09-30",
+   "facts": {
+    "hh": 4,
+    "jurisdiction_code": "AK"
+   },
+   "expect": 435400
+  }
+ ],
+ "snap.l13": [
+  {
+   "name": "Pennsylvania, 3 people",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 3,
+    "jurisdiction_code": "PA"
+   },
+   "expect": 21700
+  },
+  {
+   "name": "Alaska, 5 people",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 5,
+    "jurisdiction_code": "AK"
+   },
+   "expect": 37100
+  },
+  {
+   "name": "Alaska, 6 people",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 6,
+    "jurisdiction_code": "AK"
+   },
+   "expect": 38500
+  },
+  {
+   "name": "Hawaii, 9 people",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 9,
+    "jurisdiction_code": "HI"
+   },
+   "expect": 35400
+  },
+  {
+   "name": "Guam, 4 people",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 4,
+    "jurisdiction_code": "GU"
+   },
+   "expect": 45700
+  },
+  {
+   "name": "Virgin Islands, 3 people, September 2026",
+   "on": "2026-09-30",
+   "facts": {
+    "hh": 3,
+    "jurisdiction_code": "VI"
+   },
+   "expect": 18500
+  }
+ ],
  "snap.l15": [
   {
    "name": "Older member with $120 of medical costs: $85 deducted",
@@ -5902,6 +7625,207 @@
     "medical": 12000
    },
    "expect": 0
+  }
+ ],
+ "snap.l27": [
+  {
+   "name": "Pennsylvania",
+   "on": "2026-12-01",
+   "facts": {
+    "jurisdiction_code": "PA"
+   },
+   "expect": 76900
+  },
+  {
+   "name": "Alaska",
+   "on": "2026-12-01",
+   "facts": {
+    "jurisdiction_code": "AK"
+   },
+   "expect": 122900
+  },
+  {
+   "name": "Guam",
+   "on": "2026-12-01",
+   "facts": {
+    "jurisdiction_code": "GU"
+   },
+   "expect": 90300
+  },
+  {
+   "name": "Virgin Islands",
+   "on": "2026-12-01",
+   "facts": {
+    "jurisdiction_code": "VI"
+   },
+   "expect": 60600
+  },
+  {
+   "name": "Hawaii, September 2026",
+   "on": "2026-09-30",
+   "facts": {
+    "jurisdiction_code": "HI"
+   },
+   "expect": 100300
+  },
+  {
+   "name": "Hawaii, October 2026",
+   "on": "2026-10-01",
+   "facts": {
+    "jurisdiction_code": "HI"
+   },
+   "expect": 103600
+  }
+ ],
+ "snap.l31": [
+  {
+   "name": "Pennsylvania, 4 people",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 4,
+    "jurisdiction_code": "PA"
+   },
+   "expect": 275000
+  },
+  {
+   "name": "Alaska, 4 people",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 4,
+    "jurisdiction_code": "AK"
+   },
+   "expect": 343800
+  },
+  {
+   "name": "Hawaii, 9 people",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 9,
+    "jurisdiction_code": "HI"
+   },
+   "expect": 588500
+  },
+  {
+   "name": "Guam uses the 48-State limit",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 4,
+    "jurisdiction_code": "GU"
+   },
+   "expect": 275000
+  },
+  {
+   "name": "Hawaii, 1 person, September 2026",
+   "on": "2026-09-30",
+   "facts": {
+    "hh": 1,
+    "jurisdiction_code": "HI"
+   },
+   "expect": 150000
+  }
+ ],
+ "snap.l32": [
+  {
+   "name": "Pennsylvania, 4 people",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 4,
+    "jurisdiction_code": "PA"
+   },
+   "expect": 102300
+  },
+  {
+   "name": "alaska-urban, 4 people",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 4,
+    "jurisdiction_code": "AK",
+    "alaska_allotment_area": "alaska-urban"
+   },
+   "expect": 130600
+  },
+  {
+   "name": "alaska-rural-1, 4 people",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 4,
+    "jurisdiction_code": "AK",
+    "alaska_allotment_area": "alaska-rural-1"
+   },
+   "expect": 166600
+  },
+  {
+   "name": "alaska-rural-2, 4 people",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 4,
+    "jurisdiction_code": "AK",
+    "alaska_allotment_area": "alaska-rural-2"
+   },
+   "expect": 202700
+  },
+  {
+   "name": "Hawaii, 4 people",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 4,
+    "jurisdiction_code": "HI"
+   },
+   "expect": 165500
+  },
+  {
+   "name": "Guam, 4 people",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 4,
+    "jurisdiction_code": "GU"
+   },
+   "expect": 150700
+  },
+  {
+   "name": "Virgin Islands, 4 people",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 4,
+    "jurisdiction_code": "VI"
+   },
+   "expect": 131500
+  },
+  {
+   "name": "Hawaii, 17 people: still adding per person",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 17,
+    "jurisdiction_code": "HI"
+   },
+   "expect": 625500
+  },
+  {
+   "name": "Hawaii, 18 people: the ceiling",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 18,
+    "jurisdiction_code": "HI"
+   },
+   "expect": 628900
+  },
+  {
+   "name": "Hawaii, 30 people: the ceiling",
+   "on": "2026-12-01",
+   "facts": {
+    "hh": 30,
+    "jurisdiction_code": "HI"
+   },
+   "expect": 628900
+  },
+  {
+   "name": "Hawaii, 20 people, September 2026: no ceiling yet",
+   "on": "2026-09-30",
+   "facts": {
+    "hh": 20,
+    "jurisdiction_code": "HI"
+   },
+   "expect": 749200
   }
  ],
  "snap.medical-deduction": [
@@ -5964,6 +7888,75 @@
     "medical": 12000
    },
    "expect": 8500
+  }
+ ],
+ "snap.minimum-allotment": [
+  {
+   "name": "Pennsylvania, October 2026",
+   "on": "2026-10-01",
+   "facts": {
+    "jurisdiction_code": "PA"
+   },
+   "expect": 2500
+  },
+  {
+   "name": "Hawaii, September 2026",
+   "on": "2026-09-30",
+   "facts": {
+    "jurisdiction_code": "HI"
+   },
+   "expect": 4100
+  },
+  {
+   "name": "Hawaii, October 2026",
+   "on": "2026-10-01",
+   "facts": {
+    "jurisdiction_code": "HI"
+   },
+   "expect": 4000
+  },
+  {
+   "name": "Alaska rural 2, October 2026",
+   "on": "2026-10-01",
+   "facts": {
+    "jurisdiction_code": "AK",
+    "alaska_allotment_area": "alaska-rural-2"
+   },
+   "expect": 4900
+  },
+  {
+   "name": "Guam, October 2026",
+   "on": "2026-10-01",
+   "facts": {
+    "jurisdiction_code": "GU"
+   },
+   "expect": 3600
+  },
+  {
+   "name": "Virgin Islands, October 2026",
+   "on": "2026-10-01",
+   "facts": {
+    "jurisdiction_code": "VI"
+   },
+   "expect": 3200
+  },
+  {
+   "name": "Alaska urban, October 2026",
+   "on": "2026-10-01",
+   "facts": {
+    "jurisdiction_code": "AK",
+    "alaska_allotment_area": "alaska-urban"
+   },
+   "expect": 3100
+  },
+  {
+   "name": "Alaska rural 1, October 2026",
+   "on": "2026-10-01",
+   "facts": {
+    "jurisdiction_code": "AK",
+    "alaska_allotment_area": "alaska-rural-1"
+   },
+   "expect": 4000
   }
  ],
  "snap.standard-medical-deduction-applies": [
@@ -6314,14 +8307,646 @@
    "expect": 0
   },
   {
-   "name": "New Jersey, FY 2026: pending in the FNS table, 0",
+   "name": "Alaska, Southcentral, heating, FY 2027: $612",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "AK",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3,
+    "alaska_utility_area": "southcentral"
+   },
+   "expect": 61200
+  },
+  {
+   "name": "Alaska, Northwest, water, FY 2027: $65",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "AK",
+    "snap_utility_allowance_kind": "water",
+    "hh": 3,
+    "alaska_utility_area": "northwest"
+   },
+   "expect": 6500
+  },
+  {
+   "name": "North Carolina, household of 4, heating, FY 2027: $866",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "NC",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 4
+   },
+   "expect": 86600
+  },
+  {
+   "name": "North Carolina, household of 7, limited, FY 2027: $584",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "NC",
+    "snap_utility_allowance_kind": "limited",
+    "hh": 7
+   },
+   "expect": 58400
+  },
+  {
+   "name": "AR, heating-and-cooling, from October 2026: $354",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "AR",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 35400
+  },
+  {
+   "name": "CO, heating-and-cooling, from October 2026: $616",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "CO",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 61600
+  },
+  {
+   "name": "CT, heating-and-cooling, from October 2026: $1,010",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "CT",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 101000
+  },
+  {
+   "name": "DC, heating-and-cooling, from October 2026: $397",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "DC",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 39700
+  },
+  {
+   "name": "FL, heating-and-cooling, from October 2026: $445",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "FL",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 44500
+  },
+  {
+   "name": "FL, limited, from October 2026: $360",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "FL",
+    "snap_utility_allowance_kind": "limited",
+    "hh": 3
+   },
+   "expect": 36000
+  },
+  {
+   "name": "FL, telephone, from October 2026: $58",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "FL",
+    "snap_utility_allowance_kind": "telephone",
+    "hh": 3
+   },
+   "expect": 5800
+  },
+  {
+   "name": "IN, heating-and-cooling, from October 2026: $504",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "IN",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 50400
+  },
+  {
+   "name": "KS, heating-and-cooling, from October 2026: $485",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "KS",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 48500
+  },
+  {
+   "name": "KY, heating-and-cooling, from October 2026: $402",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "KY",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 40200
+  },
+  {
+   "name": "LA, heating-and-cooling, from October 2026: $478",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "LA",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 47800
+  },
+  {
+   "name": "MA, heating-and-cooling, from October 2026: $945",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "MA",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 94500
+  },
+  {
+   "name": "MI, heating-and-cooling, from October 2026: $706",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "MI",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 70600
+  },
+  {
+   "name": "MN, heating-and-cooling, from October 2026: $690",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "MN",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 69000
+  },
+  {
+   "name": "MO, heating-and-cooling, from October 2026: $527",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "MO",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 52700
+  },
+  {
+   "name": "MT, heating-and-cooling, from October 2026: $826",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "MT",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 82600
+  },
+  {
+   "name": "ND, heating-and-cooling, from October 2026: $802",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "ND",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 80200
+  },
+  {
+   "name": "NE, heating-and-cooling, from October 2026: $637",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "NE",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 63700
+  },
+  {
+   "name": "NH, heating-and-cooling, from October 2026: $1,054",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "NH",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 105400
+  },
+  {
+   "name": "NM, heating-and-cooling, from October 2026: $434",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "NM",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 43400
+  },
+  {
+   "name": "OK, heating-and-cooling, from October 2026: $426",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "OK",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 42600
+  },
+  {
+   "name": "OR, heating-and-cooling, from October 2026: $533",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "OR",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 53300
+  },
+  {
+   "name": "RI, heating-and-cooling, from October 2026: $874",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "RI",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 87400
+  },
+  {
+   "name": "SC, heating-and-cooling, from October 2026: $402",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "SC",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 40200
+  },
+  {
+   "name": "SD, heating-and-cooling, from October 2026: $984",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "SD",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 98400
+  },
+  {
+   "name": "TX, heating-and-cooling, from October 2026: $464",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "TX",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 46400
+  },
+  {
+   "name": "TX, limited, from October 2026: $417",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "TX",
+    "snap_utility_allowance_kind": "limited",
+    "hh": 3
+   },
+   "expect": 41700
+  },
+  {
+   "name": "TX, telephone, from October 2026: $64",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "TX",
+    "snap_utility_allowance_kind": "telephone",
+    "hh": 3
+   },
+   "expect": 6400
+  },
+  {
+   "name": "UT, heating-and-cooling, from October 2026: $532",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "UT",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 53200
+  },
+  {
+   "name": "VT, heating-and-cooling, from October 2026: $1,135",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "VT",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 113500
+  },
+  {
+   "name": "WA, heating-and-cooling, from October 2026: $533",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "WA",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 53300
+  },
+  {
+   "name": "WI, heating-and-cooling, from October 2026: $930",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "WI",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 93000
+  },
+  {
+   "name": "WV, heating-and-cooling, from October 2026: $536",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "WV",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 53600
+  },
+  {
+   "name": "WY, heating-and-cooling, from October 2026: $528",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "WY",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 52800
+  },
+  {
+   "name": "LA, limited, from October 2026: $267",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "LA",
+    "snap_utility_allowance_kind": "limited",
+    "hh": 3
+   },
+   "expect": 26700
+  },
+  {
+   "name": "WV, telephone, from October 2026: $91",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "WV",
+    "snap_utility_allowance_kind": "telephone",
+    "hh": 3
+   },
+   "expect": 9100
+  },
+  {
+   "name": "VA, 3 people, from October 2026: $388",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "VA",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": 38800
+  },
+  {
+   "name": "VA, 4 people, from October 2026: $493",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "VA",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 4
+   },
+   "expect": 49300
+  },
+  {
+   "name": "TN, 1 person, from October 2026: $467",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "TN",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 1
+   },
+   "expect": 46700
+  },
+  {
+   "name": "CO electricity alone from October 2026",
+   "on": "2026-12-26",
+   "facts": {
+    "jurisdiction_code": "CO",
+    "snap_utility_allowance_kind": "electricity",
+    "hh": 2
+   },
+   "expect": 7300
+  },
+  {
+   "name": "DC electricity alone from October 2026",
+   "on": "2026-12-26",
+   "facts": {
+    "jurisdiction_code": "DC",
+    "snap_utility_allowance_kind": "electricity",
+    "hh": 2
+   },
+   "expect": 9300
+  },
+  {
+   "name": "IN electricity alone from October 2026",
+   "on": "2026-12-26",
+   "facts": {
+    "jurisdiction_code": "IN",
+    "snap_utility_allowance_kind": "electricity",
+    "hh": 2
+   },
+   "expect": 6500
+  },
+  {
+   "name": "MI electricity alone from October 2026",
+   "on": "2026-12-26",
+   "facts": {
+    "jurisdiction_code": "MI",
+    "snap_utility_allowance_kind": "electricity",
+    "hh": 2
+   },
+   "expect": 18700
+  },
+  {
+   "name": "MN electricity alone from October 2026",
+   "on": "2026-12-26",
+   "facts": {
+    "jurisdiction_code": "MN",
+    "snap_utility_allowance_kind": "electricity",
+    "hh": 2
+   },
+   "expect": 24300
+  },
+  {
+   "name": "MO limited allowance from October 2026",
+   "on": "2026-12-26",
+   "facts": {
+    "jurisdiction_code": "MO",
+    "snap_utility_allowance_kind": "limited",
+    "hh": 2
+   },
+   "expect": 38600
+  },
+  {
+   "name": "MO electricity alone from October 2026",
+   "on": "2026-12-26",
+   "facts": {
+    "jurisdiction_code": "MO",
+    "snap_utility_allowance_kind": "electricity",
+    "hh": 2
+   },
+   "expect": 16800
+  },
+  {
+   "name": "MT electricity alone from October 2026",
+   "on": "2026-12-26",
+   "facts": {
+    "jurisdiction_code": "MT",
+    "snap_utility_allowance_kind": "electricity",
+    "hh": 2
+   },
+   "expect": 12100
+  },
+  {
+   "name": "ND electricity alone from October 2026",
+   "on": "2026-12-26",
+   "facts": {
+    "jurisdiction_code": "ND",
+    "snap_utility_allowance_kind": "electricity",
+    "hh": 2
+   },
+   "expect": 13000
+  },
+  {
+   "name": "NE electricity alone from October 2026",
+   "on": "2026-12-26",
+   "facts": {
+    "jurisdiction_code": "NE",
+    "snap_utility_allowance_kind": "electricity",
+    "hh": 2
+   },
+   "expect": 6500
+  },
+  {
+   "name": "NH electricity alone from October 2026",
+   "on": "2026-12-26",
+   "facts": {
+    "jurisdiction_code": "NH",
+    "snap_utility_allowance_kind": "electricity",
+    "hh": 2
+   },
+   "expect": 22500
+  },
+  {
+   "name": "OR electricity alone from October 2026",
+   "on": "2026-12-26",
+   "facts": {
+    "jurisdiction_code": "OR",
+    "snap_utility_allowance_kind": "electricity",
+    "hh": 2
+   },
+   "expect": 6700
+  },
+  {
+   "name": "SD electricity alone from October 2026",
+   "on": "2026-12-26",
+   "facts": {
+    "jurisdiction_code": "SD",
+    "snap_utility_allowance_kind": "electricity",
+    "hh": 2
+   },
+   "expect": 11300
+  },
+  {
+   "name": "WI electricity alone from October 2026",
+   "on": "2026-12-26",
+   "facts": {
+    "jurisdiction_code": "WI",
+    "snap_utility_allowance_kind": "electricity",
+    "hh": 2
+   },
+   "expect": 14900
+  },
+  {
+   "name": "WV electricity alone from October 2026",
+   "on": "2026-12-26",
+   "facts": {
+    "jurisdiction_code": "WV",
+    "snap_utility_allowance_kind": "electricity",
+    "hh": 2
+   },
+   "expect": 9100
+  },
+  {
+   "name": "WI heating before May 2026",
+   "on": "2026-04-30",
+   "facts": {
+    "jurisdiction_code": "WI",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 2
+   },
+   "expect": 55300
+  },
+  {
+   "name": "WI heating from May 2026",
+   "on": "2026-05-01",
+   "facts": {
+    "jurisdiction_code": "WI",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 2
+   },
+   "expect": 87000
+  },
+  {
+   "name": "WI telephone before May 2026",
+   "on": "2026-04-30",
+   "facts": {
+    "jurisdiction_code": "WI",
+    "snap_utility_allowance_kind": "telephone",
+    "hh": 2
+   },
+   "expect": 3100
+  },
+  {
+   "name": "WI electricity alone before May 2026",
+   "on": "2025-10-01",
+   "facts": {
+    "jurisdiction_code": "WI",
+    "snap_utility_allowance_kind": "electricity",
+    "hh": 2
+   },
+   "expect": 15500
+  },
+  {
+   "name": "New Jersey heating, October 2025",
    "on": "2026-03-01",
    "facts": {
     "jurisdiction_code": "NJ",
     "snap_utility_allowance_kind": "heating-and-cooling",
-    "hh": 3
+    "hh": 2
    },
-   "expect": 0
+   "expect": 97700
+  },
+  {
+   "name": "New Jersey heating, October 2026",
+   "on": "2026-12-26",
+   "facts": {
+    "jurisdiction_code": "NJ",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 2
+   },
+   "expect": 93400
   }
  ],
  "snap.standard-utility-allowance.published": [
@@ -6356,14 +8981,14 @@
    "expect": true
   },
   {
-   "name": "Kentucky, October 2026: not held",
+   "name": "Kentucky, October 2026: held",
    "on": "2026-12-12",
    "facts": {
     "jurisdiction_code": "KY",
     "snap_utility_allowance_kind": "heating-and-cooling",
     "hh": 3
    },
-   "expect": false
+   "expect": true
   },
   {
    "name": "Puerto Rico: not a SNAP State agency",
@@ -6416,6 +9041,298 @@
     "alaska_utility_area": "interior"
    },
    "expect": false
+  },
+  {
+   "name": "Alaska, Central, heating, FY 2027: held",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "AK",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3,
+    "alaska_utility_area": "central"
+   },
+   "expect": true
+  },
+  {
+   "name": "Alaska, Central, trash, FY 2027: the agency lists none",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "AK",
+    "snap_utility_allowance_kind": "trash",
+    "hh": 3,
+    "alaska_utility_area": "central"
+   },
+   "expect": false
+  },
+  {
+   "name": "North Carolina, limited, FY 2027: held",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "NC",
+    "snap_utility_allowance_kind": "limited",
+    "hh": 3
+   },
+   "expect": true
+  },
+  {
+   "name": "Texas has a published heating amount from October 2026",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "TX",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": true
+  },
+  {
+   "name": "Georgia has none yet",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "GA",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": false
+  },
+  {
+   "name": "Tennessee has only the one-person amount so far",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "TN",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 3
+   },
+   "expect": false
+  },
+  {
+   "name": "Virginia has both sizes",
+   "on": "2026-12-25",
+   "facts": {
+    "jurisdiction_code": "VA",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 4
+   },
+   "expect": true
+  },
+  {
+   "name": "CO electricity alone from October 2026",
+   "on": "2026-12-26",
+   "facts": {
+    "jurisdiction_code": "CO",
+    "snap_utility_allowance_kind": "electricity",
+    "hh": 2
+   },
+   "expect": true
+  },
+  {
+   "name": "DC electricity alone from October 2026",
+   "on": "2026-12-26",
+   "facts": {
+    "jurisdiction_code": "DC",
+    "snap_utility_allowance_kind": "electricity",
+    "hh": 2
+   },
+   "expect": true
+  },
+  {
+   "name": "IN electricity alone from October 2026",
+   "on": "2026-12-26",
+   "facts": {
+    "jurisdiction_code": "IN",
+    "snap_utility_allowance_kind": "electricity",
+    "hh": 2
+   },
+   "expect": true
+  },
+  {
+   "name": "MI electricity alone from October 2026",
+   "on": "2026-12-26",
+   "facts": {
+    "jurisdiction_code": "MI",
+    "snap_utility_allowance_kind": "electricity",
+    "hh": 2
+   },
+   "expect": true
+  },
+  {
+   "name": "MN electricity alone from October 2026",
+   "on": "2026-12-26",
+   "facts": {
+    "jurisdiction_code": "MN",
+    "snap_utility_allowance_kind": "electricity",
+    "hh": 2
+   },
+   "expect": true
+  },
+  {
+   "name": "MO limited allowance from October 2026",
+   "on": "2026-12-26",
+   "facts": {
+    "jurisdiction_code": "MO",
+    "snap_utility_allowance_kind": "limited",
+    "hh": 2
+   },
+   "expect": true
+  },
+  {
+   "name": "New Jersey heating, October 2025",
+   "on": "2026-03-01",
+   "facts": {
+    "jurisdiction_code": "NJ",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 2
+   },
+   "expect": true
+  },
+  {
+   "name": "New Jersey heating, October 2026",
+   "on": "2026-12-26",
+   "facts": {
+    "jurisdiction_code": "NJ",
+    "snap_utility_allowance_kind": "heating-and-cooling",
+    "hh": 2
+   },
+   "expect": true
+  }
+ ],
+ "snap.state.hcsua.hh1-3.va": [
+  {
+   "name": "October 2026 amount",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": 38800
+  },
+  {
+   "name": "October 2025 amount",
+   "on": "2026-03-01",
+   "facts": {},
+   "expect": 37500
+  }
+ ],
+ "snap.state.hcsua.hh4plus.va": [
+  {
+   "name": "October 2026 amount",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": 49300
+  },
+  {
+   "name": "October 2025 amount",
+   "on": "2026-03-01",
+   "facts": {},
+   "expect": 47600
+  }
+ ],
+ "snap.state.hcsua.il": [
+  {
+   "name": "From October 1, 2025",
+   "on": "2025-10-01",
+   "facts": {},
+   "expect": 54600
+  }
+ ],
+ "snap.state.il.sua-single": [
+  {
+   "name": "From October 1, 2025",
+   "on": "2025-10-01",
+   "facts": {},
+   "expect": 7800
+  }
+ ],
+ "snap.state.phone-allowance.il": [
+  {
+   "name": "From October 1, 2025",
+   "on": "2025-10-01",
+   "facts": {},
+   "expect": 6700
+  }
+ ],
+ "snap.state.sua-electricity.wi": [
+  {
+   "name": "Before May 1, 2026",
+   "on": "2026-04-30",
+   "facts": {},
+   "expect": 15500
+  },
+  {
+   "name": "From May 1, 2026",
+   "on": "2026-05-01",
+   "facts": {},
+   "expect": 13900
+  },
+  {
+   "name": "From October 1, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": 14900
+  }
+ ],
+ "snap.state.sua-gas-and-fuel.wi": [
+  {
+   "name": "Before May 1, 2026",
+   "on": "2026-04-30",
+   "facts": {},
+   "expect": 4800
+  },
+  {
+   "name": "From May 1, 2026",
+   "on": "2026-05-01",
+   "facts": {},
+   "expect": 3400
+  },
+  {
+   "name": "From October 1, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": 3600
+  }
+ ],
+ "snap.state.sua-trash.wi": [
+  {
+   "name": "Before May 1, 2026",
+   "on": "2026-04-30",
+   "facts": {},
+   "expect": 2800
+  },
+  {
+   "name": "From May 1, 2026",
+   "on": "2026-05-01",
+   "facts": {},
+   "expect": 4700
+  },
+  {
+   "name": "From October 1, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": 5000
+  }
+ ],
+ "snap.state.sua-water-and-sewage.wi": [
+  {
+   "name": "Before May 1, 2026",
+   "on": "2026-04-30",
+   "facts": {},
+   "expect": 10600
+  },
+  {
+   "name": "From May 1, 2026",
+   "on": "2026-05-01",
+   "facts": {},
+   "expect": 11200
+  },
+  {
+   "name": "From October 1, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": 12000
+  }
+ ],
+ "snap.state.sua.il": [
+  {
+   "name": "From October 1, 2025",
+   "on": "2025-10-01",
+   "facts": {},
+   "expect": 45700
   }
  ],
  "state-eitc.credit-amount": [
@@ -6517,12 +9434,53 @@
     "has_dependent_under_age_3": false
    },
    "expect": 0
+  },
+  {
+   "name": "Hand-worked, tax year 2027: Virginia, $4,000 federal credit: 20 percent is $800",
+   "on": "2027-12-31",
+   "facts": {
+    "jurisdiction_code": "VA",
+    "federal_eitc": 400000,
+    "eitc_qualifying_children": 2,
+    "has_dependent_under_age_3": false
+   },
+   "expect": 80000
+  },
+  {
+   "name": "Hand-worked, tax year 2027: Texas has no earned income credit: 0",
+   "on": "2027-12-31",
+   "facts": {
+    "jurisdiction_code": "TX",
+    "federal_eitc": 400000,
+    "eitc_qualifying_children": 2,
+    "has_dependent_under_age_3": false
+   },
+   "expect": 0
+  },
+  {
+   "name": "Hand-worked, tax year 2027: District of Columbia, no child: not held, 0",
+   "on": "2027-12-31",
+   "facts": {
+    "jurisdiction_code": "DC",
+    "federal_eitc": 60000,
+    "eitc_qualifying_children": 0,
+    "has_dependent_under_age_3": false
+   },
+   "expect": 0
   }
  ],
  "state-eitc.credit.co": [
   {
    "name": "$2,000 federal credit: at least $500",
    "on": "2026-12-31",
+   "facts": {
+    "federal_eitc": 200000
+   },
+   "expect": 50000
+  },
+  {
+   "name": "$2,000 federal credit: $500 for tax year 2027",
+   "on": "2027-06-30",
    "facts": {
     "federal_eitc": 200000
    },
@@ -6556,6 +9514,15 @@
     "eitc_qualifying_children": 1
    },
    "expect": 0
+  },
+  {
+   "name": "$2,000 federal credit, one child: $800 plus $250 is $1,050 for tax year 2027",
+   "on": "2027-06-30",
+   "facts": {
+    "federal_eitc": 200000,
+    "eitc_qualifying_children": 1
+   },
+   "expect": 105000
   }
  ],
  "state-eitc.credit.dc": [
@@ -6566,12 +9533,28 @@
     "federal_eitc": 400000
    },
    "expect": 340000
+  },
+  {
+   "name": "$2,000 federal credit: $1,700 for tax year 2027",
+   "on": "2027-06-30",
+   "facts": {
+    "federal_eitc": 200000
+   },
+   "expect": 170000
   }
  ],
  "state-eitc.credit.hi": [
   {
    "name": "$2,000 federal credit: $800",
    "on": "2026-12-31",
+   "facts": {
+    "federal_eitc": 200000
+   },
+   "expect": 80000
+  },
+  {
+   "name": "$2,000 federal credit: $800 for tax year 2027",
+   "on": "2027-06-30",
    "facts": {
     "federal_eitc": 200000
    },
@@ -6586,6 +9569,14 @@
     "federal_eitc": 200000
    },
    "expect": 30000
+  },
+  {
+   "name": "$2,000 federal credit: $300 for tax year 2027",
+   "on": "2027-06-30",
+   "facts": {
+    "federal_eitc": 200000
+   },
+   "expect": 30000
   }
  ],
  "state-eitc.credit.il": [
@@ -6596,12 +9587,28 @@
     "federal_eitc": 100000
    },
    "expect": 20000
+  },
+  {
+   "name": "$2,000 federal credit: $400 for tax year 2027",
+   "on": "2027-06-30",
+   "facts": {
+    "federal_eitc": 200000
+   },
+   "expect": 40000
   }
  ],
  "state-eitc.credit.in": [
   {
    "name": "$2,000 federal credit: $200",
    "on": "2026-12-31",
+   "facts": {
+    "federal_eitc": 200000
+   },
+   "expect": 20000
+  },
+  {
+   "name": "$2,000 federal credit: $200 for tax year 2027",
+   "on": "2027-06-30",
    "facts": {
     "federal_eitc": 200000
    },
@@ -6616,6 +9623,14 @@
     "federal_eitc": 200000
    },
    "expect": 34000
+  },
+  {
+   "name": "$2,000 federal credit: $340 for tax year 2027",
+   "on": "2027-06-30",
+   "facts": {
+    "federal_eitc": 200000
+   },
+   "expect": 34000
   }
  ],
  "state-eitc.credit.la": [
@@ -6626,12 +9641,28 @@
     "federal_eitc": 200000
    },
    "expect": 10000
+  },
+  {
+   "name": "$2,000 federal credit: $100 for tax year 2027",
+   "on": "2027-06-30",
+   "facts": {
+    "federal_eitc": 200000
+   },
+   "expect": 10000
   }
  ],
  "state-eitc.credit.ma": [
   {
    "name": "$2,000 federal credit: $800",
    "on": "2026-12-31",
+   "facts": {
+    "federal_eitc": 200000
+   },
+   "expect": 80000
+  },
+  {
+   "name": "$2,000 federal credit: $800 for tax year 2027",
+   "on": "2027-06-30",
    "facts": {
     "federal_eitc": 200000
    },
@@ -6656,12 +9687,38 @@
     "eitc_qualifying_children": 0
    },
    "expect": 30000
+  },
+  {
+   "name": "$2,000 federal credit, one child: $500 for tax year 2027",
+   "on": "2027-06-30",
+   "facts": {
+    "federal_eitc": 200000,
+    "eitc_qualifying_children": 1
+   },
+   "expect": 50000
+  },
+  {
+   "name": "$600 federal credit, no child: $300 for tax year 2027",
+   "on": "2027-06-30",
+   "facts": {
+    "federal_eitc": 60000,
+    "eitc_qualifying_children": 0
+   },
+   "expect": 30000
   }
  ],
  "state-eitc.credit.mi": [
   {
    "name": "$2,000 federal credit: $600",
    "on": "2026-12-31",
+   "facts": {
+    "federal_eitc": 200000
+   },
+   "expect": 60000
+  },
+  {
+   "name": "$2,000 federal credit: $600 for tax year 2027",
+   "on": "2027-06-30",
    "facts": {
     "federal_eitc": 200000
    },
@@ -6676,6 +9733,14 @@
     "federal_eitc": 200000
    },
    "expect": 40000
+  },
+  {
+   "name": "$2,000 federal credit: $400 for tax year 2027",
+   "on": "2027-06-30",
+   "facts": {
+    "federal_eitc": 200000
+   },
+   "expect": 40000
   }
  ],
  "state-eitc.credit.ne": [
@@ -6686,6 +9751,14 @@
     "federal_eitc": 250000
    },
    "expect": 25000
+  },
+  {
+   "name": "$2,000 federal credit: $200 for tax year 2027",
+   "on": "2027-06-30",
+   "facts": {
+    "federal_eitc": 200000
+   },
+   "expect": 20000
   }
  ],
  "state-eitc.credit.nj": [
@@ -6696,12 +9769,28 @@
     "federal_eitc": 300000
    },
    "expect": 120000
+  },
+  {
+   "name": "$2,000 federal credit: $800 for tax year 2027",
+   "on": "2027-06-30",
+   "facts": {
+    "federal_eitc": 200000
+   },
+   "expect": 80000
   }
  ],
  "state-eitc.credit.nm": [
   {
    "name": "$2,000 federal credit: $500",
    "on": "2026-12-31",
+   "facts": {
+    "federal_eitc": 200000
+   },
+   "expect": 50000
+  },
+  {
+   "name": "$2,000 federal credit: $500 for tax year 2027",
+   "on": "2027-06-30",
    "facts": {
     "federal_eitc": 200000
    },
@@ -6716,12 +9805,28 @@
     "federal_eitc": 200000
    },
    "expect": 60000
+  },
+  {
+   "name": "$2,000 federal credit: $600 for tax year 2027",
+   "on": "2027-06-30",
+   "facts": {
+    "federal_eitc": 200000
+   },
+   "expect": 60000
   }
  ],
  "state-eitc.credit.oh": [
   {
    "name": "$2,000 federal credit: $600 before the limit to tax owed",
    "on": "2026-12-31",
+   "facts": {
+    "federal_eitc": 200000
+   },
+   "expect": 60000
+  },
+  {
+   "name": "$2,000 federal credit: $600 for tax year 2027",
+   "on": "2027-06-30",
    "facts": {
     "federal_eitc": 200000
    },
@@ -6764,6 +9869,24 @@
     "federal_eitc": 100000
    },
    "expect": 14000
+  },
+  {
+   "name": "$2,000 federal credit, no dependent under 3: $280 for tax year 2027",
+   "on": "2027-06-30",
+   "facts": {
+    "federal_eitc": 200000,
+    "has_dependent_under_age_3": false
+   },
+   "expect": 28000
+  },
+  {
+   "name": "$2,000 federal credit, a dependent under 3: $340 for tax year 2027",
+   "on": "2027-06-30",
+   "facts": {
+    "federal_eitc": 200000,
+    "has_dependent_under_age_3": true
+   },
+   "expect": 34000
   }
  ],
  "state-eitc.credit.pa": [
@@ -6782,6 +9905,14 @@
     "federal_eitc": 64900
    },
    "expect": 6490
+  },
+  {
+   "name": "$2,000 federal credit: $200 for tax year 2027",
+   "on": "2027-06-30",
+   "facts": {
+    "federal_eitc": 200000
+   },
+   "expect": 20000
   }
  ],
  "state-eitc.credit.ri": [
@@ -6792,22 +9923,70 @@
     "federal_eitc": 200000
    },
    "expect": 32000
+  },
+  {
+   "name": "$2,000 federal credit: $320 for tax year 2027",
+   "on": "2027-06-30",
+   "facts": {
+    "federal_eitc": 200000
+   },
+   "expect": 32000
   }
  ],
  "state-eitc.credit.sc": [
   {
-   "name": "$2,000 federal credit: $2,500 before the limit to tax owed",
+   "name": "$100 federal credit: $125",
+   "on": "2026-12-31",
+   "facts": {
+    "federal_eitc": 10000
+   },
+   "expect": 12500
+  },
+  {
+   "name": "$160 federal credit: $200, exactly the cap",
+   "on": "2026-12-31",
+   "facts": {
+    "federal_eitc": 16000
+   },
+   "expect": 20000
+  },
+  {
+   "name": "$2,000 federal credit: held to $200",
    "on": "2026-12-31",
    "facts": {
     "federal_eitc": 200000
    },
-   "expect": 250000
+   "expect": 20000
+  },
+  {
+   "name": "$100 federal credit: $125 for tax year 2027",
+   "on": "2027-06-30",
+   "facts": {
+    "federal_eitc": 10000
+   },
+   "expect": 12500
+  },
+  {
+   "name": "$2,000 federal credit: held to $200 for tax year 2027",
+   "on": "2027-06-30",
+   "facts": {
+    "federal_eitc": 200000
+   },
+   "expect": 20000
   }
  ],
  "state-eitc.credit.ut": [
   {
    "name": "$2,000 federal credit: $400 before the limits",
    "on": "2026-12-31",
+   "facts": {
+    "federal_eitc": 200000
+   },
+   "expect": 40000
+  },
+  {
+   "name": "$2,000 federal credit: $400 for tax year 2027",
+   "on": "2027-06-30",
    "facts": {
     "federal_eitc": 200000
    },
@@ -6842,6 +10021,24 @@
     "eitc_qualifying_children": 0
    },
    "expect": 60000
+  },
+  {
+   "name": "$2,000 federal credit, one child: $760 for tax year 2027",
+   "on": "2027-06-30",
+   "facts": {
+    "federal_eitc": 200000,
+    "eitc_qualifying_children": 1
+   },
+   "expect": 76000
+  },
+  {
+   "name": "$600 federal credit, no child: $600 for tax year 2027",
+   "on": "2027-06-30",
+   "facts": {
+    "federal_eitc": 60000,
+    "eitc_qualifying_children": 0
+   },
+   "expect": 60000
   }
  ],
  "state-eitc.credit.wi": [
@@ -6871,6 +10068,24 @@
     "eitc_qualifying_children": 0
    },
    "expect": 0
+  },
+  {
+   "name": "$2,000 federal credit, two children: $220 for tax year 2027",
+   "on": "2027-06-30",
+   "facts": {
+    "federal_eitc": 200000,
+    "eitc_qualifying_children": 2
+   },
+   "expect": 22000
+  },
+  {
+   "name": "$8,000 federal credit, three children: $2,720 for tax year 2027",
+   "on": "2027-06-30",
+   "facts": {
+    "federal_eitc": 800000,
+    "eitc_qualifying_children": 3
+   },
+   "expect": 272000
   }
  ],
  "state-eitc.published": [
@@ -6925,6 +10140,39 @@
     "jurisdiction_code": "DE",
     "federal_eitc": 400000,
     "eitc_qualifying_children": 2,
+    "has_dependent_under_age_3": false
+   },
+   "expect": false
+  },
+  {
+   "name": "Hand-worked, tax year 2027: Virginia: held",
+   "on": "2027-12-31",
+   "facts": {
+    "jurisdiction_code": "VA",
+    "federal_eitc": 400000,
+    "eitc_qualifying_children": 2,
+    "has_dependent_under_age_3": false
+   },
+   "expect": true
+  },
+  {
+   "name": "Hand-worked, tax year 2027: California: own schedule, not held",
+   "on": "2027-12-31",
+   "facts": {
+    "jurisdiction_code": "CA",
+    "federal_eitc": 400000,
+    "eitc_qualifying_children": 2,
+    "has_dependent_under_age_3": false
+   },
+   "expect": false
+  },
+  {
+   "name": "Hand-worked, tax year 2027: District of Columbia without a child: not held",
+   "on": "2027-12-31",
+   "facts": {
+    "jurisdiction_code": "DC",
+    "federal_eitc": 400000,
+    "eitc_qualifying_children": 0,
     "has_dependent_under_age_3": false
    },
    "expect": false
@@ -7688,6 +10936,38 @@
    "expect": 0
   }
  ],
+ "tanf.budgetary-needs.tx": [
+  {
+   "name": "One caretaker and two children: $751",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "caretaker_included_in_unit": true,
+    "two_parent_family": false
+   },
+   "expect": 75100
+  },
+  {
+   "name": "A caretaker, a second parent and a child: $824",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "caretaker_included_in_unit": true,
+    "two_parent_family": true
+   },
+   "expect": 82400
+  },
+  {
+   "name": "Three children with no caretaker on the grant: $518",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "caretaker_included_in_unit": false,
+    "two_parent_family": false
+   },
+   "expect": 51800
+  }
+ ],
  "tanf.family-size-allowance.pa": [
   {
    "name": "Philadelphia, 3 people: $403",
@@ -7753,6 +11033,415 @@
    "expect": 0
   }
  ],
+ "tanf.family-wage-level.mn": [
+  {
+   "name": "Three people: $1,617",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3
+   },
+   "expect": 161700
+  },
+  {
+   "name": "Ten people: 110 percent of $3,360 is $3,696",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 10
+   },
+   "expect": 369600
+  },
+  {
+   "name": "Twelve people: $3,696 plus 2 times $282",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 12
+   },
+   "expect": 426000
+  }
+ ],
+ "tanf.gross-income-limit.ak": [
+  {
+   "name": "One caretaker and two children in 2026: $3,975",
+   "on": "2026-12-31",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "caretaker_included_in_unit": true,
+    "tanf_both_parents_able_to_work": false
+   },
+   "expect": 397500
+  },
+  {
+   "name": "One caretaker and two children in 2027: $4,118",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "caretaker_included_in_unit": true,
+    "tanf_both_parents_able_to_work": false
+   },
+   "expect": 411800
+  },
+  {
+   "name": "A pregnant woman alone in 2027: $2,282",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 1,
+    "caretaker_included_in_unit": true,
+    "tanf_both_parents_able_to_work": false
+   },
+   "expect": 228200
+  },
+  {
+   "name": "Twelve people in 2027: $7,344 plus 2 times $464",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 12,
+    "caretaker_included_in_unit": true,
+    "tanf_both_parents_able_to_work": false
+   },
+   "expect": 827200
+  }
+ ],
+ "tanf.gross-income-limit.ms": [
+  {
+   "name": "Three people: $1,074",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3
+   },
+   "expect": 107400
+  },
+  {
+   "name": "Eight people: $2,194",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 8
+   },
+   "expect": 219400
+  },
+  {
+   "name": "Ten people: $2,641, as the agency's page prints",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 10
+   },
+   "expect": 264100
+  }
+ ],
+ "tanf.gross-income-limit.mt": [
+  {
+   "name": "Three people: $1,465",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3
+   },
+   "expect": 146500
+  },
+  {
+   "name": "Twenty people: $6,613",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 20
+   },
+   "expect": 661300
+  }
+ ],
+ "tanf.gross-income-limit.ut": [
+  {
+   "name": "Three people: $1,050",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3
+   },
+   "expect": 105000
+  },
+  {
+   "name": "Eight people: $1,690",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 8
+   },
+   "expect": 169000
+  },
+  {
+   "name": "Sixteen people: $2,301",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 16
+   },
+   "expect": 230100
+  }
+ ],
+ "tanf.gross-income-limit.va": [
+  {
+   "name": "Three people in a Group II locality: $966",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "virginia_tanf_group_iii_locality": false
+   },
+   "expect": 96600
+  },
+  {
+   "name": "Three people in a Group III locality: $1,175",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "virginia_tanf_group_iii_locality": true
+   },
+   "expect": 117500
+  },
+  {
+   "name": "Eleven people in Group II: $2,253 plus $189",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 11,
+    "virginia_tanf_group_iii_locality": false
+   },
+   "expect": 244200
+  }
+ ],
+ "tanf.payment-standard.dc": [
+  {
+   "name": "One person: $504",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 1
+   },
+   "expect": 50400
+  },
+  {
+   "name": "Three people: $803",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3
+   },
+   "expect": 80300
+  },
+  {
+   "name": "Ten people: $2,024",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 10
+   },
+   "expect": 202400
+  }
+ ],
+ "tanf.payment-standard.mt": [
+  {
+   "name": "Three people: $622",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3
+   },
+   "expect": 62200
+  },
+  {
+   "name": "Eight people: $1,264",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 8
+   },
+   "expect": 126400
+  }
+ ],
+ "tanf.payment-standard.nh": [
+  {
+   "name": "Three people: $1,366",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3
+   },
+   "expect": 136600
+  },
+  {
+   "name": "Fourteen people: $3,922 plus 2 times $284",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 14
+   },
+   "expect": 449000
+  }
+ ],
+ "tanf.payment-standard.ri": [
+  {
+   "name": "Three people: $865",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_lower_housing_standard_applies": false
+   },
+   "expect": 86500
+  },
+  {
+   "name": "Three people in subsidized housing: $800",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_lower_housing_standard_applies": true
+   },
+   "expect": 80000
+  },
+  {
+   "name": "Fifteen people: $2,365, as the regulation prints",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 15,
+    "tanf_lower_housing_standard_applies": false
+   },
+   "expect": 236500
+  }
+ ],
+ "tanf.payment-standard.sd": [
+  {
+   "name": "Three people on their own: $672",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_lower_housing_standard_applies": false
+   },
+   "expect": 67200
+  },
+  {
+   "name": "Three people in a shared home: $486",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_lower_housing_standard_applies": true
+   },
+   "expect": 48600
+  },
+  {
+   "name": "Fourteen people on their own: $1,304 plus 2 times $53",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 14,
+    "tanf_lower_housing_standard_applies": false
+   },
+   "expect": 141000
+  }
+ ],
+ "tanf.payment-standard.va": [
+  {
+   "name": "Three people in a Group II locality: $482",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "virginia_tanf_group_iii_locality": false
+   },
+   "expect": 48200
+  },
+  {
+   "name": "Three people in a Group III locality: $587",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "virginia_tanf_group_iii_locality": true
+   },
+   "expect": 58700
+  },
+  {
+   "name": "Nine people in Group II: $1,035",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 9,
+    "virginia_tanf_group_iii_locality": false
+   },
+   "expect": 103500
+  }
+ ],
+ "tanf.payment-standard.vt": [
+  {
+   "name": "Three people outside Chittenden County paying $900: $856",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "shelter_costs": 90000,
+    "vermont_chittenden_county": false
+   },
+   "expect": 85600
+  },
+  {
+   "name": "Three people in Chittenden County paying $900: $880",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "shelter_costs": 90000,
+    "vermont_chittenden_county": true
+   },
+   "expect": 88000
+  },
+  {
+   "name": "Three people who pay nothing for housing: $613",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "shelter_costs": 0,
+    "vermont_chittenden_county": false
+   },
+   "expect": 61300
+  }
+ ],
+ "tanf.payment-standard.wy": [
+  {
+   "name": "Three people who pay housing costs: $939",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_lower_housing_standard_applies": false
+   },
+   "expect": 93900
+  },
+  {
+   "name": "Three people in subsidized housing: $646",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_lower_housing_standard_applies": true
+   },
+   "expect": 64600
+  },
+  {
+   "name": "Ten people who pay housing costs: $1,057",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 10,
+    "tanf_lower_housing_standard_applies": false
+   },
+   "expect": 105700
+  }
+ ],
+ "tanf.recognizable-needs.tx": [
+  {
+   "name": "One caretaker and two children: $188",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "caretaker_included_in_unit": true,
+    "two_parent_family": false
+   },
+   "expect": 18800
+  },
+  {
+   "name": "A caretaker, a second parent and a child: $206",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "caretaker_included_in_unit": true,
+    "two_parent_family": true
+   },
+   "expect": 20600
+  },
+  {
+   "name": "Three children with no caretaker on the grant: $130",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "caretaker_included_in_unit": false,
+    "two_parent_family": false
+   },
+   "expect": 13000
+  }
+ ],
  "tanf.screen.income-under-limit": [
   {
    "name": "Pennsylvania, Philadelphia, 3 people, $600 earnings: may be eligible",
@@ -7790,6 +11479,810 @@
     "tanf_monthly_gross_earned_income": 0,
     "tanf_monthly_unearned_income": 0,
     "tanf_received_in_last_4_months": false
+   },
+   "expect": false
+  }
+ ],
+ "tanf.screen.income-under-limit.ak": [
+  {
+   "name": "One caretaker and two children earning $2,316.00 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 231600,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "caretaker_included_in_unit": true,
+    "tanf_both_parents_able_to_work": false
+   },
+   "expect": true
+  },
+  {
+   "name": "One caretaker and two children earning $2,316.01 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 231601,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "caretaker_included_in_unit": true,
+    "tanf_both_parents_able_to_work": false
+   },
+   "expect": false
+  },
+  {
+   "name": "Two parents who can both work, one of them working, and two children earning $2,316.00 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 4,
+    "tanf_monthly_gross_earned_income": 231600,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "caretaker_included_in_unit": true,
+    "tanf_both_parents_able_to_work": true
+   },
+   "expect": true
+  },
+  {
+   "name": "Two parents who can both work, one of them working, and two children earning $2,316.01 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 4,
+    "tanf_monthly_gross_earned_income": 231601,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "caretaker_included_in_unit": true,
+    "tanf_both_parents_able_to_work": true
+   },
+   "expect": false
+  }
+ ],
+ "tanf.screen.income-under-limit.ar": [
+  {
+   "name": "A parent and two children earning $641.25 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_monthly_gross_earned_income": 64125,
+    "tanf_monthly_unearned_income": 0
+   },
+   "expect": true
+  },
+  {
+   "name": "A parent and two children earning $641.26 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_monthly_gross_earned_income": 64126,
+    "tanf_monthly_unearned_income": 0
+   },
+   "expect": false
+  },
+  {
+   "name": "A parent and one child earning $516.25 a month and $100.00 unearned pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_monthly_gross_earned_income": 51625,
+    "tanf_monthly_unearned_income": 10000
+   },
+   "expect": true
+  },
+  {
+   "name": "A parent and one child earning $516.26 and $100.00 unearned fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_monthly_gross_earned_income": 51626,
+    "tanf_monthly_unearned_income": 10000
+   },
+   "expect": false
+  }
+ ],
+ "tanf.screen.income-under-limit.co": [
+  {
+   "name": "One caretaker and two children earning $510.99 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 51099,
+    "tanf_monthly_unearned_income": 0,
+    "caretaker_included_in_unit": true,
+    "two_parent_family": false
+   },
+   "expect": true
+  },
+  {
+   "name": "One caretaker and two children earning $511.00 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 51100,
+    "tanf_monthly_unearned_income": 0,
+    "caretaker_included_in_unit": true,
+    "two_parent_family": false
+   },
+   "expect": false
+  },
+  {
+   "name": "Two caretakers, one working, and two children earning $622.99 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 4,
+    "tanf_monthly_gross_earned_income": 62299,
+    "tanf_monthly_unearned_income": 0,
+    "caretaker_included_in_unit": true,
+    "two_parent_family": true
+   },
+   "expect": true
+  },
+  {
+   "name": "Two caretakers, one working, and two children earning $623.00 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 4,
+    "tanf_monthly_gross_earned_income": 62300,
+    "tanf_monthly_unearned_income": 0,
+    "caretaker_included_in_unit": true,
+    "two_parent_family": true
+   },
+   "expect": false
+  }
+ ],
+ "tanf.screen.income-under-limit.dc": [
+  {
+   "name": "A parent and two children earning $963.00 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 96300,
+    "tanf_monthly_unearned_income": 0
+   },
+   "expect": true
+  },
+  {
+   "name": "A parent and two children earning $963.01 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 96301,
+    "tanf_monthly_unearned_income": 0
+   },
+   "expect": false
+  },
+  {
+   "name": "A parent and one child earning $589.00 a month and $200.00 unearned pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 2,
+    "tanf_monthly_gross_earned_income": 58900,
+    "tanf_monthly_unearned_income": 20000
+   },
+   "expect": true
+  },
+  {
+   "name": "A parent and one child earning $589.01 and $200.00 unearned fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 2,
+    "tanf_monthly_gross_earned_income": 58901,
+    "tanf_monthly_unearned_income": 20000
+   },
+   "expect": false
+  }
+ ],
+ "tanf.screen.income-under-limit.ma": [
+  {
+   "name": "Three people in private housing earning $1,101.00 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 110100,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "tanf_lower_housing_standard_applies": false
+   },
+   "expect": true
+  },
+  {
+   "name": "Three people in private housing earning $1,101.01 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 110101,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "tanf_lower_housing_standard_applies": false
+   },
+   "expect": false
+  },
+  {
+   "name": "Three people in subsidized housing earning $1,061.00 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 106100,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "tanf_lower_housing_standard_applies": true
+   },
+   "expect": true
+  },
+  {
+   "name": "Three people in subsidized housing earning $1,061.01 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 106101,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "tanf_lower_housing_standard_applies": true
+   },
+   "expect": false
+  }
+ ],
+ "tanf.screen.income-under-limit.me": [
+  {
+   "name": "A parent and two children earning $2,264.00 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 226400,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "caretaker_included_in_unit": true,
+    "federal_poverty_level": 227667
+   },
+   "expect": true
+  },
+  {
+   "name": "A parent and two children earning $2,264.01 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 226401,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "caretaker_included_in_unit": true,
+    "federal_poverty_level": 227667
+   },
+   "expect": false
+  },
+  {
+   "name": "A parent and seven children, over the poverty level cap, earning $4,888.66 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 8,
+    "tanf_monthly_gross_earned_income": 488866,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "caretaker_included_in_unit": true,
+    "federal_poverty_level": 464333
+   },
+   "expect": true
+  },
+  {
+   "name": "A parent and seven children, over the poverty level cap, earning $4,888.67 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 8,
+    "tanf_monthly_gross_earned_income": 488867,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "caretaker_included_in_unit": true,
+    "federal_poverty_level": 464333
+   },
+   "expect": false
+  }
+ ],
+ "tanf.screen.income-under-limit.mi": [
+  {
+   "name": "A parent and two children earning $927.50 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 92750,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "caretaker_included_in_unit": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A parent and two children earning $927.51 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 92751,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "caretaker_included_in_unit": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A parent and seven children earning $1,657.50 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 8,
+    "tanf_monthly_gross_earned_income": 165750,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "caretaker_included_in_unit": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A parent and seven children earning $1,657.51 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 8,
+    "tanf_monthly_gross_earned_income": 165751,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "caretaker_included_in_unit": true
+   },
+   "expect": false
+  },
+  {
+   "name": "A parent and one child earning $216.00 a month and $460.00 unearned pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 2,
+    "tanf_monthly_gross_earned_income": 21600,
+    "tanf_monthly_unearned_income": 46000,
+    "tanf_employed_members": 1,
+    "caretaker_included_in_unit": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A parent and one child earning $216.01 and $460.00 unearned fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 2,
+    "tanf_monthly_gross_earned_income": 21601,
+    "tanf_monthly_unearned_income": 46000,
+    "tanf_employed_members": 1,
+    "caretaker_included_in_unit": true
+   },
+   "expect": false
+  }
+ ],
+ "tanf.screen.income-under-limit.mn": [
+  {
+   "name": "A parent and two children earning $3,298.99 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 329899,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1
+   },
+   "expect": true
+  },
+  {
+   "name": "A parent and two children earning $3,299.00 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 329900,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1
+   },
+   "expect": false
+  },
+  {
+   "name": "A parent and one child earning $1,984.99 a month and $300.00 unearned pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 2,
+    "tanf_monthly_gross_earned_income": 198499,
+    "tanf_monthly_unearned_income": 30000,
+    "tanf_employed_members": 1
+   },
+   "expect": true
+  },
+  {
+   "name": "A parent and one child earning $1,985.00 and $300.00 unearned fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 2,
+    "tanf_monthly_gross_earned_income": 198500,
+    "tanf_monthly_unearned_income": 30000,
+    "tanf_employed_members": 1
+   },
+   "expect": false
+  },
+  {
+   "name": "Two parents who both work and one child, earning $3,363.99 together, pass: $65 comes off for each",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 336399,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 2
+   },
+   "expect": true
+  },
+  {
+   "name": "The same family earning $3,364.00 fails",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 336400,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 2
+   },
+   "expect": false
+  }
+ ],
+ "tanf.screen.income-under-limit.mo": [
+  {
+   "name": "A parent and two children earning $558.13 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 55813,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1
+   },
+   "expect": true
+  },
+  {
+   "name": "A parent and two children earning $558.14 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 55814,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1
+   },
+   "expect": false
+  },
+  {
+   "name": "A parent and one child earning $321.12 a month and $100.00 unearned pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 2,
+    "tanf_monthly_gross_earned_income": 32112,
+    "tanf_monthly_unearned_income": 10000,
+    "tanf_employed_members": 1
+   },
+   "expect": true
+  },
+  {
+   "name": "A parent and one child earning $321.13 and $100.00 unearned fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 2,
+    "tanf_monthly_gross_earned_income": 32113,
+    "tanf_monthly_unearned_income": 10000,
+    "tanf_employed_members": 1
+   },
+   "expect": false
+  }
+ ],
+ "tanf.screen.income-under-limit.ms": [
+  {
+   "name": "A parent and two children earning $670.99 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 67099,
+    "tanf_monthly_unearned_income": 0
+   },
+   "expect": true
+  },
+  {
+   "name": "A parent and two children earning $671.00 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 67100,
+    "tanf_monthly_unearned_income": 0
+   },
+   "expect": false
+  },
+  {
+   "name": "A parent and one child earning $449.99 a month and $100.00 unearned pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 2,
+    "tanf_monthly_gross_earned_income": 44999,
+    "tanf_monthly_unearned_income": 10000
+   },
+   "expect": true
+  },
+  {
+   "name": "A parent and one child earning $450.00 and $100.00 unearned fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 2,
+    "tanf_monthly_gross_earned_income": 45000,
+    "tanf_monthly_unearned_income": 10000
+   },
+   "expect": false
+  }
+ ],
+ "tanf.screen.income-under-limit.mt": [
+  {
+   "name": "A parent and two children earning $1,029.33 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 102933,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1
+   },
+   "expect": true
+  },
+  {
+   "name": "A parent and two children earning $1,029.34 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 102934,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1
+   },
+   "expect": false
+  },
+  {
+   "name": "Two working parents and a child earning $1,229.33 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 122933,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 2
+   },
+   "expect": true
+  },
+  {
+   "name": "Two working parents and a child earning $1,229.34 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 122934,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 2
+   },
+   "expect": false
+  }
+ ],
+ "tanf.screen.income-under-limit.nc": [
+  {
+   "name": "A parent and two children earning $715.86 a month pass: $25 is left",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 71586,
+    "tanf_monthly_unearned_income": 0
+   },
+   "expect": true
+  },
+  {
+   "name": "A parent and two children earning $715.87 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 71587,
+    "tanf_monthly_unearned_income": 0
+   },
+   "expect": false
+  },
+  {
+   "name": "A parent and two children earning $750 are under the standard by less than $25 and fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 75000,
+    "tanf_monthly_unearned_income": 0
+   },
+   "expect": false
+  },
+  {
+   "name": "A parent and one child earning $478.62 a month and $100.00 unearned pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 2,
+    "tanf_monthly_gross_earned_income": 47862,
+    "tanf_monthly_unearned_income": 10000
+   },
+   "expect": true
+  },
+  {
+   "name": "A parent and one child earning $478.63 and $100.00 unearned fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 2,
+    "tanf_monthly_gross_earned_income": 47863,
+    "tanf_monthly_unearned_income": 10000
+   },
+   "expect": false
+  }
+ ],
+ "tanf.screen.income-under-limit.nd": [
+  {
+   "name": "One caretaker and two children earning $2,635.61 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 263561,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "caretaker_included_in_unit": true,
+    "two_parent_family": false
+   },
+   "expect": true
+  },
+  {
+   "name": "One caretaker and two children earning $2,635.62 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 263562,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "caretaker_included_in_unit": true,
+    "two_parent_family": false
+   },
+   "expect": false
+  },
+  {
+   "name": "A pregnant caretaker with no child earning $325.99 a month and $450.00 unearned pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 1,
+    "tanf_monthly_gross_earned_income": 32599,
+    "tanf_monthly_unearned_income": 45000,
+    "tanf_employed_members": 1,
+    "caretaker_included_in_unit": true,
+    "two_parent_family": false
+   },
+   "expect": true
+  },
+  {
+   "name": "A pregnant caretaker with no child earning $326.00 and $450.00 unearned fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 1,
+    "tanf_monthly_gross_earned_income": 32600,
+    "tanf_monthly_unearned_income": 45000,
+    "tanf_employed_members": 1,
+    "caretaker_included_in_unit": true,
+    "two_parent_family": false
+   },
+   "expect": false
+  }
+ ],
+ "tanf.screen.income-under-limit.ne": [
+  {
+   "name": "A parent and two children earning $1,333.74 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 133374
+   },
+   "expect": true
+  },
+  {
+   "name": "A parent and two children earning $1,333.75 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 133375
+   },
+   "expect": false
+  },
+  {
+   "name": "A parent and four children earning $1,758.74 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 5,
+    "tanf_monthly_gross_earned_income": 175874
+   },
+   "expect": true
+  },
+  {
+   "name": "A parent and four children earning $1,758.75 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 5,
+    "tanf_monthly_gross_earned_income": 175875
+   },
+   "expect": false
+  }
+ ],
+ "tanf.screen.income-under-limit.nh": [
+  {
+   "name": "A parent and two children earning $1,707.49 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 170749,
+    "tanf_monthly_unearned_income": 0
+   },
+   "expect": true
+  },
+  {
+   "name": "A parent and two children earning $1,707.50 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 170750,
+    "tanf_monthly_unearned_income": 0
+   },
+   "expect": false
+  },
+  {
+   "name": "A parent and one child earning $1,102.49 a month and $200.00 unearned pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 2,
+    "tanf_monthly_gross_earned_income": 110249,
+    "tanf_monthly_unearned_income": 20000
+   },
+   "expect": true
+  },
+  {
+   "name": "A parent and one child earning $1,102.50 and $200.00 unearned fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 2,
+    "tanf_monthly_gross_earned_income": 110250,
+    "tanf_monthly_unearned_income": 20000
+   },
+   "expect": false
+  }
+ ],
+ "tanf.screen.income-under-limit.ny": [
+  {
+   "name": "Three people in New York City, rent $1,200, earning $938.99 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 93899,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "shelter_costs": 120000,
+    "new_york_social_services_district": "newyorkcity"
+   },
+   "expect": true
+  },
+  {
+   "name": "Three people in New York City, rent $1,200, earning $939.00 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 93900,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "shelter_costs": 120000,
+    "new_york_social_services_district": "newyorkcity"
+   },
+   "expect": false
+  },
+  {
+   "name": "Two people in Erie County, rent $100, earning $541.49 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 2,
+    "tanf_monthly_gross_earned_income": 54149,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "shelter_costs": 10000,
+    "new_york_social_services_district": "erie"
+   },
+   "expect": true
+  },
+  {
+   "name": "Two people in Erie County, rent $100, earning $541.50 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 2,
+    "tanf_monthly_gross_earned_income": 54150,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "shelter_costs": 10000,
+    "new_york_social_services_district": "erie"
    },
    "expect": false
   }
@@ -7892,6 +12385,360 @@
    "expect": false
   }
  ],
+ "tanf.screen.income-under-limit.ri": [
+  {
+   "name": "A parent and two children earning $2,254.99 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 225499,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "tanf_lower_housing_standard_applies": false
+   },
+   "expect": true
+  },
+  {
+   "name": "A parent and two children earning $2,255.00 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 225500,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "tanf_lower_housing_standard_applies": false
+   },
+   "expect": false
+  },
+  {
+   "name": "A parent and two children in subsidized housing earning $2,124.99 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 212499,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "tanf_lower_housing_standard_applies": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A parent and two children in subsidized housing earning $2,125.00 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 212500,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "tanf_lower_housing_standard_applies": true
+   },
+   "expect": false
+  }
+ ],
+ "tanf.screen.income-under-limit.sd": [
+  {
+   "name": "A parent and two children on their own earning $929.99 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 92999,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "tanf_lower_housing_standard_applies": false
+   },
+   "expect": true
+  },
+  {
+   "name": "A parent and two children on their own earning $930.00 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 93000,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "tanf_lower_housing_standard_applies": false
+   },
+   "expect": false
+  },
+  {
+   "name": "A parent and two children in a shared home earning $697.49 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 69749,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "tanf_lower_housing_standard_applies": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A parent and two children in a shared home earning $697.50 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 69750,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "tanf_lower_housing_standard_applies": true
+   },
+   "expect": false
+  }
+ ],
+ "tanf.screen.income-under-limit.tx": [
+  {
+   "name": "One caretaker and two children earning $401.99 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 40199,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "caretaker_included_in_unit": true,
+    "two_parent_family": false
+   },
+   "expect": true
+  },
+  {
+   "name": "One caretaker and two children earning $402.00 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 40200,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "caretaker_included_in_unit": true,
+    "two_parent_family": false
+   },
+   "expect": false
+  },
+  {
+   "name": "Two parents, one working, and two children earning $466.49 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 4,
+    "tanf_monthly_gross_earned_income": 46649,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "caretaker_included_in_unit": true,
+    "two_parent_family": true
+   },
+   "expect": true
+  },
+  {
+   "name": "Two parents, one working, and two children earning $466.50 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 4,
+    "tanf_monthly_gross_earned_income": 46650,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "caretaker_included_in_unit": true,
+    "two_parent_family": true
+   },
+   "expect": false
+  }
+ ],
+ "tanf.screen.income-under-limit.ut": [
+  {
+   "name": "A parent and two children earning $667.99 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 66799,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1
+   },
+   "expect": true
+  },
+  {
+   "name": "A parent and two children earning $668.00 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 66800,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1
+   },
+   "expect": false
+  },
+  {
+   "name": "A parent and eight children earning $1,056.99 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 9,
+    "tanf_monthly_gross_earned_income": 105699,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1
+   },
+   "expect": true
+  },
+  {
+   "name": "A parent and eight children earning $1,057.00 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 9,
+    "tanf_monthly_gross_earned_income": 105700,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1
+   },
+   "expect": false
+  }
+ ],
+ "tanf.screen.income-under-limit.va": [
+  {
+   "name": "Three people in a Group II locality earning $811.49 a month pass",
+   "on": "2026-09-30",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 81149,
+    "tanf_monthly_unearned_income": 0,
+    "virginia_tanf_group_iii_locality": false,
+    "snap_standard_deduction": 20900
+   },
+   "expect": true
+  },
+  {
+   "name": "Three people in a Group II locality earning $811.50 fail",
+   "on": "2026-09-30",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 81150,
+    "tanf_monthly_unearned_income": 0,
+    "virginia_tanf_group_iii_locality": false,
+    "snap_standard_deduction": 20900
+   },
+   "expect": false
+  },
+  {
+   "name": "Three people in a Group III locality earning $942.74 a month pass",
+   "on": "2026-09-30",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 94274,
+    "tanf_monthly_unearned_income": 0,
+    "virginia_tanf_group_iii_locality": true,
+    "snap_standard_deduction": 20900
+   },
+   "expect": true
+  },
+  {
+   "name": "Three people in a Group III locality earning $942.75 fail",
+   "on": "2026-09-30",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 94275,
+    "tanf_monthly_unearned_income": 0,
+    "virginia_tanf_group_iii_locality": true,
+    "snap_standard_deduction": 20900
+   },
+   "expect": false
+  }
+ ],
+ "tanf.screen.income-under-limit.vt": [
+  {
+   "name": "Three people outside Chittenden County paying $900 for housing earning $1,491.33 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 149133,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "shelter_costs": 90000,
+    "vermont_chittenden_county": false
+   },
+   "expect": true
+  },
+  {
+   "name": "Three people outside Chittenden County paying $900 for housing earning $1,491.34 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 149134,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "shelter_costs": 90000,
+    "vermont_chittenden_county": false
+   },
+   "expect": false
+  },
+  {
+   "name": "Three people who pay nothing for housing earning $1,167.33 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 116733,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "shelter_costs": 0,
+    "vermont_chittenden_county": false
+   },
+   "expect": true
+  },
+  {
+   "name": "Three people who pay nothing for housing earning $1,167.34 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 116734,
+    "tanf_monthly_unearned_income": 0,
+    "tanf_employed_members": 1,
+    "shelter_costs": 0,
+    "vermont_chittenden_county": false
+   },
+   "expect": false
+  }
+ ],
+ "tanf.screen.income-under-limit.wy": [
+  {
+   "name": "A parent and two children earning $1,538.99 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 153899,
+    "tanf_monthly_unearned_income": 0,
+    "two_parent_family": false,
+    "tanf_lower_housing_standard_applies": false
+   },
+   "expect": true
+  },
+  {
+   "name": "A parent and two children earning $1,539.00 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 153900,
+    "tanf_monthly_unearned_income": 0,
+    "two_parent_family": false,
+    "tanf_lower_housing_standard_applies": false
+   },
+   "expect": false
+  },
+  {
+   "name": "A married couple and a child in subsidized housing earning $1,845.99 a month pass",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 184599,
+    "tanf_monthly_unearned_income": 0,
+    "two_parent_family": true,
+    "tanf_lower_housing_standard_applies": true
+   },
+   "expect": true
+  },
+  {
+   "name": "A married couple and a child in subsidized housing earning $1,846.00 fail",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_monthly_gross_earned_income": 184600,
+    "tanf_monthly_unearned_income": 0,
+    "two_parent_family": true,
+    "tanf_lower_housing_standard_applies": true
+   },
+   "expect": false
+  }
+ ],
  "tanf.screen.maximum-grant": [
   {
    "name": "Pennsylvania, Philadelphia, 3 people: $403",
@@ -7960,6 +12807,357 @@
     "pennsylvania_county": "philadelphia"
    },
    "expect": false
+  }
+ ],
+ "tanf.shelter-allowance-maximum.ny": [
+  {
+   "name": "New York City, three people: $400",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "new_york_social_services_district": "newyorkcity"
+   },
+   "expect": 40000
+  },
+  {
+   "name": "Suffolk, three people: $447",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "new_york_social_services_district": "suffolk"
+   },
+   "expect": 44700
+  },
+  {
+   "name": "Chemung, nine people: $387",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 9,
+    "new_york_social_services_district": "chemung"
+   },
+   "expect": 38700
+  },
+  {
+   "name": "Not a district name: 0",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "new_york_social_services_district": "nyc"
+   },
+   "expect": 0
+  }
+ ],
+ "tanf.standard-of-need.ak": [
+  {
+   "name": "One caretaker and two children in 2026: $2,149",
+   "on": "2026-12-31",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "caretaker_included_in_unit": true,
+    "tanf_both_parents_able_to_work": false
+   },
+   "expect": 214900
+  },
+  {
+   "name": "One caretaker and two children in 2027: $2,226",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "caretaker_included_in_unit": true,
+    "tanf_both_parents_able_to_work": false
+   },
+   "expect": 222600
+  },
+  {
+   "name": "Two parents who can both work and two children in 2027: the figure for 3, $2,226",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 4,
+    "caretaker_included_in_unit": true,
+    "tanf_both_parents_able_to_work": true
+   },
+   "expect": 222600
+  },
+  {
+   "name": "Two children with no caretaker on the grant in 2027: $1,332",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 2,
+    "caretaker_included_in_unit": false,
+    "tanf_both_parents_able_to_work": false
+   },
+   "expect": 133200
+  },
+  {
+   "name": "Eleven people in 2027: $3,970 plus $251",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 11,
+    "caretaker_included_in_unit": true,
+    "tanf_both_parents_able_to_work": false
+   },
+   "expect": 422100
+  }
+ ],
+ "tanf.standard-of-need.co": [
+  {
+   "name": "One caretaker and two children: $421",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "caretaker_included_in_unit": true,
+    "two_parent_family": false
+   },
+   "expect": 42100
+  },
+  {
+   "name": "Two caretakers and two children: $533",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 4,
+    "caretaker_included_in_unit": true,
+    "two_parent_family": true
+   },
+   "expect": 53300
+  },
+  {
+   "name": "Two children with no caretaker on the grant: $245",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 2,
+    "caretaker_included_in_unit": false,
+    "two_parent_family": false
+   },
+   "expect": 24500
+  },
+  {
+   "name": "One caretaker and twelve children: $1,065 plus 2 times $67",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 13,
+    "caretaker_included_in_unit": true,
+    "two_parent_family": false
+   },
+   "expect": 119900
+  }
+ ],
+ "tanf.standard-of-need.ma": [
+  {
+   "name": "Three people in private housing: $901",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_lower_housing_standard_applies": false
+   },
+   "expect": 90100
+  },
+  {
+   "name": "Three people in public or subsidized housing: $861",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "tanf_lower_housing_standard_applies": true
+   },
+   "expect": 86100
+  },
+  {
+   "name": "Thirteen people in private housing: $2,384, the guide's own example",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 13,
+    "tanf_lower_housing_standard_applies": false
+   },
+   "expect": 238400
+  }
+ ],
+ "tanf.standard-of-need.me": [
+  {
+   "name": "A parent and two children in federal year 2026: $1,052",
+   "on": "2026-09-30",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "caretaker_included_in_unit": true
+   },
+   "expect": 105200
+  },
+  {
+   "name": "A parent and two children in federal year 2027: $1,078",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "caretaker_included_in_unit": true
+   },
+   "expect": 107800
+  },
+  {
+   "name": "Two children with no parent on the grant: $579",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 2,
+    "caretaker_included_in_unit": false
+   },
+   "expect": 57900
+  },
+  {
+   "name": "Ten people: $2,459 plus 2 times $276",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 10,
+    "caretaker_included_in_unit": true
+   },
+   "expect": 301100
+  }
+ ],
+ "tanf.standard-of-need.mo": [
+  {
+   "name": "Three people: $846",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3
+   },
+   "expect": 84600
+  },
+  {
+   "name": "Twelve people: $1,956",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 12
+   },
+   "expect": 195600
+  },
+  {
+   "name": "Twenty-two people: $3,116",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 22
+   },
+   "expect": 311600
+  }
+ ],
+ "tanf.standard-of-need.ms": [
+  {
+   "name": "Three people: $581",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3
+   },
+   "expect": 58100
+  },
+  {
+   "name": "Ten people: $1,186 plus 2 times $121",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 10
+   },
+   "expect": 142800
+  }
+ ],
+ "tanf.standard-of-need.nc": [
+  {
+   "name": "Three people: $544",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3
+   },
+   "expect": 54400
+  },
+  {
+   "name": "Eight people: $772",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 8
+   },
+   "expect": 77200
+  },
+  {
+   "name": "Sixteen people: $1,042 plus 2 times $50",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 16
+   },
+   "expect": 114200
+  }
+ ],
+ "tanf.standard-of-need.nd": [
+  {
+   "name": "One caretaker and two children: $962",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "caretaker_included_in_unit": true,
+    "two_parent_family": false
+   },
+   "expect": 96200
+  },
+  {
+   "name": "Two caretakers and two children: $1,175",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 4,
+    "caretaker_included_in_unit": true,
+    "two_parent_family": true
+   },
+   "expect": 117500
+  },
+  {
+   "name": "Two children with no caretaker on the grant: $536",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 2,
+    "caretaker_included_in_unit": false,
+    "two_parent_family": false
+   },
+   "expect": 53600
+  }
+ ],
+ "tanf.standard-of-need.ne": [
+  {
+   "name": "Three people: $1,067",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3
+   },
+   "expect": 106700
+  },
+  {
+   "name": "Twelve people: $2,257 plus 2 times $170",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 12
+   },
+   "expect": 259700
+  }
+ ],
+ "tanf.standard-of-need.ny": [
+  {
+   "name": "Three people in New York City, rent $1,200: $389 plus $400",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 3,
+    "shelter_costs": 120000,
+    "new_york_social_services_district": "newyorkcity"
+   },
+   "expect": 78900
+  },
+  {
+   "name": "Two people in Erie County, rent $100: $291.50 plus $100",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 2,
+    "shelter_costs": 10000,
+    "new_york_social_services_district": "erie"
+   },
+   "expect": 39150
+  },
+  {
+   "name": "Eight people in New York City, rent $2,000: $1,455.20",
+   "on": "2027-02-01",
+   "facts": {
+    "tanf_budget_group_size": 8,
+    "shelter_costs": 200000,
+    "new_york_social_services_district": "newyorkcity"
+   },
+   "expect": 145520
   }
  ],
  "tanf.standard-of-need.pa": [
@@ -9775,6 +14973,144 @@
     "lives_in_hawaii": true
    },
    "expect": 1793200
+  }
+ ],
+ "workbook.snap-tanf-config.tanf-max-benefit.hh1.md": [
+  {
+   "name": "In force on 2027-01-05",
+   "on": "2027-01-05",
+   "facts": {},
+   "expect": 34800
+  }
+ ],
+ "workbook.snap-tanf-config.tanf-max-benefit.hh2.md": [
+  {
+   "name": "In force on 2027-01-05",
+   "on": "2027-01-05",
+   "facts": {},
+   "expect": 61200
+  }
+ ],
+ "workbook.snap-tanf-config.tanf-max-benefit.hh3.md": [
+  {
+   "name": "In force on 2027-01-05",
+   "on": "2027-01-05",
+   "facts": {},
+   "expect": 77300
+  }
+ ],
+ "workbook.snap-tanf-config.tanf-max-benefit.hh4.md": [
+  {
+   "name": "In force on 2027-01-05",
+   "on": "2027-01-05",
+   "facts": {},
+   "expect": 92600
+  }
+ ],
+ "workbook.snap-tanf-config.tanf-max-benefit.hh5.md": [
+  {
+   "name": "In force on 2027-01-05",
+   "on": "2027-01-05",
+   "facts": {},
+   "expect": 107400
+  }
+ ],
+ "workbook.snap-tanf-config.tanf-max-benefit.hh6.md": [
+  {
+   "name": "In force on 2027-01-05",
+   "on": "2027-01-05",
+   "facts": {},
+   "expect": 118000
+  }
+ ],
+ "workbook.snap-tanf-config.tanf-max-benefit.hh7.md": [
+  {
+   "name": "In force on 2027-01-05",
+   "on": "2027-01-05",
+   "facts": {},
+   "expect": 132700
+  }
+ ],
+ "workbook.snap-tanf-config.tanf-max-benefit.hh8.md": [
+  {
+   "name": "In force on 2027-01-05",
+   "on": "2027-01-05",
+   "facts": {},
+   "expect": 145900
+  }
+ ],
+ "workbook.state-snap-options.heating-cooling-allowance.wi": [
+  {
+   "name": "Before May 1, 2026",
+   "on": "2026-04-30",
+   "facts": {},
+   "expect": 55300
+  },
+  {
+   "name": "From May 1, 2026",
+   "on": "2026-05-01",
+   "facts": {},
+   "expect": 87000
+  },
+  {
+   "name": "From October 1, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": 93000
+  }
+ ],
+ "workbook.state-snap-options.standard-utility-allowance.mo": [
+  {
+   "name": "October 2026 amount",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": 38600
+  },
+  {
+   "name": "October 2025 amount",
+   "on": "2026-03-01",
+   "facts": {},
+   "expect": 37300
+  }
+ ],
+ "workbook.state-snap-options.standard-utility-allowance.wi": [
+  {
+   "name": "Before May 1, 2026",
+   "on": "2026-04-30",
+   "facts": {},
+   "expect": 38500
+  },
+  {
+   "name": "From May 1, 2026",
+   "on": "2026-05-01",
+   "facts": {},
+   "expect": 43600
+  },
+  {
+   "name": "From October 1, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": 46600
+  }
+ ],
+ "workbook.state-snap-options.telephone-allowance.wi": [
+  {
+   "name": "Before May 1, 2026",
+   "on": "2026-04-30",
+   "facts": {},
+   "expect": 3100
+  },
+  {
+   "name": "From May 1, 2026",
+   "on": "2026-05-01",
+   "facts": {},
+   "expect": 10600
+  },
+  {
+   "name": "From October 1, 2026",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": 11300
   }
  ]
 }

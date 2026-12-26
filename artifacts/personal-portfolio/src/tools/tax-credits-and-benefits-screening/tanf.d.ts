@@ -15,6 +15,8 @@ export interface Tanf {
   reason: string;
   /** The largest monthly grant for the family's size and county, or null when the screen has no figure. */
   maximumGrantCents: number | null;
+  /** True where the shared rule takes the agency's deductions off earnings itself; the page then says so. */
+  deductionsWorked?: boolean;
   lines: Line[];
   rules: RuleExplanation[];
 }

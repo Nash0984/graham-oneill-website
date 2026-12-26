@@ -181,6 +181,8 @@
 .screener.uswds-tool .screener-radio .usa-radio__input:disabled { cursor: not-allowed; }
 .screener.uswds-tool .screener-radio .usa-radio__input:disabled + .usa-radio__label { color: var(--muted); background: transparent; border-style: dashed; cursor: not-allowed; }
 .screener.uswds-tool .screener-radio-hint { display: block; margin: 0; color: var(--muted); font-size: 1rem; }
+/* Under a compact radio, in line with its label. */
+.screener.uswds-tool .screener-radio-places { padding-left: 2rem; }
 
 /* "Why?" tips: closed until opened, set right after the thing they explain. */
 .screener-tip { margin: 1rem 0 0; }

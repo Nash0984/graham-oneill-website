@@ -11,6 +11,8 @@ import { test } from 'node:test';
 const { SNAP_RULES_DAY, checkHousehold, earnedIncomeCredit, payCurve, refundedPortion, snapScreen, taxFromTable, taxReturn } = await import('../src/tools/tax-credits-and-benefits-screening/run-screening.js');
 const { filerOrSpouse65 } = await import('../src/tools/tax-credits-and-benefits-screening/household.js');
 const { SAMPLE_HOUSEHOLD, WAGE_CHOICES } = await import('../src/tools/tax-credits-and-benefits-screening/sample-family.js');
+const { SNAP_RULE_BOOK, snapPlace } = await import('../src/tools/tax-credits-and-benefits-screening/snap-rules.js');
+const MEMO = JSON.parse(readFileSync(new URL('../src/tools/rules-engine/snap-figures-alaska-and-hawaii.json', import.meta.url), 'utf8'));
 const EXPECTED = JSON.parse(readFileSync(new URL('../src/tools/tax-credits-and-benefits-screening/expected-results.json', import.meta.url), 'utf8'));
 
 test('each household gives the hand-worked return and SNAP screen', () => {
@@ -198,13 +200,17 @@ test('the shared rules and the IRS tables give the same return at every pay leve
 
 test('each line of the return names the shared rule it reads and that rule version', () => {
   const tax = taxReturn(SAMPLE_HOUSEHOLD);
-  // The refunded portion comes from the final IRS rule itself, not from a shared rule.
-  const own = tax.lines.filter((entry) => entry.sources.length > 0 && !entry.rule).map((entry) => entry.label);
-  assert.deepEqual(own, ['Refunded portion of these two credits (Schedule 3-A, line 6)']);
+  assert.deepEqual(tax.lines.filter((entry) => entry.sources.length > 0 && !entry.rule), [], 'a line with a source names its rule');
+  // T.D. 10064 took effect on December 23, 2026.
+  const startOf = (line) => (line.rule.id.startsWith('federal.refundable-credits.') ? '2026-12-23' : '2026-01-01');
   for (const line of tax.lines.filter((entry) => entry.rule)) {
     assert.match(line.rule.id, /^federal\./u, line.label);
-    assert.equal(line.rule.versionFrom, '2026-01-01', line.label);
+    assert.equal(line.rule.versionFrom, startOf(line), line.label);
   }
+  const portion = tax.lines.find((line) => line.label.startsWith('Refunded portion of these two credits'));
+  assert.equal(portion.rule.id, 'federal.refundable-credits.refunded-portion');
+  const unpaid = taxReturn({ ...SAMPLE_HOUSEHOLD, statusAtFiling: 'no' }).lines.find((line) => line.label === 'Refunded portion the IRS does not pay');
+  assert.equal(unpaid.rule.id, 'federal.refundable-credits.refunded-portion-not-paid');
 });
 
 test('the shared SNAP rules and qc_platform calc() give the same worksheet for every household size, pay, rent and child care', () => {
@@ -230,6 +236,47 @@ test('the shared SNAP rules and qc_platform calc() give the same worksheet for e
   // deduction always bring income that passes the gross test (130% of poverty) under the net limit (100%), so no
   // household here fails only the net test.
   for (const [what, count] of Object.entries(seen)) assert.ok(count > 0, `the grid has no household where ${what}`);
+});
+
+// Alaska and Hawaii have SNAP figures of their own. The second way reads them from snap-figures-alaska-and-hawaii.json, typed
+// from USDA's memorandum apart from the shared rules, so a wrong figure on either side shows as a difference.
+test('in Alaska and Hawaii the shared SNAP rules and calc() with USDA\'s memorandum figures give the same worksheet', () => {
+  const differences = [];
+  const seen = { minimum: new Set(), full: new Set(), capped: new Set() };
+  for (const place of [{ jurisdiction: 'AK', alaskaArea: 'alaska-urban' }, { jurisdiction: 'AK', alaskaArea: 'alaska-rural-1' }, { jurisdiction: 'AK', alaskaArea: 'alaska-rural-2' }, { jurisdiction: 'HI' }]) {
+    const name = place.alaskaArea ?? 'hawaii';
+    for (const snapHouseholdSize of [1, 2, 4, 7]) {
+      for (let wagesCents = 0; wagesCents <= 6_000_000; wagesCents += 100_000) {
+        for (const rentCents of [0, 250_000]) {
+          const snap = snapScreen({ filingStatus: 'single', children: 0, wagesCents, withheldCents: 0, rentCents, childCareCents: 0, snapHouseholdSize, ...place });
+          if (!snap.crossCheck.agrees) differences.push(`${name}, ${snapHouseholdSize} people, ${wagesCents} cents, rent ${rentCents}: ${snap.crossCheck.differences.join(', ')}`);
+          if (snap.eligible && snap.benefitCents === snap.maximumBenefitCents) seen.full.add(name);
+          if (snap.eligible && snapHouseholdSize <= 2 && snap.benefitCents === MEMO.areas[name]['snap.param.min_benefit']) seen.minimum.add(name);
+          if (snap.eligible && snap.lines.find((line) => line.rule?.id === 'snap.l29').cents === MEMO.areas[name === 'hawaii' ? 'hawaii' : 'alaska']['snap.param.shelter_cap']) seen.capped.add(name);
+        }
+      }
+    }
+  }
+  assert.deepEqual(differences, []);
+  assert.deepEqual([seen.full.size, seen.capped.size], [4, 4], 'the grid reaches the largest amount and the shelter cap in every area');
+  // Pay under the gross limit brings the smallest amount only in urban Alaska, so the other areas' smallest amounts are read from the rule.
+  assert.deepEqual([...seen.minimum], ['alaska-urban']);
+  for (const area of ['alaska-urban', 'alaska-rural-1', 'alaska-rural-2', 'hawaii']) {
+    const place = snapPlace(area === 'hawaii' ? { jurisdiction: 'HI' } : { jurisdiction: 'AK', alaskaArea: area });
+    assert.equal(SNAP_RULE_BOOK.value('snap.minimum-allotment', place, SNAP_RULES_DAY), MEMO.areas[area]['snap.param.min_benefit'], area);
+  }
+});
+
+test('the SNAP screen names whose figures it used, and Alaska needs its area', () => {
+  const at = (place) => snapScreen({ ...SAMPLE_HOUSEHOLD, ...place });
+  assert.equal(at({ jurisdiction: 'PA' }).figuresFor, 'the 48 States and DC');
+  assert.equal(at({ jurisdiction: '' }).figuresFor, 'the 48 States and DC', 'with no place given the screen uses the 48-State figures');
+  assert.equal(at({ jurisdiction: 'HI' }).figuresFor, 'Hawaii');
+  assert.equal(at({ jurisdiction: 'AK', alaskaArea: 'alaska-urban' }).figuresFor, 'Alaska');
+  assert.throws(() => at({ jurisdiction: 'AK' }), /which SNAP area of Alaska/);
+  assert.throws(() => at({ jurisdiction: 'AK', alaskaArea: 'juneau' }), /which SNAP area of Alaska/);
+  // The same family gets more in each area: USDA's largest amounts for 3 are $1,032, $1,316 and $1,602.
+  assert.deepEqual(['alaska-urban', 'alaska-rural-1', 'alaska-rural-2'].map((alaskaArea) => at({ jurisdiction: 'AK', alaskaArea }).maximumBenefitCents), [103200, 131600, 160200]);
 });
 
 test('each SNAP line names the shared rule it reads and the version in force in February 2027', () => {
