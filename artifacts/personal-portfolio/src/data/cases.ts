@@ -53,17 +53,17 @@ export const CASES: CaseStudy[] = [
     title: 'From a SUN Bucks text to SNAP enrollment',
     figure: {
       num: claimText('results.sunbucks-enrolled'),
-      label: `enrolled in SNAP across all ${claimText('results.sunbucks-jurisdictions')} Maryland jurisdictions`,
+      label: `households enrolled in SNAP after a text campaign in all ${claimText('results.sunbucks-jurisdictions')} Maryland jurisdictions`,
     },
     context:
       'Families getting SUN Bucks, the Summer EBT grocery benefit for children, were often eligible for SNAP but not enrolled.',
-    idea: 'Reach families on the day their benefit arrives, from a clean list, so a text turns into a SNAP application.',
+    idea: 'Reach families already getting one benefit, from a clean list, so a text turns into a SNAP application.',
     did: [
       'Monitored the text-campaign contract with mRelief.',
-      'Shifted launch from May to SUN Bucks issuance so families saw the message when benefits arrived.',
+      'Moved the launch from May to September, after SUN Bucks benefits went out.',
       `Cleaned the list from ${claimText('results.sunbucks-list-before')} contacts to ${claimText('results.sunbucks-list-after')} unique phone numbers, removing duplicates and households already on SNAP.`,
     ],
-    outcome: `Maryland DHS and mRelief report that the ${claimText('results.sunbucks-campaign-period')} campaign delivered texts to ${claimText('results.sunbucks-households')} phone numbers and that the ${claimText('results.sunbucks-enrolled')} SNAP enrollments brought in ${claimText('results.sunbucks-benefits')} in estimated federal food assistance.`,
+    outcome: `Maryland DHS and mRelief report that the ${claimText('results.sunbucks-campaign-period')} campaign delivered more than ${claimText('results.sunbucks-households')} texts and that the ${claimText('results.sunbucks-enrolled')} SNAP enrollments brought in ${claimText('results.sunbucks-benefits')} in estimated federal food assistance.`,
     source: {
       label: getClaim('results.sunbucks-households').sources[0].label,
       href: getClaim('results.sunbucks-households').sources[0].url!,
