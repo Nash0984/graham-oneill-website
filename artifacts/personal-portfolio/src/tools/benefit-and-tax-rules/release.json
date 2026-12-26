@@ -43,6 +43,7 @@
     "chip.coverage-group.pregnant-women.fits",
     "medicaid.magi.group-gets-five-point-disregard",
     "medicaid.mn.income-limit-percent.young-adults-19-to-20",
+    "chip.param.conception-to-end-of-pregnancy-income-percent-by-jurisdiction",
     "wic.category",
     "wic.family-size",
     "wic.monthly-income-eligibility-guideline-for-family-size",
@@ -143,10 +144,10 @@
     "snap.standard-utility-allowance",
     "snap.standard-utility-allowance.published"
   ],
-  "rules": 807,
+  "rules": 808,
   "rulesJsonSha256": "fbf3db1336c22e880f9a93776b76fee9518b5069c5eebd6443a0a1a0ddcefeff",
   "snapWorksheetRulesJsonSha256": "bc0613e8dd655aede4598cabe437ae924fad4d43db906bf3d1a0259a4c085edf",
-  "medicaidAndChipRulesJsonSha256": "ede4f6353d5001d0059f5e769fe21a1f57938fc78800bd2e1c24b72c981d8770",
+  "medicaidAndChipRulesJsonSha256": "e7fea20b630a407b07652c557285816bf3d4b63b90c9c62433b19a355fe8ac9d",
   "wicAndLiheapRulesJsonSha256": "4c0546d888991588ce99b5637db96bdb94fa2273f889dd15cd526ccab890dd76",
   "schoolMealsAndSummerEbtRulesJsonSha256": "d5250e25be8e67381cdc50c60d81f2eb771c21bb8a91c5cdf888e03a09492683",
   "tanfRulesJsonSha256": "02319c2af14c537e82bd242205b794a4b6b23281cdbd228c90eaa72c2b7f574c",
@@ -155,10 +156,11 @@
     "rule-engine/rule-book.js": "30c83d79ceaf3b6c6c41ee2bd69ad149c7a0ceb6e7cb7bf57164149c82cbcb50",
     "rule-engine/rule-book.d.ts": "ae04ccf38ad25aea4e0cf4e171627b67da8e2c8d86b3bc2a7bf2628ca7d6cbda"
   },
-  "workedExamplesJsonSha256": "a8a6bef1300fc8ed0213b85d4dd1c6b773a641ed709a472bfb830cb8e9f7fc41",
+  "workedExamplesJsonSha256": "3c0ea44f8da5bda97a96e041c46d0f4c588d42ab0f16e51ab5aa9c95f9772ca1",
   "runningSha256": {
     "chip.coverage-group.children.fits": "83be95f0d582affdcc3d2520f8f09f2c29654b23c0dfefc42c6ba3a6c849f165",
     "chip.coverage-group.pregnant-women.fits": "b41823f1c614aa93815eb2168bf293461997254c82b3307bb6fcc970d19afef6",
+    "chip.param.conception-to-end-of-pregnancy-income-percent-by-jurisdiction": "c81c2815dac02e353c9c0761c03ff8a7686b193d346c963721f96f35eadea0f8",
     "drive.fact-register.credit-for-other-dependents-nonrefundable.us": "33d65392030be5097963a65889027fae11c3a38b89616cdfe4e574aa10dbf0e7",
     "federal.ctc.additional-child-tax-credit": "1138e07df9ea8bf3d6e455a775a624c87fdbd59382b40fe458cbade0eebc63b0",
     "federal.ctc.credit-before-tax-limit": "1501524d750853219223b979d2dbc618f7888149f1270f059ca4c4189040b456",

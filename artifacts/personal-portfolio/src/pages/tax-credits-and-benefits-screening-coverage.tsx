@@ -7,7 +7,7 @@ import { longDate } from './tax-credits-and-benefits-screening-consents';
 import { inTaxpayerWords } from './tax-credits-and-benefits-screening-household';
 import { RuleList } from './tax-credits-and-benefits-screening-rule-list';
 import type { HouseholdEvaluation, HouseholdInput } from '@/tools/tax-credits-and-benefits-screening/household.js';
-import { medicaidAndChip, type CoverageResult } from '@/tools/tax-credits-and-benefits-screening/medicaid-and-chip.js';
+import { medicaidAndChip, type CoverageResult, type PersonCoverage } from '@/tools/tax-credits-and-benefits-screening/medicaid-and-chip.js';
 
 const COVERAGE_WORDS: Record<CoverageResult, string> = {
   medicaid: 'Medicaid likely',
@@ -15,6 +15,9 @@ const COVERAGE_WORDS: Record<CoverageResult, string> = {
   not_likely: 'Not likely',
   cant_tell: "Can't tell yet",
 };
+/** The answer in a few words. CHIP in pregnancy turns on other insurance, which the intake does not ask, so its words say so. */
+const coverageWords = ({ result, pregnancyProgram }: PersonCoverage) => (result === 'chip' && pregnancyProgram?.onlyWith
+  ? 'CHIP likely if they have no other insurance' : COVERAGE_WORDS[result]);
 const MEDICAID_AND_CHIP_HELP = { label: 'HealthCare.gov, Medicaid and CHIP', url: 'https://www.healthcare.gov/medicaid-chip/', detail: null };
 
 /** The line over the Medicaid and CHIP answers. */
@@ -54,8 +57,9 @@ export default function HealthCoverage({ roster, who, jurisdiction, wagesCents, 
       <ul className="usa-list screener-coverage-list">
         {coverage.people.map((person) => (
           <li key={person.key} data-testid={`coverage-${person.key}`}>
-            <span className="screener-strong">{inTaxpayerWords(person.label)}{person.key.startsWith('person-') ? '' : `, age ${person.age}`}: {COVERAGE_WORDS[person.result]}.</span>{' '}{inTaxpayerWords(person.reason)}
+            <span className="screener-strong">{inTaxpayerWords(person.label)}{person.key.startsWith('person-') ? '' : `, age ${person.age}`}: {coverageWords(person)}.</span>{' '}{inTaxpayerWords(person.reason)}
             {person.otherProgram && <> To apply, see <SourceLink source={person.otherProgram.source} />.</>}
+            {person.pregnancyProgram && <> Apply at {person.pregnancyProgram.applyAt}. See <SourceLink source={person.pregnancyProgram.source} />.</>}
             {person.source && <> See <SourceLink source={person.source} />.</>}
           </li>
         ))}
@@ -71,16 +75,17 @@ export default function HealthCoverage({ roster, who, jurisdiction, wagesCents, 
         <p>
           Each person's Medicaid household follows the tax return: the taxpayer, a spouse and the children they claim. Their 2026 wages
           divided by 12 stand in for current monthly income when the intake says no one had other income. {limitsFrom(coverage.jurisdiction.name, coverage.asOf)},
-          with the 2026 poverty guidelines. The highest limit a person could use adds
+          with the 2026 poverty guidelines.{coverage.newerLimit && <> {coverage.newerLimit.words} (<SourceLink source={coverage.newerLimit.source} />).</>} The highest limit a person could use adds
           5 percent of the poverty guideline. Pregnant women's limits apply for 60 days after a pregnancy ends, to the end of that
           month, and for 12 months where the jurisdiction chose 12 and the person had Medicaid or CHIP while pregnant, which the
-          screen does not ask. CHIP is for children and pregnant women whose income is over the Medicaid limits. The screen reads
+          screen does not ask. CHIP is for children and pregnant women whose income is over the Medicaid limits. In some
+          jurisdictions it covers the pregnancy from conception to its end, at a limit of its own. The screen reads
           the answer to the citizenship and status question, if it was asked, and not which immigration status a person has. It does
-          not ask about Medicare or the children's other coverage. The agency checks all of these.
+          not ask about Medicare or anyone's other coverage. The agency checks all of these.
         </p>
         {coverage.people.map((person) => (
           <table className="usa-table usa-table--compact screener-coverage-table" key={person.key}>
-            <caption>{inTaxpayerWords(person.label)}: {COVERAGE_WORDS[person.result]}</caption>
+            <caption>{inTaxpayerWords(person.label)}: {coverageWords(person)}</caption>
             <tbody>
               <tr><th scope="row">Medicaid household</th><td>{inTaxpayerWords(person.household.join(', '))}</td></tr>
               <tr><th scope="row">Family size</th><td>{person.familySize}</td></tr>
