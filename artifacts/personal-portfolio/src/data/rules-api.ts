@@ -5,14 +5,14 @@
 export const RULES_API = {
   origin: 'https://rules.appliedpolicysystems.com',
   checkedOn: { iso: '2026-12-26', words: 'December 26, 2026' },
-  release: 'dd0fb5ee43e9bc828d4e95fa71c1ab0c4a99cac8',
-  rules: '7,680',
+  release: '03049cd2c6c83f62c1aa8d9e39ed31100604484f',
+  rules: '7,732',
   jurisdictions: 61,
   /** Pairs of a program and a jurisdiction that GET /v1/decisions marks "partial"; no pair is marked complete. */
   programResults: 52,
   /** Rules whose record links to at least one source, and rules that hold a quote from one. */
-  rulesWithSourceLink: '7,183',
-  rulesWithQuote: '6,854',
+  rulesWithSourceLink: '7,235',
+  rulesWithQuote: '6,906',
   /** Rules whose active versions have all ended before `checkedOn`, such as a past year's income limit. Retired rules are not counted. */
   rulesEnded: '930',
 } as const;

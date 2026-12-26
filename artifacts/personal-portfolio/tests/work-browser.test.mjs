@@ -720,6 +720,14 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
       assert.equal(await page.getByTestId('group-after-the-wait').count(), 0, 'nothing is left to wait for');
       assert.match(await page.getByTestId('group-now').getByTestId('row-program-snap').innerText(), /The five-year wait is over/);
 
+      // A jurisdiction with its own answer only for green card holders says so. Colorado covers children and pregnant people during the wait.
+      await page.getByTestId('select-place').selectOption('co');
+      await page.getByTestId('text-place-only-read').filter({ hasText: "For Colorado, this page has the jurisdiction's own answer on Medicaid and CHIP for green card holders." }).waitFor();
+      await page.getByTestId('select-place').selectOption('nd');
+      assert.match(await page.getByTestId('lead-mcd').innerText(), /Pregnant people, or others with 40 work quarters after five years/);
+      await page.getByTestId('select-place').selectOption('');
+      assert.equal(await page.getByTestId('text-place-only-read').count(), 0);
+
       // The card step takes the date beside the code, checks it, and the next card starts with none.
       await page.getByTestId('button-another-card').click();
       await title.filter({ hasText: 'What papers does the person have?' }).waitFor();

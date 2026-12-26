@@ -1,10 +1,10 @@
 {
   "repository": "Nash0984/rules-jawn",
-  "commit": "dd0fb5ee43e9bc828d4e95fa71c1ab0c4a99cac8",
+  "commit": "03049cd2c6c83f62c1aa8d9e39ed31100604484f",
   "branch": "main",
   "version": "1.2.0-pre",
   "api": "https://benefit-and-tax-rules-api.graham-oneill.workers.dev",
-  "manifestSha256": "b25a93fb75dbcc95425d4759685520bfbcfc3ba2b687afc16ed717d9628a52d0",
+  "manifestSha256": "be598cd03769e5071871ef1e3b492eb408623c3324ce90b775e19c73c7e09e87",
   "prefixes": [
     "medicaid.magi-income-standards.",
     "snap.categorical-eligibility-limits.",
@@ -155,7 +155,7 @@
   "rules": 900,
   "rulesJsonSha256": "1da22895e5fa5abae60dffe029b0bd9e0816bcdb3f6644e688a2c8d613a7cc06",
   "snapWorksheetRulesJsonSha256": "3103faae29c58d63546097417752e2bffd1e571f6ba5ca1c9efe4555a6abc878",
-  "medicaidAndChipRulesJsonSha256": "7e3092242c6e01d6f8f2f4d9c5e77e33bf24e48ca55100bf89649d15a143e052",
+  "medicaidAndChipRulesJsonSha256": "9dcae78022b801366fd11bbfaf1e6f25e015daaeeef14375ecece7ac1cae0520",
   "wicAndLiheapRulesJsonSha256": "4c0546d888991588ce99b5637db96bdb94fa2273f889dd15cd526ccab890dd76",
   "schoolMealsAndSummerEbtRulesJsonSha256": "d5250e25be8e67381cdc50c60d81f2eb771c21bb8a91c5cdf888e03a09492683",
   "tanfRulesJsonSha256": "5f323cf4b8c24e68068bc2acfa59e073091281d2485319bb91651b778eb68a9b",
@@ -164,7 +164,7 @@
     "rule-engine/rule-book.js": "30c83d79ceaf3b6c6c41ee2bd69ad149c7a0ceb6e7cb7bf57164149c82cbcb50",
     "rule-engine/rule-book.d.ts": "ae04ccf38ad25aea4e0cf4e171627b67da8e2c8d86b3bc2a7bf2628ca7d6cbda"
   },
-  "workedExamplesJsonSha256": "dd2285707d89ff5cdfd49d6fbc646428ad597929181bbd62435f7c3ec30e0c82",
+  "workedExamplesJsonSha256": "7a0b54c13fca979816008da31e3a08c490bddbf516ad45bef3a8759506ba29eb",
   "runningSha256": {
     "basic-health-program.standards.dc": "980a269697ab3d99832d418926cfd8dde75c835003bbf3d0d640e30e24b2218d",
     "basic-health-program.standards.or": "181da54edd95e1ab8231fadc770c9b6c222725d4aac0d3f95f6ae26b9fa85971",
@@ -350,7 +350,7 @@
     "medicaid.magi-income-standards.ny": "a00734662f7e0acae902416286d015d18aea0a1296e0b65637704e6e294d06eb",
     "medicaid.magi-income-standards.oh": "c883bc4a020aceac7498584e61074a75b5dec15daad7054f70ddc26374535d28",
     "medicaid.magi-income-standards.ok": "bc67e942d61214eace974126363b63cde7979e9e9013b9c6fb218887b4fcca93",
-    "medicaid.magi-income-standards.or": "bb7a9eea0681e0a66544cf2789612056a61e309db5af1d18aa0586e89f832293",
+    "medicaid.magi-income-standards.or": "4bc88d74ff4706031867cc46f62b409d6c2800173962ea5f70f0eefc276f52a1",
     "medicaid.magi-income-standards.pa": "e9a41ce3e15d7c9c6d1122c0713ce29129e06beec0f952c4195ffb85faf041eb",
     "medicaid.magi-income-standards.pr": "72677f62a62925c903ce70f996a99ab4e021263a995b17bb5ce623c4bb3f55f1",
     "medicaid.magi-income-standards.ri": "fe3043a7525415c2303e26aa1a30fa537650d9de4f0d11e49a87cf4f833221fe",
@@ -393,7 +393,7 @@
     "pregnancy.coverage-beyond-medicaid.nj": "dcc4af3fe9a165dd2978c677d6d08d313f759761225aeed96c41ab95b192da8e",
     "pregnancy.coverage-beyond-medicaid.ny": "cdbea5c35383efc9b7fdd7ec2764256a562af160ac3bfd2462def6238c5f2536",
     "pregnancy.coverage-beyond-medicaid.ok": "cd682e9064c20faf7077c38bfbd40b7290c8fe2fffacad6446432769e549d176",
-    "pregnancy.coverage-beyond-medicaid.or": "8dc0d1c2206381436a63293172e296566f55668accb62105658d2dd08c49bbb3",
+    "pregnancy.coverage-beyond-medicaid.or": "3901c1a432ebefb4cce1022ce8accaa61777a1d812e967bf94ed44e31d152202",
     "pregnancy.coverage-beyond-medicaid.ri": "a0a94cb9de7929b0d568dd7d1b9e0fa771ed2196610f193ffda90caa7ea07a01",
     "pregnancy.coverage-beyond-medicaid.sd": "0727820172294ee7d69ca3006694a06affa76178d26596f843d7d0e2b51f444a",
     "pregnancy.coverage-beyond-medicaid.tn": "3bf4cb8af6bfc99df5309f01510e39d120fd3f2cca27bd8c1ff1ea735cc61ab7",

@@ -120,7 +120,7 @@ test('the immigration status start page says when the federal answers and the st
     await page.goto(`${site.baseURL}/tools/benefits-by-immigration-status`);
     await page.getByRole('heading', { level: 1, name: 'Benefits by Immigration Status' }).waitFor();
     const byline = await page.locator('.status-byline').textContent();
-    assert.match(byline, /Each answer comes from its law, rule or court order, as of December 25, 2026\./u);
+    assert.match(byline, /Each answer comes from its law, rule or court order, as of December 26, 2026\./u);
     // Dec 25, 2026: the start page keeps one line; the note on Pennsylvania's memos sits under How this tool works.
     assert.doesNotMatch(byline, /Pennsylvania/u);
     await page.locator('#tool-about-title').click();
@@ -148,7 +148,7 @@ test('the immigration status tool fetches its bundled rules asset when the rules
     await page.goto(`${site.baseURL}/tools/benefits-by-immigration-status?step=table`);
     await page.getByRole('heading', { level: 1, name: 'Every status and program' }).waitFor();
     const records = await (await bundledResponse).json();
-    assert.equal(records.length, 53, 'the fallback returns the pinned rule list');
+    assert.equal(records.length, 97, 'the fallback returns the pinned rule list');
     assert.ok(await page.locator('tbody tr').count() > 0, 'the table renders answers from the bundled records');
   } finally {
     await context.close();

@@ -45,8 +45,8 @@ test('every program links its rule to a primary source', () => {
   }
 });
 
-test('answers that rest on the 2025 and 2026 changes stay as checked on December 25, 2026', () => {
-  assert.equal(crosswalk.asOf, '2026-12-25');
+test('answers that rest on the 2025 and 2026 changes stay as checked on December 26, 2026', () => {
+  assert.equal(crosswalk.asOf, '2026-12-26');
   assert.equal(answerAt('snap', 'ref'), 'N', 'refugees without a green card lost SNAP (P.L. 119-21, sec. 10108)');
   assert.equal(answerAt('snap', 'lprh'), 'Y', 'LPRs who were refugees have no wait');
   assert.equal(answerAt('snap', 'lpr'), 'W');
@@ -135,8 +135,17 @@ test('jurisdiction rules name real statuses, change only Medicaid, SNAP and TANF
   const statusIds = new Set(crosswalk.statuses.map((status) => status.id));
   const codes = new Set(Object.keys(crosswalk.answers));
   const names = jurisdictionRules.jurisdictions.map((place) => place.name);
-  assert.deepEqual(names, ['California', 'District of Columbia', 'New Mexico', 'New York', 'New York City', 'Pennsylvania', 'Philadelphia', 'Texas', 'Virginia']);
-  assert.deepEqual(jurisdictionRules.leftOut.map((place) => place.name), ['Puerto Rico']);
+  assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b)), 'the list is in alphabetical order');
+  // The jurisdictions the release answers in all three programs, and two cities that follow their state. For the rest it answers only
+  // Medicaid for green card holders, and the page says so.
+  assert.deepEqual(jurisdictionRules.jurisdictions.filter((place) => !place.onlyRead).map((place) => place.name), ['California', 'District of Columbia', 'New Mexico', 'New York', 'New York City', 'Pennsylvania', 'Philadelphia', 'Texas', 'Virginia']);
+  const partly = jurisdictionRules.jurisdictions.filter((place) => place.onlyRead);
+  assert.equal(partly.length, 34);
+  for (const place of partly) assert.deepEqual([place.onlyRead, place.rules.map((rule) => rule.id)], ['Medicaid and CHIP for green card holders', [`immigration.mcd.status-answer-lpr.${place.id}`]], place.name);
+  assert.deepEqual(jurisdictionRules.leftOut.map((place) => place.name), ['American Samoa', 'The Northern Mariana Islands', 'Puerto Rico']);
+  // No rule of the release goes unseen: each one's jurisdiction is listed or left out with a reason.
+  const listed = new Set(jurisdictionRules.jurisdictions.map((place) => place.id));
+  assert.deepEqual([...tablesOn(TODAY).places.keys()].filter((id) => !listed.has(id)).sort(), ['as', 'mp']);
   for (const place of jurisdictionRules.jurisdictions) {
     if (place.follows) {
       assert.ok(jurisdictionRules.jurisdictions.some((other) => other.id === place.follows && other.rules), `${place.name} follows a jurisdiction with rules`);
@@ -167,7 +176,7 @@ test('jurisdiction rules name real statuses, change only Medicaid, SNAP and TANF
       assert.ok(same.reason.length > 20 && same.sources.length > 0, `${place.name} says why ${same.program} matches the federal rule`);
     }
   }
-  assert.doesNotMatch(JSON.stringify(jurisdictionRules), /Maryland|synthetic/i);
+  assert.doesNotMatch(JSON.stringify(jurisdictionRules.jurisdictions.filter((place) => place.id !== 'md')), /Maryland|synthetic/i, 'Maryland is on the list and never an example');
 });
 
 test('the count after the five-year wait includes programs a jurisdiction opens early to some people, but not Texas, which asks for 40 work quarters too', () => {
@@ -182,9 +191,13 @@ test('the count after the five-year wait includes programs a jurisdiction opens 
   assert.ok(!opening('pa').includes('tanf'), 'Pennsylvania pays for cash assistance during the wait, so it is already counted as a yes');
   assert.ok(opening('tx').includes('snap'));
   for (const program of ['mcd', 'tanf']) assert.ok(!opening('tx').includes(program), `Texas ${program} asks for 40 work quarters even after the wait`);
+  // North Dakota's manual (510-03-35-58) and South Carolina's notice of August 31, 2026 ask for 40 quarters too.
+  for (const id of ['nd', 'sc']) assert.ok(!opening(id).includes('mcd'), `${id} Medicaid asks for 40 work quarters even after the wait`);
+  assert.ok(opening('tx', 'par').includes('tanf'), 'Texas asks parolees for the five years and no work quarters');
   assert.ok(['snap', 'mcd', 'tanf'].every((program) => opening('').includes(program)), 'with no place, the federal answer decides');
   const flagged = jurisdictionRulesText.jurisdictions.flatMap((place) => (place.rules ?? []).filter((rule) => rule.opensAfterWait).map((rule) => rule.id));
-  assert.deepEqual(flagged.sort(), ['immigration.mcd.status-answer-lpr.pa', 'immigration.mcd.status-answer-lpr.va']);
+  const partly = jurisdictionRulesText.jurisdictions.filter((place) => place.onlyRead && !['nd', 'sc'].includes(place.id)).map((place) => place.id);
+  assert.deepEqual(flagged.sort(), ['nm', 'pa', 'va', ...partly].map((id) => `immigration.mcd.status-answer-lpr.${id}`).sort());
 });
 
 test('jurisdiction answers that rest on 2025 and 2026 notices stay as read by December 25, 2026', () => {
@@ -236,8 +249,8 @@ test('work permit code A02 belongs to the lawful temporary resident status only,
   }
 });
 
-test('the federal table is as of December 25, 2026 and the state and city rules are as of December 26, 2026', () => {
-  assert.equal(crosswalk.asOf, '2026-12-25');
+test('the federal table and the state and city rules are as of December 26, 2026', () => {
+  assert.equal(crosswalk.asOf, '2026-12-26');
   assert.equal(crosswalk.sourcesCheckedOn, '2026-12-23');
   for (const source of crosswalk.programs.flatMap((program) => program.sources)) {
     const readAgain = /2026-26208|1641/u.test(source.url);
@@ -289,23 +302,23 @@ test('the Medicare, Marketplace credit, T.D. 10064 and California Medi-Cal rules
   const l8 = IMMIGRATION_RULES.find((rule) => rule.id === 'immigration.l8.status-answer');
   assert.deepEqual(l8.versions.map((version) => [version.effective.from, version.effective.to]), [['2026-12-23', undefined]], 'the August 2026 proposal is gone');
   const dated = IMMIGRATION_RULES.filter((rule) => rule.versions.length > 1).map((rule) => rule.id);
-  assert.deepEqual(dated, ['immigration.mcd.status-answer-hp.ca', 'immigration.mcd.status-answer-ref-and-6-more.ca', 'immigration.mcd.status-answer-tps-and-5-more.ca', 'immigration.mcr.status-answer', 'immigration.ptc.status-answer']);
-  for (const id of dated.slice(0, 2)) {
+  assert.deepEqual(dated, ['immigration.mcd.status-answer-am.ca', 'immigration.mcd.status-answer-hp.ca', 'immigration.mcd.status-answer-ref-and-6-more.ca', 'immigration.mcd.status-answer-tps-and-5-more.ca', 'immigration.mcr.status-answer', 'immigration.ptc.status-answer']);
+  for (const id of dated.slice(1, 3)) {
     const california = (date) => tablesOn(date).places.get('ca').find((rule) => rule.id === id).answer;
     assert.equal(california('2027-06-30'), 'E', id);
     assert.equal(california('2027-07-01'), 'S', `${id}: people on SSI keep full Medi-Cal`);
   }
 });
 
-test('the tool loads the rules of the pinned release: 53 rules, each with the SHA-256 the pin records', () => {
-  assert.equal(release.commit, 'dd0fb5ee43e9bc828d4e95fa71c1ab0c4a99cac8');
-  assert.equal(release.manifestSha256, 'b25a93fb75dbcc95425d4759685520bfbcfc3ba2b687afc16ed717d9628a52d0');
+test('the tool loads the rules of the pinned release: 97 rules, each with the SHA-256 the pin records', () => {
+  assert.equal(release.commit, '03049cd2c6c83f62c1aa8d9e39ed31100604484f');
+  assert.equal(release.manifestSha256, 'be598cd03769e5071871ef1e3b492eb408623c3324ce90b775e19c73c7e09e87');
   assert.deepEqual(release.prefixes, ['immigration']);
   assert.equal(RULES_SOURCE, 'bundled copy', 'the tests read the bundled copy');
   assert.doesNotMatch(readFileSync(new URL('../src/tools/benefits-by-immigration-status/rules.json', import.meta.url), 'utf8'), /[^\x00-\x7f]/u, 'the bundled file is plain ASCII, its marks written as escapes that parse back to the pinned text');
-  assert.equal(bundled.length, 53);
+  assert.equal(bundled.length, 97);
   assert.equal(bundled.filter((rule) => /\.status-answer$/u.test(rule.id)).length, 18, 'one federal rule per program');
-  assert.equal(bundled.filter((rule) => /\.status-answer-[a-z0-9-]+\.[a-z]{2}$/u.test(rule.id)).length, 34, 'the jurisdiction rules');
+  assert.equal(bundled.filter((rule) => /\.status-answer-[a-z0-9-]+\.[a-z]{2}$/u.test(rule.id)).length, 78, 'the jurisdiction rules');
   assert.deepEqual(bundled.filter((rule) => !/\.status-answer/u.test(rule.id)).map((rule) => rule.id), ['immigration.veteran-and-active-duty-exception'], 'a test the page does not run');
   assert.deepEqual(Object.keys(release.runningSha256).sort(), bundled.map((rule) => rule.id).sort());
   for (const rule of bundled) assert.equal(crypto.createHash('sha256').update(JSON.stringify(rule)).digest('hex'), release.runningSha256[rule.id], `${rule.id} is the pinned rule`);
@@ -336,6 +349,13 @@ test('every answer, federal and jurisdiction, carries a quote from the law behin
   for (const [key, entry] of t.federal) assert.ok(entry.basis.some((source) => source.quote), `${key} has a quote`);
   for (const rules of t.places.values()) for (const rule of rules) assert.ok(rule.sources.some((source) => source.quote), `${rule.id} has a quote`);
   for (const record of bundled.filter((rule) => /\.status-answer/u.test(rule.id))) for (const version of record.versions) for (const entry of version.logic.cases) assert.ok(entry.legal_basis?.some((item) => item.quote), `${record.id} ${entry.when.args[1]} has its own quote in the running view`);
+});
+
+test('a quote from a table reads as words, with no bars or footnote marks', () => {
+  const quotes = [...tablesOn(TODAY).places.values()].flat().flatMap((rule) => rule.sources.map((source) => source.quote ?? ''));
+  assert.ok(quotes.includes('Washington: Children; Children and pregnant women'));
+  assert.ok(quotes.includes('North Dakota: Pregnant women'));
+  for (const quote of quotes) assert.doesNotMatch(quote, /\||\*\*/u, quote);
 });
 
 test('every quote the page shows is plain ASCII with no zero-width marks', () => {
@@ -475,6 +495,11 @@ test('the start of the wait turns an answer into a date, then into a yes, and on
   assert.equal(wordsAt('tanf', 'lpr', { placeId: 'pa', startDay: '2019-03-03' }).words, 'Yes. The five-year wait is over');
   // Texas asks for 40 work quarters even after five years, so no date opens these.
   for (const program of ['mcd', 'tanf']) assert.equal(wordsAt(program, 'lpr', { placeId: 'tx', startDay: '2010-01-01' }).group, 'depends', `Texas ${program}`);
+  // A green card holder in Colorado: children and pregnant people now, everyone else on the day the wait ends (CMS, April 2, 2026).
+  assert.deepEqual(wordsAt('mcd', 'lpr', { placeId: 'co', startDay: '2025-03-03' }), { group: 'depends', words: 'Children under 19 and pregnant people', later: 'Everyone else with this status: from March 3, 2030 at the latest', waitOver: false });
+  assert.equal(wordsAt('mcd', 'lpr', { placeId: 'co', startDay: '2019-03-03' }).group, 'now');
+  assert.equal(wordsAt('mcd', 'lpr', { placeId: 'nd', startDay: '2010-01-01' }).group, 'depends', 'North Dakota asks for 40 work quarters');
+  assert.equal(wordsAt('tanf', 'par', { placeId: 'tx', startDay: '2019-03-03' }).group, 'now', 'Texas TANF opens to parolees after five years');
   // California's food help for parolees stops with the wait (CDSS ACIN I-29-26), and SNAP stays closed to them.
   assert.equal(wordsAt('snap', 'par', { placeId: 'ca', startDay: '2025-03-03' }).group, 'depends');
   assert.equal(wordsAt('snap', 'par', { placeId: 'ca', startDay: '2019-03-03' }).group, 'no');

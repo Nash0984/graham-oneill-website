@@ -42,12 +42,19 @@ export const versionOn = (record, date) => record.versions.find((version) => ver
 /** Plain ASCII text: the zero-width marks some sources carry (word joiner, zero-width space, byte order mark) are dropped first, then the site's plain-text rule applies. */
 const clean = (text) => plain(text.replace(/[\u2060\u200b\ufeff]/gu, ''));
 
+/** A quote that is a row of a table, such as CMS's "|Washington |Children |Children and pregnant women |", as "Washington: Children; Children and pregnant women", without its footnote marks. */
+function tableRow(quote) {
+  if (!quote.includes('|')) return quote;
+  const [row, ...cells] = quote.split('|').map((cell) => cell.trim().replace(/\*+$/u, '').trim()).filter(Boolean);
+  return cells.length > 0 ? `${row}: ${cells.join('; ')}` : row;
+}
+
 /** The law behind one case, in plain ASCII: the case's own sources, else the version's. */
 function basisOf(entry, version) {
   const own = entry.legal_basis?.length ? entry.legal_basis : (version.legal_basis ?? []);
   const seen = new Set();
   return own
-    .map((item) => ({ label: clean(item.citation), url: item.url, quote: item.quote ? clean(item.quote) : undefined, read: item.retrieved_at }))
+    .map((item) => ({ label: clean(item.citation), url: item.url, quote: item.quote ? tableRow(clean(item.quote)) : undefined, read: item.retrieved_at }))
     .filter((item) => { const key = `${item.label}|${item.url}|${item.quote}`; return seen.has(key) ? false : seen.add(key); });
 }
 
@@ -97,8 +104,8 @@ export const federalAnswerOn = (programId, statusId, date) => tablesOn(date).fed
 /**
  * Whether a program opens once the federal five-year wait is over. With no rule of the jurisdiction's own, the federal answer says so.
  * A jurisdiction can cover some people during the wait, so its answer reads "some people" though the program opens to everyone in the
- * status afterward (Pennsylvania and Virginia Medicaid); its entry in jurisdiction-rules.json then carries opensAfterWait. Texas asks
- * for 40 work quarters even after five years, so its entries do not carry it.
+ * status afterward (Pennsylvania and Virginia Medicaid); its entry in jurisdiction-rules.json then carries opensAfterWait. Texas, North
+ * Dakota and South Carolina ask for 40 work quarters even after five years, so their entries do not carry it.
  */
 export function opensAfterTheWait(federalAnswer, placeRule) {
   if (!placeRule) return federalAnswer === 'W';

@@ -149,6 +149,8 @@ const STANDARDS_READ_ON = {
   'https://www.medicaid.gov/medicaid/spa/downloads/ND-24-0007.pdf': '2026-10-25',
   'https://www.nd.gov/dhs/policymanuals/51003/Content/510-03-85-40.htm': '2026-12-18',
   'https://www.medicaid.gov/medicaid/spa/downloads/NV-25-0006.pdf': '2026-12-12',
+  'https://www.medicaid.gov/medicaid/spa/downloads/OR-24-0006.pdf': '2026-12-12',
+  'https://www.medicaid.gov/CHIP/Downloads/OR-24-0141andOR-24-0140.pdf': '2026-11-07',
   'https://www.tn.gov/content/dam/tn/tenncare/documents/PregnancyMAGI.pdf': '2026-09-24',
   'https://www.medicaid.gov/medicaid/section-1115-demonstrations/downloads/tn-tenncare-iii-demo-aprvl-amndmnt-5.pdf': '2026-10-14',
   'https://www.tn.gov/content/dam/tn/tenncare/archive/leg0924.pdf': '2025-11-24',

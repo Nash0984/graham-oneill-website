@@ -6893,6 +6893,48 @@
    }
   }
  ],
+ "medicaid.magi-income-standards.or": [
+  {
+   "name": "Oregon on 2023-12-15",
+   "on": "2023-12-15",
+   "facts": {},
+   "expect": {
+    "as_of": "2023-12-01",
+    "medicaid_infants_under_1": 185,
+    "medicaid_children_1_to_5": 133,
+    "medicaid_children_6_to_18": 133,
+    "chip_children": 300,
+    "medicaid_pregnant_women": 185,
+    "chip_pregnant_women": null,
+    "medicaid_parents_and_caretaker_relatives": 33,
+    "medicaid_adult_group": 133,
+    "chip_children_from_age": 0,
+    "chip_children_under_age": 19,
+    "medicaid_infants_under_age": 1,
+    "parents_standard_is_dollar_amount_converted_by_cms": true
+   }
+  },
+  {
+   "name": "Oregon on 2026-12-26",
+   "on": "2026-12-26",
+   "facts": {},
+   "expect": {
+    "as_of": "2024-01-01",
+    "medicaid_infants_under_1": 300,
+    "medicaid_children_1_to_5": 300,
+    "medicaid_children_6_to_18": 300,
+    "chip_children": null,
+    "medicaid_pregnant_women": 185,
+    "chip_pregnant_women": null,
+    "medicaid_parents_and_caretaker_relatives": 33,
+    "medicaid_adult_group": 133,
+    "chip_children_from_age": 0,
+    "chip_children_under_age": 19,
+    "medicaid_infants_under_age": 1,
+    "parents_standard_is_dollar_amount_converted_by_cms": true
+   }
+  }
+ ],
  "medicaid.magi-income-standards.pr": [
   {
    "name": "The standards on December 25, 2026",
