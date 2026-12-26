@@ -41,6 +41,14 @@ test('every check has a question, a Not sure answer and a result for each answer
   assert.deepEqual(CHECKS.map((check) => check.id), ['signers', 'diagnosis', 'question', 'obvious', 'records-first', 'release', 'frailty', 'request-route']);
 });
 
+test('the data check stops a link that is not https', () => {
+  const data = { sources: SOURCES, checks: CHECKS, modelForm: MODEL_FORM, glossary: GLOSSARY };
+  assert.equal(checkData(data), true);
+  const [key, source] = Object.entries(SOURCES)[0];
+  const plain = { ...SOURCES, [key]: { ...source, url: source.url.replace('https://', 'http://') } };
+  assert.throws(() => checkData({ ...data, sources: plain }), /Not an https link: http:\/\//);
+});
+
 test('every link goes to the official page', () => {
   const links = [...Object.values(SOURCES)];
   links.forEach(({ label, url }) => assert.match(url, OFFICIAL, label));

@@ -113,12 +113,12 @@ export const notePath = (slug: NoteSlug) => `/notes/${slug}` as const;
 /** The firm's guides on the Applied Policy Systems site that these pages and Tools link to. */
 const APS_GUIDES = 'https://appliedpolicysystems.com/guides';
 export const APS_GUIDE = {
-  guardrails: { label: 'Guardrails that protect access', href: `${APS_GUIDES}/guardrails-that-protect-access` },
-  accessMetrics: { label: 'Access metrics for AI tools', href: `${APS_GUIDES}/access-metrics-for-ai-tools` },
-  vendorQuestions: { label: 'Questions to ask an AI vendor', href: `${APS_GUIDES}/questions-to-ask-an-ai-vendor` },
-  verifyFromData: { label: 'Verify what the rules require', href: `${APS_GUIDES}/verify-what-the-rules-require` },
+  guardrails: { label: 'Guardrails for AI in SNAP and Medicaid Eligibility', href: `${APS_GUIDES}/guardrails-that-protect-access` },
+  accessMetrics: { label: 'Access Measures for AI Tools in Benefits Programs', href: `${APS_GUIDES}/access-metrics-for-ai-tools` },
+  vendorQuestions: { label: 'Questions for AI Vendors in SNAP and Medicaid', href: `${APS_GUIDES}/questions-to-ask-an-ai-vendor` },
+  verifyFromData: { label: 'Verification Requirements in SNAP and Medicaid', href: `${APS_GUIDES}/verify-what-the-rules-require` },
   prworaReadiness: {
-    label: 'PRWORA final rule readiness for agencies',
+    label: 'Agency Readiness for the PRWORA Refundable Credit Rule',
     href: `${APS_GUIDES}/prwora-final-rule-operational-readiness`,
   },
 } as const;
