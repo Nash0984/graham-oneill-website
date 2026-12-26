@@ -108,7 +108,7 @@ export default function InternationalLessonsOnBenefitsAiAndDataSecurity() {
         of them, put the start at December 4 (<Cite href={SOURCES.apUnemployment}>AP</Cite>).
       </p>
       <p>
-        So far Kansas has found no sign of changed claims or fraudulent ones. What people lost first was time. For 11 days
+        So far Kansas has found no sign of changed claims or fraudulent ones. The first harm was lost time. For 11 days
         they couldn't file the weekly certification that gets them paid. A temporary form opened on December 19, and
         payments started again on December 21 (<Cite href={SOURCES.kansasDec22}>Kansas Department of Labor</Cite>). That
         same day the governor declared a disaster and signed{' '}
@@ -135,7 +135,7 @@ export default function InternationalLessonsOnBenefitsAiAndDataSecurity() {
       </p>
 
       <h2 id="security-controls-people-can-use">2. Security controls people can use</h2>
-      <p>Most security work happens where the person whose data it is can't see it. These four tools give people some control.</p>
+      <p>Most security work happens out of sight of the people whose data it protects. These four tools give them some control.</p>
       <NoteTable
         caption="Four controls people can use, and a US step for each"
         headers={['The control', 'Where it works now', 'A US step']}
@@ -146,7 +146,7 @@ export default function InternationalLessonsOnBenefitsAiAndDataSecurity() {
         at least one option that resists phishing, and passkeys can meet that
         (<Cite href={SOURCES.nist80063b}>NIST SP 800-63B-4</Cite>). They're written for federal agencies, but any agency
         can ask its vendor for the same thing. The USDA proposal would also move SNAP to chip and tap cards within two
-        years of a final rule. Comments closed December 22, 2026. Seven states had already issued chip cards by August
+        years of a final rule. Comments closed December 22, 2026. Seven states had already issued chip cards by August 2026
         (<Cite href={SOURCES.ebtCardProposal}>91 FR 66958</Cite>).
       </p>
       <p>
@@ -167,8 +167,8 @@ export default function InternationalLessonsOnBenefitsAiAndDataSecurity() {
         records to another, so they don't have to collect the papers themselves
         (<Cite href={SOURCES.oecdKorea}>OECD</Cite>). In Estonia employers file one return a month, by the 10th, that covers
         income tax, social tax, unemployment insurance and pension contributions
-        (<Cite href={SOURCES.emtaTsd}>Estonian Tax and Customs Board</Cite>). Federal law here asks employers for wage
-        reports every quarter (<Cite href={SOURCES.ssa1137}>Social Security Act, sec. 1137</Cite>), so a caseworker can be
+        (<Cite href={SOURCES.emtaTsd}>Estonian Tax and Customs Board</Cite>). Federal law here requires wage reports from
+        employers every quarter (<Cite href={SOURCES.ssa1137}>Social Security Act, sec. 1137</Cite>), so a caseworker can be
         looking at pay from a job that already ended.
       </p>
       <p>
