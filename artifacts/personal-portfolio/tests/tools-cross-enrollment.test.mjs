@@ -8,6 +8,7 @@ import test from 'node:test';
 import { crossEnrollment, planStep, summaryLead, PROGRAMS } from '../src/tools/tax-credits-and-benefits-screening/cross-enrollment.js';
 import { evaluateHousehold } from '../src/tools/tax-credits-and-benefits-screening/household.js';
 import { snapHousehold } from '../src/tools/tax-credits-and-benefits-screening/households-by-program.js';
+import { JURISDICTIONS } from '../src/tools/tax-credits-and-benefits-screening/jurisdictions.js';
 import { SAMPLE_HOUSEHOLD } from '../src/tools/tax-credits-and-benefits-screening/sample-family.js';
 
 const { snapNotLikely, snapScreen } = await import('../src/tools/tax-credits-and-benefits-screening/run-screening.js');
@@ -56,7 +57,7 @@ test('an adult over the Medicaid limit in DC: the summary and the family\'s plan
   // $45,000 for 3: the children are under DC's limit and the parent is over it.
   const family = row(crossEnrollment(visit({ input: { ...input, wagesCents: 4500000 }, jurisdiction: 'DC', county: '' })), 'medicaidAndChip');
   assert.equal(family.outcome, 'likely');
-  assert.equal(family.answer, '2 of 3 people. The Healthy DC Plan may cover 1 of 3 people');
+  assert.equal(family.answer, '2 of 3 people, and the Healthy DC Plan may cover 1 of 3 people');
   assert.match(family.nextStep, / For an adult over the Medicaid limit: apply for the Healthy DC Plan at DC Health Link\.$/u);
   assert.match(planStep(family), /^Apply at the Medicaid office .* apply for the Healthy DC Plan at DC Health Link\.$/u);
   // The same family elsewhere gets the usual words.
@@ -72,9 +73,9 @@ test('a pregnancy over the Medicaid limit: the summary and the family\'s plan na
   };
   const alone = health('AL', 4500000);
   assert.equal(alone.outcome, 'likely');
-  assert.equal(alone.answer, 'the one person. ALL Babies depends on what other health insurance they have');
-  assert.equal(alone.nextStep, 'Apply for ALL Babies at the ALL Babies website, which asks about other health insurance.');
-  assert.equal(planStep(alone), 'Apply for ALL Babies at the ALL Babies website and say what other health insurance you have.');
+  assert.equal(alone.answer, 'the one person, if they have no comprehensive health coverage');
+  assert.equal(alone.nextStep, 'Apply for ALL Babies at the ALL Babies online application, or the paper application to ALL Kids. The application asks about other health insurance. Ask the agency how immigration status counts, since sources disagree.');
+  assert.equal(planStep(alone), 'Apply for ALL Babies at the ALL Babies online application, or the paper application to ALL Kids. Say what other health insurance you have. Ask the agency how immigration status counts, since sources disagree.');
   // $57,000 is under California's $57,562 for the 7-year-old, who counts 2 people, so the family also applies for Medicaid.
   const family = health('CA', 5700000, [child(7)]);
   assert.equal(family.outcome, 'likely');
@@ -82,14 +83,56 @@ test('a pregnancy over the Medicaid limit: the summary and the family\'s plan na
   // Rhode Island covers a pregnancy with or without other insurance, so nothing turns on it.
   const rhodeIsland = health('RI', 4500000);
   assert.equal(rhodeIsland.answer, 'the one person');
-  assert.equal(planStep(rhodeIsland), 'Apply for RIte Care at HealthSource RI.');
+  assert.equal(planStep(rhodeIsland), 'Apply for RIte Care for pregnant people at HealthSource RI.');
   // A signed referral stays in the next step.
-  assert.match(health('VA', 4000000, [], undefined, 'the Example Food Bank').nextStep, /^Referral ready for the Example Food Bank, .* For the pregnancy: apply for FAMIS MOMS at Cover Virginia, which asks about other health insurance\.$/u);
+  assert.match(health('VA', 4000000, [], undefined, 'the Example Food Bank').nextStep, /^Referral ready for the Example Food Bank, .* For the pregnancy: apply for FAMIS MOMS at Cover Virginia\. The application asks about other health insurance\.$/u);
   // A pregnant minor in Nebraska: the parents' income is over the limit and does not count.
   const nebraska = health('NE', 9000000, [child(16, { pregnant: true })], { age: 45, number: 'ssn_work' });
   assert.equal(nebraska.outcome, 'cant_tell');
   assert.equal(nebraska.answer, "the family's income is over the Medicaid limit, but 599 CHIP may cover 1 of 2 people");
-  assert.equal(planStep(nebraska), 'Apply for 599 CHIP at iServe Nebraska and say what other health insurance you have.');
+  assert.equal(planStep(nebraska), 'Apply for 599 CHIP at iServe Nebraska. Say what other health insurance you have.');
+});
+
+test('over the Medicaid limit with the status question open, the family is sent to the program that may cover the pregnancy, not to Medicaid first', () => {
+  const health = (jurisdiction, wagesCents, people = []) => {
+    const home = { maritalStatus: 'single', taxpayer: { age: 28, number: 'ssn_work', pregnant: true }, keepsUpHome: true, statusAtFiling: 'not_sure', people };
+    return row(crossEnrollment(visit({ input: { ...home, wagesCents, otherIncome: false }, who: evaluateHousehold(home), jurisdiction, county: '' })), 'medicaidAndChip');
+  };
+  const california = health('CA', 6000000);
+  assert.equal(california.outcome, 'cant_tell');
+  assert.equal(california.answer, "the family's income is over the Medicaid limit, but the Medi-Cal Access Program may cover the one person");
+  assert.equal(planStep(california), 'Apply for the Medi-Cal Access Program at Covered California. Say what other health insurance you have.');
+  // Under the limit, status is what Medicaid turns on, so the Medicaid office comes first.
+  assert.match(health('CA', 3000000).answer, /^Medicaid turns on immigration status/u);
+  assert.match(planStep(health('CA', 3000000)), /^Apply at the Medicaid office/u);
+  // Oregon's rule prints no test on other insurance, so the plan does not ask for it.
+  assert.doesNotMatch(`${health('OR', 3000000).nextStep} ${planStep(health('OR', 3000000))}`, /insurance/u);
+});
+
+test('no result has a full stop in the middle or counts "1 of 1", in any jurisdiction, for a pregnant person or an adult over the limit', () => {
+  const families = [
+    { people: [], taxpayer: { age: 28, number: 'ssn_work', pregnant: true } },
+    { people: [child(7)], taxpayer: { age: 28, number: 'ssn_work', pregnant: true } },
+    { people: [child(1), child(7)], taxpayer: { age: 34, number: 'ssn_work' } },
+    { people: [], taxpayer: { age: 45, number: 'ssn_work' } },
+  ];
+  const seen = new Set();
+  for (const { code } of JURISDICTIONS) for (const family of families) for (const wagesCents of [2000000, 3000000, 4450000, 6000000, 8000000]) for (const statusAtFiling of ['yes', 'not_sure', 'no']) {
+    const home = { maritalStatus: 'single', keepsUpHome: true, statusAtFiling, ...family };
+    const summary = crossEnrollment(visit({ input: { ...home, wagesCents, otherIncome: false }, who: evaluateHousehold(home), jurisdiction: code, county: '' }));
+    for (const { id, answer, outcome } of summary.rows) {
+      assert.doesNotMatch(answer, /[a-z]\. [A-Z]|\.$/u, `${code} ${id}: ${answer}`);
+      assert.doesNotMatch(answer, /\b(\d+) of (the )?\1\b/u, `${code} ${id}: ${answer}`);
+      if (id === 'medicaidAndChip') seen.add(`${outcome}: ${answer}`);
+    }
+  }
+  // Each way the Medicaid and CHIP answer can read, once.
+  for (const words of [
+    'likely: the one person', 'likely: both people', 'likely: the one person, if they have no other health insurance of any kind',
+    'cant_tell: Medicaid turns on immigration status, and Moms & Babies may cover the one person',
+    'likely: 1 of 2 people, and Moms & Babies may cover the pregnancy',
+    'cant_tell: income is over the Medicaid limit, but MinnesotaCare may cover the one person',
+  ]) assert.ok(seen.has(words), `${words}\n${[...seen].filter((each) => each.startsWith(words.slice(0, 14))).slice(0, 12).join('\n')}`);
 });
 
 test('without the SNAP consent, no program is opened through SNAP', () => {

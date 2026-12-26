@@ -122,6 +122,10 @@ test('7703(a) and 6013: a married filer files jointly, and an unmarried filer ca
   const married = evaluateHousehold(household([], { maritalStatus: 'married', spouse: filer() }));
   const single = evaluateHousehold(household([]));
   assert.deepEqual(married.filingStatuses.filter((entry) => entry.allowed).map((entry) => entry.id), ['married_filing_jointly']);
+  // 26 U.S.C. 2(b)(2)(B), 2(c) and 7703(b): some married filers count as not married, so the reason is never a flat no.
+  const headOfHousehold = married.filingStatuses.find((entry) => entry.id === 'head_of_household');
+  assert.match(headOfHousehold.reason, /^Not worked out here for a married filer\. The filer may still qualify if the spouse lived apart for the last 6 months of the year or was a nonresident alien/u);
+  assert.match(JSON.stringify(headOfHousehold.source), /7703\(b\)/u);
   assert.deepEqual(single.filingStatuses.filter((entry) => entry.allowed).map((entry) => entry.id), ['single']);
 });
 
@@ -216,4 +220,6 @@ test('Publication 501: a child born during the year lived with the filer more th
   assert.equal(qualifies(baby({ monthsInHome: 3, bornOrDied: true, monthsAlive: 5 })), true, '3 of 5 months alive');
   assert.throws(() => checkHouseholdPeople(household([baby({ monthsInHome: 1, bornOrDied: true })])), /months/u);
   assert.throws(() => checkHouseholdPeople(household([baby({ monthsInHome: 3, bornOrDied: true, monthsAlive: 2 })])), /months/u);
+  // A December baby was alive one month, so the line does not read "1 of the 1 months".
+  assert.match(JSON.stringify(evaluateHousehold(household([baby({ monthsInHome: 1, bornOrDied: true, monthsAlive: 1 })]))), /The one month alive in 2026; /u);
 });

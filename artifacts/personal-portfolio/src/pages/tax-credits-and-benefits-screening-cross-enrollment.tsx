@@ -113,7 +113,7 @@ const BRING: Record<CrossEnrollmentId, { words: string; ask?: boolean; source?: 
   },
   medicaidAndChip: {
     words: 'Photo ID and the W-2. The agency checks most facts through its own data sources and asks for papers only when those fall short.',
-    source: { label: '42 CFR 435.952(c)', url: 'https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-J/section-435.952#p-435.952(c)', detail: 'when the agency may ask for documents' },
+    source: { label: '42 CFR 435.952(c)', url: 'https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-J/subject-group-ECFRc649656b2ed45a8/section-435.952#p-435.952(c)', detail: 'when the agency may ask for documents' },
   },
   wic: {
     words: 'Proof of identity and of where you live, and proof of income. Proof that you get SNAP or Medicaid meets the income test.',
@@ -150,7 +150,7 @@ export function FamilyPlan(props: SummaryProps & { refundWords: string }) {
         <p data-testid="text-family-plan-empty">No benefits check found a program to follow up. The return goes ahead at this site.</p>
       ) : (
         <>
-          <p>What to do next for each program the checks found. Each agency decides.</p>
+          <p>What to do next for each program the family may get or that the checks can't tell yet. Each agency decides.</p>
           <ol className="usa-list screener-plan-list">
             {steps.map((row) => (
               <li key={row.id} data-testid={`plan-${row.id}`}>

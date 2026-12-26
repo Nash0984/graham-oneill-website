@@ -8,6 +8,6 @@ export interface BasicHealthProgram {
   limitCents: number;
   /** The website that takes the application. */
   applyAt: string;
-  source: { label: string; url: string; detail: null };
+  source: { label: string; url: string; detail: null; checkedOn: string };
 }
 export function basicHealthProgramFor(jurisdictionCode: string, person: { age: number; yearlyIncomeCents: number; guidelineCents: number }): BasicHealthProgram | null;

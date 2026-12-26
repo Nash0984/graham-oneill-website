@@ -8,9 +8,10 @@ import { test } from 'node:test';
 
 const { evaluateHousehold } = await import('../src/tools/tax-credits-and-benefits-screening/household.js');
 const { snapHousehold } = await import('../src/tools/tax-credits-and-benefits-screening/households-by-program.js');
-const { JURISDICTIONS, NEWER_STANDARDS, STANDARDS_IDS, medicaidAndChip } = await import('../src/tools/tax-credits-and-benefits-screening/medicaid-and-chip.js');
+const { JURISDICTIONS, STANDARDS_IDS, medicaidAndChip } = await import('../src/tools/tax-credits-and-benefits-screening/medicaid-and-chip.js');
 const { basicHealthProgramFor } = await import('../src/tools/tax-credits-and-benefits-screening/basic-health-programs.js');
-const { pregnancyProgramFor } = await import('../src/tools/tax-credits-and-benefits-screening/pregnancy-programs.js');
+const { default: LINK_CHECKS } = await import('../src/tools/source-link-checks.json', { with: { type: 'json' } });
+const { pregnancyProgramFor, pregnancyProgramWhateverTheStatus } = await import('../src/tools/tax-credits-and-benefits-screening/pregnancy-programs.js');
 const { MEDICAID_AND_CHIP_RULES } = await import('../src/tools/benefit-and-tax-rules/rule-files.js');
 const { snapScreen, checkHousehold } = await import('../src/tools/tax-credits-and-benefits-screening/run-screening.js');
 
@@ -108,21 +109,61 @@ test('a pregnant woman counts herself and one expected baby: family of 2 in Penn
 const pregnant = (wagesCents, code, overrides = {}, people = []) => byKey(screen(roster(people, { taxpayer: { age: 28, number: 'ssn_work', pregnant: true }, wagesCents, ...overrides }), code), 'filer');
 const heldValue = (id) => MEDICAID_AND_CHIP_RULES.find((rule) => rule.id === id).versions.at(-1).value;
 
+const pregnancyPrograms = (code) => MEDICAID_AND_CHIP_RULES.find((rule) => rule.id === `pregnancy.coverage-beyond-medicaid.${code.toLowerCase()}`)?.versions.at(-1).value.programs ?? [];
+
 test('every jurisdiction whose CHIP covers a pregnancy over its Medicaid limit has its program named, and no other', () => {
-  const conception = heldValue('chip.param.conception-to-end-of-pregnancy-income-percent-by-jurisdiction');
   const named = { women: [], conception: [] };
   for (const { code } of JURISDICTIONS) {
     const standards = heldValue(`medicaid.magi-income-standards.${code.toLowerCase()}`);
     const program = pregnancyProgramFor(code);
-    const women = Number.isInteger(standards.chip_pregnant_women);
-    const fromConception = conception[code] > Math.max(standards.medicaid_pregnant_women, standards.chip_pregnant_women ?? 0);
-    assert.equal(program !== null, women || fromConception, code);
+    const over = pregnancyPrograms(code).filter((entry) => entry.immigration_status_rule !== 'only_people_medicaid_leaves_out_for_status' && entry.income_up_to_percent_of_poverty > standards.medicaid_pregnant_women);
+    assert.equal(program !== null, over.length > 0, code);
+    assert.equal(program !== null && !program.fromConception, Number.isInteger(standards.chip_pregnant_women), code);
     if (!program) continue;
-    assert.equal(program.fromConception, fromConception, code);
+    assert.equal(program.upToPercent, over[0].income_up_to_percent_of_poverty, code);
+    if (!program.fromConception) assert.equal(program.upToPercent, standards.chip_pregnant_women, code);
     assert.match(program.source.url, /^https:/u);
-    named[fromConception ? 'conception' : 'women'].push(code);
+    named[program.fromConception ? 'conception' : 'women'].push(code);
   }
   assert.deepEqual(named, { women: ['CO', 'KY', 'MO', 'NJ', 'RI', 'VA', 'WV'], conception: ['AL', 'CA', 'LA', 'NE', 'TX'] });
+});
+
+test('each program\'s name and place to apply read well in a sentence, with no code from the record', () => {
+  const programs = JURISDICTIONS.flatMap(({ code }) => [pregnancyProgramFor(code), pregnancyProgramWhateverTheStatus(code, (percent) => percent > 0)].filter(Boolean).map((program) => ({ code, ...program })));
+  assert.equal(new Set(programs.map((program) => program.code)).size, 29);
+  for (const { code, name, applyAt, cost, insuranceRule, source } of programs) {
+    if (code !== 'AR') assert.doesNotMatch(name, /[(),]|^The /u, code);
+    assert.doesNotMatch(cost ?? '', /^no cost/iu, `${code}: "Cost: no cost"`);
+    assert.doesNotMatch(applyAt, /^(A|The) |\.$/u, code);
+    for (const words of [cost, insuranceRule]) if (words) assert.match(words, /\.$/u, `${code}: ${words}`);
+    assert.equal(source.checkedOn, '2026-12-26', code);
+  }
+  const byCode = Object.fromEntries(programs.map((program) => [program.code, `${program.name} at ${program.applyAt}`]));
+  assert.match(byCode.AR, /^the Unborn Child \(Pregnant Woman\) program at /u, 'a program, not a child');
+  assert.equal(byCode.WI, 'the BadgerCare Plus Prenatal Program at Wisconsin ACCESS');
+  assert.equal(byCode.SD, 'the Unborn Children Prenatal Care Program at the South Dakota Department of Social Services');
+  assert.equal(byCode.MN, 'CHIP-funded Medical Assistance for pregnant people at the Department of Human Services online application, or MNsure');
+});
+
+test('with the status question open, the source shown is the one for the program named, not for the other group', () => {
+  const sourceOf = (code, percent) => pregnancyProgramWhateverTheStatus(code, (limit) => percent <= limit + 5).source;
+  assert.match(sourceOf('VA', 100).label, /M2310\.100/u);
+  assert.equal(sourceOf('CO', 100).url, 'https://hcpf.colorado.gov/coverallcoloradans');
+  assert.match(sourceOf('NJ', 100).label, /Communication 22-03/u);
+  assert.match(sourceOf('RI', 100).label, /1\.6\(A\)\(2\)\(c\)/u);
+  assert.equal(sourceOf('CA', 100).url, 'https://www.dhcs.ca.gov/isc');
+  assert.match(sourceOf('CA', 300).url, /Affordability-and-Benefit-Program/u);
+});
+
+test('where the rule prints no test on other insurance, nothing says the program has one', () => {
+  const noTest = JURISDICTIONS.map(({ code }) => code).filter((code) => pregnancyPrograms(code).some((entry) => /^No (rule|separate)|(no test|no insurance test)/u.test(entry.other_insurance_rule ?? '') && entry.immigration_status_rule !== 'citizen_or_lawfully_residing'
+    && !/covered by an employer/u.test(entry.other_insurance_rule)));
+  assert.deepEqual(noTest, ['MA', 'NJ', 'OR', 'RI', 'WA']);
+  for (const code of noTest) {
+    const { reason, pregnancyProgram } = pregnant(3000000, code, { statusAtFiling: 'not_sure' });
+    assert.equal(pregnancyProgram.insuranceRule, null, code);
+    assert.doesNotMatch(reason, /insurance/u, code);
+  }
 });
 
 test('a pregnant person over the Medicaid limit is told of the CHIP program, up to the limit each agency prints', () => {
@@ -137,18 +178,21 @@ test('a pregnant person over the Medicaid limit is told of the CHIP program, up 
     assert.equal(under.pregnancyProgram.name, pregnancyProgramFor(code).name);
     assert.ok(under.reason.includes(under.pregnancyProgram.name), under.reason);
     assert.match(under.reason, code === 'RI' ? /with or without other health insurance\./u : /only for someone with no .*This screen does not ask about other insurance\./u);
+    assert.equal(under.reason.includes(' Cost: '), pregnancyPrograms(code)[0].cost !== null, `${code}: the cost is there when a source says it`);
     const over = pregnant(yearCents + 1200, code);
     assert.equal(over.result, 'not_likely', code);
     assert.equal(over.pregnancyProgram, null);
     assert.equal(pregnant(2000000, code).result, 'medicaid', code);
     assert.equal(pregnant(2000000, code).pregnancyProgram, null, `${code}: under the Medicaid limit`);
   }
-  assert.equal(pregnant(4500000, 'AL').reason, "Income is over the Medicaid limit but at or under the limit for ALL Babies, Alabama's CHIP coverage in pregnancy. It is only for someone with no comprehensive health coverage. This screen does not ask about other insurance.");
+  assert.match(pregnant(4500000, 'AL').reason, /^Income is over the Medicaid limit but at or under the limit for ALL Babies, Alabama's CHIP coverage in pregnancy\. It is only for someone with no comprehensive health coverage\. This screen does not ask about other insurance\. Cost: no premium; .* Sources disagree on immigration status here: .* Ask the agency\.$/u);
+  // West Virginia's premium starts over 211 percent.
+  assert.match(pregnant(6000000, 'WV').reason, /Cost: no copays; a monthly premium of \$35 \(one member\) or \$71 \(two or more\) when household income is over 211 percent of poverty\./u);
   for (const code of ['LA', 'NE', 'TX']) assert.match(pregnant(limits[code] * 21640 - 1200, code).reason, /care for the pregnancy and the birth, not other health care/u);
   assert.equal(pregnant(6000000, 'PA').result, 'not_likely');
 });
 
-test('the CHIP program in pregnancy is not offered after a pregnancy ends, with other income or with status left open', () => {
+test('the CHIP program in pregnancy is not offered after a pregnancy ends, or with other income', () => {
   assert.equal(pregnant(6000000, 'CA', { taxpayer: { age: 28, number: 'ssn_work', postpartum: true, inPostpartumPeriod: true } }).result, 'not_likely');
   // Missouri takes the application only before the birth; Virginia also covers the months after it.
   const afterBirth = { taxpayer: { age: 28, number: 'ssn_work', postpartum: true, inPostpartumPeriod: true } };
@@ -158,8 +202,43 @@ test('the CHIP program in pregnancy is not offered after a pregnancy ends, with 
   const otherIncome = pregnant(6000000, 'CA', { otherIncome: true });
   assert.deepEqual([otherIncome.result, otherIncome.pregnancyProgram], ['cant_tell', null]);
   assert.match(otherIncome.reason, /^Wages alone are at or under a limit they could use/u);
-  const statusOpen = pregnant(6000000, 'CA', { statusAtFiling: 'not_sure' });
-  assert.deepEqual([statusOpen.result, statusOpen.pregnancyProgram], ['cant_tell', null]);
+});
+
+test('with the status question open or answered no, a pregnancy still leads to the program that covers it', () => {
+  const open = (wagesCents, code, answer = 'not_sure', more = {}) => pregnant(wagesCents, code, { statusAtFiling: answer, ...more });
+  for (const answer of ['not_sure', 'no']) {
+    const illinois = open(3000000, 'IL', answer);
+    assert.deepEqual([illinois.result, illinois.pregnancyProgram.name], ['cant_tell', 'Moms & Babies']);
+    assert.match(illinois.reason, /^Medicaid and CHIP depend on which immigration status a person has, and this screen does not ask that\. Moms & Babies can cover a pregnancy at this income for someone whose immigration status keeps them out of Medicaid\. Cost: no copays or premiums\.$/u);
+  }
+  // California has one program up to 208% plus 5 and another above it: $46,092 for 2.
+  assert.deepEqual([4600000, 4620000, 6000000].map((cents) => open(cents, 'CA').pregnancyProgram.name), ['Medi-Cal pregnancy coverage', 'the Medi-Cal Access Program', 'the Medi-Cal Access Program']);
+  // Over the Medicaid limit, status is not what keeps them out of Medicaid.
+  assert.match(open(6000000, 'CA').reason, /^Income is over the Medicaid limit\. The Medi-Cal Access Program can cover a pregnancy at this income whatever the person's immigration status\. Its rule on other insurance, which this screen does not ask about: cannot have other health insurance, unless/u);
+  // Texas covers people Medicaid leaves out for status from the first dollar, and stops at 202% plus 5: $44,794.
+  assert.deepEqual([open(1000000, 'TX').pregnancyProgram?.name, open(4480000, 'TX').pregnancyProgram], ['CHIP Perinatal', null]);
+  // Alabama's sources disagree, and Oklahoma's agency warns that it notifies law enforcement.
+  assert.match(open(3000000, 'AL').reason, /ALL Babies may cover a pregnancy at this income\. .*Sources disagree on immigration status here/u);
+  assert.doesNotMatch(open(3000000, 'AL').reason, /keeps them out of Medicaid/u);
+  assert.match(open(3000000, 'OK').reason, /tells law enforcement when it cannot verify a person's legal status, so talk to a legal aid office before applying\./u);
+  // Kentucky and West Virginia cover only people here lawfully, and Pennsylvania has no such program.
+  for (const code of ['KY', 'WV', 'PA']) assert.equal(open(3000000, code).pregnancyProgram, null, code);
+  // With other income the family's income is not known, and with no pregnancy there is nothing to cover.
+  assert.equal(open(3000000, 'IL', 'not_sure', { otherIncome: true }).pregnancyProgram, null);
+  assert.equal(open(3000000, 'IL', 'not_sure', { taxpayer: { age: 28, number: 'ssn_work' } }).pregnancyProgram, null);
+  // The words for "sources disagree" do not say that status does not matter.
+  assert.doesNotMatch(open(3000000, 'AL').reason, /whatever the person's immigration status/u);
+});
+
+test('every source beside a person\'s answer, and every rule under it, shows the day it was read', () => {
+  const linkChecked = new Set(LINK_CHECKS.urls);
+  for (const { code } of JURISDICTIONS) for (const statusAtFiling of ['yes', 'no']) for (const wagesCents of [2000000, 3500000, 6000000, 8000000]) {
+    const result = screen(roster([person({ age: 1 }), person({ age: 7 })], { taxpayer: { age: 28, number: 'ssn_work', pregnant: true }, statusAtFiling, wagesCents }), code);
+    for (const { key, source, otherProgram, pregnancyProgram } of result.people) {
+      for (const shown of [source, otherProgram?.source, pregnancyProgram?.source].filter(Boolean)) assert.match(shown.checkedOn ?? '', /^\d{4}-\d{2}-\d{2}$/u, `${code} ${key}: ${shown.label}`);
+    }
+    for (const { sources } of result.rules) for (const { label, url, checkedOn } of sources) assert.ok(checkedOn || linkChecked.has(url.split('#')[0]), `${code}: ${label} has no day`);
+  }
 });
 
 test('a pregnant 16-year-old: California names the program, and Nebraska leaves the parents\' income out', () => {
@@ -175,16 +254,11 @@ test('a pregnant 16-year-old: California names the program, and Nebraska leaves 
   assert.deepEqual([teen(5700000, 'AL').result, teen(5700000, 'AL').pregnancyProgram], ['chip', null]);
 });
 
-test('Nevada covers pregnant women up to 200% plus 5 since July 2025, until the shared rules hold it', () => {
+test('Nevada covers pregnant women up to 200% plus 5 since July 2025, from the shared rules', () => {
   // 205% of $21,640 is $44,362.
   assert.equal(pregnant(4436000, 'NV').result, 'medicaid');
   assert.equal(pregnant(4437000, 'NV').result, 'not_likely');
-  assert.match(screen(roster([]), 'NV').newerLimit.source.url, /NV-25-0006/u);
-  assert.equal(screen(roster([]), 'PA').newerLimit, null);
-  for (const [code, { standards }] of Object.entries(NEWER_STANDARDS)) {
-    const held = heldValue(`medicaid.magi-income-standards.${code}`);
-    for (const [name, percent] of Object.entries(standards)) assert.ok(held[name] < percent, `The shared rules now hold ${code}'s ${name}: take the entry out of NEWER_STANDARDS.`);
-  }
+  assert.equal(screen(roster([]), 'NV').asOf, heldValue('medicaid.magi-income-standards.nv').as_of);
 });
 
 test('Alaska uses its own guideline: $2,250 a month passes 138% of $19,950', () => {
