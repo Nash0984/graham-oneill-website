@@ -5,7 +5,7 @@
 // shows what each person means for the credits with the statute behind every test.
 import { useEffect, useRef, useState, type ChangeEvent, type ReactNode } from 'react';
 import {
-  LIMITS as HOUSEHOLD_LIMITS, NUMBER_TYPES, RELATIONSHIPS, asksStatus, evaluateHousehold, isStatusAnswer,
+  LIMITS as HOUSEHOLD_LIMITS, NUMBER_TYPES, RELATIONSHIPS, RELATIONSHIP_HINT, asksStatus, evaluateHousehold, isStatusAnswer,
   type HouseholdEvaluation, type HouseholdInput, type NumberTypeId, type RelationshipId, type StatusAnswer,
 } from '@/tools/tax-credits-and-benefits-screening/household.js';
 import { SourceRecord } from '@/components/tool-parts';
@@ -420,7 +420,7 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
         <Field id={fieldId('filerAge')} label="Taxpayer's age" hint={`On December 31, ${TAX_YEAR}. The form asks for the date of birth.`} error={errors.filerAge}>
           <NumberInput id={fieldId('filerAge')} hint value={answers.filerAge} error={errors.filerAge} onChange={(filerAge) => { set({ filerAge }); }} />
         </Field>
-        <Field id={fieldId('filerNumber')} label="Taxpayer's identification number" hint="Check the Social Security card or ITIN letter. Only a Social Security number valid for work counts for the Earned Income Tax Credit." error={errors.filerNumber}>
+        <Field id={fieldId('filerNumber')} label="Taxpayer's identification number" hint="Check the Social Security card or ITIN letter. A card marked 'not valid for employment' is not for work. Only a Social Security number valid for work counts for the Earned Income Tax Credit." error={errors.filerNumber}>
           <NumberSelect id={fieldId('filerNumber')} value={answers.filerNumber} error={errors.filerNumber} onChange={(filerNumber) => { set({ filerNumber }); }} />
         </Field>
         <Check
@@ -519,11 +519,11 @@ export function HouseholdScreen({ heading, answers, errors, fieldId, onChange }:
                   aria-describedby={`${key('name')}-hint`} value={person.name} onChange={(event) => { setPerson(index, { name: event.target.value }); }}
                 />
               </Field>
-              <Field id={key('relationship')} label="Relationship to the taxpayer" error={errors[`person-${index}-relationship`]}>
+              <Field id={key('relationship')} label="Relationship to the taxpayer" hint={RELATIONSHIP_HINT} error={errors[`person-${index}-relationship`]}>
                 <select
                   id={key('relationship')} className="usa-select screener-select" value={person.relationship}
                   aria-invalid={errors[`person-${index}-relationship`] ? true : undefined}
-                  aria-describedby={errors[`person-${index}-relationship`] ? `${key('relationship')}-error` : undefined}
+                  aria-describedby={`${key('relationship')}-hint${errors[`person-${index}-relationship`] ? ` ${key('relationship')}-error` : ''}`}
                   onChange={(event) => { setPerson(index, { relationship: event.target.value as RelationshipId | '' }); }}
                 >
                   <option value="">Choose one</option>

@@ -237,7 +237,10 @@ test('the federal table is as of December 25, 2026 and the state and city rules 
   assert.equal(crosswalk.sourcesCheckedOn, '2026-12-23');
   for (const source of crosswalk.programs.flatMap((program) => program.sources)) {
     const readAgain = /2026-26208|1641/u.test(source.url);
-    assert.equal(source.checkedOn, readAgain ? '2026-12-25' : undefined, `${source.label} carries its own day only when it was read again`);
+    // The two plain pages on work credits were added on December 26, 2026.
+    const workCredits = /EN-05-10072|medicare-costs/u.test(source.url);
+    const own = workCredits ? '2026-12-26' : readAgain ? '2026-12-25' : undefined;
+    assert.equal(source.checkedOn, own, `${source.label} carries its own day only when it was read again`);
   }
   // The day shown for a release's quotes is never later than the page's own day.
   const lastRead = (place) => IMMIGRATION_RULES.filter((rule) => /\.status-answer-/u.test(rule.id) === place).flatMap((rule) => rule.versions.flatMap((version) => version.logic.cases.flatMap((entry) => entry.legal_basis.map((item) => item.retrieved_at)))).sort().at(-1);

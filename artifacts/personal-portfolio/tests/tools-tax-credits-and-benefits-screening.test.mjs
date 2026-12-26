@@ -126,7 +126,8 @@ test('the screen refuses a household it cannot work', () => {
 });
 
 test('every line built on a published figure links to its primary source', () => {
-  const allowed = /^https:\/\/(www\.irs\.gov|www\.law\.cornell\.edu|www\.ecfr\.gov|www\.usda\.gov)\//;
+  // The gross income limit is Pennsylvania's own, from its agency's page and USDA's chart.
+  const allowed = /^https:\/\/(www\.irs\.gov|www\.law\.cornell\.edu|www\.ecfr\.gov|www\.usda\.gov|www\.fna\.usda\.gov|www\.pa\.gov)\//;
   const tax = taxReturn({ ...SAMPLE_HOUSEHOLD, wagesCents: 3000000 });
   for (const label of ['Income tax', 'Earned Income Tax Credit', 'Child Tax Credit paid as a refund']) {
     const sources = tax.lines.find((line) => line.label === label).sources;
@@ -144,9 +145,13 @@ test('every line built on a published figure links to its primary source', () =>
 });
 
 test('the SNAP screen stops at the gross income test when pay is over the limit', () => {
-  const snap = snapScreen({ ...SAMPLE_HOUSEHOLD, wagesCents: 4500000 });
-  assert.equal(snap.grossFail, true);
-  assert.deepEqual(snap.lines.map((line) => line.label), ['Gross monthly pay', 'Gross income limit for 3 people (130% of poverty)']);
+  // Pennsylvania's own limit for 3 is $4,554 a month, or $54,648 a year, and the federal one, used where no place is given, is $2,960.
+  const own = snapScreen({ ...SAMPLE_HOUSEHOLD, wagesCents: 5500000, liquidResourcesCents: undefined });
+  assert.equal(own.grossFail, true);
+  assert.deepEqual(own.lines.map((line) => line.label), ['Gross monthly pay', 'Gross income limit for 3 people in Pennsylvania (200% of poverty)']);
+  const federal = snapScreen({ ...SAMPLE_HOUSEHOLD, wagesCents: 4500000, jurisdiction: '', liquidResourcesCents: undefined });
+  assert.equal(federal.grossFail, true);
+  assert.deepEqual(federal.lines.map((line) => line.label), ['Gross monthly pay', 'Gross income limit for 3 people (130% of poverty)']);
 });
 
 test('the pay curve runs the same rules at every point and shows where SNAP ends', () => {
@@ -156,7 +161,8 @@ test('the pay curve runs the same rules at every point and shows where SNAP ends
   const at22k = points.find((point) => point.wagesCents === 2200000);
   assert.equal(at22k.eitcCents, taxReturn({ ...SAMPLE_HOUSEHOLD, wagesCents: 2200000 }).eitcCents);
   const lastWithSnap = points.filter((point) => point.snapYearCents > 0).at(-1);
-  assert.ok(lastWithSnap.wagesCents < 12 * 296000, 'SNAP ends below 12 times the $2,960 gross limit for 3');
+  // Worked by hand: at $43,000, $3,583.33 - $717 - $217 = $2,649.33 net, 30% is $795 and $808 - $795 = $13. At $44,000 it is $0.
+  assert.equal(lastWithSnap.wagesCents, 4300000, 'SNAP ends where it comes to $0, past the $35,520 the federal gross limit would allow');
 });
 
 test('the pay curve keeps the household\'s other answers, so it matches the results at their own pay', () => {
@@ -259,8 +265,8 @@ test('in Alaska and Hawaii the shared SNAP rules and calc() with USDA\'s memoran
   }
   assert.deepEqual(differences, []);
   assert.deepEqual([seen.full.size, seen.capped.size], [4, 4], 'the grid reaches the largest amount and the shelter cap in every area');
-  // Pay under the gross limit brings the smallest amount only in urban Alaska, so the other areas' smallest amounts are read from the rule.
-  assert.deepEqual([...seen.minimum], ['alaska-urban']);
+  // Both places use 200 percent of poverty, so pay under that limit reaches the smallest amount in every area.
+  assert.deepEqual([...seen.minimum].sort(), ['alaska-rural-1', 'alaska-rural-2', 'alaska-urban', 'hawaii']);
   for (const area of ['alaska-urban', 'alaska-rural-1', 'alaska-rural-2', 'hawaii']) {
     const place = snapPlace(area === 'hawaii' ? { jurisdiction: 'HI' } : { jurisdiction: 'AK', alaskaArea: area });
     assert.equal(SNAP_RULE_BOOK.value('snap.minimum-allotment', place, SNAP_RULES_DAY), MEMO.areas[area]['snap.param.min_benefit'], area);
@@ -282,15 +288,19 @@ test('the SNAP screen names whose figures it used, and Alaska needs its area', (
 test('each SNAP line names the shared rule it reads and the version in force in February 2027', () => {
   const snap = snapScreen(SAMPLE_HOUSEHOLD);
   assert.equal(SNAP_RULES_DAY, '2027-02-01');
-  // Every line but the typed rent names its rule.
-  assert.deepEqual(snap.lines.filter((line) => !line.rule).map((line) => line.label), ['Rent or mortgage']);
+  // Every line but the typed rent and Pennsylvania's own gross limit, which links its agency's page, names its rule.
+  assert.deepEqual(snap.lines.filter((line) => !line.rule).map((line) => line.label), ['Gross income limit for 3 people in Pennsylvania (200% of poverty)', 'Rent or mortgage']);
   for (const line of snap.lines.filter((entry) => entry.rule)) {
     assert.match(line.rule.id, /^snap\./u, line.label);
     assert.ok(line.rule.versionFrom <= SNAP_RULES_DAY, `${line.label}: ${line.rule.versionFrom}`);
   }
   assert.deepEqual(snap.lines.filter((line) => line.rule).map((line) => line.rule.id), [
-    'snap.l9', 'snap.l10', 'snap.l11', 'snap.l13', 'snap.l17', 'snap.l22', 'snap.l24', 'snap.l23', 'snap.l29', 'snap.l30', 'snap.l31', 'snap.l33', 'snap.l32', 'snap.allotment',
+    'snap.l9', 'snap.l11', 'snap.l13', 'snap.l17', 'snap.l22', 'snap.l24', 'snap.l23', 'snap.l29', 'snap.l30', 'snap.l31', 'snap.l33', 'snap.l32', 'snap.allotment',
   ]);
   assert.equal(snap.lines.find((line) => line.rule?.id === 'snap.l32').rule.versionFrom, '2026-10-01', 'the maximum allotment reads the fiscal year 2027 version');
   assert.deepEqual(snap.crossCheck, { agrees: true, differences: [] });
+  const federal = snapScreen({ ...SAMPLE_HOUSEHOLD, jurisdiction: '' });
+  assert.equal(federal.lines.find((line) => line.label.startsWith('Gross income limit')).rule.id, 'snap.l10', 'the federal limit names its rule');
+  // The first line has no line above it, so it says how it is worked out.
+  assert.deepEqual([snap.lines[0].label, snap.lines[0].basis], ['Gross monthly pay', 'The wages for the year, divided by 12']);
 });

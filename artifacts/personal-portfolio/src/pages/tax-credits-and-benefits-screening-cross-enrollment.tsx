@@ -7,6 +7,7 @@ import { SourceLink, money, toWholeDollars } from '@/components/tool-parts';
 import type { HouseholdEvaluation, HouseholdInput } from '@/tools/tax-credits-and-benefits-screening/household.js';
 import type { TanfCosts } from '@/tools/tax-credits-and-benefits-screening/households-by-program.js';
 import { crossEnrollment, needsNoApplication, planStep, summaryLead, type CrossEnrollmentId, type CrossEnrollmentOutcome } from '@/tools/tax-credits-and-benefits-screening/cross-enrollment.js';
+import { SAMPLE_FAMILY } from '@/tools/tax-credits-and-benefits-screening/sample-family.js';
 import { hasDependentUnderThree, stateEitc } from '@/tools/tax-credits-and-benefits-screening/state-eitc.js';
 
 /** The word over each answer, so the eye can run down the column. */
@@ -32,7 +33,7 @@ interface SummaryProps {
   tanfCosts: TanfCosts;
   /** The checks the signed consent to use allows, or null when none is in effect. */
   uses: Record<string, boolean> | null;
-  snap: { likely: boolean; benefitCents: number; otherIncome: boolean; expeditedDays: number | null; memberKeys: string[]; noncitizen?: boolean };
+  snap: { likely: boolean; notLikely: { answer: string; nextStep: string } | null; benefitCents: number; otherIncome: boolean; expeditedDays: number | null; memberKeys: string[]; noncitizen?: boolean };
   /** The agency a signed consent to disclose names, or null when there is no referral. */
   referralAgency: string | null;
   onChangeConsents: () => void;
@@ -98,7 +99,7 @@ export function YearTotal(props: SummaryProps & {
       )}
       {uses === null && <p data-testid="text-year-no-consent">No benefits are counted: the taxpayer did not consent to the benefits checks.</p>}
       <p className="screener-hint">
-        An estimate. {snapCounts ? 'SNAP is counted at this month\'s amount for 12 months; the agency decides how long it approves SNAP for and reviews it. ' : ''}The IRS, the State tax agency and each program's agency decide.
+        An estimate. {snapCounts ? `SNAP is counted at its ${SAMPLE_FAMILY.filedMonthName} amount for 12 months; the agency decides how long it approves SNAP for and reviews it. ` : ''}The IRS, the State tax agency and each program's agency decide.
       </p>
     </section>
   );

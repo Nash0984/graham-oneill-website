@@ -116,6 +116,8 @@
 .screener.uswds-tool .screener-household-section { margin: 2rem 0 0; padding: 0; border: 0; }
 .screener.uswds-tool .screener-household-section > .usa-legend, .screener-section-title { margin: 0 0 .5rem; font-size: 1.25rem; font-weight: 700; }
 .screener.uswds-tool .screener-select { max-width: 28rem; }
+/* The longest choice fits a 360 px phone at 16 px, the smallest size at which a phone does not zoom in on the field. */
+@media (max-width: 29.99em) { .screener.uswds-tool .screener-select { font-size: 1rem; } }
 .screener.uswds-tool .screener-small-input { max-width: 8rem; font-variant-numeric: tabular-nums; }
 .screener.uswds-tool .screener-select[aria-invalid="true"], .screener.uswds-tool .screener-small-input[aria-invalid="true"] { border-color: var(--screener-error); }
 /* Checkbox: the USWDS box. The real input sits invisible over the box, 44px square, so a click, a tap and a test's check() land on it. */
@@ -248,7 +250,9 @@
 .screener-choice-button span { color: var(--muted); font-size: 1rem; font-weight: 400; }
 .screener-choice-button:hover { background: var(--surface-2); }
 .screener-choice-button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
-.screener-actions { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+/* The USWDS button group: its own styles are not in the tools' USWDS build, so the space between the buttons is set here. */
+.screener.uswds-tool .screener-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin: 3rem 0 0; padding: 1.5rem 0 0; border-top: 1px solid var(--rule); list-style: none; }
+.screener.uswds-tool .screener-actions :is(li, button) { margin: 0; }
 
 /* The pay chart and the SNAP bar, inside their tips */
 .screener-figure { margin: 0; }
@@ -271,7 +275,7 @@
 
 @media print {
   .screener-screen { max-width: none; animation: none; }
-  .screener-actions, .screener-inline-button, .screener-samples, .screener-back, .screener-steps, .screener-primary, .screener-aside { display: none; }
+  .screener.uswds-tool .screener-actions, .screener-inline-button, .screener-samples, .screener-back, .screener-steps, .screener-primary, .screener-aside { display: none; }
   .screener-tip > summary { color: black; font-weight: 700; text-decoration: none; }
   .screener-tip > summary::before { display: none; }
 }

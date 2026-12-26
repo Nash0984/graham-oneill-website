@@ -17,6 +17,7 @@ import {
   LINKS,
   checkHousehold,
   payCurve,
+  snapNotLikely,
   snapScreen,
   taxReturn,
   type FilingStatus,
@@ -123,12 +124,14 @@ function PayChart({ points, wagesCents, children }: { points: PayPoint[]; wagesC
 }
 
 /** The chart is worked out only when the visitor opens it: it runs the return and the SNAP screen 101 times. */
-function PayLevels({ household, householdSize, creditCents, snapCents, earnedCreditReason }: {
+function PayLevels({ household, householdSize, creditCents, snapCents, snapOverAssets, earnedCreditReason }: {
   household: Household;
   householdSize: number;
   creditCents: number;
   /** SNAP a month, or null when the results give no SNAP amount: no signed consent to that check, or a member who may not be an eligible non-citizen. */
   snapCents: number | null;
+  /** Cash and bank accounts over the asset limit, which closes SNAP at every level of pay. */
+  snapOverAssets: boolean;
   earnedCreditReason: string;
 }) {
   const { wagesCents, earnedCreditOpen, statusAtFiling } = household;
@@ -167,6 +170,7 @@ function PayLevels({ household, householdSize, creditCents, snapCents, earnedCre
           {statusAtFiling === 'no' && ' The credits count only up to the income tax they pay off, because the IRS does not pay the rest as a refund.'}
           {statusAtFiling === 'not_sure' && ' The credits are shown in full, as if the taxpayer can answer yes to the citizenship and status question.'}
           {!showSnap && ' SNAP is not in the chart, because these results give no SNAP amount.'}
+          {showSnap && !lastWithSnap && (snapOverAssets ? ' No SNAP at any level of pay, because their cash and bank accounts are over the limit.' : ' No SNAP at any level of pay.')}
           {lastWithSnap ? ` SNAP stops after about ${money(lastWithSnap.wagesCents)} a year for ${peopleIn(householdSize)}.` : ''}
         </p>
       </figcaption>
@@ -378,7 +382,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
     [consentToUse, snapGroup, snap.eligible, otherIncome, snapCantTell],
   );
   const snapSummary = useMemo(
-    () => ({ likely: snap.eligible, benefitCents: snap.benefitCents, otherIncome, expeditedDays: snap.expedited?.entitled ? snap.expedited.issueDays : null, memberKeys: snapGroup?.memberKeys ?? [], noncitizen: snapCantTell }),
+    () => ({ likely: snap.eligible, notLikely: snapNotLikely(snap), benefitCents: snap.benefitCents, otherIncome, expeditedDays: snap.expedited?.entitled ? snap.expedited.issueDays : null, memberKeys: snapGroup?.memberKeys ?? [], noncitizen: snapCantTell }),
     [snap, otherIncome, snapGroup, snapCantTell],
   );
   const { rentCents, childCareCents, utilityKind = 'none', utilityCostsCents = 0, newYorkArea = null } = household;
@@ -510,7 +514,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
           {consentToUse?.uses.snap && !snapCantTell && (
             <li data-testid="checked-snap">
               {snap.crossCheck.agrees
-                ? 'SNAP was worked two ways, from the shared rules and from the calculation code of my SNAP quality control review platform, and both give the same amount.'
+                ? 'The SNAP worksheet was worked two ways, from the shared rules and from the calculation code of my SNAP quality control review platform, and both give the same amount. The income and asset limits a SNAP agency sets itself come from its own page.'
                 : 'SNAP was worked two ways, and they disagree, so treat it with care.'}
             </li>
           )}
@@ -581,7 +585,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
           </div>
         )}
         <PayLevels
-          household={household} householdSize={snap.householdSize} snapCents={snapShown ? snap.benefitCents : null} earnedCreditReason={who?.earnedCreditReason ?? ''}
+          household={household} householdSize={snap.householdSize} snapCents={snapShown ? snap.benefitCents : null} snapOverAssets={snap.failedTest === 'assets'} earnedCreditReason={who?.earnedCreditReason ?? ''}
           creditCents={tax.eitcCents + tax.refundableChildCreditCents - (tax.statusAtFiling === 'no' ? tax.notPaidCents : 0)}
         />
       </section>
@@ -629,13 +633,16 @@ export default function Results({ household: input, who, roster, jurisdiction, c
                 <span className="screener-snap-figure" data-testid="text-snap-estimate">{money(snap.benefitCents)}</span> a month in SNAP.
               </p>
             ) : (
-              <p className="screener-snap-lead" data-testid="text-snap-estimate">
-                {snap.grossFail
-                  ? `Their pay, ${money(snap.monthlyPayCents)} a month, is over the ${money(snap.grossLimitCents)} monthly limit for ${peopleIn(snap.householdSize)}.`
-                  : `After costs, their income is over the ${money(snap.netLimitCents)} monthly limit for ${peopleIn(snap.householdSize)}.`}
+              <p className="screener-snap-lead" data-testid="text-snap-estimate">{snapNotLikely(snap)?.lead}</p>
+            )}
+            {!snapCantTell && snap.eligible && snap.limits.underIncome && !snap.elderlyOrDisabled.elderlyOrDisabled && snap.monthlyPayCents > snap.federalGrossLimitCents && (
+              <p data-testid="text-snap-own-limit">
+                Their pay, {money(snap.monthlyPayCents)} a month, is over the federal limit of {money(snap.federalGrossLimitCents)} for {peopleIn(snap.householdSize)} and
+                at or under {snap.placeName}'s own limit of {money(snap.limits.incomeLimitCents ?? 0)}.{snap.limits.note ? ` ${snap.limits.note}` : ''}
               </p>
             )}
-            {!snapCantTell && !snap.eligible && (
+            {!snapCantTell && snap.eligible && snap.limits.assetNote && <p data-testid="text-snap-asset-note">{snap.limits.assetNote}</p>}
+            {!snapCantTell && snap.failedTest === 'gross' && !snap.placeName && (
               <p data-testid="text-snap-higher-limits">
                 That is the federal limit. Many jurisdictions use a higher one, so the household may still qualify where they live.
               </p>
@@ -648,8 +655,8 @@ export default function Results({ household: input, who, roster, jurisdiction, c
             )}
             {!snapCantTell && snap.eligible && household.statusAtFiling === 'yes' && (
               <p data-testid="text-snap-status-list">
-                SNAP covers fewer immigration statuses than the tax rule. A refugee or a person granted asylum who has no green card
-                is a qualified alien for the refund but not eligible for SNAP by that status (<SourceLink source={SNAP_STATUS_SOURCE} />).
+                A yes to the citizenship and status question covers more immigration statuses than SNAP does. A refugee or a person granted
+                asylum who has no green card can answer yes for the refund but is not eligible for SNAP by that status (<SourceLink source={SNAP_STATUS_SOURCE} />).
               </p>
             )}
             {!snapCantTell && <ExpeditedAnswer snap={snap} />}
@@ -663,7 +670,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
             {!snapCantTell && <p>{snapNextStep(snap.eligible)}</p>}
             <Tip summary="How is this worked out?" testId="tip-snap">
               <p>
-                {snapCantTell ? 'Counting every member in full, which the SNAP agency would not do here: ' : ''}SNAP for {peopleIn(snap.householdSize)} on {money(snap.monthlyPayCents)} of pay a month, with the federal figures for {snap.figuresFor} in {SAMPLE_FAMILY.filedMonthName}. The refund is not counted.
+                {snapCantTell ? 'Counting every member in full, which the SNAP agency would not do here: ' : ''}SNAP for {peopleIn(snap.householdSize)} on {money(snap.monthlyPayCents)} of pay a month, with the federal figures for {snap.figuresFor} in {SAMPLE_FAMILY.filedMonthName}{snap.limits.percent === null ? '' : `, and the income and asset limits ${snap.placeName}'s SNAP agency uses`}. The refund is not counted.
               </p>
               {snap.eligible && (
                 <div className="screener-bar">
@@ -676,14 +683,14 @@ export default function Results({ household: input, who, roster, jurisdiction, c
               {snapGroup && (
                 <p data-testid="text-snap-household">
                   SNAP household: {inTaxpayerWords(snapGroup.members.join(', '))}.{snapGroup.outside.length > 0 ? ` Not in it: ${inTaxpayerWords(snapGroup.outside.join(', '))}.` : ''}{' '}
-                  Rule: {inTaxpayerWords(snapGroup.rule.title)}, <SourceLink source={snapGroup.rule.sources[0]} />.
+                  Rule: people who live together and buy food and make meals together are one SNAP household, and so are spouses and parents with their children under 22, <SourceLink source={snapGroup.rule.sources[0]} />.
                 </p>
               )}
               <LinesTable caption="Lines of the SNAP screen" lines={snap.lines} />
               {snap.expedited && <ExpeditedDetail expedited={snap.expedited} />}
               <p data-testid="snap-cross-check">
                 {snap.crossCheck.agrees
-                  ? 'Each line was worked two ways, from the shared benefit and tax rules and from the calculation code of my SNAP quality control review platform, and both give the same amount.'
+                  ? 'Each worksheet line was worked two ways, from the shared benefit and tax rules and from the calculation code of my SNAP quality control review platform, and both give the same amount.'
                   : `The shared rules and the SNAP quality control review platform's calculation disagree on ${snap.crossCheck.differences.length} ${snap.crossCheck.differences.length === 1 ? 'line' : 'lines'}, so treat this estimate with care.`}
               </p>
             </Tip>

@@ -7,13 +7,15 @@
 // figures for the 48 States and DC, Alaska or Hawaii, by where the household lives, and shows its lines with the sources in
 // snap-sources.json. The medical deduction
 // for an elderly or disabled member, the jurisdiction's standard utility allowance and expedited service within 7 days
-// come from the shared rules too, through snap-rules.js. qc_platform's calc(), copied unchanged into
+// come from the shared rules too, through snap-rules.js. The gross income and asset limits the household's own SNAP agency uses
+// come from snap-income-and-asset-limits.js. qc_platform's calc(), copied unchanged into
 // ../rules-engine/qc-platform, works the same worksheet as the second way, with Alaska's and Hawaii's figures read apart from
 // the shared rules (../rules-engine/snap-figures-alaska-and-hawaii.json), and any line where the two differ is listed in the screen's `crossCheck`.
 import { calc } from '../rules-engine/qc-platform/server/domain/calc.ts';
 import { loadSnapWorksheetRuleSet } from '../rules-engine/qc-platform-snap-worksheet-rules.js';
 import { RULE_BOOK } from '../benefit-and-tax-rules/rule-book.js';
 import { isStatusAnswer } from './household.js';
+import { JURISDICTIONS } from './jurisdictions.js';
 import RULES from './federal-tax-rules-2026.json' with { type: 'json' };
 import SNAP_SOURCES from './snap-sources.json' with { type: 'json' };
 import { MAXIMUM_MONTHLY_COST_CENTS, SAMPLE_FAMILY } from './sample-family.js';
@@ -21,6 +23,7 @@ import {
   ALASKA, ALASKA_AREAS, ALASKA_UTILITY_REGIONS, NEW_YORK_AREAS, SNAP_RULES_DAY, SNAP_RULE_BOOK, elderlyOrDisabled, expeditedService, isUtilityKind, medicalDeduction,
   shownRule, snapBenefitArea, snapPlace, utilityAllowance,
 } from './snap-rules.js';
+import { snapLimits } from './snap-income-and-asset-limits.js';
 
 const CENTS_PER_DOLLAR = 100;
 const PERCENT = 100;
@@ -305,6 +308,20 @@ const KIND_LABELS = {
   telephone: 'telephone',
 };
 
+/** How the first line of the SNAP worksheet is worked out: it has no line above it. */
+const MONTHLY_PAY_BASIS = { basis: 'The wages for the year, divided by 12' };
+/** The federal gross income limit's percent of poverty (7 CFR 273.9(a)(1)). */
+const FEDERAL_GROSS_PERCENT = 130;
+
+/** The first test the household did not pass, or null: its pay, its cash and bank accounts, its income after costs, or a benefit that comes to $0. */
+function snapFailedTest({ eligible, grossFail, netFail, limits }) {
+  if (eligible) return null;
+  // Under its agency's own income limit, only the asset limit kept a household from it.
+  if (limits.assetFail && (limits.underIncome || !grossFail)) return 'assets';
+  if (grossFail) return 'gross';
+  return netFail ? 'net' : 'amount';
+}
+
 /**
  * A SNAP screen on the same pay, a month at a time. The refund is left out, as 26 U.S.C. 6409 requires. The medical
  * costs, utilities, cash and bank accounts and farmworker answers are optional: left out, the household has no elderly
@@ -325,11 +342,16 @@ export function snapScreen(input) {
   // Where the shared rules hold the jurisdiction's allowance, the worksheet takes it in place of the costs; elsewhere
   // the household's own utility costs, which the intake asks for only then.
   const utilCents = kind === 'none' ? 0 : allowance.published ? allowance.allowanceCents : household.utilityCostsCents ?? 0;
-  // No categorical eligibility, no income other than wages, not homeless, not the first month.
+  // The gross income and asset limits where the household lives. Under its agency's own limits it is categorically eligible.
+  const limits = snapLimits({
+    jurisdiction, size, elderlyOrDisabled: ed.elderlyOrDisabled, childCareCents: household.childCareCents,
+    earnedCents: monthlyPayCents, grossCents: monthlyPayCents, liquidResourcesCents: household.liquidResourcesCents,
+  });
+  // No income other than wages, not homeless, not the first month.
   const facts = {
     hh: size,
     ed: ed.elderlyOrDisabled,
-    cat: false,
+    cat: limits.categorical,
     earned: monthlyPayCents,
     unearned: 0,
     medical: medical.worksheetMedicalCents,
@@ -354,9 +376,15 @@ export function snapScreen(input) {
   // Line 15 of both worksheets must equal the medical deduction rule's answer.
   if (worked['snap.l15'] !== medical.deductionCents || second.L[15] !== medical.deductionCents) differences.push('snap.medical-deduction');
   const L = (n) => worked[`snap.l${n}`];
-  const eligible = worked['snap.eligible'];
+  // The worksheet has no asset test, so a household over its asset limit is not eligible whatever the worksheet says.
+  const netFail = worked['snap.net-fail'];
+  const eligible = worked['snap.eligible'] && !limits.assetFail;
   const grossFail = worked['snap.gross-fail'];
-  const benefitCents = worked['snap.allotment'];
+  const benefitCents = eligible ? worked['snap.allotment'] : 0;
+  const failedTest = snapFailedTest({ eligible, grossFail, netFail, limits });
+  // The agency's own limit, unless it is the federal one, or a member 60 or older or disabled lifts a household over it.
+  const ownLimit = limits.percent !== null && limits.percent !== FEDERAL_GROSS_PERCENT && (limits.underIncome || !ed.elderlyOrDisabled);
+  const placeName = JURISDICTIONS.find((entry) => entry.code === jurisdiction)?.name ?? '';
   const line = (label, id, sources, extra = {}) => ({ label, cents: worked[id], sources, ...extra, rule: snapRule(id) });
   const ruleLine = (label, cents, id, ruleFacts, keep) => ({ label, cents, ...shownRule(id, ruleFacts, keep) });
   const federalOnly = (source) => source.label.startsWith('7 CFR');
@@ -365,10 +393,16 @@ export function snapScreen(input) {
   const people = `${size} ${size === 1 ? 'person' : 'people'}`;
   const edWords = `a member ${ed.age} or older or with disability benefits`;
   const grossLines = [
-    line('Gross monthly pay', 'snap.l9', []),
-    line(ed.elderlyOrDisabled
-      ? `Gross income limit for ${people} (130% of poverty), which does not apply with ${edWords}`
-      : `Gross income limit for ${people} (130% of poverty)`, 'snap.l10', [snapCite(S.cola), snapCite(S.incomeLimits)]),
+    line('Gross monthly pay', 'snap.l9', [], MONTHLY_PAY_BASIS),
+    ownLimit
+      ? { label: `Gross income limit for ${people} in ${placeName} (${limits.percent}% of poverty)`, cents: limits.incomeLimitCents, sources: [...limits.incomeSources, limits.chart, snapCite(S.categoricalEligibility)] }
+      : line(ed.elderlyOrDisabled
+        ? `Gross income limit for ${people} (130% of poverty), which does not apply with ${edWords}`
+        : `Gross income limit for ${people} (130% of poverty)`, 'snap.l10', [snapCite(S.cola), snapCite(S.incomeLimits)]),
+  ];
+  const assetLines = limits.assetLimitCents === null || household.liquidResourcesCents === undefined ? [] : [
+    { label: 'Cash and bank accounts', cents: household.liquidResourcesCents, sources: [], entered: true },
+    { label: 'Limit on cash and bank accounts', cents: limits.assetLimitCents, sources: limits.assetSources },
   ];
   const medicalLines = !ed.elderlyOrDisabled ? [] : [
     medical.standard
@@ -394,7 +428,7 @@ export function snapScreen(input) {
       ? `Shelter deduction: costs over that half, with no cap for ${edWords}`
       : `Shelter deduction: costs over that half, up to ${money(L(27))}`, 'snap.l29', [snapCite(S.cola), snapCite(S.shelterDeduction)]),
     line('Net income', 'snap.l30', [snapCite(S.netIncomeRounding)]),
-    line(`Net income limit for ${people} (100% of poverty)`, 'snap.l31', [snapCite(S.cola), snapCite(S.incomeLimits)]),
+    line(`Net income limit for ${people} (100% of poverty)${limits.categorical ? `, which does not apply under ${placeName}'s own limit` : ''}`, 'snap.l31', [snapCite(S.cola), snapCite(S.incomeLimits)]),
     line('Household share: 30% of net income, rounded up', 'snap.l33', [snapCite(S.householdShare)]),
     line(`Maximum SNAP for ${people}`, 'snap.l32', [snapCite(S.cola)]),
     line('Estimated SNAP a month', 'snap.allotment', []),
@@ -413,7 +447,7 @@ export function snapScreen(input) {
       rule: shownRule('snap.exp.entitled').rule,
       issueRule: shownRule('snap.exp.issue-days').rule,
       lines: [
-        line('Monthly gross income', 'snap.l9', []),
+        line('Monthly gross income', 'snap.l9', [], MONTHLY_PAY_BASIS),
         ruleLine('Gross income limit for expedited service', answer.grossIncomeLimitCents, 'snap.exp.gross-income-max', {}),
         { label: 'Cash and bank accounts', cents: household.liquidResourcesCents, sources: [], entered: true },
         ruleLine('Cash and bank accounts limit for expedited service', answer.liquidResourcesLimitCents, 'snap.exp.liquid-resources-max', {}),
@@ -427,19 +461,60 @@ export function snapScreen(input) {
     figuresFor: SNAP_FIGURES_FOR[area] ?? 'the 48 States and DC',
     eligible,
     grossFail,
-    netFail: worked['snap.net-fail'],
-    ineligibleReason: eligible ? null : worked['snap.ineligible-reason'],
+    netFail,
+    failedTest,
+    placeName,
+    limits,
     benefitCents,
     maximumBenefitCents: L(32),
-    grossLimitCents: L(10),
+    grossLimitCents: ownLimit ? limits.incomeLimitCents : L(10),
+    federalGrossLimitCents: L(10),
+    liquidResourcesCents: household.liquidResourcesCents ?? null,
     netLimitCents: L(31),
     elderlyOrDisabled: ed,
     medical: { deductionCents: medical.deductionCents, standard: medical.standard, thresholdCents: medical.thresholdCents },
-    utilities: { kind, published: allowance.published, allowanceCents: allowance.allowanceCents, utilCents, jurisdiction, ...(kind === 'none' ? {} : shownRule('snap.standard-utility-allowance.published')) },
+    utilities: { kind, published: allowance.published, allowanceCents: allowance.allowanceCents, utilCents, jurisdiction, ...(kind === 'none' ? {} : shownRule('snap.standard-utility-allowance.published', allowance.facts)) },
     expedited,
     crossCheck: { agrees: differences.length === 0, differences },
-    lines: [...grossLines, ...netLines],
+    // Over the asset limit there is no amount to work out, so the lines stop there.
+    lines: [...grossLines, ...assetLines, ...(limits.assetFail ? [] : netLines)],
   };
+}
+
+/** Why the household is not likely to get SNAP, in words: for the SNAP check, for the summary's answer and for its next step. Null when it is likely. */
+export function snapNotLikely(snap) {
+  const people = `${snap.householdSize} ${snap.householdSize === 1 ? 'person' : 'people'}`;
+  const place = snap.placeName;
+  const decides = 'The SNAP agency decides.';
+  switch (snap.failedTest) {
+    case 'gross':
+      return {
+        lead: `Their pay, ${money(snap.monthlyPayCents)} a month, is over the ${money(snap.grossLimitCents)} monthly limit for ${people}${place ? ` in ${place}` : ''}.`,
+        answer: place ? `wages are over ${place}'s SNAP limit` : 'wages are over the federal SNAP limit, but many jurisdictions use a higher one',
+        nextStep: place ? decides : `Apply anyway: the limit where the family lives may be higher. ${decides}`,
+      };
+    case 'assets':
+      return {
+        lead: `Their cash and bank accounts, ${money(snap.liquidResourcesCents)}, are over the ${money(snap.limits.assetLimitCents)} SNAP limit${place ? ` in ${place}` : ''}.`,
+        answer: 'cash and bank accounts are over the SNAP limit',
+        nextStep: decides,
+      };
+    case 'net':
+      return {
+        lead: `After costs, their income is over the ${money(snap.netLimitCents)} monthly limit for ${people}.`,
+        answer: 'income after costs is over the SNAP limit',
+        nextStep: `Higher rent, utility, child care or medical costs can change this. ${decides}`,
+      };
+    case 'amount':
+      return {
+        lead: snap.monthlyPayCents > snap.grossLimitCents
+          ? 'After costs, their income is too high for a SNAP amount.'
+          : `Their pay is at or under the ${money(snap.grossLimitCents)} monthly limit for ${people}${place ? ` in ${place}` : ''}, but after costs their income is too high for a SNAP amount.`,
+        answer: 'income after costs is too high for a SNAP amount',
+        nextStep: `Higher rent, utility, child care or medical costs can change this. ${decides}`,
+      };
+    default: return null;
+  }
 }
 
 function money(cents) {
