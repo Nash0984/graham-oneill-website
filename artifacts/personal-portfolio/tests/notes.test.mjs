@@ -26,6 +26,7 @@ test('each note has its own page, route, link preview and sitemap entry, and old
     'electronic-tax-administration-and-fed-state-data',
     'checks-to-write-into-a-vendor-contract',
     'test-cases-for-missing-wages-in-snap-and-medicaid',
+    'international-lessons-on-benefits-ai-and-data-security',
   ]);
   for (const { slug, title } of NOTES) {
     const path = notePath(slug);
@@ -77,7 +78,7 @@ test('Publications keeps published work apart from notes, the boards are on Resu
   assert.doesNotMatch(read('../public/sitemap.xml'), /grahamoneill\.com\/(?:articles|writing)/);
   assert.match(read('../src/pages/notes/note-parts.tsx'), /<Link href="\/publications#notes">Publications<\/Link>/);
   assert.ok([...PUBLICATIONS, ...BOARDS, ...TALKS].every(({ href }) => !href?.startsWith('/')));
-  assert.deepEqual(NOTES.map(({ basedOn }) => basedOn.date), ['December 2025', 'October 2026', 'December 2025', 'May 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026']);
+  assert.deepEqual(NOTES.map(({ basedOn }) => basedOn.date), ['December 2025', 'October 2026', 'December 2025', 'May 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026']);
 });
 
 test('every piece cites primary sources over HTTPS and keeps the site rules', () => {
@@ -155,4 +156,26 @@ test('the vendor contract note has eight checks, a matching checklist, and marks
   assert.deepEqual([dollars(wrongMonth), dollars(leftOut)], [dollars(week) * 4, dollars(month) - dollars(week) * 4]);
   // Left out on purpose: the federal rules do not support these multipliers or a step that blocks wage checks.
   assert.doesNotMatch(source, /4\.333|2\.167/);
+});
+
+// Dec 26, 2026: Graham asked for this field note in plain 7-bit ASCII, with one link at most to the firm's guides.
+// Each figure was read at its source that day.
+test('the field note on lessons from abroad is plain ASCII, links the firm\'s guides once and keeps its checked facts', () => {
+  const slug = 'international-lessons-on-benefits-ai-and-data-security';
+  const source = noteSource(slug);
+  const entry = NOTES.find((item) => item.slug === slug);
+  for (const text of [source, entry.title, entry.summary, entry.basedOn.material, META.internationalLessons.description]) {
+    assert.match(text, /^[\t\n\x20-\x7E]*$/);
+  }
+  assert.equal(source.match(/appliedpolicysystems\.com/g)?.length, 1);
+  const prose = source.replace(/\s+/g, ' ');
+  for (const fact of [
+    'between July 1, 2018 and December 9, 2026',
+    'over 30 other states were targeted',
+    'payments started again on December 21',
+    'about 80% of its 150,000 public officers had used it',
+    'up to 6,000 people',
+    'within two years of a final rule. Comments closed December 22, 2026.',
+    '"without requiring, where possible, the applicable individual to submit additional information"',
+  ]) assert.ok(prose.includes(fact), fact);
 });

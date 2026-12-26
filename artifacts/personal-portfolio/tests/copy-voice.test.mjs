@@ -89,7 +89,7 @@ test('public VITA references distinguish an acknowledgment from webinar hosting'
 
 test('the portfolio page list preserves distinct metadata descriptions', () => {
   const descriptions = Object.values(PORTFOLIO_METADATA.pages).map(({ description }) => description);
-  assert.deepEqual(descriptions, ['home', 'work', 'tools', 'taxCreditsAndBenefitsScreening', 'benefitsByImmigrationStatus', 'medicalExemptionFormChecker', 'plainLanguagePublicBenefitsGlossary', 'sourceChanges', 'rulesApiGuide', 'whereAiTouchesABenefitsCase', 'fiveQuestionsBeforeAnAiTool', 'missingIsNotNo', 'didTheErrorRateMove', 'filingSeason2027AndTd10064', 'preReleaseTaxAndBenefitsContinuity', 'electronicTaxAdministrationAndFedStateData', 'checksToWriteIntoAVendorContract', 'testCasesForMissingWages', 'publications', 'resume', 'contact', 'accessibility', 'privacy'].map((page) => META[page].description));
+  assert.deepEqual(descriptions, ['home', 'work', 'tools', 'taxCreditsAndBenefitsScreening', 'benefitsByImmigrationStatus', 'medicalExemptionFormChecker', 'plainLanguagePublicBenefitsGlossary', 'sourceChanges', 'rulesApiGuide', 'whereAiTouchesABenefitsCase', 'fiveQuestionsBeforeAnAiTool', 'missingIsNotNo', 'didTheErrorRateMove', 'filingSeason2027AndTd10064', 'preReleaseTaxAndBenefitsContinuity', 'electronicTaxAdministrationAndFedStateData', 'checksToWriteIntoAVendorContract', 'testCasesForMissingWages', 'internationalLessons', 'publications', 'resume', 'contact', 'accessibility', 'privacy'].map((page) => META[page].description));
   assert.equal(PORTFOLIO_METADATA.notFound.description, META.notFound.description);
 });
 

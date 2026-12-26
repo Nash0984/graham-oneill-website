@@ -33,6 +33,7 @@ const FilingSeason2027AndTd10064 = lazy(() => import('@/pages/notes/filing-seaso
 const PreReleaseTaxAndBenefitsContinuity = lazy(() => import('@/pages/notes/pre-release-tax-and-benefits-continuity'));
 const ChecksToWriteIntoAVendorContract = lazy(() => import('@/pages/notes/checks-to-write-into-a-vendor-contract'));
 const TestCasesForMissingWages = lazy(() => import('@/pages/notes/test-cases-for-missing-wages-in-snap-and-medicaid'));
+const InternationalLessons = lazy(() => import('@/pages/notes/international-lessons-on-benefits-ai-and-data-security'));
 const ElectronicTaxAdministrationAndFedStateData = lazy(() => import('@/pages/notes/electronic-tax-administration-and-fed-state-data'));
 
 type PublicPath = keyof typeof PORTFOLIO_METADATA.pages;
@@ -70,6 +71,7 @@ const pages = {
   '/notes/electronic-tax-administration-and-fed-state-data': ElectronicTaxAdministrationAndFedStateData,
   '/notes/checks-to-write-into-a-vendor-contract': ChecksToWriteIntoAVendorContract,
   '/notes/test-cases-for-missing-wages-in-snap-and-medicaid': TestCasesForMissingWages,
+  '/notes/international-lessons-on-benefits-ai-and-data-security': InternationalLessons,
   '/publications': Publications,
   '/resume': Resume,
   '/contact': Contact,

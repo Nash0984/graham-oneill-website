@@ -98,6 +98,13 @@ export const NOTES = [
     // The cases are the firm's, published on the Applied Policy Systems site on December 25, 2026.
     basedOn: { date: 'December 2026', material: 'the test cases I prepared for my firm' },
   },
+  {
+    slug: 'international-lessons-on-benefits-ai-and-data-security',
+    title: 'International Lessons on Benefits, AI and Data Security',
+    kind: 'Field note',
+    summary: 'Four lessons from Estonia, Singapore, South Korea, Canada and others, read against the December 2026 attack on Kansas unemployment records, with a US step for each.',
+    basedOn: { date: 'December 2026', material: 'our research on benefits, AI and security in other countries' },
+  },
 ] as const satisfies readonly Note[];
 
 export type NoteSlug = (typeof NOTES)[number]['slug'];
@@ -175,6 +182,34 @@ export const SOURCES = {
   etaac2023: 'https://www.irs.gov/pub/irs-prior/p3415--2023.pdf',
   hr11373Text: 'https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm',
   hr11373Actions: 'https://www.congress.gov/bill/119th-congress/house-bill/11373/all-actions',
+  // International Lessons on Benefits, AI and Data Security, each read on December 26, 2026. Three are not official
+  // pages: AP for the day the attacks began, GovInsider for the order of Singapore's tools, and the lawsuit brief
+  // Graham asked to link beside the two dockets.
+  kansasDec21: 'https://www.governor.ks.gov/Home/Components/News/News/1192/56',
+  kansasOrder: 'https://content.govdelivery.com/attachments/KSOG/2026/12/21/file_attachments/3905562/EO%2026-08%20KDOL%20Cyberattack%20Response%20Executed.pdf',
+  kansasDec22: 'https://content.govdelivery.com/accounts/KSOG/bulletins/4376347',
+  apUnemployment: 'https://apnews.com/article/unemployment-systems-offline-cyberattacks-dcaa6e2515043c3442e8b0be5e305b6e',
+  xRoad: 'https://docs.x-road.global/Architecture/arc-g_x-road_arhitecture.html',
+  diiaPrivacy: 'https://diia.gov.ua/app_policy',
+  riaDataTracker: 'https://www.ria.ee/en/state-information-system/people-centred-data-exchange/data-tracker',
+  riaEestiApp: 'https://www.ria.ee/en/state-information-system/personal-services/eesti-app',
+  uidaiAuthentication: 'https://uidai.gov.in/en/authentication',
+  moneyLock: 'https://www.moneysense.gov.sg/scams/moneylock/',
+  ebtCardProposal: 'https://www.federalregister.gov/documents/2026/10/23/2026-21658/supplemental-nutrition-assistance-program-electronic-benefits-transfer-card-security-measures',
+  nist80063b: 'https://pages.nist.gov/800-63-4/sp800-63b.html',
+  pairChat: 'https://www.mddi.gov.sg/newsroom/mddi-s-response-to-pq-on-progress-of-adopting-ai-tools-within-public-service/',
+  govInsiderPair: 'https://govinsider.asia/intl-en/article/an-infrastructure-first-approach-as-key-to-scaling-public-sector-ai',
+  oecdKorea: 'https://www.oecd.org/en/publications/digital-government-review-of-korea_9defc197-en/full-report/improving-data-governance-sharing-and-use_5492a1de.html',
+  emtaTsd: 'https://www.emta.ee/en/business-client/taxes-and-payment/income-and-social-taxes/submission-declaration-form-tsd',
+  emtaReturns: 'https://www.emta.ee/en/private-client/taxes-and-payment/declaration-income/income-tax-returns-2025',
+  ssa1137: 'https://www.ssa.gov/OP_Home/ssact/title11/1137.htm',
+  craAutomaticFiling: 'https://www.canada.ca/en/revenue-agency/campaigns/automatic-tax-filing.html',
+  canadaC31: 'https://www.canada.ca/en/department-finance/news/2026/12/second-piece-of-legislation-passes-to-implement-budget-2025-canada-strong.html',
+  creditRuleBoston: 'https://www.courtlistener.com/docket/75565284/cambridge-economic-opportunity-committee-v-internal-revenue-service/',
+  creditRuleWashington: 'https://www.courtlistener.com/docket/75563620/center-for-taxpayer-rights-v-internal-revenue-service/',
+  creditRuleBrief: 'https://immigration-analytics.com/2026/12/25/refundable-tax-credit-rule-boston-lawsuit/',
+  estoniaFamilyBenefits: 'https://oecd-opsi.org/innovations/proactive-family-benefits/',
+  lifeSgBirth: 'https://www.life.gov.sg/services/birth-registration',
 } as const;
 
 /** The CFR titles the pieces cite: SNAP rules, Medicaid rules and the federal employee selection guidelines. */
