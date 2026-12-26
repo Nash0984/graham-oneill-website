@@ -6,7 +6,9 @@ import { SourceLink, ToolAbout, ToolBar, ToolFacts, ToolWalkthrough } from '@/co
 import { TOOL_VIDEOS } from '@/data/tool-videos';
 import CROSSWALK from '@/tools/benefits-by-immigration-status/crosswalk.json' with { type: 'json' };
 import JURISDICTION_RULES from '@/tools/benefits-by-immigration-status/jurisdiction-rules.json' with { type: 'json' };
-import { federalAnswerOn, opensAfterTheWait, tablesOn, RULES_LOADED, RELEASE_COMMIT, type Basis } from '@/tools/benefits-by-immigration-status/rules-release.js';
+import { federalAnswerOn, tablesOn, RULES_LOADED, RELEASE_COMMIT, type Basis } from '@/tools/benefits-by-immigration-status/rules-release.js';
+import { answerInWords, hasNoStatusTest, writtenDay, ANSWER_GROUPS, type AnswerGroup, type AnswerWords } from '@/tools/benefits-by-immigration-status/answer-in-words.js';
+import { readStartDay, waitEndsOn, waitIsOver, type TypedDay } from '@/tools/benefits-by-immigration-status/five-year-wait.js';
 import sampleGreenCard from '@/tools/benefits-by-immigration-status/sample-green-card.webp';
 import sampleI94 from '@/tools/benefits-by-immigration-status/sample-i94.webp';
 import sampleWorkPermit from '@/tools/benefits-by-immigration-status/sample-work-permit.webp';
@@ -17,9 +19,9 @@ type Status = (typeof CROSSWALK.statuses)[number];
 
 /** A source a jurisdiction's rule rests on, with its exact words and the day they were read. */
 type QuotedSource = { label: string; url: string; quote?: string; read?: string; archivedCopy?: boolean };
-type PlaceRule = { program: string; statuses: string[]; answer: string; word: string; rule: string; opensAfterWait?: boolean; sources: QuotedSource[] };
+type PlaceRule = { program: string; statuses: string[]; answer: string; word: string; rule: string; opensAfterWait?: boolean; onlyDuringTheWait?: boolean; sources: QuotedSource[] };
 /** A jurisdiction rule's page words and the quotes this page holds for its sources; the statuses, the answer and the law come from the rules release. */
-type PlaceText = { id: string; word: string; rule: string; opensAfterWait?: boolean; sources: QuotedSource[] };
+type PlaceText = { id: string; word: string; rule: string; opensAfterWait?: boolean; onlyDuringTheWait?: boolean; sources: QuotedSource[] };
 type Unconfirmed = { program: string; statuses: string[]; reason: string };
 type SameAsFederal = { program: string; reason: string; sources: QuotedSource[] };
 type Place =
@@ -36,10 +38,7 @@ const RULES = JURISDICTION_RULES as { asOf: string; federalOptions: QuotedSource
 const PLACES: Place[] = RULES.jurisdictions;
 const PROGRAMS: Program[] = CROSSWALK.programs;
 const STATUSES: Status[] = CROSSWALK.statuses;
-const ANSWER_ORDER: AnswerCode[] = ['Y', 'W', 'S', 'E', 'N', 'C', 'U'];
 const KEY_ORDER: AnswerCode[] = ['Y', 'W', 'S', 'E', 'N', 'U'];
-const writtenDay = (isoDate: string) =>
-  new Date(`${isoDate}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const AS_OF = writtenDay(CROSSWALK.asOf);
 /** The state and city rules have their own day and their own gap. */
 const PLACES_AS_OF = writtenDay(RULES.asOf);
@@ -53,15 +52,6 @@ const QUALIFIED = 'https://www.law.cornell.edu/uscode/text/8/1641';
 const FIVE_YEAR = 'https://www.law.cornell.edu/uscode/text/8/1613';
 const HR1 = 'https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm';
 const STEP_TITLE = 'status-step-title';
-/** The most programs an answer names in its "No to" line before it gives a count instead. */
-const NAMED_NOES = 3;
-/** Program names that keep their capital letter inside a sentence. */
-const PROPER_FIRST_WORDS = new Set(['Medicaid', 'Medicare', 'Head', 'Child', 'Earned', 'Emergency']);
-/** A short program name as it reads mid-sentence: "refugee aid", but "Medicaid" and "SNAP" stay. */
-function inSentence(name: string): string {
-  const first = name.split(' ')[0];
-  return /^[A-Z][a-z]+$/u.test(first) && !PROPER_FIRST_WORDS.has(first) ? name[0].toLowerCase() + name.slice(1) : name;
-}
 /** Longer than any code a card carries (CFA/FSM is 7), so a paste cannot fill the screen. */
 const CODE_MAX_LENGTH = 20;
 const TOOL_NAME = 'Benefits by Immigration Status';
@@ -77,7 +67,7 @@ const DOCUMENTS = [
     picture: sampleGreenCard,
     size: [720, 457],
     question: 'What code is under Category on the green card?',
-    hint: 'For example, IR1 or CR6. The Resident Since date, boxed too, is when the person became a permanent resident; the five-year wait often counts from it.',
+    hint: 'For example, IR1 or CR6.',
   },
   {
     id: 'i766',
@@ -127,6 +117,25 @@ type OpenStep = 'document' | 'list' | 'program' | 'table';
 type StepLink = (to: View) => {
   href: string;
   onClick: (event: MouseEvent<HTMLAnchorElement>) => void;
+};
+
+/**
+ * The three programs people most often apply for together, and the ones a five-year wait or a jurisdiction's own rules
+ * change most. The answer leads with them, in words.
+ */
+const LEAD_PROGRAMS = [
+  { id: 'snap', need: 'Food' },
+  { id: 'mcd', need: 'Health' },
+  { id: 'tanf', need: 'Cash' },
+] as const;
+
+/** Each group of an answer: its heading for a person's programs and for a program's statuses. */
+const GROUP_TITLES: Record<AnswerGroup, { programs: string; statuses: string }> = {
+  now: { programs: 'Can get now', statuses: 'Can get it now' },
+  'after-the-wait': { programs: 'After the five-year wait', statuses: 'After the five-year wait' },
+  depends: { programs: 'Depends on the person or the place', statuses: 'Depends on the person or the place' },
+  'not-settled': { programs: 'Not settled in law', statuses: 'Not settled in law' },
+  no: { programs: 'Cannot get', statuses: 'Cannot get it' },
 };
 
 const START: View = { step: 'start' };
@@ -217,7 +226,7 @@ function rulesOf(book: RuleBook, date: string): PlaceRule[] {
   const live = new Map((tablesOn(date).places.get(book.id) ?? []).map((rule) => [rule.id, rule]));
   return book.rules.flatMap((text) => {
     const rule = live.get(text.id);
-    return rule ? [{ program: rule.program, statuses: rule.statuses, answer: rule.answer, word: text.word, rule: text.rule, opensAfterWait: text.opensAfterWait, sources: withQuotes(rule.sources, text.sources) }] : [];
+    return rule ? [{ program: rule.program, statuses: rule.statuses, answer: rule.answer, word: text.word, rule: text.rule, opensAfterWait: text.opensAfterWait, onlyDuringTheWait: text.onlyDuringTheWait, sources: withQuotes(rule.sources, text.sources) }] : [];
   });
 }
 const placeById = (id: string | undefined) => PLACES.find((place) => place.id === id);
@@ -249,10 +258,43 @@ function codeFor(status: Status, index: number, placeId: string) {
   return federalAnswerOn(PROGRAMS[index].id, status.id, today())?.answer ?? 'U';
 }
 
-/** Whether the program opens to this status once the five-year wait is over, where the person lives. */
-function opensLater(status: Status, index: number, placeId: string) {
-  const local = placeId ? placeAnswer(placeId, PROGRAMS[index].id, status.id) : null;
-  return opensAfterTheWait(federalAnswerOn(PROGRAMS[index].id, status.id, today())?.answer, local?.kind === 'rule' ? local.rule : undefined);
+/** The answer for a status and program in words, for a person whose five-year wait started on a day, when that is known. */
+function wordsFor(status: Status, program: Program, placeId: string, startDay = ''): AnswerWords {
+  const local = placeId ? placeAnswer(placeId, program.id, status.id) : null;
+  return answerInWords({
+    crosswalk: CROSSWALK,
+    programId: program.id,
+    statusId: status.id,
+    federal: federalAnswerOn(program.id, status.id, today())?.answer ?? 'U',
+    place: local?.kind === 'rule' ? local.rule : undefined,
+    startDay: startDay || undefined,
+    today: today(),
+  });
+}
+
+/** "No wait for people who...": the people a program's five-year wait leaves out, or nothing where the page names none. */
+const noWaitLine = (program: Program) => ('noWaitForPeopleWho' in program ? `No wait for people who ${program.noWaitForPeopleWho}.` : null);
+
+/** What a state can ask for on top of the federal wait, shown unless this page holds that place's own rule for the person. */
+const stateNote = (program: Program, local: PlaceAnswer | null, answered: AnswerWords) =>
+  'statesCanAskMore' in program && !local && (answered.waitOver || answered.group === 'after-the-wait') ? program.statesCanAskMore : null;
+
+/** A sentence with its full stop: most of the page's answer words are fragments that stand alone in a table cell. */
+const sentence = (words: string) => (words.endsWith('.') ? words : `${words}.`);
+
+/**
+ * What to ask for to date a status's five-year wait, or null where the status has no wait or no paper on this page dates
+ * it. `wait` names the wait: refugees and others with a green card wait only for Medicare.
+ */
+function startQuestion(status: Status): { legend: string; hint: string; wait: string; onlyMedicare: boolean } | null {
+  const waiting = PROGRAMS.filter((program) => federalAnswerOn(program.id, status.id, today())?.answer === 'W');
+  if (waiting.length === 0) return null;
+  const onlyMedicare = waiting.every((program) => program.id === 'mcr');
+  const wait = onlyMedicare ? "Medicare's five-year wait" : 'The five-year wait';
+  const shows = `It shows when ${onlyMedicare ? wait : 'the five-year wait'} ends.`;
+  if (status.codeFamilies.length > 0) return { legend: 'What is the Resident Since date on the green card?', hint: `${shows} On the sample card it is 10/25/20.`, wait, onlyMedicare };
+  if (status.id === 'par') return { legend: 'When did the parole begin?', hint: `${shows} Look for the date on the I-94.`, wait, onlyMedicare };
+  return null;
 }
 
 /** A jurisdiction's source as the shared source line takes it: checked on the day it was read. */
@@ -269,6 +311,22 @@ function savedPlace(saved: unknown) {
   if (!saved || typeof saved !== 'object' || !('place' in saved)) return '';
   const id = (saved as { place: unknown }).place;
   return typeof id === 'string' && placeById(id) ? id : '';
+}
+const NO_DAY: TypedDay = { month: '', day: '', year: '' };
+/** A saved start day back in the three fields, as a person would type it. */
+function fieldsFor(startDay: string): TypedDay {
+  if (!startDay) return NO_DAY;
+  const [year, month, day] = startDay.split('-');
+  return { month: String(Number(month)), day: String(Number(day)), year };
+}
+/** The day the five-year wait started that a saved history entry holds, if it is still a real day up to today. */
+function savedStartDay(saved: unknown) {
+  if (!saved || typeof saved !== 'object' || !('startDay' in saved)) return '';
+  const day = (saved as { startDay: unknown }).startDay;
+  // A day as YYYY-MM-DD: matches "2020-10-25", rejects "10/25/20".
+  // https://regex101.com/?regex=%5E%5Cd%7B4%7D-%5Cd%7B2%7D-%5Cd%7B2%7D%24&flags=m&testString=2020-10-25%0A10%2F25%2F20
+  if (typeof day !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return '';
+  return readStartDay(fieldsFor(day), today()).day === day ? day : '';
 }
 const docById = (id: string | undefined) => DOCUMENTS.find((doc) => doc.id === id);
 const statusById = (id: string | undefined) => STATUSES.find((status) => status.id === id);
@@ -505,6 +563,69 @@ function RadioRows({
   );
 }
 
+/**
+ * The USWDS memorable date: a question and three short fields. The fields take typing only, because a date copied from a
+ * card is quicker to type than to pick from a calendar.
+ */
+function DayFields({
+  id,
+  legend,
+  hint,
+  value,
+  onChange,
+  problem,
+}: {
+  id: string;
+  legend: string;
+  hint: string;
+  value: TypedDay;
+  onChange: (next: TypedDay) => void;
+  problem: { message: string; field: keyof TypedDay } | null;
+}) {
+  const hintId = `${id}-hint`;
+  const errorId = `${id}-error`;
+  const fields = [
+    { name: 'month', label: 'Month', length: 2 },
+    { name: 'day', label: 'Day', length: 2 },
+    { name: 'year', label: 'Year', length: 4 },
+  ] as const;
+  return (
+    <div className={problem ? 'has-error' : undefined}>
+      <fieldset className="status-day" aria-describedby={problem ? `${hintId} ${errorId}` : hintId}>
+        <legend className="usa-label">{legend}</legend>
+        <p className="status-day-hint" id={hintId}>
+          {hint}
+        </p>
+        {problem && (
+          <p className="usa-error-message status-error-message" id={errorId} role="alert" data-testid="text-day-error">
+            <span className="sr-only">Error: </span>
+            {problem.message}
+          </p>
+        )}
+        <div className="status-day-fields">
+          {fields.map((field) => (
+            <div key={field.name}>
+              <label htmlFor={`${id}-${field.name}`}>{field.label}</label>
+              <input
+                id={`${id}-${field.name}`}
+                className={`usa-input status-day-${field.name}`}
+                inputMode="numeric"
+                autoComplete="off"
+                maxLength={field.length}
+                value={value[field.name]}
+                aria-invalid={problem?.field === field.name || undefined}
+                aria-describedby={problem?.field === field.name ? errorId : undefined}
+                onChange={(event) => onChange({ ...value, [field.name]: event.target.value })}
+                data-testid={`input-start-${field.name}`}
+              />
+            </div>
+          ))}
+        </div>
+      </fieldset>
+    </div>
+  );
+}
+
 /** The programs a jurisdiction can change, named the way the answer rows name them. */
 const STATE_COUNT = PLACES.filter((place) => !('follows' in place)).length;
 const PLACE_PROGRAMS = spoken(['mcd', 'snap', 'tanf'].map((id) => PROGRAMS[programIndexById(id)].name));
@@ -522,7 +643,7 @@ function PlacePicker({ value, onChange }: { value: string; onChange: (id: string
         onChange={(event) => onChange(event.target.value)}
         data-testid="select-place"
       >
-        <option value="">Federal rules only</option>
+        <option value="">Federal rules only (or a place not listed)</option>
         {PLACES.map((place) => (
           <option key={place.id} value={place.id}>
             {place.name}
@@ -643,12 +764,16 @@ function StatusTool() {
   const chooseError = useId();
   const statusPicker = useId();
   const programPicker = useId();
+  const dayField = useId();
   const [view, setView] = useState<View>(initialView);
   const [place, setPlace] = useState(() => savedPlace(window.history.state));
+  const [startDay, setStartDay] = useState(() => savedStartDay(window.history.state));
+  const [typedDay, setTypedDay] = useState<TypedDay>(() => fieldsFor(savedStartDay(window.history.state)));
   const [typed, setTyped] = useState('');
   const [problem, setProblem] = useState<null | {
-    kind: 'document' | 'empty' | 'none' | 'choose' | 'status' | 'program';
+    kind: 'document' | 'empty' | 'none' | 'choose' | 'status' | 'program' | 'day';
     code?: string;
+    day?: { message: string; field: keyof TypedDay };
   }>(null);
   const [docChoice, setDocChoice] = useState('');
   const [codeChoice, setCodeChoice] = useState('');
@@ -668,9 +793,14 @@ function StatusTool() {
       if (saved) {
         setView(saved);
         setPlace(savedPlace(event.state));
+        setStartDay(savedStartDay(event.state));
+        setTypedDay(fieldsFor(savedStartDay(event.state)));
       }
-      else if (!step) setView(START);
-      else if (open) setView({ step: open });
+      else if (!step || open) {
+        setView(open ? { step: open } : START);
+        setStartDay('');
+        setTypedDay(NO_DAY);
+      }
       else return;
       setProblem(null);
     };
@@ -706,8 +836,12 @@ function StatusTool() {
     [],
   );
 
-  const go = (next: View) => {
-    window.history.pushState({ statusTool: next, place }, '', addressFor(next));
+  // The start day belongs to one person's card, so any step that starts a new lookup drops it.
+  const go = (next: View, day = startDay) => {
+    const kept = next.step === 'code' || next.step === 'choose' || next.step === 'answers' ? day : '';
+    window.history.pushState({ statusTool: next, place, startDay: kept }, '', addressFor(next));
+    setStartDay(kept);
+    setTypedDay(fieldsFor(kept));
     window.scrollTo({ top: 0 });
     setView(next);
     setProblem(null);
@@ -737,7 +871,14 @@ function StatusTool() {
   // The place stays with this tab's history entry, so Back, Forward and a reload keep it.
   const choosePlace = (id: string) => {
     setPlace(id);
-    window.history.replaceState({ ...(window.history.state ?? {}), statusTool: view, place: id }, '');
+    window.history.replaceState({ statusTool: view, place: id, startDay }, '');
+  };
+
+  // The start day stays with this tab's history entry too.
+  const chooseStartDay = (day: string) => {
+    setStartDay(day);
+    setTypedDay(fieldsFor(day));
+    window.history.replaceState({ statusTool: view, place, startDay: day }, '');
   };
 
   const startOver = () => {
@@ -777,7 +918,7 @@ function StatusTool() {
             {TOOL_NAME}
           </h1>
           <p className="lede">
-            See which of {PROGRAMS.length} federal programs a person can get, from the code on their green card, work permit or I-94. Then pick where they live to see that jurisdiction's own rules.
+            See which federal programs a person can get now, which have to wait and which are closed, from the code on their green card, work permit or I-94. It covers {PROGRAMS.length} programs, and the rules where they live.
           </p>
         </header>
         <p>2 questions. Have the person's card or I-94 at hand.</p>
@@ -863,29 +1004,33 @@ function StatusTool() {
     const doc = docById(view.doc) ?? DOCUMENTS[0];
     let message: string | null = null;
     if (problem?.kind === 'empty') message = `Enter the code from the ${doc.name.toLowerCase()}`;
+    const isGreenCard = doc.id === 'i551';
+    const dayProblem = problem?.kind === 'day' ? (problem.day ?? null) : null;
     if (problem?.kind === 'none') message = `No status on this page uses the code "${problem.code ?? ''}". Check it against the picture. If it is right, choose a status from the list instead. For a visit, study or work visa such as H4 or L1, choose Visa holder. For a parole code such as PAR, DT or UHP, choose a parolee status.`;
     step = (
       <>
         {backLink(PAPERS)}
         <StepIndicator steps={CARD_STEPS} current={1} />
         {message && <ErrorSummary message={message} fieldId={codeField} summaryRef={summaryRef} />}
+        {dayProblem && <ErrorSummary message={dayProblem.message} fieldId={`${dayField}-${dayProblem.field}`} summaryRef={summaryRef} />}
         <form
-          className={message ? 'status-question has-error' : 'status-question'}
+          className="status-question"
           noValidate
           onSubmit={submit(() => {
             const matches = choicesForCode(typed, doc.id);
+            const keepDay = (day: string) => {
+              // Browser Back to this step finds the date it was left with.
+              window.history.replaceState({ statusTool: view, place, startDay: day }, '');
+              return day;
+            };
+            const start = isGreenCard ? readStartDay(typedDay, today()) : { empty: true as const };
             if (typed.trim() === '') setProblem({ kind: 'empty' });
             else if (matches.length === 0) setProblem({ kind: 'none', code: shown(typed) });
-            else if (matches.length === 1)
-              go({
-                step: 'answers',
-                status: matches[0].id,
-                doc: doc.id,
-                code: shown(typed),
-              });
+            else if (start.error !== undefined) setProblem({ kind: 'day', day: { message: start.error, field: start.field } });
+            else if (matches.length === 1) go({ step: 'answers', status: matches[0].id, doc: doc.id, code: shown(typed) }, keepDay(start.day ?? ''));
             else {
               setCodeChoice('');
-              go({ step: 'choose', doc: doc.id, code: shown(typed) });
+              go({ step: 'choose', doc: doc.id, code: shown(typed) }, keepDay(start.day ?? ''));
             }
           })}
         >
@@ -914,22 +1059,34 @@ function StatusTool() {
           <p className="status-hint" id={codeHint}>
             {doc.hint}
           </p>
-          <div className="status-field">
-            {message && <FieldError id={codeError} message={message} />}
-            <input
-              id={codeField}
-              className="usa-input status-input status-code-input"
-              aria-describedby={message ? `${codeHint} ${codeError}` : codeHint}
-              aria-invalid={message ? true : undefined}
-              value={typed}
-              onChange={(event) => setTyped(event.target.value)}
-              autoComplete="off"
-              autoCapitalize="characters"
-              spellCheck={false}
-              maxLength={CODE_MAX_LENGTH}
-              data-testid="input-code"
-            />
+          <div className={message ? 'has-error' : undefined}>
+            <div className="status-field">
+              {message && <FieldError id={codeError} message={message} />}
+              <input
+                id={codeField}
+                className="usa-input status-input status-code-input"
+                aria-describedby={message ? `${codeHint} ${codeError}` : codeHint}
+                aria-invalid={message ? true : undefined}
+                value={typed}
+                onChange={(event) => setTyped(event.target.value)}
+                autoComplete="off"
+                autoCapitalize="characters"
+                spellCheck={false}
+                maxLength={CODE_MAX_LENGTH}
+                data-testid="input-code"
+              />
+            </div>
           </div>
+          {isGreenCard && (
+            <DayFields
+              id={dayField}
+              legend="What is the Resident Since date? (optional)"
+              hint="It is boxed on the picture too. With it, the answer says when the five-year wait ends."
+              value={typedDay}
+              onChange={setTypedDay}
+              problem={dayProblem}
+            />
+          )}
           {continueButton('button-code-lookup', 'Show benefits')}
         </form>
         <p className="status-aside">
@@ -1082,7 +1239,7 @@ function StatusTool() {
   } else if (view.step === 'table') {
     step = <AllStatuses backLink={backLink} stepLink={stepLink} place={place} choosePlace={choosePlace} />;
   } else {
-    step = <AnswerSheet view={view} backLink={backLink} stepLink={stepLink} startOver={startOver} place={place} choosePlace={choosePlace} />;
+    step = <AnswerSheet view={view} backLink={backLink} stepLink={stepLink} startOver={startOver} place={place} choosePlace={choosePlace} startDay={startDay} chooseStartDay={chooseStartDay} />;
   }
 
   return (
@@ -1131,14 +1288,22 @@ function StatusTool() {
         <ul>
           <li>Ask to see the card. The code is on the front, under Category, or on the I-94 as the Class of Admission.</li>
           <li>The agency decides after it checks status in SAVE. A card's date alone does not settle it.</li>
-          <li>Where an answer reads "Some people or some places" or "Not settled," send the person to the agency or a legal aid office.</li>
+          <li>
+            Start with the food, health and cash lines at the top. Then use the groups: what to apply for now, what to come back for after
+            the five-year wait, and what turns on the person or the place.
+          </li>
+          <li>
+            Type the Resident Since date from a green card to turn "after the five-year wait" into a date. The wait can end sooner for a
+            person who had asylum, parole or another qualifying status first.
+          </li>
+          <li>Where an answer is under "Not settled in law," send the person to the agency or a legal aid office.</li>
           <li>
             Pick where the person lives on the answer. A row the jurisdiction changes says so, and its "Why?" quotes the jurisdiction's
             own law or agency notice.
           </li>
           <li>"Print this answer" prints the answer with every rule and source. The full table prints from its own page.</li>
           <li>
-            The address bar shows only the step. The code and the status stay in this browser tab's history and are not sent anywhere.
+            The address bar shows only the step. The code, the status and the date stay in this browser tab's history and are not sent anywhere.
           </li>
         </ul>
         <h3>How the answers are checked</h3>
@@ -1214,8 +1379,8 @@ function HowSure({ status }: { status?: Status }) {
       <p>Federal answers come from each law, rule or court order, as of {AS_OF}. Each source shows the day it was read. {PLACES_NOTE}</p>
       {status && <p>Papers that show this status: {status.documents}.</p>}
       <p>
-        The agency makes the decision after it checks status in SAVE. Where an answer reads "Some people or some places," "Not settled" or
-        "Contested," ask the agency or a legal aid office about this person.
+        The agency makes the decision after it checks status in SAVE. Where an answer depends on the person or the place, or the law is not
+        settled, ask the agency or a legal aid office about this person.
       </p>
       <p>
         General information on federal rules as of {AS_OF}, not legal advice or a benefits decision.
@@ -1226,32 +1391,40 @@ function HowSure({ status }: { status?: Status }) {
   );
 }
 
-/** One row of an answer: a name, its answer, and a tip that opens the rule or the papers under the row. */
+/**
+ * One row of an answer: a name, what to know about it, and a tip that opens the rule or the papers under the row. The
+ * group's heading already says yes or no, so a plain yes or no is only read out, not drawn again on every row.
+ */
 function AnswerRow({
   testId,
   name,
-  mark,
+  answered,
+  note,
   tipLabel,
   local = null,
   children,
 }: {
   testId: string;
   name: string;
-  mark: string;
+  answered: AnswerWords;
+  note?: string | null;
   tipLabel: string;
   local?: PlaceAnswer | null;
   children: ReactNode;
 }) {
   const tip = useTip();
-  const word = local?.kind === 'rule' ? local.rule.word : answer(mark).word;
+  const plain = answered.words === CROSSWALK.answers.Y.word || answered.words === CROSSWALK.answers.N.word;
+  const underItsHeading = plain || answered.words === GROUP_TITLES[answered.group].programs;
   return (
     <li className={local && local.kind !== 'same' ? 'status-row has-place' : 'status-row'} data-testid={testId}>
-      <span className="status-row-name">{name}</span>
-      <span className="status-row-answer">
-        <span data-testid="text-answer">
-          <Mark code={mark} besideWords /> {word}
+      <span className="status-row-name">
+        <strong>{name}</strong>
+        <span className={underItsHeading ? 'sr-only' : 'status-row-answer'} data-testid="text-answer">
+          {' '}{plain ? answered.words : sentence(answered.words)}
         </span>
-        {placeMarker(local)}
+        {answered.later && <span className="status-row-note">{sentence(answered.later)}</span>}
+        {note && <span className="status-row-note">{note}</span>}
+        {!answered.waitOver && placeMarker(local)}
       </span>
       {tip.button(tipLabel, `for ${name}`)}
       {tip.panel(children, 'status-row-panel')}
@@ -1259,7 +1432,146 @@ function AnswerRow({
   );
 }
 
-/** The answer: the one thing the person most needs first, the next step, then each program or status with its tip. */
+/** The rows of an answer under their group headings, in the order a caseworker acts on them. A group with no rows is left out. */
+function AnswerGroups<Item>({
+  items,
+  answerFor,
+  titles,
+  intro,
+  children,
+}: {
+  items: Item[];
+  answerFor: (item: Item) => AnswerWords;
+  titles: 'programs' | 'statuses';
+  intro: (group: AnswerGroup) => string | null;
+  children: (item: Item, answered: AnswerWords) => ReactNode;
+}) {
+  const answered = items.map((item) => ({ item, words: answerFor(item) }));
+  return ANSWER_GROUPS.map((group) => {
+    const rows = answered.filter((entry) => entry.words.group === group);
+    if (rows.length === 0) return null;
+    const headingId = `status-group-${group}`;
+    const lead = intro(group);
+    return (
+      <section key={group} className={`status-group status-group-${group}`} aria-labelledby={headingId} data-testid={`group-${group}`}>
+        <h2 id={headingId}>{GROUP_TITLES[group][titles]}</h2>
+        {lead && <p className="status-group-intro">{lead}</p>}
+        <ul className="status-rows">{rows.map((entry) => children(entry.item, entry.words))}</ul>
+      </section>
+    );
+  });
+}
+
+/** When the five-year wait ends: the day once the visitor gives the start, and until then the question that asks for it. */
+function WaitEnds({
+  status,
+  startDay,
+  onChange,
+  answerRef,
+}: {
+  status: Status;
+  startDay: string;
+  onChange: (day: string) => void;
+  answerRef: RefObject<HTMLHeadingElement | null>;
+}) {
+  const id = useId();
+  const [asking, setAsking] = useState(false);
+  const [value, setValue] = useState<TypedDay>(() => fieldsFor(startDay));
+  const [problem, setProblem] = useState<{ message: string; field: keyof TypedDay } | null>(null);
+  const question = startQuestion(status);
+  const focusField = (field: keyof TypedDay) => document.getElementById(`${id}-${field}`)?.focus();
+  // "Change" swaps the sentence for the fields, so focus follows to the first one.
+  useEffect(() => {
+    if (asking) document.getElementById(`${id}-month`)?.focus();
+  }, [asking, id]);
+  if (!question) return null;
+
+  if (startDay && !asking) {
+    const over = waitIsOver(startDay, today());
+    const ends = writtenDay(waitEndsOn(startDay));
+    return (
+      <p className="status-wait" data-testid="text-wait-ends">
+        <strong>{over ? `${question.wait} ended ${ends}.` : `${question.wait} ends ${ends}${question.onlyMedicare ? '' : ' at the latest'}.`}</strong> It started{' '}
+        {writtenDay(startDay)}.{' '}
+        {!over && !question.onlyMedicare && status.codeFamilies.length > 0 && 'It ends sooner for a person who had asylum, parole or another qualifying status before the green card. '}
+        <button
+          type="button"
+          className="usa-button usa-button--unstyled status-wait-change"
+          onClick={() => {
+            setValue(fieldsFor(startDay));
+            setAsking(true);
+          }}
+          data-testid="button-change-start-day"
+        >
+          Change<span className="sr-only"> the date the wait started</span>
+        </button>
+      </p>
+    );
+  }
+  return (
+    <form
+      className="status-wait status-wait-form"
+      noValidate
+      onSubmit={(event) => {
+        event.preventDefault();
+        const read = readStartDay(value, today());
+        if (read.empty) {
+          setProblem({ message: 'Enter the date', field: 'month' });
+          focusField('month');
+        } else if (read.error !== undefined) {
+          setProblem({ message: read.error, field: read.field });
+          focusField(read.field);
+        } else {
+          setProblem(null);
+          setAsking(false);
+          onChange(read.day);
+          answerRef.current?.focus();
+        }
+      }}
+    >
+      <DayFields id={id} legend={question.legend} hint={question.hint} value={value} onChange={setValue} problem={problem} />
+      <button type="submit" className="usa-button usa-button--outline" data-testid="button-show-wait">
+        Show when the wait ends
+      </button>
+    </form>
+  );
+}
+
+/** The answer in words for food, health and cash help, the three things a person most often came to ask about. */
+function LeadAnswers({ status, place, startDay, headingRef }: { status: Status; place: string; startDay: string; headingRef: RefObject<HTMLHeadingElement | null> }) {
+  const headingId = useId();
+  const where = placeById(place)?.name;
+  return (
+    <section className="status-lead" aria-labelledby={headingId} data-testid="text-lead">
+      <h2 id={headingId} tabIndex={-1} ref={headingRef}>
+        Food, health and cash help {where ? `in ${where}` : 'under federal rules'}
+      </h2>
+      <dl aria-live="polite" aria-atomic="true">
+        {LEAD_PROGRAMS.map(({ id, need }) => {
+          const program = PROGRAMS[programIndexById(id)];
+          const answered = wordsFor(status, program, place, startDay);
+          const fromState = stateNote(program, place ? placeAnswer(place, id, status.id) : null, answered);
+          let more = answered.later ?? fromState ?? null;
+          if (answered.group === 'after-the-wait') more = [noWaitLine(program), fromState].filter(Boolean).join(' ');
+          if (id === 'mcd' && answered.group === 'no') more = 'Emergency Medicaid is open to them';
+          return (
+            <div key={id} data-testid={`lead-${id}`}>
+              <dt>
+                {need} <span>({program.name})</span>
+              </dt>
+              <dd>
+                <strong>{sentence(answered.words)}</strong>
+                {more && ` ${sentence(more)}`}
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+    </section>
+  );
+}
+
+/** The answer: food, health and cash first, when the wait ends, the next step, then every program or status by what it means for the person. */
 function AnswerSheet({
   view,
   backLink,
@@ -1267,6 +1579,8 @@ function AnswerSheet({
   startOver,
   place,
   choosePlace,
+  startDay,
+  chooseStartDay,
 }: {
   view: AnswersView;
   backLink: (to: View) => ReactNode;
@@ -1274,7 +1588,10 @@ function AnswerSheet({
   startOver: () => void;
   place: string;
   choosePlace: (id: string) => void;
+  startDay: string;
+  chooseStartDay: (day: string) => void;
 }) {
+  const leadHeading = useRef<HTMLHeadingElement>(null);
   const doc = docById(view.doc);
   const code = view.code || '';
   // Back goes to the step that led here, in this order of checks.
@@ -1291,7 +1608,6 @@ function AnswerSheet({
   if (view.doc === 'program') steps = PROGRAM_STEPS;
   if (doc) steps = CARD_STEPS;
   const status = statusById(view.status);
-  const where = placeById(place)?.name;
   const picker = <PlacePicker value={place} onChange={choosePlace} />;
 
   const actions = (
@@ -1314,20 +1630,13 @@ function AnswerSheet({
     </div>
   );
   const next = <p className="status-next">This page checks immigration status only. Next, the agency checks their status in SAVE, then income and its other rules, and decides.</p>;
+  const notSettled = 'The law is unclear or contested. Ask the agency or a legal aid office about this person.';
+  const openToAll = (programId: string) => hasNoStatusTest(CROSSWALK, programId, (id, statusId) => federalAnswerOn(id, statusId, today())?.answer);
 
   let sheet: ReactNode;
   if (status) {
-    const pick = (codes: string[]) => PROGRAMS.filter((_, index) => codes.includes(codeFor(status, index, place)));
-    const yes = pick(['Y', 'E']).length;
-    const no = pick(['N']).map((program) => inSentence(program.shortName));
-    const opening = PROGRAMS.filter((_, index) => opensLater(status, index, place));
-    const wait = opening.length;
-    // A program that covers some people during the wait and everyone after it is named once, in the line about the wait.
-    const soonerForSome = opening.filter((program) => pick(['S']).includes(program)).map((program) => inSentence(program.shortName));
-    const depends = pick(['S', 'U', 'C']).filter((program) => !opening.includes(program)).map((program) => inSentence(program.shortName));
-    let noLine = '';
-    if (no.length > NAMED_NOES) noLine = `No to ${no.length}, including ${spoken(no.slice(0, NAMED_NOES))}.`;
-    else if (no.length > 0) noLine = `No to ${spoken(no)}.`;
+    // Programs open to everyone say nothing about this person, so they follow the ones the status opened.
+    const programs = [...PROGRAMS.filter((program) => !openToAll(program.id)), ...PROGRAMS.filter((program) => openToAll(program.id))];
     sheet = (
       <>
         <h1 id={STEP_TITLE} tabIndex={-1} data-testid="text-detail-title">
@@ -1348,113 +1657,72 @@ function AnswerSheet({
           );
         })()}
         {picker}
-        <p className="status-lead" data-testid="text-lead" aria-live="polite">
-          <span className="status-figure">
-            {yes} of {PROGRAMS.length}
-          </span>
-          <span>{where ? `programs they can get now in ${where}` : 'federal programs they can get now'}</span>
-        </p>
-        <ul className="status-lead-lines">
-          {noLine && <li>{noLine}</li>}
-          {wait > 0 && (
-            <li>
-              {wait} more {wait === 1 ? 'opens' : 'open'} after the five-year wait: {spoken(opening.map((program) => inSentence(program.shortName)))}. If the
-              wait is over, count {wait === 1 ? 'it' : 'them'} too.
-              {soonerForSome.length > 0 && ` Some people can get ${spoken(soonerForSome)} sooner.`}
-            </li>
-          )}
-          {depends.length > 0 && (
-            <li>
-              {depends.length} {wait > 0 && soonerForSome.length > 0 ? 'more ' : ''}{depends.length === 1 ? 'depends' : 'depend'} on the person or the place
-              {depends.length <= NAMED_NOES ? `: ${spoken(depends)}` : ''}.
-            </li>
-          )}
-        </ul>
+        <LeadAnswers status={status} place={place} startDay={startDay} headingRef={leadHeading} />
+        <WaitEnds key={status.id} status={status} startDay={startDay} onChange={chooseStartDay} answerRef={leadHeading} />
         {next}
         {actions}
-        {CROSSWALK.groups.map((group) => {
-          const headingId = `status-group-${group.programs[0]}`;
-          return (
-            <section key={group.name} className="status-group" aria-labelledby={headingId}>
-              <h2 id={headingId}>{group.name}</h2>
-              <ul className="status-rows">
-                {group.programs.map((programId) => {
-                  const index = programIndexById(programId);
-                  const program = PROGRAMS[index];
-                  const local = place ? placeAnswer(place, programId, status.id) : null;
-                  return (
-                    <AnswerRow
-                      key={programId}
-                      testId={`row-program-${programId}`}
-                      name={program.name}
-                      mark={codeFor(status, index, place)}
-                      tipLabel="Why?"
-                      local={local}
-                    >
-                      <p>{local ? `Federal rule: ${program.rule}` : program.rule}</p>
-                      <p className="status-sources">
-                        Sources: <Sources program={program} />.
-                      </p>
-                      {local?.kind !== 'rule' && <FederalBasis programId={programId} statusId={status.id} />}
-                      {local && <PlaceNote local={local} />}
-                    </AnswerRow>
-                  );
-                })}
-              </ul>
-            </section>
-          );
-        })}
+        <AnswerGroups
+          items={programs}
+          answerFor={(program) => wordsFor(status, program, place, startDay)}
+          titles="programs"
+          intro={(group) => (group === 'not-settled' ? notSettled : null)}
+        >
+          {(program, answered) => {
+            const local = place ? placeAnswer(place, program.id, status.id) : null;
+            let note: string | null = null;
+            const fromState = stateNote(program, local, answered);
+            if (answered.group === 'after-the-wait' || fromState) note = [answered.waitOver ? null : noWaitLine(program), fromState].filter(Boolean).join(' ');
+            else if ('yesLimit' in program && (answered.group === 'now' || answered.group === 'depends')) note = program.yesLimit ?? null;
+            else if (openToAll(program.id)) note = 'Open to everyone, whatever their status.';
+            return (
+              <AnswerRow key={program.id} testId={`row-program-${program.id}`} name={program.name} answered={answered} note={note} tipLabel="Why?" local={local}>
+                <p>{local ? `Federal rule: ${program.rule}` : program.rule}</p>
+                <p className="status-sources">
+                  Sources: <Sources program={program} />.
+                </p>
+                {local?.kind !== 'rule' && <FederalBasis programId={program.id} statusId={status.id} />}
+                {local && <PlaceNote local={local} />}
+              </AnswerRow>
+            );
+          }}
+        </AnswerGroups>
         <HowSure status={status} />
       </>
     );
   } else {
-    const index = Math.max(0, programIndexById(view.program));
-    const program = PROGRAMS[index];
-    const at = (entry: Status) => codeFor(entry, index, place);
-    const rows = ANSWER_ORDER.flatMap((mark) => STATUSES.filter((entry) => at(entry) === mark));
-    const count = (codes: string[]) => STATUSES.filter((entry) => codes.includes(at(entry))).length;
-    const opening = STATUSES.filter((entry) => opensLater(entry, index, place));
-    const wait = opening.length;
-    const soonerForSome = opening.filter((entry) => at(entry) === 'S').length;
-    const some = STATUSES.filter((entry) => ['S', 'U', 'C'].includes(at(entry)) && !opening.includes(entry)).length;
+    const program = PROGRAMS[Math.max(0, programIndexById(view.program))];
     sheet = (
       <>
         <h1 id={STEP_TITLE} tabIndex={-1} data-testid="text-detail-title">
           {program.name}
         </h1>
         {picker}
-        <p className="status-lead" data-testid="text-lead" aria-live="polite">
-          <span className="status-figure">
-            {count(['Y', 'E'])} of {STATUSES.length}
-          </span>
-          <span>{where ? `immigration statuses can get it now in ${where}` : 'immigration statuses can get it now'}</span>
-        </p>
-        <ul className="status-lead-lines">
-          {wait > 0 && <li>{wait} more can after the five-year wait.{soonerForSome > 0 ? ` Some people with ${soonerForSome === wait ? (wait === 1 ? 'that status' : 'those statuses') : `${soonerForSome} of those statuses`} can get it sooner.` : ''}</li>}
-          {some > 0 && (
-            <li>
-              {some} {soonerForSome > 0 ? 'more ' : ''}{some === 1 ? 'depends' : 'depend'} on the person or the place.
-            </li>
-          )}
-        </ul>
-        {next}
+        {openToAll(program.id) && <p className="status-lead-line">Open to everyone, whatever their status.</p>}
         <Tip label="What is the rule?" testId="button-rule">
           <p>{program.rule}</p>
           <p className="status-sources">
             Sources: <Sources program={program} />.
           </p>
         </Tip>
+        {next}
         {actions}
-        <h2 className="status-rows-title">Each status</h2>
-        <ul className="status-rows">
-          {rows.map((entry) => {
+        <AnswerGroups
+          items={STATUSES}
+          answerFor={(entry) => wordsFor(entry, program, place)}
+          titles="statuses"
+          intro={(group) => {
+            if (group === 'not-settled') return notSettled;
+            return group === 'after-the-wait' ? noWaitLine(program) : null;
+          }}
+        >
+          {(entry, answered) => {
             const local = place ? placeAnswer(place, program.id, entry.id) : null;
             return (
               <AnswerRow
                 key={entry.id}
                 testId={`row-status-${entry.id}`}
                 name={entry.name}
-                mark={at(entry)}
+                answered={answered}
                 tipLabel={local && local.kind !== 'same' ? 'Why?' : 'Papers'}
                 local={local}
               >
@@ -1463,8 +1731,8 @@ function AnswerSheet({
                 {local && <PlaceNote local={local} />}
               </AnswerRow>
             );
-          })}
-        </ul>
+          }}
+        </AnswerGroups>
         <HowSure />
       </>
     );
@@ -1578,13 +1846,13 @@ function AllStatuses({
                 {PROGRAMS.map((_, index) => {
                   const code = codeFor(status, index, place);
                   const local = place ? placeAnswer(place, PROGRAMS[index].id, status.id) : null;
-                  const word = local?.kind === 'rule' ? local.rule.word : answer(code).word;
+                  const { words, later } = wordsFor(status, PROGRAMS[index], place);
                   return (
                     <td
                       key={PROGRAMS[index].id}
                       data-label={PROGRAMS[index].shortName}
                       className={local?.kind === 'rule' ? 'is-place' : undefined}
-                      title={`${status.name}, ${PROGRAMS[index].name}: ${word}${local?.kind === 'rule' ? ` (changed by ${local.where})` : ''}`}
+                      title={`${status.name}, ${PROGRAMS[index].name}: ${[words, later].filter(Boolean).join('. ')}${local?.kind === 'rule' ? ` (changed by ${local.where})` : ''}`}
                     >
                       <Mark code={code} />
                       {local?.kind === 'rule' && <span className="sr-only"> Changed by {local.where}</span>}

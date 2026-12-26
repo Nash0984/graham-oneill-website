@@ -37,7 +37,7 @@ test('the glossary date and immigration-status rules use the visitor’s local d
     await page.goto(`${site.baseURL}/tools/benefits-by-immigration-status?step=table`);
     await page.getByRole('heading', { level: 1, name: 'Every status and program' }).waitFor();
     const row = page.locator('tbody tr').filter({ hasText: 'Cuban or Haitian entrant' }).first();
-    assert.match(await row.locator('td[data-label="Medicare"]').getAttribute('title'), /Some people or some places/u);
+    assert.match(await row.locator('td[data-label="Medicare"]').getAttribute('title'), /With enough Social Security work credits until January 1, 2027/u);
   } finally {
     await context.close();
   }
@@ -166,7 +166,7 @@ test('on January 1, 2027 the Medicare answer for a Cuban or Haitian entrant turn
       const cell = row.locator('td[data-label="Medicare"]');
       return (await cell.getAttribute('title')) ?? '';
     };
-    assert.match(await openMedicare('2026-12-31'), /Medicare: Some people or some places/u);
+    assert.match(await openMedicare('2026-12-31'), /Medicare: With enough Social Security work credits until January 1, 2027/u);
     assert.match(await openMedicare('2027-01-01'), /Medicare: Yes/u);
   } finally {
     await context.close();
@@ -374,19 +374,17 @@ test('every choice in the household step\'s menus fits its menu on a 360 px phon
   }
 });
 
-test('the immigration status answer names each program that depends on the person, so the count matches the rows', async () => {
+test('the immigration status answer puts each program that depends on the person in its own group and says who', async () => {
   const { page, context } = await site.openPage();
   try {
     await page.goto(`${site.baseURL}/tools/benefits-by-immigration-status?step=table`);
     await page.getByRole('heading', { level: 1, name: 'Every status and program' }).waitFor();
     await page.locator('tbody th a').filter({ hasText: 'Green card' }).first().click();
     await page.getByLabel('Where do they live?').selectOption('pa');
-    const lines = page.locator('.status-lead-lines');
-    await lines.filter({ hasText: 'Some people can get Medicaid sooner.' }).waitFor();
-    assert.match(await lines.innerText(), /1 more depends on the person or the place: SSI\./u);
-    // The two rows that read as depending on the person are the two the lines name.
-    const rows = await page.locator('.status-row').filter({ has: page.locator('.status-mark-S') }).locator('.status-row-name').allInnerTexts();
-    assert.equal(rows.length, 2);
+    await page.getByTestId('lead-mcd').filter({ hasText: 'Children under 21, pregnant people and some adults. Everyone else with this status: after the five-year wait.' }).waitFor();
+    const depends = page.getByTestId('group-depends').locator('.status-row');
+    assert.deepEqual(await depends.locator('.status-row-name > strong').allInnerTexts(), ['SSI', 'Medicaid and CHIP']);
+    assert.match(await depends.first().innerText(), /With 40 work quarters after five years/u);
     // Medicare's work credits have a plain page behind them.
     await page.getByTestId('row-program-mcr').getByRole('button').click();
     await page.getByTestId('row-program-mcr').getByRole('link', { name: 'SSA, How You Earn Credits' }).waitFor();
