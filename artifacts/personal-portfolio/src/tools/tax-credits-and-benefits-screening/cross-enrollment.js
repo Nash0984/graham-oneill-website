@@ -35,6 +35,8 @@ export const LINK_SOURCES = {
 
 const MONEY = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 const dollars = (cents) => MONEY.format(Math.round(cents / 100));
+const upperFirst = (words) => `${words.charAt(0).toUpperCase()}${words.slice(1)}`;
+const lowerFirst = (words) => `${words.charAt(0).toLowerCase()}${words.slice(1)}`;
 const plural = (count, one, many) => (count === 1 ? one : many);
 const someOf = (likely, of, who) => (likely === of ? `${of === 1 ? 'the one' : `all ${of}`} ${who}` : `${likely} of ${of} ${who}`);
 
@@ -108,7 +110,19 @@ export function crossEnrollment({ input, who, jurisdiction, county, uses, snap, 
     if (id === 'medicaidAndChip') {
       const likely = medicaidPeople.filter((person) => person.result === 'medicaid' || person.result === 'chip').length;
       const cantTell = medicaidPeople.filter((person) => person.result === 'cant_tell').length;
-      if (likely > 0) return { id, outcome: 'likely', answer: `${someOf(likely, medicaidPeople.length, plural(medicaidPeople.length, 'person', 'people'))}`, nextStep: referred('Medicaid'), opensFrom: null };
+      // An adult over the Medicaid limit whom the jurisdiction's Basic Health Program may cover still has somewhere to apply.
+      const others = medicaidPeople.filter((person) => person.otherProgram);
+      const other = others[0]?.otherProgram ?? null;
+      const otherWho = someOf(others.length, medicaidPeople.length, plural(medicaidPeople.length, 'person', 'people'));
+      const applyForOther = other && `Apply for ${other.name} at ${other.applyAt}.`;
+      if (likely > 0) {
+        return {
+          id, outcome: 'likely', answer: `${someOf(likely, medicaidPeople.length, plural(medicaidPeople.length, 'person', 'people'))}${other ? `. ${upperFirst(other.name)} may cover ${otherWho}` : ''}`,
+          nextStep: `${referred('Medicaid')}${other ? ` For an adult over the Medicaid limit: ${lowerFirst(applyForOther)}` : ''}`, opensFrom: null,
+          ...(other ? { plan: `${PLAN_STEPS.medicaidAndChip} For an adult over the Medicaid limit, apply for ${other.name} at ${other.applyAt}.` } : {}),
+        };
+      }
+      if (other) return { id, outcome: 'cant_tell', answer: `income is over the Medicaid limit, but ${other.name} may cover ${otherWho}`, nextStep: applyForOther, opensFrom: null, plan: applyForOther };
       return unchecked(id, cantTell > 0 ? 'cant_tell' : 'not_likely', cantTell > 0 ? CANT_TELL : 'no one fits a group with income under its limit', 'The Medicaid agency decides.');
     }
     if (id === 'wic') {
@@ -213,7 +227,7 @@ const PLAN_STEPS_WITH_NO_APPLICATION = {
   summerEbt: 'If Summer EBT runs where you live, your child is signed up once you get SNAP or free or reduced price school meals.',
 };
 export const needsNoApplication = (row) => row.nextStep.includes('No application');
-export const planStep = (row) => (needsNoApplication(row) && PLAN_STEPS_WITH_NO_APPLICATION[row.id]) || PLAN_STEPS[row.id];
+export const planStep = (row) => row.plan ?? ((needsNoApplication(row) && PLAN_STEPS_WITH_NO_APPLICATION[row.id]) || PLAN_STEPS[row.id]);
 
 /** The line over the summary: how many programs the one visit checked and how many the family may get. */
 export function summaryLead({ checked, consented, likely, cantTell }, total = PROGRAMS.length) {

@@ -12,6 +12,7 @@
 // both ways, NOT_ASKED_WHILE_PREGNANT and ELECTIONS. tests/tools-households-by-program.test.mjs checks it.
 import { RULES, MEDICAID_AND_CHIP_RULES } from '../benefit-and-tax-rules/rule-files.js';
 import { RuleBook } from '../benefit-and-tax-rules/rule-book.js';
+import { basicHealthProgramFor } from './basic-health-programs.js';
 import { BENEFIT_RULES_DAY, CHILD_RELATIONSHIPS, OTHER_INCOME_NOT_ADDED, inMagiHousehold, isTaxUnitAdult, membersOf } from './households-by-program.js';
 import { JURISDICTIONS } from './jurisdictions.js';
 
@@ -21,8 +22,6 @@ const MONTHS_PER_YEAR = 12;
 const PERCENT_TIMES_MONTHS = 1200;
 const DISREGARD_POINTS = 5;
 const EXPECTED_BABIES = 1;
-/** The ages of the adult group (19 to 64), for the note on a jurisdiction's Basic Health Program. */
-const ADULT_AGES = { from: 19, under: 65 };
 /** CHIP covers children under 19 at most (42 CFR 457.320(a)(2)). */
 const CHIP_CHILD_UNDER_AGE = 19;
 
@@ -228,6 +227,8 @@ function fits(group, facts, notKnown, member, members) {
  */
 /** A group's label inside a sentence: its first letter in lower case, so CHIP stays in capitals. */
 const lowerFirst = (label) => `${label.charAt(0).toLowerCase()}${label.slice(1)}`;
+const upperFirst = (name) => `${name.charAt(0).toUpperCase()}${name.slice(1)}`;
+const DOLLARS = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 
 const OTHER_INCOME_FOR_MAGI = `${OTHER_INCOME_NOT_ADDED} Medicaid counts some kinds, such as Social Security and unemployment, and not others, such as child support and SSI.`;
 
@@ -320,8 +321,10 @@ export function medicaidAndChip(input, evaluation, jurisdictionCode) {
     else if (passing('chip')) { result = 'chip'; reason = 'Income is over the Medicaid limits but at or under the CHIP limit.'; }
     else if (groups.length === 0) { result = 'not_likely'; reason = `${jurisdiction.name} has no Medicaid group for adults like them who are not pregnant and not raising a child.`; }
     else { result = 'not_likely'; reason = `${otherIncome ? 'Wages alone are' : 'Income is'} over the limit for every group they could be in.`; }
-    if (result === 'not_likely' && standards.basic_health_program_adults_up_to && member.age >= ADULT_AGES.from && member.age < ADULT_AGES.under) {
-      reason += ` ${jurisdiction.name} covers adults up to ${standards.basic_health_program_adults_up_to}% of the poverty guideline through its Basic Health Program.`;
+    // Over the Medicaid limit is not the end of it where the jurisdiction runs a Basic Health Program.
+    const otherProgram = result === 'not_likely' ? basicHealthProgramFor(code, { age: member.age, yearlyIncomeCents: input.wagesCents, guidelineCents }) : null;
+    if (otherProgram) {
+      reason += ` ${upperFirst(otherProgram.name)} may cover them: it is for adults ${otherProgram.ages} with no other coverage and income up to ${DOLLARS.format(otherProgram.limitCents / 100)} a year for a family of ${familySize}. This screen does not check that plan's other rules.`;
     }
     if (countyChip && result !== 'medicaid' && magiMethods && member.age >= standards.chip_children_under_age && member.age < countyChip.underAge) {
       reason += ` In ${countyChip.where}, CHIP covers children under ${countyChip.underAge} up to ${standards.chip_children}% of the poverty guideline; this screen asks no county, so it uses the statewide age, under ${standards.chip_children_under_age}.`;
@@ -330,7 +333,7 @@ export function medicaidAndChip(input, evaluation, jurisdictionCode) {
     return {
       key: member.key, label: member.label, age: member.age, familySize, household: household.map((other) => other.label),
       monthlyIncomeCents: incomeNotKnown ? null : monthlyIncomeCents, guidelineCents,
-      groups: groups.map(({ wagesPass, mandatory, ...group }) => group), result, reason,
+      groups: groups.map(({ wagesPass, mandatory, ...group }) => group), result, reason, otherProgram,
     };
   });
 

@@ -174,7 +174,7 @@ test('on January 1, 2027 the Medicare answer for a Cuban or Haitian entrant turn
 });
 
 /** The filled-in intake with both consents signed, moved to another place, open on the expenses screen. */
-async function sampleFamilyIn(place, viewport) {
+async function sampleFamilyIn(place, viewport, opens = 'Expenses, cash and bank accounts') {
   const { page, context } = await site.openPage();
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -194,8 +194,8 @@ async function sampleFamilyIn(place, viewport) {
   await page.goto(`${site.baseURL}/tools/tax-credits-and-benefits-screening?step=household&change=1`);
   await page.getByTestId('select-jurisdiction').selectOption(place);
   await next();
-  // The place adds a question to the expenses screen, so the quality review sends the volunteer there first.
-  await page.getByRole('heading', { level: 1, name: 'Expenses, cash and bank accounts' }).waitFor();
+  // Where the place adds a question to the expenses screen, the quality review sends the volunteer there first.
+  await page.getByRole('heading', { level: 1, name: opens }).waitFor();
   return { page, context, errors, next, review, throughConsents };
 }
 
@@ -257,6 +257,27 @@ test('a family in New York gives where it lives, and the TANF answer says what i
     await page.getByRole('button', { name: 'See the results' }).click();
     await page.getByTestId('text-tanf-answer').filter({ hasText: "Can't tell yet." }).waitFor();
     await page.getByTestId('tanf').getByText("New York's TANF income test turns on which county the family lives in").waitFor();
+    assert.deepEqual(errors, []);
+  } finally {
+    await context.close();
+  }
+});
+
+test('a DC parent over the Medicaid limit is told of the Healthy DC Plan and where to apply', async () => {
+  const { page, context, errors, next, review } = await sampleFamilyIn('DC', { width: 390, height: 844 }, 'Quality review');
+  try {
+    await page.goto(`${site.baseURL}/tools/tax-credits-and-benefits-screening?step=income&change=1`);
+    await page.getByTestId('input-wages').fill('45000');
+    await next();
+    await review();
+    await page.getByRole('button', { name: 'See the results' }).click();
+    // $3,750 a month is over 138 percent of $27,320 ($3,141.80) for the parent, and the year is under 200 percent ($54,640).
+    const parent = page.getByTestId('coverage-filer');
+    await parent.filter({ hasText: 'The Healthy DC Plan may cover them' }).waitFor();
+    assert.match(await parent.innerText(), /Not likely\.[\s\S]*adults 21 to 64 with no other coverage and income up to \$54,640 a year for a family of 3/u);
+    assert.equal(await parent.getByRole('link', { name: 'DC Health Link, Healthy DC Plan' }).getAttribute('href'), 'https://dchealthlink.com/HealthyDCPlan-new-applicants');
+    assert.match(await page.getByTestId('plan-medicaidAndChip').innerText(), /apply for the Healthy DC Plan at DC Health Link\./u);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'the results fit a phone');
     assert.deepEqual(errors, []);
   } finally {
     await context.close();
