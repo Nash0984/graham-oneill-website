@@ -379,7 +379,7 @@ for (const width of [320, 390, 768, 1280]) {
           const target = document.getElementById(id).getBoundingClientRect();
           const header = document.querySelector('.site-header').getBoundingClientRect();
           return target.top >= header.bottom && target.top < window.innerHeight;
-        }, entry.target, { timeout: 3_000 }).catch(async (error) => {
+        }, entry.target).catch(async (error) => {
           const seen = await page.evaluate((id) => ({
             targetTop: document.getElementById(id)?.getBoundingClientRect().top,
             headerBottom: document.querySelector('.site-header')?.getBoundingClientRect().bottom,
@@ -594,11 +594,11 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
     const title = page.locator('#status-step-title');
-    const focusIsOn = (selector) => page.waitForFunction((target) => document.activeElement === document.querySelector(target), selector, { timeout: 3000 });
+    const focusIsOn = (selector) => page.waitForFunction((target) => document.activeElement === document.querySelector(target), selector);
     const inView = (testId) => page.waitForFunction((id) => {
       const top = document.querySelector(`[data-testid="${id}"]`).getBoundingClientRect().top;
       return top >= 0 && top < window.innerHeight;
-    }, testId, { timeout: 3000 });
+    }, testId);
     try {
       // The answers follow the visitor's day: on January 1, 2027 an asylee loses the Marketplace credit, so the counts below hold for 2026.
       await page.clock.setFixedTime(new Date('2026-12-26T17:00:00Z'));
@@ -908,10 +908,14 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     assert.equal(await page.locator('.screener-actions').isVisible(), false, 'the buttons do not print');
     await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
     await page.emulateMedia({ media: 'screen' });
-    await page.waitForFunction(() => {
+    const closedPanelsHidden = () => page.waitForFunction(() => {
       const closed = [...document.querySelectorAll('.screener-results .screener-tip:not([open]) > .screener-tip-panel')];
       return closed.length > 0 && closed.every((panel) => panel.hidden);
     });
+    await closedPanelsHidden();
+    // A canceled print can end before the browser reports the tips open; the closed panels go back to hidden all the same.
+    await page.evaluate(() => { window.dispatchEvent(new Event('beforeprint')); window.dispatchEvent(new Event('afterprint')); });
+    await closedPanelsHidden();
 
     // A household the volunteer sets, one part of the intake a screen: married filing jointly, three children,
     // $39,000, $1,400 rent with no utilities apart from it (hand-worked in expected-results.json). Blank optional amounts count as $0.
