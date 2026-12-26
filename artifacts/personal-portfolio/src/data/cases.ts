@@ -150,7 +150,7 @@ export const CASES: CaseStudy[] = [
   {
     id: 'reentry',
     accent: 'ochre',
-    kicker: 'Campaign for Working Families, Philadelphia, 2021, and Maryland Department of Human Services, 2025 to 2026',
+    kicker: `Campaign for Working Families, Philadelphia, 2021, and Maryland Department of Human Services, ${claimText('career.maryland-range', 'years')}`,
     title: 'Tax help and benefits for people in jail and leaving prison',
     context: 'People in jail or leaving prison often miss the refunds and benefits they qualify for.',
     idea: 'Start benefit applications before release, gather the documents inside, and let agencies share data so benefits work on the first day out.',

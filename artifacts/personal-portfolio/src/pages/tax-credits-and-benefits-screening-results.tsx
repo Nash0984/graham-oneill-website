@@ -401,11 +401,21 @@ export default function Results({ household: input, who, roster, jurisdiction, c
   // A printed result shows every figure and source: the tips open for the print and close again after it.
   useEffect(() => {
     let opened: HTMLDetailsElement[] = [];
+    // A closed tip's panel carries the hidden attribute until the browser reports the tip open, which comes after the page
+    // has printed. The base styles hide it with !important, so a print style can't show it.
+    let shown: HTMLElement[] = [];
     const before = () => {
       opened = [...document.querySelectorAll<HTMLDetailsElement>('.screener-results details:not([open])')];
+      shown = [...document.querySelectorAll<HTMLElement>('.screener-results .screener-tip-panel[hidden]')];
       opened.forEach((details) => { details.toggleAttribute('open', true); });
+      shown.forEach((panel) => { panel.hidden = false; });
     };
-    const after = () => { opened.forEach((details) => { details.toggleAttribute('open', false); }); opened = []; };
+    const after = () => {
+      opened.forEach((details) => { details.toggleAttribute('open', false); });
+      shown.forEach((panel) => { panel.hidden = true; });
+      opened = [];
+      shown = [];
+    };
     window.addEventListener('beforeprint', before);
     window.addEventListener('afterprint', after);
     return () => { window.removeEventListener('beforeprint', before); window.removeEventListener('afterprint', after); };

@@ -11,8 +11,13 @@ const sourceFiles = readdirSync(SRC, { recursive: true }).filter((file) => /\.(?
 const filesUsing = (pattern) => sourceFiles.filter((file) => pattern.test(readFileSync(`${SRC}${file}`, 'utf8'))).map((file) => file.replaceAll('\\', '/')).sort();
 
 test('only the two tools and the video player the privacy statement names use browser storage', () => {
-  assert.deepEqual(filesUsing(/sessionStorage\./), ['pages/medical-exemption-form-checker.tsx', 'pages/tax-credits-and-benefits-screening.tsx']);
-  assert.deepEqual(filesUsing(/localStorage\b|document\.cookie|indexedDB\./), ['components/video-player-settings.ts']);
+  assert.deepEqual(filesUsing(/sessionStorage\b/), ['pages/medical-exemption-form-checker.tsx', 'pages/tax-credits-and-benefits-screening.tsx']);
+  assert.deepEqual(filesUsing(/localStorage\b|document\.cookie|cookieStore\b|indexedDB\b/), ['components/video-player-settings.ts']);
+  // The table under "What your browser keeps" has a row for each of them.
+  const statement = read('../src/pages/privacy-statement.tsx');
+  for (const row of ['META.taxCreditsAndBenefitsScreening.title', 'META.medicalExemptionFormChecker.title', "'Video player'"]) {
+    assert.ok(statement.includes(`          [${row}, '`), `the statement has a row for ${row}`);
+  }
 });
 
 test('pages can send data only to the places the privacy statement names', () => {

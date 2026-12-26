@@ -115,9 +115,20 @@ test('the sample notice gets plain word swaps and keeps its amount and dates', (
   assert.equal(checkText(SAMPLES.notice.text, 'resident', 'en', SAMPLES.notice.source, 'ALL', '2026-12-01').readability.meets_plain_target, false);
 });
 
-test('the offline copy is Graham\'s v3 page, with the same data fingerprint', () => {
+test('the offline copy is Graham\'s v3 page, with the same data and engine', () => {
   const page = readFileSync(new URL(`../public/${OFFLINE_FILE}`, import.meta.url), 'utf8');
-  assert.ok(page.includes(manifest.bundle_sha256));
+  const between = (name) => page.split(`/* BEGIN ${name} */`)[1].split(`/* END ${name} */`)[0].trim();
+  const { manifest: offlineManifest, ...tables } = JSON.parse(between('schema data'));
+  assert.deepEqual(offlineManifest, manifest);
+  assert.deepEqual(Object.keys(tables).sort(), ['bindings', 'entries', 'jurisdictions', 'lint_spec', 'parameters']);
+  // The v3 build leaves out four fields that only its own checks read.
+  const buildOnly = new Set(['source_adapter', 'api_endpoint', 'banned_ui_patterns', 'fr_document_number']);
+  const published = (row) => Object.fromEntries(Object.entries(row).filter(([key]) => !buildOnly.has(key)));
+  for (const [name, table] of Object.entries(tables)) {
+    const data = JSON.parse(readFileSync(new URL(`schema/${name}.json`, TOOL_DIR), 'utf8'));
+    assert.deepEqual(table, name === 'entries' || name === 'parameters' ? data.map(published) : data, name);
+  }
+  assert.equal(between('lint_engine.js'), readFileSync(new URL('lint_engine.js', TOOL_DIR), 'utf8').trim());
   assert.doesNotMatch(page, /<script[^>]+src=/i, 'loads no outside script');
   assert.doesNotMatch(page, /<link[^>]+stylesheet/i, 'loads no outside stylesheet');
 });
@@ -216,10 +227,11 @@ test('web addresses are found by host, and only government hosts and listed Stat
   });
   assert.deepEqual(hidden('SNAP: Questions? Write to help@dhs.pa.gov by Jan 15.').unofficialWebsites, [], 'an email address is not a link');
   assert.equal(isOfficialHost('dhs.xn--p-8sb.gov'), false);
-  // A long run of punctuation is trimmed in linear time and finds no address.
-  const started = Date.now();
-  assert.deepEqual(websitesIn(`${'.'.repeat(50_000)}a ${'('.repeat(50_000)}`), []);
-  assert.ok(Date.now() - started < 1000, 'trimming punctuation does not backtrack');
+  // A long run of punctuation is trimmed in linear time and finds no address. At this length the trim takes about 10
+  // milliseconds and a backtracking one about 18 seconds, so neither a slow nor a fast build machine changes the result.
+  const started = performance.now();
+  assert.deepEqual(websitesIn(`${'.'.repeat(200_000)}a ${'('.repeat(200_000)}`), []);
+  assert.ok(performance.now() - started < 5_000, 'trimming punctuation does not backtrack');
   assert.deepEqual(websitesIn('"(dhs.pa.gov)."'), ['dhs.pa.gov']);
   assert.deepEqual(['dhs.pa.gov', 'compass.state.pa.us', 'www.benefitscal.com', 'peak.my.site.com', 'pa-ebt-unlock.net', 'gov.example.com'].map(isOfficialHost), [true, true, true, true, false, false]);
 });

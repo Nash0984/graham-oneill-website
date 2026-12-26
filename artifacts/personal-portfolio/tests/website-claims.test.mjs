@@ -52,6 +52,15 @@ test("register validation includes overdue outcome evidence", () => {
   ));
 });
 
+// Dec 25, 2026: the build stopped running this command on December 15, and a hard-coded date range went unnoticed.
+// It also fails when a figure's yearly source review is overdue, as lib/website-claims/README.md sets out.
+test("the site's own copy passes the claim-check command", () => {
+  const result = spawnSync(process.execPath, ["--experimental-strip-types", "scripts/check-website-claims.mjs"],
+    { cwd: new URL("..", import.meta.url), encoding: "utf8" });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /Website claim check passed across \d+ copy files/);
+});
+
 test("claim-check command fails and identifies overdue outcome evidence", () => {
   const result = spawnSync(process.execPath, ["--experimental-strip-types", "--input-type=module", "-e", `
     import { getClaim } from "@workspace/website-claims";

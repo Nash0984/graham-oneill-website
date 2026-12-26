@@ -72,7 +72,7 @@ test('answers that rest on the 2025 and 2026 changes stay as checked on December
   }
 });
 
-test('the page labels the proposed rule, credits the USCIS samples and is listed on Tools and the sitemap', () => {
+test('the page names the final tax credit rule, credits the USCIS samples and is listed on Tools and the sitemap', () => {
   assert.match(page, /T\.D\. 10064/);
   assert.match(page, /Nothing you type is sent\./, 'the start screen says nothing is sent, as the other tools do');
   assert.match(page, /Handbook for Employers \(M-274\), section 13\.1/);
@@ -184,7 +184,7 @@ test('the count after the five-year wait includes programs a jurisdiction opens 
   assert.deepEqual(flagged.sort(), ['immigration.mcd.status-answer-lpr.pa', 'immigration.mcd.status-answer-lpr.va']);
 });
 
-test('jurisdiction answers that rest on 2025 and 2026 notices stay as read on December 5, 2026', () => {
+test('jurisdiction answers that rest on 2025 and 2026 notices stay as read by December 25, 2026', () => {
   const rule = (placeId, program, status) => {
     const live = (tablesOn(TODAY).places.get(placeId) ?? []).find((entry) => entry.program === program && entry.statuses.includes(status));
     if (!live) return undefined;

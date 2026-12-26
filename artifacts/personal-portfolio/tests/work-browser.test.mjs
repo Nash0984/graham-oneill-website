@@ -93,6 +93,7 @@ test('mobile navigation opens, closes with Escape, and remains keyboard accessib
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   try {
     await page.goto(`${baseURL}/work`);
+    await page.getByRole('heading', { level: 1 }).waitFor();
     const menu = page.getByTestId('button-menu');
     const nav = page.getByRole('navigation', { name: 'Main' });
 
@@ -126,6 +127,7 @@ test('skip link and the list of example titles work with the keyboard on desktop
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   try {
     await page.goto(`${baseURL}/work`);
+    await page.getByRole('heading', { level: 1 }).waitFor();
     assert.equal(await page.getByTestId('button-menu').isVisible(), false);
     assert.equal(await page.getByRole('navigation', { name: 'Main' }).isVisible(), true);
 
@@ -247,6 +249,7 @@ for (const viewport of [
     const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height }, reducedMotion: 'reduce' });
     try {
       await page.goto(`${baseURL}/work`);
+      await page.getByRole('heading', { level: 1 }).waitFor();
       const cases = page.locator('ol.cases > li');
       assert.equal(await cases.count(), 10);
       assert.equal(await page.getByRole('searchbox').count(), 0);
@@ -376,7 +379,14 @@ for (const width of [320, 390, 768, 1280]) {
           const target = document.getElementById(id).getBoundingClientRect();
           const header = document.querySelector('.site-header').getBoundingClientRect();
           return target.top >= header.bottom && target.top < window.innerHeight;
-        }, entry.target, { timeout: 3_000 });
+        }, entry.target).catch(async (error) => {
+          const seen = await page.evaluate((id) => ({
+            targetTop: document.getElementById(id)?.getBoundingClientRect().top,
+            headerBottom: document.querySelector('.site-header')?.getBoundingClientRect().bottom,
+            scrollY: window.scrollY, address: window.location.href, fonts: document.fonts.status,
+          }), entry.target);
+          throw new Error(`${entry.label} did not land below the header at ${width}px: ${JSON.stringify(seen)}`, { cause: error });
+        });
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
           `${entry.label} must reflow after fonts load at ${width}px`);
       } finally {
@@ -471,7 +481,12 @@ test('Back to top shows after a screen of scrolling and returns to the page head
     await back.waitFor({ state: 'hidden' });
     // A short page never shows it.
     await page.goto(`${baseURL}/contact`);
-    await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight }));
+    await page.getByRole('heading', { level: 1 }).waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => new Promise((resolveFrame) => {
+      window.scrollTo({ top: document.documentElement.scrollHeight });
+      requestAnimationFrame(() => requestAnimationFrame(resolveFrame));
+    }));
     assert.equal(await back.isVisible(), false, 'Contact is too short to need it');
   } finally {
     await page.close();
@@ -579,11 +594,11 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
     const title = page.locator('#status-step-title');
-    const focusIsOn = (selector) => page.waitForFunction((target) => document.activeElement === document.querySelector(target), selector, { timeout: 3000 });
+    const focusIsOn = (selector) => page.waitForFunction((target) => document.activeElement === document.querySelector(target), selector);
     const inView = (testId) => page.waitForFunction((id) => {
       const top = document.querySelector(`[data-testid="${id}"]`).getBoundingClientRect().top;
       return top >= 0 && top < window.innerHeight;
-    }, testId, { timeout: 3000 });
+    }, testId);
     try {
       // The answers follow the visitor's day: on January 1, 2027 an asylee loses the Marketplace credit, so the counts below hold for 2026.
       await page.clock.setFixedTime(new Date('2026-12-26T17:00:00Z'));
@@ -751,9 +766,11 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
   const next = async () => {
     await page.getByRole('button', { name: 'Continue' }).click();
   };
-  // Each explanation sits closed beside the thing it explains; this opens one.
+  // Each explanation sits closed beside the thing it explains; this opens one. The browser reports the tip open in an event
+  // after the click, and only then does the panel show, so a read right after the click can come too soon.
   const openTip = async (testId) => {
     await page.getByTestId(testId).locator(':scope > summary').click();
+    await page.getByTestId(testId).locator(':scope > .screener-tip-panel').waitFor();
   };
   const row = (testId) => page.getByTestId(testId).innerText();
   // A rule's entry in a closed "Rule details" list: its id and the day its version took effect, for a reviewer.
@@ -881,11 +898,24 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     await page.getByText(/over the \$2,960 monthly limit for 3 people/).waitFor();
     // A printed result opens every tip, so its figures and sources are on paper.
     await page.emulateMedia({ media: 'print' });
-    await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+    // Measured in the same step as the print event, because the browser prints straight after it.
+    const panels = await page.evaluate(() => {
+      window.dispatchEvent(new Event('beforeprint'));
+      return [...document.querySelectorAll('.screener-results .screener-tip-panel')].map((panel) => panel.getBoundingClientRect().height);
+    });
     assert.equal(await page.locator('.screener-results details:not([open])').count(), 0, 'printing opens every tip');
+    assert.ok(panels.length > 5 && panels.every((height) => height > 0), 'the panel of every tip prints');
     assert.equal(await page.locator('.screener-actions').isVisible(), false, 'the buttons do not print');
     await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
     await page.emulateMedia({ media: 'screen' });
+    const closedPanelsHidden = () => page.waitForFunction(() => {
+      const closed = [...document.querySelectorAll('.screener-results .screener-tip:not([open]) > .screener-tip-panel')];
+      return closed.length > 0 && closed.every((panel) => panel.hidden);
+    });
+    await closedPanelsHidden();
+    // A canceled print can end before the browser reports the tips open; the closed panels go back to hidden all the same.
+    await page.evaluate(() => { window.dispatchEvent(new Event('beforeprint')); window.dispatchEvent(new Event('afterprint')); });
+    await closedPanelsHidden();
 
     // A household the volunteer sets, one part of the intake a screen: married filing jointly, three children,
     // $39,000, $1,400 rent with no utilities apart from it (hand-worked in expected-results.json). Blank optional amounts count as $0.
@@ -919,8 +949,6 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     await page.getByRole('alert').getByRole('link', { name: 'Select yes, no or not sure for the citizenship and status question.' }).click();
     assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-testid')), 'button-status-yes', 'the summary links to the first answer');
     await openTip('tip-qualified-alien');
-    // The panel shows once the browser reports the tip open, a moment after the click.
-    await page.getByTestId('tip-qualified-alien').getByText(/green card holders/).waitFor();
     // Abuse survivors count under conditions, and the law does not settle protection from torture: "Not sure" is open to both.
     assert.match(await page.getByTestId('tip-qualified-alien').innerText(), /substantial connection between the abuse[\s\S]*Convention Against Torture[\s\S]*Not sure/);
     assert.match(await row('tip-qualified-alien'), /green card holders[\s\S]*A work permit or a Social Security number does not settle it[\s\S]*T\.D\. 10064[\s\S]*8 U\.S\.C\. 1641/);
@@ -1178,7 +1206,9 @@ test('the SNAP check uses the jurisdiction\'s utility allowance, the medical ded
     assert.equal(await page.getByTestId('text-snap-expedited').locator('code').count(), 2, 'both rules sit in the rule details');
     await page.getByTestId('tip-snap').locator(':scope > summary').click();
     const tip = page.getByTestId('tip-snap');
-    await tip.getByText('Standard utility allowance, heating and cooling').waitFor();
+    const allowanceAmount = tip.locator('tr', { hasText: 'Standard utility allowance, heating and cooling' }).locator('td').first();
+    await allowanceAmount.waitFor();
+    assert.equal(await allowanceAmount.textContent(), '$686', 'the check counts the allowance it shows on the expenses screen');
     await tip.getByText('Medical deduction: the State\'s standard, for costs over $35').waitFor();
     assert.equal(await tip.locator('code', { hasText: /^snap\.medical-deduction$/ }).count(), 1);
     assert.ok(await tip.locator('a[href^="https://cdss.ca.gov/"]').count() > 0, 'the allowance links to the State notice');
@@ -1240,7 +1270,7 @@ test('a spouse with only an ITIN: no Earned Income Tax Credit with its reason, a
 });
 
 // T.D. 10064: from tax year 2026 the IRS pays the refunded part of these credits only to a citizen, national or qualified alien.
-for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900]]) {
+for (const [label, width, height] of [['phone', 390, 844], ['tablet', 768, 1000], ['desktop', 1280, 900]]) {
   test(`the status question decides the refund, the year total, the plan and the chart on ${label}`, async () => {
     const { page, errors } = await filledInResults();
     const text = (testId) => page.getByTestId(testId).innerText();
@@ -1337,6 +1367,17 @@ test('consents saved before the forms asked for names are not in effect until th
     assert.match(await page.getByTestId('text-not-checked').innerText(), /lacks the taxpayer's or the tax site's name/);
     assert.match(await page.getByTestId('text-no-referral').innerText(), /lacks the taxpayer's or the tax site's name/);
     assert.equal(await page.getByTestId('basis-snap').count(), 0, 'no check rests on an unnamed consent');
+    // Blank names are not in effect even where the signature was recorded with the names blank.
+    await page.evaluate(() => {
+      const saved = JSON.parse(sessionStorage.getItem('tax-credits-and-benefits-screening'));
+      const { consents } = saved.answers;
+      consents.parties = { taxpayer: '', site: '', preparer: '' };
+      for (const form of ['use', 'disclose']) consents[form].signedFor = `${consents[form].signedFor.split('#')[0]}#||`;
+      sessionStorage.setItem('tax-credits-and-benefits-screening', JSON.stringify(saved));
+    });
+    await page.reload();
+    await page.getByTestId('text-snap-not-checked').waitFor();
+    assert.equal(await page.getByTestId('basis-snap').count(), 0, 'no check rests on a consent signed with the names blank');
     // Typing the names in does not revive the old signature: the taxpayer signs again.
     await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=consents&change=1`);
     await page.getByTestId('input-taxpayer-name').fill('Jordan Rivera');
@@ -1494,6 +1535,8 @@ test('the Medical Exemption Form Checker answers Do I need a form? and builds a 
     assert.equal(await page.getByTestId('letter').isVisible(), true, 'the letter prints');
     assert.equal(await page.locator('.letter-form').isVisible(), false, 'the fields do not print');
     assert.equal(await page.locator('.tool-about').isVisible(), false, 'the rest of the page does not print');
+    const printed = await page.locator('.letter-step > *').evaluateAll((parts) => parts.filter((part) => part.getClientRects().length > 0).map((part) => part.className));
+    assert.deepEqual(printed, ['letter'], 'the title, the introduction and the way back do not print with the letter');
     assert.deepEqual(errors, []);
   } finally {
     await page.close();
@@ -1731,6 +1774,7 @@ test('old Writing and Articles addresses lead to Publications and each note, and
     await page.getByRole('heading', { level: 2, name: 'Notes on this site' }).waitFor();
     assert.equal(new URL(page.url()).hash, '#notes');
     await page.goto(`${baseURL}/resume`);
+    await page.getByRole('heading', { level: 1 }).waitFor();
     assert.equal(await page.locator('#boards ~ ul > li').count(), 3);
   } finally {
     await page.close();

@@ -226,6 +226,9 @@ test('State EITC: a dependent under 3 on December 31 is one the return claims', 
   assert.equal(hasDependentUnderThree(baby.input, baby.who), true);
   const older = family([child(3)], 100000);
   assert.equal(hasDependentUnderThree(older.input, older.who), false);
+  // A 2-year-old who lived here 3 months is not a dependent this return claims (26 U.S.C. 152(c)(1)(B)).
+  const notClaimed = family([child(2, { monthsInHome: 3 }), child(7)], 100000);
+  assert.equal(hasDependentUnderThree(notClaimed.input, notClaimed.who), false);
 });
 
 test('a citation loses the notes on how its text was read and keeps notes on the law', () => {

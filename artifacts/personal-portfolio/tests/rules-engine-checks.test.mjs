@@ -42,9 +42,12 @@ test('the screening page\'s SNAP rule set answers the same as the full rule set'
   const scope = { jurisdiction: 'US', rulesInForceOn: '2026-12-06' };
   const parameters = QC_RULE_FILES['snap.json'].rules.filter((r) => r.kind === 'parameter').map((r) => r.id);
   assert.ok(parameters.length > 20);
+  let compared = 0;
   for (const id of new Set(parameters)) {
     let expected;
     try { expected = evaluate(full, {}, scope, [id]).values[id]; } catch { continue; }
     assert.deepEqual(evaluate(snapOnly, {}, scope, [id]).values[id], expected, id);
+    compared += 1;
   }
+  assert.ok(compared > 20, `only ${compared} rules have a value on this day to compare`);
 });
