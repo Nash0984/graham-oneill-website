@@ -54,7 +54,7 @@ export const META = {
   plainLanguagePublicBenefitsGlossary: {
     title: 'Plain Language Benefits Glossary',
     description:
-      'Find plain words for 259 benefit and tax terms, check a notice or text message, or print a checklist for an IRS letter or a rejected e-file.',
+      'Find plain words for 265 benefit and tax terms, check a notice or text message, or print a checklist for an IRS letter or a rejected e-file.',
   },
   sourceChanges: {
     title: 'Source changes',

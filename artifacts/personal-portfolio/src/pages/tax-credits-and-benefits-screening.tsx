@@ -2,6 +2,7 @@ import '@/styles/uswds-tools.scss';
 import './tax-credits-and-benefits-screening.css';
 import { Suspense, lazy, useCallback, useEffect, useId, useRef, useState, type FormEvent, type ReactNode, type RefObject } from 'react';
 import { Link } from 'wouter';
+import { FilingSeasonFacts, RefundRuleStatus } from '@/components/refund-rule-status';
 import { ToolAbout, ToolBar, ToolFacts, money, ToolWalkthrough } from '@/components/tool-parts';
 import { META } from '@/data/site';
 import { TOOL_VIDEOS } from '@/data/tool-videos';
@@ -739,7 +740,7 @@ export default function TaxCreditsAndBenefitsScreening() {
     <div className="tool-page screener uswds-tool">
       <ToolBar
         name={TOOL_NAME}
-        links={screen === 'start' || screen === 'results' ? [{ href: '#tool-about-title', label: 'How it works' }] : []}
+        links={screen === 'start' || screen === 'results' ? [{ href: '#refund-rule-status', label: 'Refund rule' }, { href: '#tool-about-title', label: 'How it works' }] : []}
       />
 
       <div id="screener" key={screen} className={`screener-screen${question ? ' screener-screen-intake' : ' screener-screen-wide'}${moved ? ' screener-screen-moved' : ''}`}>
@@ -812,7 +813,12 @@ export default function TaxCreditsAndBenefitsScreening() {
                     onChange={(statusAtFiling) => {
                       changeAnswers((current) => ({ ...current, household: { ...current.household, statusAtFiling } }));
                     }}
-                    tip={<Tip summary="Who is a qualified alien?" testId="tip-qualified-alien"><QualifiedAlienWords /></Tip>}
+                    tip={(
+                      <>
+                        <Tip summary="Who is a qualified alien?" testId="tip-qualified-alien"><QualifiedAlienWords /></Tip>
+                        <Tip summary="Where does this rule stand?" testId="tip-refund-rule-status"><RefundRuleStatus /></Tip>
+                      </>
+                    )}
                   />
                 )}
                 </>
@@ -927,6 +933,12 @@ export default function TaxCreditsAndBenefitsScreening() {
         )}
       </div>
 
+      {(screen === 'start' || screen === 'results') && (
+        <>
+          <RefundRuleStatus />
+          <FilingSeasonFacts />
+        </>
+      )}
       {(screen === 'start' || screen === 'results') && (
         <ToolAbout>
           <ToolWalkthrough video={TOOL_VIDEOS['tax-credits-and-benefits-screening']} name={TOOL_NAME} />

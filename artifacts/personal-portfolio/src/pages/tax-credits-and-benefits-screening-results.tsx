@@ -8,6 +8,7 @@ import { LinesTable, RuleDetails, SourceLink, Sources, money, peopleIn } from '@
 import { Tip } from './tax-credits-and-benefits-screening';
 import { ReferralTable, USES, longDate, type ReferralField, type UseId } from './tax-credits-and-benefits-screening-consents';
 import { WhoCounts, inTaxpayerWords } from './tax-credits-and-benefits-screening-household';
+import { REFUND_DATE } from '@/tools/shared-policy-facts/policy-facts';
 import { RefundedPartNote } from './tax-credits-and-benefits-screening-status-question';
 import { filerOrSpouse65, statusLeftOpen, type HouseholdEvaluation, type HouseholdInput } from '@/tools/tax-credits-and-benefits-screening/household.js';
 import { OTHER_INCOME_NOT_ADDED, membersOf, snapHousehold } from '@/tools/tax-credits-and-benefits-screening/households-by-program.js';
@@ -545,6 +546,9 @@ export default function Results({ household: input, who, roster, jurisdiction, c
         {(tax.refundCents > 0 || refundOpen) && (
           <>
             <p>{refundOpen ? 'Any refund' : 'The refund'} should arrive in {months[0]} if the return is filed in {SAMPLE_FAMILY.filedMonthName}.</p>
+            {tax.eitcCents + tax.refundableChildCreditCents > 0 && REFUND_DATE.paragraphs.map((paragraph) => (
+              <p key={paragraph} data-testid="text-refund-date">{paragraph} (<Sources sources={REFUND_DATE.sources} />)</p>
+            ))}
             <Tip summary="Will the refund affect their benefits?" testId="tip-refund-benefits">
               <p>
                 No. Federal law says no federal or federally funded program can count a tax refund as income. It is not
