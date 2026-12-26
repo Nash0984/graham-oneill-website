@@ -73,13 +73,15 @@ export const NEWER_STANDARDS = {
 
 /**
  * Where CHIP covers only some children, by a fact the screen does not ask, so the answer over the Medicaid limit is "can't
- * tell". California has two such programs up to 317% plus 5 (its letter I 26-12, April 20, 2026): one for children under 19
- * in three counties, and one for a child under 2 whose parent had the Medi-Cal Access Program while pregnant. Note 6 of
- * CMS's table, quoted in chip.coverage-group.children.fits, says "certain children" under 2 and names no county.
+ * tell". California has two such programs (its letter I 26-12, April 20, 2026): one for children under 19 in three
+ * counties, and one for a child under 2 whose parent had the Medi-Cal Access Program while pregnant. `rule` gives the limit
+ * by age, county and that coverage, 5 points included. The program names are not in it, so their words are here.
  */
 const CHIP_FOR_SOME_CHILDREN = {
   ca: {
-    underAge: CHIP_CHILD_UNDER_AGE,
+    rule: 'workbook.chip-income-limit.fpl-pct.ca',
+    /** San Francisco, one of the three counties. */
+    oneOfTheCounties: '06075',
     inSomeCounties: "In San Francisco, San Mateo and Santa Clara counties, the County Children's Health Initiative Program covers children under 19",
     forSomeInfants: 'In any county, the Medi-Cal Access Infant Program covers a child under 2 whose parent had the Medi-Cal Access Program while pregnant.',
     source: { label: "California DHCS, CHIP programs and who they cover", url: 'https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/I-26-12.pdf', detail: null },
@@ -198,6 +200,12 @@ function caretakerFacts(adult, child) {
   };
 }
 
+/** What a child's CHIP limit rests on where CHIP covers only some children: the most it can be, and whether a parent's coverage while pregnant can raise it. */
+function someChildrenLimit({ rule, oneOfTheCounties }, age) {
+  const percent = (county, parentHadIt) => value(rule, { age, county_fips: county, born_to_a_mother_in_the_medi_cal_access_program: parentHadIt });
+  return { percent: percent(oneOfTheCounties, false), restsOnParent: percent('', true) > percent('', false) };
+}
+
 /** Whether an adult is a caretaker relative of any child in the home (rule medicaid.caretaker-relative.fits). */
 const isCaretakerRelative = (adult, members) => members.some((child) => child.key !== adult.key
   && value('medicaid.caretaker-relative.fits', caretakerFacts(adult, child)) === true);
@@ -288,7 +296,7 @@ export function medicaidAndChip(input, evaluation, jurisdictionCode) {
     const monthlyIncomeCents = household.some((other) => isTaxUnitAdult(other)) ? Math.round(input.wagesCents / MONTHS_PER_YEAR) : 0;
     const magiMethods = value('medicaid.magi.methods-apply-by-age', { ...NOT_ASKED, age: member.age }) === true;
     const { facts, notKnown } = personFacts(member, members, standards, code);
-    if (someChildren) facts.chip_children_under_age = someChildren.underAge;
+    if (someChildren) facts.chip_children_under_age = CHIP_CHILD_UNDER_AGE;
 
     /** The groups among `groups` the person fits or may fit, each with its standard and whether `known` it fits. */
     const fitting = (groups, extra, extraNotKnown) => groups.map((group) => ({ group, fit: fits(group, { ...facts, ...extra }, [...notKnown, ...extraNotKnown], member, members) }))
@@ -358,9 +366,9 @@ export function medicaidAndChip(input, evaluation, jurisdictionCode) {
       reason = `Income is over the Medicaid limit but at or under the limit for ${program.name}, ${jurisdiction.name}'s CHIP coverage in pregnancy${member.pregnant ? '' : ' and after it'}. ${programWords(program)}`;
     }
     else if (mayPass?.id === CHIP_CHILDREN) {
-      const infant = member.age < standards.chip_children_under_age;
+      const limit = someChildrenLimit(someChildren, member.age);
       result = 'cant_tell';
-      reason = `Income is over the Medicaid limit. ${someChildren.inSomeCounties} up to ${mayPass.standard + mayPass.disregard}% of the poverty guideline. ${infant ? `${someChildren.forSomeInfants} This screen does not ask about either.` : 'This screen does not ask the county.'}`;
+      reason = `Income is over the Medicaid limit. ${someChildren.inSomeCounties} up to ${limit.percent}% of the poverty guideline. ${limit.restsOnParent ? `${someChildren.forSomeInfants} This screen does not ask about either.` : 'This screen does not ask the county.'}`;
     }
     else if (mayPass) {
       const programName = mayPass.program === 'chip' ? 'CHIP' : 'Medicaid';

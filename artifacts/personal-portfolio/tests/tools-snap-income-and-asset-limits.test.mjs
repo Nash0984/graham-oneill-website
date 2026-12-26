@@ -1,17 +1,15 @@
 // The SNAP gross income and asset limits each SNAP agency uses under broad-based categorical eligibility (7 CFR 273.2(j)(2)).
 // Until December 26, 2026 the screen held every household to the federal 130 percent limit, so a family between that limit and
-// its agency's own was told it was not likely to get SNAP. These tests check the printed limits against the poverty guideline,
-// USDA's chart (typed here apart from the site's file) and the shared rules, then hand-worked households on each side of a limit.
+// its agency's own was told it was not likely to get SNAP. These tests check the shared rules' limits against the poverty
+// guideline and USDA's chart (typed here apart from them), then hand-worked households on each side of a limit.
 import './support/qc-platform-hooks.mjs';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 const { payCurve, snapNotLikely, snapScreen } = await import('../src/tools/tax-credits-and-benefits-screening/run-screening.js');
-const { snapLimits } = await import('../src/tools/tax-credits-and-benefits-screening/snap-income-and-asset-limits.js');
+const { limitsRecord, snapLimits } = await import('../src/tools/tax-credits-and-benefits-screening/snap-income-and-asset-limits.js');
 const { JURISDICTIONS } = await import('../src/tools/tax-credits-and-benefits-screening/jurisdictions.js');
 const { SAMPLE_HOUSEHOLD } = await import('../src/tools/tax-credits-and-benefits-screening/sample-family.js');
-const LIMITS = JSON.parse(readFileSync(new URL('../src/tools/tax-credits-and-benefits-screening/snap-income-and-asset-limits.json', import.meta.url), 'utf8'));
 
 /** The 2026 HHS poverty guidelines (91 FR 1797) SNAP uses from October 1, 2026: the first person and each person after. */
 const GUIDELINE = { AK: [19_950, 7_100], HI: [18_360, 6_530], other: [15_960, 5_680] };
@@ -31,19 +29,43 @@ const NO_OPTION = ['ID', 'IN', 'KS', 'MO', 'MS', 'SD', 'TN', 'UT', 'WY'];
 const at = (extra) => snapScreen({ ...SAMPLE_HOUSEHOLD, ...extra });
 const limitsFor = (jurisdiction, extra = {}) => snapLimits({ jurisdiction, size: 3, elderlyOrDisabled: false, earnedCents: 200_000, grossCents: 200_000, ...extra });
 
-test('every printed limit is the percent of the poverty guideline it says, to the dollar or two agencies round by', () => {
-  for (const [code, entry] of Object.entries(LIMITS.jurisdictions)) {
+test('every limit is the percent of the poverty guideline it says, to the dollar or two agencies round by', () => {
+  for (const { code } of JURISDICTIONS) {
+    const record = limitsRecord(code);
+    if (!record) { assert.ok(NO_OPTION.includes(code), code); continue; }
     const [first, more] = GUIDELINE[code] ?? GUIDELINE.other;
-    for (const group of entry.groups) {
-      assert.equal(group.monthlyDollars.length, sizes.length, code);
+    for (const group of record.groups) {
+      const printed = group.gross_income_limit_monthly_cents_by_household_size;
+      // Alabama and Georgia print no table for their 200 percent group, so the screen takes twice USDA's 100 percent table.
+      if (printed === null) { assert.deepEqual([['AL', 'GA'].includes(code), group.gross_income_limit_percent_of_poverty], [true, 200], code); continue; }
       for (const size of sizes) {
-        const exact = ((first + more * (size - 1)) * group.percent) / 100 / 12;
+        const exact = ((first + more * (size - 1)) * group.gross_income_limit_percent_of_poverty) / 100 / 12;
         // Some agencies round the monthly guideline up first and then take the percent, so 200 percent can be $1.67 over.
-        const gap = group.monthlyDollars[size - 1] - exact;
-        assert.ok(gap > -0.51 && gap < 2, `${code}, ${group.percent}%, ${size} people: ${group.monthlyDollars[size - 1]} is not ${exact.toFixed(2)}`);
+        const gap = printed[size] / 100 - exact;
+        assert.ok(gap > -0.51 && gap < 2, `${code}, ${group.gross_income_limit_percent_of_poverty}%, ${size} people: ${printed[size]} is not ${exact.toFixed(2)}`);
       }
     }
-    assert.ok(entry.sources.length > 0 && entry.sources.every((source) => source.url.startsWith('https://')), code);
+    const { incomeSources } = limitsFor(code);
+    assert.ok(incomeSources.length > 0 && incomeSources.every((source) => source.label && source.url.startsWith('https://')), code);
+  }
+});
+
+test('each household type the screen gives a limit to is the one the shared record names, in its order', () => {
+  // The record names each type in words, so a new release that adds, drops or reorders one fails here before a page reads it.
+  const words = (code) => limitsRecord(code).groups.map((group) => group.who);
+  const several = JURISDICTIONS.map((entry) => entry.code).filter((code) => (limitsRecord(code)?.groups.length ?? 0) > 1);
+  assert.deepEqual(several, ['AL', 'AR', 'GA', 'IL', 'NY', 'RI']);
+  const expected = {
+    AL: [/^All households, other than/, /^Households in which all members are elderly or disabled/],
+    AR: [/at least one member is 60 or older or is disabled/, /^Regular households/],
+    GA: [/^All households, other than/, /^Households in which all adult members are elderly or disabled/],
+    IL: [/qualifying member \(60 or older, blind or disabled\)/, /no qualifying member/],
+    NY: [/any member age 60 or older or disabled/, /out-of-pocket dependent care costs/, /^households with earned income/, /^all other households/],
+    RI: [/^Households with a member 60 or older or disabled/, /^Households with no member/],
+  };
+  for (const [code, patterns] of Object.entries(expected)) {
+    assert.equal(words(code).length, patterns.length, code);
+    patterns.forEach((pattern, index) => assert.match(words(code)[index], pattern, code));
   }
 });
 
@@ -52,7 +74,7 @@ test('the percents match USDA\'s chart in every jurisdiction but Ohio, and the r
   assert.deepEqual([...charted.map(([code]) => code), ...NO_OPTION].sort(), JURISDICTIONS.map((entry) => entry.code).sort(), 'every jurisdiction is on one list');
   for (const [code, percent] of charted) assert.equal(limitsFor(code).percent, code === 'OH' ? 200 : percent, code);
   for (const code of NO_OPTION) assert.deepEqual([limitsFor(code).percent, limitsFor(code).categorical], [null, false], code);
-  assert.match(LIMITS.jurisdictions.OH.note, /200 percent since October 1, 2024/);
+  assert.match(limitsFor('OH').note, /200 percent since October 1, 2024/);
 });
 
 test('a limit that depends on who is in the household goes by who is in it', () => {
@@ -90,13 +112,74 @@ test('the limit itself passes and a dollar a month over it does not', () => {
   assert.equal(at({ ...one, wagesCents: 2700 * 12 * 100, snapMemberAges: [68], medicalCents: 100_000 }).eligible, true, 'high medical costs bring net income under the limit');
 });
 
-test('the net income limit does not apply under an agency\'s own gross limit (7 CFR 273.2(j)(2)(v))', () => {
+test('the net income limit does not apply under an agency\'s own gross limit (7 CFR 273.2(j)(2)(v)), where the agency does not keep it', () => {
   // $3,500 - $700 - $217 = $2,583 net, over the $2,277 limit for 3; 30% is $774.90, rounded up to $775; $808 - $775 = $33.
-  for (const jurisdiction of ['PA', 'KY', 'RI']) {
+  for (const jurisdiction of ['PA', 'KY', 'WI']) {
     const snap = at({ wagesCents: 4_200_000, rentCents: 0, jurisdiction });
     assert.deepEqual([snap.eligible, snap.benefitCents], [true, 3300], jurisdiction);
     assert.ok(snap.lines.some((line) => line.label.startsWith('Net income limit') && line.label.includes('does not apply')), jurisdiction);
   }
+});
+
+test('Alabama and Georgia set 200 percent for a household where everyone, or every adult, is 60 or older or disabled', () => {
+  const alone = { filingStatus: 'single', children: 0, snapHouseholdSize: 1 };
+  // $2,400 a month for one person is over 130 percent ($1,729) and under 200 ($2,660). $2,400 - 20% ($480) - $217 is $1,703,
+  // less $148.50 of rent over half of it, is over the $1,330 net limit. Georgia has no net test for one or two people, so the $25 minimum.
+  const older = { ...alone, wagesCents: 2400 * 12 * 100, snapMemberAges: [68] };
+  const georgia = at({ ...older, jurisdiction: 'GA' });
+  assert.deepEqual([georgia.eligible, georgia.benefitCents, georgia.limits.percent, georgia.limits.incomeLimitCents], [true, 2500, 200, 266_000]);
+  assert.deepEqual([at({ ...older, jurisdiction: 'AL' }).failedTest, at({ ...older, jurisdiction: 'SC' }).failedTest], ['net', 'net']);
+  // Under the net limit, both skip the asset test: $1,900 a month and $20,000 in the bank.
+  const saver = { ...alone, wagesCents: 1900 * 12 * 100, snapMemberAges: [68], liquidResourcesCents: 2_000_000 };
+  assert.deepEqual(['AL', 'GA', 'SC'].map((jurisdiction) => at({ ...saver, jurisdiction }).failedTest), [null, null, 'assets']);
+  // Over 200 percent the federal rules are back.
+  assert.equal(at({ ...saver, wagesCents: 2700 * 12 * 100, jurisdiction: 'GA' }).limits.underIncome, false);
+  // Disability benefits count for someone who lives alone, whatever their age.
+  assert.equal(at({ ...older, snapMemberAges: [45], disabilityBenefits: true, jurisdiction: 'GA' }).limits.percent, 200);
+});
+
+test('Georgia looks at the adults and Alabama at everyone in the household', () => {
+  const pair = { snapHouseholdSize: 2, wagesCents: 2800 * 12 * 100, liquidResourcesCents: 1_000_000 };
+  const withChild = { ...pair, snapMemberAges: [66, 12] };
+  assert.deepEqual([at({ ...withChild, jurisdiction: 'GA' }).limits.percent, at({ ...withChild, jurisdiction: 'AL' }).limits.percent], [200, 130]);
+  const couple = { ...pair, snapMemberAges: [66, 61] };
+  assert.deepEqual([at({ ...couple, jurisdiction: 'GA' }).limits.percent, at({ ...couple, jurisdiction: 'AL' }).limits.percent], [200, 200]);
+  const younger = { ...pair, snapMemberAges: [66, 50] };
+  assert.deepEqual([at({ ...younger, jurisdiction: 'GA' }).limits.percent, snapNotLikely(at({ ...younger, jurisdiction: 'GA' })).nextStep], [130, 'The SNAP agency decides.']);
+  // The intake asks whether anyone gets disability benefits and not who, so the screen says when the higher limit would apply.
+  const someone = at({ ...younger, disabilityBenefits: true, jurisdiction: 'GA' });
+  assert.equal(someone.eligible, false);
+  assert.match(snapNotLikely(someone).nextStep, /^Apply anyway if every adult in the household is 60 or older or gets disability benefits: Georgia's limit is then \$3,608 a month, with no limit on cash and bank accounts\./);
+  assert.equal(at({ ...younger, disabilityBenefits: true, jurisdiction: 'SC' }).limits.higher, null);
+});
+
+test('an agency that keeps the net income test under its own limit applies it, for the household sizes it names', () => {
+  // $3,300 a month for 3 leaves $2,423 after costs, over the $2,277 net limit, though 30% of it would still leave an $81 SNAP amount.
+  const family = { wagesCents: 3_960_000 };
+  for (const jurisdiction of ['LA', 'NE', 'NM', 'RI', 'VT']) {
+    const snap = at({ ...family, jurisdiction });
+    assert.deepEqual([snap.limits.underIncome, snap.eligible, snap.benefitCents, snap.failedTest], [true, false, 0, 'net'], jurisdiction);
+    assert.equal(snapNotLikely(snap).lead, 'After costs, their income is over the $2,277 monthly limit for 3 people.', jurisdiction);
+    assert.ok(snap.lines.some((line) => line.label === 'Net income limit for 3 people (100% of poverty)' && line.sources.length > 2), jurisdiction);
+    assert.equal(snap.lines.at(-1).cents, 0, jurisdiction);
+    assert.match(snapNotLikely(snap).nextStep, jurisdiction === 'RI' ? /^One part of Rhode Island's rule lifts this limit/ : /^Higher rent/, jurisdiction);
+    // One or two people over it still get the $25 minimum.
+    const one = at({ filingStatus: 'single', children: 0, snapHouseholdSize: 1, rentCents: 50_000, wagesCents: 2150 * 12 * 100, jurisdiction });
+    assert.deepEqual([one.eligible, one.benefitCents], [true, 2500], jurisdiction);
+  }
+  assert.equal(at({ ...family, jurisdiction: 'PA' }).benefitCents, 8100, 'Pennsylvania has no net test under its limit');
+  // Georgia's net test is for three or more people, and Arkansas's is for every size.
+  const three = { wagesCents: 3300 * 12 * 100, snapMemberAges: [70, 66, 62] };
+  assert.equal(at({ ...three, jurisdiction: 'GA' }).failedTest, 'net');
+  assert.equal(at({ filingStatus: 'single', children: 0, snapHouseholdSize: 1, snapMemberAges: [68], rentCents: 50_000, wagesCents: 2150 * 12 * 100, jurisdiction: 'AR' }).failedTest, 'net');
+});
+
+test('the screen applies a net income test wherever the shared record says the agency does', () => {
+  const says = JURISDICTIONS.map((entry) => entry.code).filter((code) => limitsRecord(code)?.net_income_test_applies === true);
+  assert.deepEqual(says, ['AL', 'AR', 'LA', 'NE', 'NM', 'OK', 'RI']);
+  // Georgia and Vermont are added from their own pages: the record says no for Georgia and leaves Vermont open.
+  const applied = JURISDICTIONS.map((entry) => entry.code).filter((code) => limitsFor(code).netTest);
+  assert.deepEqual(applied, ['AL', 'AR', 'GA', 'LA', 'NE', 'NM', 'OK', 'RI', 'VT']);
 });
 
 test('the asset limit is the agency\'s own, the federal one or none', () => {

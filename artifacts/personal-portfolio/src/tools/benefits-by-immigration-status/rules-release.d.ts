@@ -10,5 +10,6 @@ export const IMMIGRATION_RULES: ImmigrationRuleRecord[];
 export const RELEASE_COMMIT: string;
 export function versionOn(record: ImmigrationRuleRecord, date: string): RuleVersion | undefined;
 export function tablesOn(date: string, records?: ImmigrationRuleRecord[]): { federal: Map<string, FederalAnswer>; places: Map<string, PlaceRuleAnswer[]> };
+export function placeRulesOn<Text extends { id: string; answer?: string }>(placeId: string, texts: readonly Text[], date: string): { rule: PlaceRuleAnswer; text: Text }[];
 export function federalAnswerOn(programId: string, statusId: string, date: string): FederalAnswer | undefined;
 export function opensAfterTheWait(federalAnswer: string | undefined, placeRule?: { answer: string; opensAfterWait?: boolean }): boolean;

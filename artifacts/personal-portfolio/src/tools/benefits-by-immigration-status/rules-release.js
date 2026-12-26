@@ -66,18 +66,29 @@ export function tablesOn(date, records = IMMIGRATION_RULES) {
     if (fed) {
       for (const entry of version.logic.cases) federal.set(`${fed[1]}/${entry.when.args[1]}`, { answer: entry.then, basis: basisOf(entry, version), proposed: version.status === 'draft' });
     } else if (place) {
-      const answers = new Set(version.logic.cases.map((entry) => entry.then));
-      if (answers.size !== 1) throw new Error(`${record.id} gives more than one answer; the page reads one answer per jurisdiction rule.`);
       const list = places.get(place[2]) ?? [];
-      const seen = new Set();
-      const basis = version.logic.cases.flatMap((entry) => basisOf(entry, version)).filter((item) => { const k = `${item.label}|${item.url}|${item.quote}`; return seen.has(k) ? false : seen.add(k); });
-      list.push({ id: record.id, program: place[1], statuses: version.logic.cases.map((entry) => entry.when.args[1]), answer: [...answers][0], sources: basis });
+      // A rule can answer its statuses differently, such as California's Medi-Cal for TPS and for a U visa: one entry for each answer.
+      for (const answer of new Set(version.logic.cases.map((entry) => entry.then))) {
+        const cases = version.logic.cases.filter((entry) => entry.then === answer);
+        const seen = new Set();
+        const basis = cases.flatMap((entry) => basisOf(entry, version)).filter((item) => { const k = `${item.label}|${item.url}|${item.quote}`; return seen.has(k) ? false : seen.add(k); });
+        list.push({ id: record.id, program: place[1], statuses: cases.map((entry) => entry.when.args[1]), answer, sources: basis });
+      }
       places.set(place[2], list);
     }
   }
   const built = { federal, places };
   if (key) tables.set(key, built);
   return built;
+}
+
+/**
+ * A jurisdiction's rules on a day, each joined to its page words (an entry of jurisdiction-rules.json) by rule id, and by `answer`
+ * where the rule gives more than one. A rule with no version in force that day is left out.
+ */
+export function placeRulesOn(placeId, texts, date) {
+  const live = tablesOn(date).places.get(placeId) ?? [];
+  return texts.flatMap((text) => live.filter((rule) => rule.id === text.id && (text.answer === undefined || text.answer === rule.answer)).map((rule) => ({ rule, text })));
 }
 
 /** The federal answer for a program and a status on a day: { answer, basis[], proposed }, or undefined when the rules have none. */
