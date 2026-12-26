@@ -176,7 +176,7 @@ test('payment accuracy is one case among many and claims no error-rate result', 
 test('Work and Publications keep each figure in the source\'s own wording', () => {
   // Nov 30, 2026 review: one style per figure; sentences that quote a source use its figure.
   const sunbucks = CASES.find(({ id }) => id === 'sunbucks');
-  assert.match(sunbucks.outcome, /delivered texts to 170,700 phone numbers/);
+  assert.match(sunbucks.outcome, /delivered more than 170,700 texts/);
   assert.match(sunbucks.outcome, /about \$5\.5 million in estimated federal food assistance/);
   assert.doesNotMatch(JSON.stringify(sunbucks), /six months|same call|texted 170,700 households/);
   const yei = CASES.find(({ id }) => id === 'yei');

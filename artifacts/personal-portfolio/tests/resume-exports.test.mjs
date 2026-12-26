@@ -249,7 +249,7 @@ test("resume exports match the source wording and list the focus areas as plain 
     .replace(/<[^>]+>/g, " ")
     .replace(/\s+/g, " ");
   for (const text of [pdf, docx]) {
-    assert.match(text, /texts delivered to 170,700 phone numbers/);
+    assert.match(text, /more than 170,700 texts delivered/);
     assert.match(text, /about \$5\.5 million in estimated federal food assistance/);
     assert.match(text, /Mar 2013 to Aug 2015/);
     assert.match(text, /software built on program rules/);
