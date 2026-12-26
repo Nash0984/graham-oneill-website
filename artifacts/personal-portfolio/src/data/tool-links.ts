@@ -19,7 +19,8 @@ export const TOOL_LINK_SETTINGS: Record<ToolLinkId, string> = {
 export const DEFAULT_TOOL_LINKS: ToolLinks = {
   policyNavigator: 'https://navigator.appliedpolicysystems.com',
   qcPlatform: 'https://qc.appliedpolicysystems.com',
-  partnerReporting: 'https://verify.appliedpolicysystems.com',
+  // The Apply page is the part a visitor can use with no sign-in; the site's front page is for staff.
+  partnerReporting: 'https://verify.appliedpolicysystems.com/apply',
   // The program case system has no public address yet, so its row says it is not available until a build setting names one.
   programCases: '',
 };

@@ -240,7 +240,7 @@ test('Tools lists partner change reporting at its public address and names no JA
   // Dec 12, 2026: tool addresses are build settings (src/data/tool-links.ts), not constants in the page.
   const links = readFileSync(new URL('../src/data/tool-links.ts', import.meta.url), 'utf8');
   // Dec 19, 2026: cpvp.appliedpolicysystems.com has no DNS record; the tool answers at verify.appliedpolicysystems.com.
-  assert.match(links, /partnerReporting: 'https:\/\/verify\.appliedpolicysystems\.com',/);
+  assert.match(links, /partnerReporting: 'https:\/\/verify\.appliedpolicysystems\.com\/apply',/);
   assert.doesNotMatch(links, /cpvp\./);
   assert.match(tools, /linkId: 'partnerReporting',/);
   // Dec 19, 2026: Graham approved the name "Community partner reporting system" and the button "Open the partner
@@ -264,9 +264,12 @@ test('Tools lists partner change reporting at its public address and names no JA
   // Dec 12, 2026: the app has a public Apply for benefits page (one screening into one application, no sign-in; which
   // programs it offers depends on where the person lives), a public API directory, and staff ex parte renewals that
   // default to Medicaid. The row names all three (Graham's Dec 6 rule that copy about a tool stays current with it).
-  assert.match(partnerRow, /Households apply for several benefits and tax credits in one place, including Philadelphia city programs/);
+  // Dec 26, 2026: the public Apply page checks six federal programs for a made-up agency and shows the 7-day SNAP rule.
+  assert.match(partnerRow, /Households apply for six programs at once, including SNAP, Medicaid, WIC and heating help/);
+  assert.match(partnerRow, /whether SNAP can come within 7 days/);
+  assert.doesNotMatch(partnerRow, /tax credits|Philadelphia/);
   assert.doesNotMatch(partnerRow, /\b41\b/);
-  assert.match(partnerRow, /The program list and the API directory are open to anyone/);
+  assert.match(partnerRow, /Anyone can try the application with a made-up agency, and nothing typed there is saved/);
   assert.match(partnerRow, /review Medicaid records before asking for more/);
   assert.doesNotMatch(partnerRow, /Maryland|\bfiled with\b/);
   const ownSiteRows = tools.match(/where: OWN_SITE,/g) ?? [];
