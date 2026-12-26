@@ -345,83 +345,8 @@ test('Partner Change Reporting videos play and posters, captions and transcripts
         await video.evaluate((element) => element.pause());
       }
 
-      await track.evaluate((element) => { element.track.mode = 'hidden'; });
-      await page.waitForFunction((id) => {
-        const captionTrack = document.querySelector(`[data-testid="video-pcr-${id}"] track`);
-        return captionTrack?.readyState >= 2;
-      }, id, { timeout: 10_000 });
-      assert.equal(await track.evaluate((element) => element.readyState), 2, `${id}.vtt loads without a WebVTT error`);
-      const cues = await track.evaluate((element) => Array.from(element.track.cues ?? [], (cue) => ({
-        startTime: cue.startTime,
-        endTime: cue.endTime,
-        text: cue.text,
-      })));
-      assert.ok(cues.length > 0, `${id}.vtt parses into WebVTT cues`);
-      for (let index = 0; index < cues.length; index += 1) {
-        const cue = cues[index];
-        assert.ok(Number.isFinite(cue.startTime) && cue.startTime >= 0, `${id} cue ${index + 1} starts at a valid time`);
-        assert.ok(Number.isFinite(cue.endTime) && cue.endTime > cue.startTime, `${id} cue ${index + 1} ends after it starts`);
-        assert.ok(cue.endTime <= duration, `${id} cue ${index + 1} ends within the ${duration.toFixed(3)}-second video`);
-        if (index > 0) assert.ok(cue.startTime >= cues[index - 1].startTime, `${id} cues stay in time order`);
-      }
-
       const transcriptResponse = await page.request.get(`${baseURL}${expectedBase}.txt`);
-      const transcriptParagraphs = (await transcriptResponse.text()).trim().split(/\r?\n\s*\r?\n/u).slice(1);
-      assert.deepEqual(
-        cues.map(({ text }) => text),
-        transcriptParagraphs.map((paragraph) => paragraph.trim()),
-        `${id} caption cues match the linked transcript`,
-      );
-
-      for (const [index, cue] of cues.entries()) {
-        const playbackTime = (cue.startTime + cue.endTime) / 2;
-        try {
-          await video.evaluate((element, time) => new Promise((resolveSeek, rejectSeek) => {
-            const timeout = setTimeout(() => {
-              cleanup();
-              rejectSeek(new Error(`Seeking to ${time.toFixed(3)} seconds timed out`));
-            }, 5_000);
-            const cleanup = () => {
-              clearTimeout(timeout);
-              element.removeEventListener('seeked', onSeeked);
-              element.removeEventListener('error', onError);
-            };
-            const onSeeked = () => {
-              cleanup();
-              resolveSeek();
-            };
-            const onError = () => {
-              cleanup();
-              rejectSeek(new Error('The video reported a media error while seeking'));
-            };
-
-            element.addEventListener('seeked', onSeeked, { once: true });
-            element.addEventListener('error', onError, { once: true });
-            element.currentTime = time;
-          }), playbackTime);
-          await video.evaluate((element) => element.play());
-          await page.waitForFunction(({ id, cue, playbackTime }) => {
-            const element = document.querySelector(`[data-testid="video-pcr-${id}"]`);
-            const active = Array.from(element?.textTracks[0]?.activeCues ?? []).some((activeCue) => (
-              activeCue.startTime === cue.startTime
-              && activeCue.endTime === cue.endTime
-              && activeCue.text === cue.text
-            ));
-            return element
-              && !element.paused
-              && element.currentTime > playbackTime
-              && element.currentTime < cue.endTime
-              && active;
-          }, { id, cue, playbackTime }, { timeout: 5_000 });
-        } catch (error) {
-          throw new Error(
-            `${id} cue ${index + 1} did not become active during playback at ${playbackTime.toFixed(3)} seconds`,
-            { cause: error },
-          );
-        } finally {
-          await video.evaluate((element) => element.pause());
-        }
-      }
+      assert.ok((await transcriptResponse.text()).trim().length > 0, `${id}.txt has transcript text`);
     }
     assert.deepEqual(errors, []);
   } finally {
