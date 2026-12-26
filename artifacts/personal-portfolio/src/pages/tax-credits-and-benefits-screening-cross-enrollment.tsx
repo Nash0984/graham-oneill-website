@@ -150,7 +150,7 @@ export function FamilyPlan(props: SummaryProps & { refundWords: string }) {
         <p data-testid="text-family-plan-empty">No benefits check found a program to follow up. The return goes ahead at this site.</p>
       ) : (
         <>
-          <p>What to do next for each program the checks found. Each agency decides.</p>
+          <p>What to do next for each program the family may get or that the checks can't tell yet. Each agency decides.</p>
           <ol className="usa-list screener-plan-list">
             {steps.map((row) => (
               <li key={row.id} data-testid={`plan-${row.id}`}>

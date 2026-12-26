@@ -16,7 +16,7 @@ import { RuleBook } from '../benefit-and-tax-rules/rule-book.js';
 import { basicHealthProgramFor } from './basic-health-programs.js';
 import { BENEFIT_RULES_DAY, CHILD_RELATIONSHIPS, OTHER_INCOME_NOT_ADDED, inMagiHousehold, isTaxUnitAdult, membersOf } from './households-by-program.js';
 import { JURISDICTIONS } from './jurisdictions.js';
-import { MINOR_UNDER_AGE, pregnancyProgramFor } from './pregnancy-programs.js';
+import { MINOR_UNDER_AGE, PREGNANCY_PREFIX, PREGNANCY_READ_ON, pregnancyProgramFor, pregnancyProgramWhateverTheStatus } from './pregnancy-programs.js';
 
 const BOOK = new RuleBook([...RULES, ...MEDICAID_AND_CHIP_RULES]);
 const STANDARDS_PREFIX = 'medicaid.magi-income-standards.';
@@ -47,8 +47,7 @@ const COVERAGE_GROUPS = [
 const MEDICAID_GROUPS = COVERAGE_GROUPS.filter((group) => group.program === 'medicaid' && group.id !== 'adults');
 const ADULT_GROUP = COVERAGE_GROUPS.find((group) => group.id === 'adults');
 const CHIP_GROUPS = COVERAGE_GROUPS.filter((group) => group.program === 'chip');
-/** Each jurisdiction's limit for CHIP from conception to the end of pregnancy, and the group it makes where it covers more people. */
-const CONCEPTION_PERCENTS = 'chip.param.conception-to-end-of-pregnancy-income-percent-by-jurisdiction';
+/** The group CHIP from conception to the end of pregnancy makes where its limit is over Medicaid's. */
 const CHIP_CONCEPTION = 'chip-conception';
 const CHIP_IN_PREGNANCY = new Set(['chip-pregnant', CHIP_CONCEPTION]);
 
@@ -58,18 +57,6 @@ const CHIP_IN_PREGNANCY = new Set(['chip-pregnant', CHIP_CONCEPTION]);
  * own standard (Minnesota DHS Eligibility Policy Manual 2.2.3.3).
  */
 const JURISDICTION_STANDARD_RULES = { mn: { medicaid_young_adults_19_and_20: 'medicaid.mn.income-limit-percent.young-adults-19-to-20' } };
-
-/**
- * Standards an agency has raised since the shared record was made. Nevada's limit for pregnant women went from 160% to 200%
- * on July 1, 2025 (its State plan amendment NV-25-0006). Take an entry out once the shared rules hold it; the test says when.
- */
-export const NEWER_STANDARDS = {
-  nv: {
-    standards: { medicaid_pregnant_women: 200 },
-    words: "Nevada's limit for pregnant women is newer: 200% of the poverty guideline since July 1, 2025",
-    source: { label: 'CMS, Nevada State plan amendment 25-0006', url: 'https://www.medicaid.gov/medicaid/spa/downloads/NV-25-0006.pdf', detail: null },
-  },
-};
 
 /**
  * Where CHIP covers only some children, by a fact the screen does not ask, so the answer over the Medicaid limit is "can't
@@ -84,7 +71,7 @@ const CHIP_FOR_SOME_CHILDREN = {
     oneOfTheCounties: '06075',
     inSomeCounties: "In San Francisco, San Mateo and Santa Clara counties, the County Children's Health Initiative Program covers children under 19",
     forSomeInfants: 'In any county, the Medi-Cal Access Infant Program covers a child under 2 whose parent had the Medi-Cal Access Program while pregnant.',
-    source: { label: "California DHCS, CHIP programs and who they cover", url: 'https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/I-26-12.pdf', detail: null },
+    source: { label: "California DHCS, CHIP programs and who they cover", url: 'https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/I-26-12.pdf', detail: null, checkedOn: '2026-12-26' },
   },
 };
 const CHIP_CHILDREN = 'chip-children';
@@ -145,7 +132,11 @@ const NO_CHILD = { key: 'no-child', relation: 'not_related', livesHere: false, a
 export const STANDARDS_IDS = MEDICAID_AND_CHIP_RULES.map((rule) => rule.id).filter((id) => id.startsWith(STANDARDS_PREFIX));
 export { JURISDICTIONS };
 
-const explain = (id) => BOOK.explain(id, BENEFIT_RULES_DAY);
+/** The pregnancy records were read from their pages on one day, which the browser's copy leaves out; the other rules' links take the site's own link check. */
+const explain = (id) => {
+  const explained = BOOK.explain(id, BENEFIT_RULES_DAY);
+  return id.startsWith(PREGNANCY_PREFIX) ? { ...explained, sources: explained.sources.map((source) => ({ ...source, checkedOn: PREGNANCY_READ_ON })) } : explained;
+};
 const value = (id, facts) => BOOK.value(id, facts, BENEFIT_RULES_DAY);
 const RULES_BY_ID = new Map([...RULES, ...MEDICAID_AND_CHIP_RULES].map((rule) => [rule.id, rule]));
 const factsReadCache = new Map();
@@ -266,6 +257,16 @@ const upperFirst = (name) => `${name.charAt(0).toUpperCase()}${name.slice(1)}`;
 const programWords = (program) => [
   program.covers,
   program.onlyWith === null ? 'It covers someone with or without other health insurance.' : `It is only for someone with ${program.onlyWith}. This screen does not ask about other insurance.`,
+  program.cost && `Cost: ${lowerFirst(program.cost)}`,
+  program.statusNote?.full,
+].filter(Boolean).join(' ');
+/** The same for a person whose status is open: the program can cover the pregnancy whatever the status, or because the status keeps them out of Medicaid. */
+const whateverTheStatusWords = (program) => [
+  `${upperFirst(program.name)} can cover a pregnancy at this income ${program.anyStatus ? 'whatever the person\'s immigration status' : 'for someone whose immigration status keeps them out of Medicaid'}.`,
+  program.covers,
+  program.insuranceRule && `Its rule on other insurance, which this screen does not ask about: ${lowerFirst(program.insuranceRule)}`,
+  program.cost && `Cost: ${lowerFirst(program.cost)}`,
+  program.statusNote?.full,
 ].filter(Boolean).join(' ');
 const DOLLARS = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 
@@ -275,8 +276,7 @@ const OTHER_INCOME_FOR_MAGI = `${OTHER_INCOME_NOT_ADDED} Medicaid counts some ki
 export function medicaidAndChip(input, evaluation, jurisdictionCode) {
   const code = jurisdictionCode.toLowerCase();
   const standardsId = `${STANDARDS_PREFIX}${code}`;
-  const newer = NEWER_STANDARDS[code] ?? null;
-  const standards = { ...value(standardsId, {}), ...newer?.standards };
+  const standards = value(standardsId, {});
   const pregnancyProgram = pregnancyProgramFor(code);
   const jurisdiction = JURISDICTIONS.find((entry) => entry.code === jurisdictionCode.toUpperCase());
   const married = input.maritalStatus === 'married';
@@ -345,7 +345,7 @@ export function medicaidAndChip(input, evaluation, jurisdictionCode) {
       // CHIP from conception is for the pregnancy of someone not found eligible for Medicaid. The child to be born is the one
       // it covers, so its 5 point disregard does not turn on the pregnant person's own CHIP group.
       const conception = pregnancyProgram?.fromConception && member.pregnant && foundFact.x_found_eligible_or_potentially_eligible_for_medicaid !== true
-        ? [{ program: 'chip', id: CHIP_CONCEPTION, rule: CONCEPTION_PERCENTS, mandatory: false, label: 'Pregnancy, from conception to its end', standard: value(CONCEPTION_PERCENTS, {})[code.toUpperCase()], fitsKnown: foundNotKnown.length === 0 }] : [];
+        ? [{ program: 'chip', id: CHIP_CONCEPTION, rule: `${PREGNANCY_PREFIX}${code}`, mandatory: false, label: 'Pregnancy, from conception to its end', standard: pregnancyProgram.upToPercent, fitsKnown: foundNotKnown.length === 0 }] : [];
       groups = [...medicaid, ...tested(fitting(chipGroups, foundFact, foundNotKnown)), ...tested(conception)];
     }
     const incomeNotKnown = unknownIncome.length > 0 || otherIncome;
@@ -354,9 +354,18 @@ export function medicaidAndChip(input, evaluation, jurisdictionCode) {
     const inPregnancy = groups.find((group) => CHIP_IN_PREGNANCY.has(group.id) && group.pass && group.fitsKnown);
     const forAnyChild = groups.some((group) => group.id === CHIP_CHILDREN && group.pass && group.fitsKnown);
 
+    // With the status question open or answered no, a pregnancy can still be covered, whatever the status or because of it.
+    const openStatusProgram = member.pregnant && !member.citizenOrResident && !incomeNotKnown
+      ? pregnancyProgramWhateverTheStatus(code, (percent) => value('medicaid.magi-income-at-or-under-standard', {
+        magi_income: monthlyIncomeCents, income_standard_percent_fpl: percent, group_has_highest_income_standard: true, ...family, ...place,
+      }) === true) : null;
+
     let result; let reason; let program = null;
     if (!magiMethods) { result = 'cant_tell'; reason = 'Medicaid for people 65 or older uses other income and savings rules, which this screen does not cover.'; }
-    else if (!member.citizenOrResident) { result = 'cant_tell'; reason = 'Medicaid and CHIP depend on which immigration status a person has, and this screen does not ask that.'; }
+    else if (!member.citizenOrResident) {
+      result = 'cant_tell'; program = openStatusProgram;
+      reason = `Medicaid and CHIP depend on which immigration status a person has, and this screen does not ask that.${program ? ` ${whateverTheStatusWords(program)}` : ''}`;
+    }
     else if (unknownIncome.includes(member)) { result = 'cant_tell'; reason = 'This screen asks only the filer\'s wages, not this person\'s own income.'; }
     else if (unknownIncome.length > 0) { result = 'cant_tell'; reason = `Their Medicaid household includes ${unknownIncome.map((other) => other.label).join(' and ')}, whose income this screen does not ask.`; }
     else if (otherIncome && groups.some((group) => group.wagesPass)) { result = 'cant_tell'; reason = `Wages alone are at or under a limit they could use. ${OTHER_INCOME_FOR_MAGI}`; }
@@ -398,11 +407,11 @@ export function medicaidAndChip(input, evaluation, jurisdictionCode) {
   });
 
   return {
-    jurisdiction, asOf: standards.as_of, newerLimit: newer && { words: newer.words, source: newer.source }, people,
+    jurisdiction, asOf: standards.as_of, people,
     rules: [
       standardsId, ...Object.values(JURISDICTION_STANDARD_RULES[code] ?? {}), 'medicaid.magi-household.member', 'medicaid.magi.family-size', 'medicaid.magi.poverty-guideline-for-family-size',
       'medicaid.magi.methods-apply-by-age', 'medicaid.dependent-child.fits', 'medicaid.caretaker-relative.fits',
-      ...COVERAGE_GROUPS.map((group) => group.rule), ...(pregnancyProgram?.fromConception ? [CONCEPTION_PERCENTS] : []), 'medicaid.magi.group-gets-five-point-disregard', 'medicaid.magi-income-at-or-under-standard',
+      ...COVERAGE_GROUPS.map((group) => group.rule), ...(BOOK.rules.has(`${PREGNANCY_PREFIX}${code}`) && members.some((member) => member.pregnant) ? [`${PREGNANCY_PREFIX}${code}`] : []), 'medicaid.magi.group-gets-five-point-disregard', 'medicaid.magi-income-at-or-under-standard',
     ].map(explain),
   };
 }
