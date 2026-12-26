@@ -216,7 +216,7 @@
     "rules-engine/qc-platform/settings/rules/state-income-policy.json": "3b006d9d62ddb5c377e006c37a95bb284f23142e66eba353e823c7585910cb1b",
     "rules-engine/snap-figures-alaska-and-hawaii.json": "ac4d0d512a8e0eeeb08e1e0e2cfa15f3e3a35ab5c12b372fc3daa4d1d0d71231",
     "rules-engine/z3-solver-stand-in.js": "84adc35ee457dd10617d35fd903fe6bb4182876083b68475d7c93c187345c254",
-    "shared-policy-facts/policy-facts.json": "3f910f9b0936eb3af8015e2935c915d46bb21aa22e13efd01820046bcd42776e",
+    "shared-policy-facts/policy-facts.json": "5275ae28af1b0409b7d69c5f03855afcafec178d585685514781622b66476f0a",
     "shared-policy-facts/policy-facts.ts": "937144e205ba0e3277e72ae7d94bec588e5836171041686f8ef19060db15919d",
     "source-changes.json": "19fb403d90820be45c46c6be9fa90b42d8cc5ff8e7e5d679eae0b2b844ce32f5",
     "source-link-checks.json": "816b0223254222663d1230ca8f1b94ae5e85843fab57dd6d13db60119c6e0ee1",

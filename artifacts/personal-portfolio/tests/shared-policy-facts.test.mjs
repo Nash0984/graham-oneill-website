@@ -104,3 +104,11 @@ test('the Form 1040 question and its lawsuit stay apart from Schedule 3-A and th
   assert.match(note, /two questions, on two forms/);
   assert.match(note, /FORM_1040_QUESTION\.paragraphs/);
 });
+
+test('links to statutes and regulations go to the official government copies', () => {
+  const law = Object.values(SOURCES).filter((source) => /U\.S\.C\.|CFR/.test(source.label));
+  assert.ok(law.length >= 4);
+  for (const source of law) {
+    assert.match(new URL(source.url).hostname, /^(www\.ecfr\.gov|uscode\.house\.gov|www\.govinfo\.gov)$/, source.label);
+  }
+});

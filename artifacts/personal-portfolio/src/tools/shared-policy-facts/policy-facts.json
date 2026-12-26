@@ -93,7 +93,7 @@
     },
     "stay-statute": {
       "label": "5 U.S.C. 705",
-      "url": "https://www.law.cornell.edu/uscode/text/5/705",
+      "url": "https://uscode.house.gov/us/usc/t5/s705",
       "checkedOn": "2026-12-26"
     },
     "eitc-amounts": {
@@ -119,7 +119,7 @@
     },
     "medicaid-status-check": {
       "label": "42 CFR 435.956",
-      "url": "https://www.law.cornell.edu/cfr/text/42/435.956",
+      "url": "https://www.ecfr.gov/current/title-42/section-435.956",
       "checkedOn": "2026-12-26"
     },
     "ebt-proposal": {
