@@ -1,21 +1,12 @@
-A benefits navigator helps a green card holder in Pennsylvania. Which federal programs can the person get now?
-
-Start on the Tools page.
-
-First, the card the person holds.
-
-The person has a green card.
-
-The card prints the code: IR1.
-
-13 of 18 federal programs they can get now.
-
-Pennsylvania adds its own rules.
-
-14 of 18 programs they can get now in Pennsylvania.
-
-Each answer comes with a reason.
-
-SNAP: the rule and its sources.
-
-14 of 18 programs the person can get now in Pennsylvania. Each answer shows its rule and primary source.
+Your client has a green card. Can they get help with food, health care or cash today?
+Start with the card they hold.
+The sample card shows where to look: the category code and the date they became a resident.
+Type in both, then press Show benefits.
+Then choose where they live. Pennsylvania has rules of its own.
+Food first. SNAP opens June 2, 2031 at the latest. Some people don't wait, like anyone under 18.
+Health coverage is open now for children under 21, pregnant people and some adults.
+And cash help: yes. Pennsylvania pays for it during the five-year wait.
+Every other program is sorted below, starting with what they can get now.
+Then what opens later, with the date.
+Open Why, and the rule behind the answer is quoted and linked.
+What they can get today, and the date to come back for the rest.

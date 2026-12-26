@@ -8,15 +8,17 @@ export interface ToolVideo { file: string; seconds: number; shows: string; /** A
 export const TOOL_VIDEOS = {
   'tax-credits-and-benefits-screening': {
     file: 'tax-credits-and-benefits-screening',
-    seconds: 129,
+    seconds: 62,
+    narrated: true,
     shows:
-      'A tax-site volunteer uses one intake for a sample family’s tax return and benefits checks. The taxpayer signs a consent to use for each check, and a separate consent to disclose before anything goes in a referral. Results show the next steps and how one program helps with another. The tool loads program rules online and sends no taxpayer answers. The family takes the printed referral to the agency, which decides eligibility.',
+      'Ana comes in for free tax help. She rents in Philadelphia, has two children and earned $24,000. The intake asks who lives at home, the return\'s new question on citizenship and status, her pay and her rent, and she consents to each benefits check. Her federal refund comes to about $10,513, SNAP could add about $623 a month, and her family may qualify for 6 of the 7 benefits checked. The SNAP answer opens to show how it was worked out.',
   },
   'benefits-by-immigration-status': {
     file: 'benefits-by-immigration-status',
-    seconds: 48,
+    seconds: 62,
+    narrated: true,
     shows:
-      'A benefits navigator helps a green card holder in Pennsylvania, starting from the Tools page. The category code IR1 is typed from USCIS\'s sample card, and 13 of 18 federal programs come back. Picking Pennsylvania adds its own rules, for 14 of 18. The SNAP row opens to show the rule and its primary sources.',
+      'A benefits navigator checks what a client in Pennsylvania can get. The client has a green card with code IR1 and has been a resident since June 2, 2026. SNAP opens June 2, 2031 at the latest, health coverage is open now for some people, such as children under 21, and Pennsylvania pays cash help during the five-year wait. The other programs are listed by what is open now and what opens later, and one answer opens to show the rule, quoted and linked.',
   },
   'medical-exemption-form-checker': {
     file: 'medical-exemption-form-checker',
