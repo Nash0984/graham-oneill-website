@@ -34,14 +34,32 @@ export const snapBenefitArea = (jurisdiction) => value('snap.benefit-area', snap
 /** The age at which a household member is elderly (rule snap.elig.elderly-age, 7 U.S.C. 2012(j)). */
 export const elderlyAge = () => value('snap.elig.elderly-age');
 
+/** The age from which Georgia's "all adult members" test counts someone here. */
+const ADULT_AGE = 18;
+/**
+ * Whether each of `ages` is elderly or gets disability benefits: true, false, or null when it turns on who gets the benefits. The
+ * intake asks whether anyone in the household gets them and not who, so a yes settles it only for someone who lives alone.
+ */
+function everyOne(ages, alone, disabilityBenefits, elderlyFrom) {
+  if (ages.length > 0 && ages.every((age) => age >= elderlyFrom)) return true;
+  if (!disabilityBenefits) return false;
+  return alone ? true : null;
+}
+
 /**
  * Whether the SNAP household has an elderly or disabled member: someone at or over the elderly age, or someone who gets
- * disability benefits. The ages come from the household step; disability benefits from the income step.
+ * disability benefits. The ages come from the household step; disability benefits from the income step. `everyMember` and
+ * `everyAdult` say whether all of them, or all the adults, are.
  */
 export function elderlyOrDisabled({ memberAges = [], disabilityBenefits = false }) {
   const age = elderlyAge();
   const elderly = memberAges.filter((memberAge) => memberAge >= age).length;
-  return { elderlyOrDisabled: disabilityBenefits || elderly > 0, elderly, disabilityBenefits, age };
+  const alone = memberAges.length === 1;
+  return {
+    elderlyOrDisabled: disabilityBenefits || elderly > 0, elderly, disabilityBenefits, age,
+    everyMember: everyOne(memberAges, alone, disabilityBenefits, age),
+    everyAdult: everyOne(memberAges.filter((memberAge) => memberAge >= ADULT_AGE), alone, disabilityBenefits, age),
+  };
 }
 
 /**

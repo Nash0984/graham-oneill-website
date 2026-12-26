@@ -83,13 +83,14 @@ test('an adult just over the Medicaid limit is pointed to the Basic Health Progr
   assert.match(adult(2300000, 'DC').reason, /adults 21 to 64/u);
 });
 
-test('the Basic Health Program percent matches the shared rules where they hold it', () => {
-  const heldFor = ['dc', 'mn', 'ny', 'or'].filter((code) => {
-    const held = MEDICAID_AND_CHIP_RULES.find((rule) => rule.id === `medicaid.magi-income-standards.${code}`).versions.at(-1).value.basic_health_program_adults_up_to;
-    if (held !== undefined) assert.equal(basicHealthProgramFor(code, { age: 40, yearlyIncomeCents: 0, guidelineCents: 100 }).limitCents, held, code);
-    return held !== undefined;
-  });
-  assert.ok(heldFor.includes('ny') && heldFor.includes('mn'), 'the shared rules hold New York\'s and Minnesota\'s');
+test('the Basic Health Program ages and percent come from the shared rules, by either record', () => {
+  const at200 = (code, age) => basicHealthProgramFor(code, { age, yearlyIncomeCents: 0, guidelineCents: 100 });
+  assert.deepEqual(['DC', 'MN', 'NY', 'OR'].map((code) => [at200(code, 40).limitCents, at200(code, 40).ages]), [[200, '21 to 64'], [200, '19 to 64'], [200, '19 to 64'], [200, '19 to 64']]);
+  assert.deepEqual([at200('DC', 20), at200('OR', 18), at200('NY', 65)], [null, null, null]);
+  const own = MEDICAID_AND_CHIP_RULES.filter((rule) => rule.id.startsWith('basic-health-program.standards.')).map((rule) => rule.id.split('.').at(-1));
+  assert.deepEqual(own, ['dc', 'or'], 'a new record means its ages can come from the shared rules too');
+  const percentIn = MEDICAID_AND_CHIP_RULES.filter((rule) => rule.versions.at(-1).value?.basic_health_program_adults_up_to !== undefined).map((rule) => rule.id.split('.').at(-1));
+  assert.deepEqual(percentIn, ['mn', 'ny']);
 });
 
 test('a pregnant woman counts herself and one expected baby: family of 2 in Pennsylvania', () => {
@@ -318,6 +319,12 @@ test('California\'s CHIP over the Medicaid limit covers only some children, so t
     assert.equal(child(age, 6969000).source, null);
     assert.doesNotMatch(child(age, 6969000).reason, /counties/u);
   }
+});
+
+test('California\'s limit for a child comes from the shared rule, which names the same three counties the words do', () => {
+  const { logic } = MEDICAID_AND_CHIP_RULES.find((rule) => rule.id === 'workbook.chip-income-limit.fpl-pct.ca').versions.at(-1);
+  // San Francisco 06075, San Mateo 06081 and Santa Clara 06085.
+  assert.deepEqual([...new Set(JSON.stringify(logic).match(/06\d{3}/gu))].sort(), ['06075', '06081', '06085']);
 });
 
 test('New Mexico\'s children stop at 300% plus 5 under age 6 and 240% plus 5 from age 6, all in Medicaid', () => {

@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-25",
+  "asOf": "2026-12-26",
   "about": "Page words and quoted sources for the rules a jurisdiction sets on top of the federal answers, for Medicaid and CHIP, SNAP and TANF only. Each entry belongs to one rule of the pinned rules release (release.json), which holds the statuses it changes, the answer and the law; rules-release.js joins them by rule id. Where the release cites a source without its words, the quote here for the same link is shown.",
   "programs": [
     "mcd",
@@ -119,6 +119,40 @@
               "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
               "quote": "No sooner than July 1, 2027, all individuals described in subdivision (a), except for those individuals described in subparagraph (B), shall be required to pay a monthly premium as a condition of eligibility for Medi-Cal benefits, if they are otherwise eligible for benefits under this chapter.",
               "read": "2026-12-19"
+            }
+          ]
+        },
+        {
+          "id": "immigration.mcd.status-answer-tps-and-5-more.ca",
+          "answer": "S",
+          "word": "People under 21, pregnant people and adults enrolled before 2026",
+          "rule": "People under 21 and pregnant people can enroll in full Medi-Cal, and so can people under 26 who were in foster care at 18. An asylum applicant aged 19 or 20 needs a work permit. Other adults 21 and older who apply since January 1, 2026 get emergency and pregnancy care only. Adults already enrolled keep full coverage. From July 1, 2027, adults 19 to 59 pay a monthly premium, and adults 19 and older get dental care for emergencies only.",
+          "sources": [
+            {
+              "label": "DHCS: status table for the 2026 enrollment freeze",
+              "url": "https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Pages/Enclosure-I25-27-Eligibility-Based-on-Immigration-Status.aspx",
+              "quote": "Granted Temporary Protected Status (TPS), or pending applicants for TPS (pending applicants must have Employment Authorization) |Yes |No |No |No |2 |* |Full Scope |Full Scope |Restricted Scope",
+              "read": "2026-12-26"
+            },
+            {
+              "label": "DHCS: Immigration Status and Changes to Medi-Cal Eligibility",
+              "url": "https://www.dhcs.ca.gov/isc",
+              "read": "2026-12-26",
+              "quote": "If you had full Medi-Cal by January 1, 2026, you can keep it."
+            }
+          ]
+        },
+        {
+          "id": "immigration.mcd.status-answer-tps-and-5-more.ca",
+          "answer": "Y",
+          "word": "Yes, full Medi-Cal",
+          "rule": "People who applied for or have a U visa, and people who filed for a green card, can enroll in full Medi-Cal at any age. The 2026 enrollment freeze does not cover them. From July 1, 2027, adults 19 to 59 who are not pregnant pay a monthly premium, and adults 19 and older get dental care for emergencies only.",
+          "sources": [
+            {
+              "label": "DHCS: Immigration Status and Changes to Medi-Cal Eligibility",
+              "url": "https://www.dhcs.ca.gov/isc",
+              "read": "2026-12-26",
+              "quote": "Applied for or granted U visa (and close family) |Survivors of Domestic Violence, Trafficking, Serious Crimes |Full Medi-Cal + full Dental"
             }
           ]
         },
