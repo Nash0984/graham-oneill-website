@@ -65,6 +65,33 @@ test('an adult over the Medicaid limit in DC: the summary and the family\'s plan
   assert.equal(planStep(elsewhere), 'Apply at the Medicaid office where you live or at HealthCare.gov.');
 });
 
+test('a pregnancy over the Medicaid limit: the summary and the family\'s plan name the CHIP program, where to apply and the insurance question', () => {
+  const health = (jurisdiction, wagesCents, people = [], taxpayer = { age: 28, number: 'ssn_work', pregnant: true }, referralAgency = null) => {
+    const home = { maritalStatus: 'single', taxpayer, keepsUpHome: true, people };
+    return row(crossEnrollment(visit({ input: { ...home, wagesCents, otherIncome: false }, who: evaluateHousehold(home), jurisdiction, county: '', referralAgency })), 'medicaidAndChip');
+  };
+  const alone = health('AL', 4500000);
+  assert.equal(alone.outcome, 'likely');
+  assert.equal(alone.answer, 'the one person. ALL Babies depends on what other health insurance they have');
+  assert.equal(alone.nextStep, 'Apply for ALL Babies at the ALL Babies website, which asks about other health insurance.');
+  assert.equal(planStep(alone), 'Apply for ALL Babies at the ALL Babies website and say what other health insurance you have.');
+  // $57,000 is under California's $57,562 for the 7-year-old, who counts 2 people, so the family also applies for Medicaid.
+  const family = health('CA', 5700000, [child(7)]);
+  assert.equal(family.outcome, 'likely');
+  assert.match(family.nextStep, /^The household applies with the Medicaid agency/u);
+  // Rhode Island covers a pregnancy with or without other insurance, so nothing turns on it.
+  const rhodeIsland = health('RI', 4500000);
+  assert.equal(rhodeIsland.answer, 'the one person');
+  assert.equal(planStep(rhodeIsland), 'Apply for RIte Care at HealthSource RI.');
+  // A signed referral stays in the next step.
+  assert.match(health('VA', 4000000, [], undefined, 'the Example Food Bank').nextStep, /^Referral ready for the Example Food Bank, .* For the pregnancy: apply for FAMIS MOMS at Cover Virginia, which asks about other health insurance\.$/u);
+  // A pregnant minor in Nebraska: the parents' income is over the limit and does not count.
+  const nebraska = health('NE', 9000000, [child(16, { pregnant: true })], { age: 45, number: 'ssn_work' });
+  assert.equal(nebraska.outcome, 'cant_tell');
+  assert.equal(nebraska.answer, "the family's income is over the Medicaid limit, but 599 CHIP may cover 1 of 2 people");
+  assert.equal(planStep(nebraska), 'Apply for 599 CHIP at iServe Nebraska and say what other health insurance you have.');
+});
+
 test('without the SNAP consent, no program is opened through SNAP', () => {
   const summary = crossEnrollment(visit({ uses: { ...ALL, snap: false } }));
   assert.equal(row(summary, 'snap').outcome, 'not_consented');

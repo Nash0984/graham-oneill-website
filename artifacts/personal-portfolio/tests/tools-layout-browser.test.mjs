@@ -284,6 +284,31 @@ test('a DC parent over the Medicaid limit is told of the Healthy DC Plan and whe
   }
 });
 
+test('a pregnant parent in Alabama over the Medicaid limit is told of ALL Babies, the insurance it allows and where to apply', async () => {
+  const { page, context, errors, next, review } = await sampleFamilyIn('AL', { width: 390, height: 844 }, 'Quality review');
+  try {
+    await page.goto(`${site.baseURL}/tools/tax-credits-and-benefits-screening?step=household&change=1`);
+    await page.getByText('The taxpayer is pregnant now', { exact: true }).click();
+    await next();
+    await review();
+    await page.goto(`${site.baseURL}/tools/tax-credits-and-benefits-screening?step=income&change=1`);
+    await page.getByTestId('input-wages').fill('60000');
+    await next();
+    await review();
+    await page.getByRole('button', { name: 'See the results' }).click();
+    // $5,000 a month for 4 with the baby is over 146 percent of $33,000 ($4,015) and under 317 percent ($8,717.50).
+    const parent = page.getByTestId('coverage-filer');
+    await parent.filter({ hasText: 'CHIP likely if they have no other insurance.' }).waitFor();
+    assert.match(await parent.innerText(), /limit for ALL Babies, Alabama's CHIP coverage in pregnancy\. It is only for someone with no comprehensive health coverage\.[\s\S]*Apply at the ALL Babies website\./u);
+    assert.equal(await parent.getByRole('link', { name: 'Alabama Department of Public Health, ALL Babies' }).getAttribute('href'), 'https://www.alabamapublichealth.gov/allbabies/about.html');
+    assert.match(await page.getByTestId('plan-medicaidAndChip').innerText(), /apply for ALL Babies at the ALL Babies website and say what other health insurance you have\./iu);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'the results fit a phone');
+    assert.deepEqual(errors, []);
+  } finally {
+    await context.close();
+  }
+});
+
 test('a family between the federal SNAP limit and Pennsylvania\'s own may get SNAP, at phone width', async () => {
   // Until December 26, 2026 this family was told it was not likely to get SNAP, and the pay chart stopped at $35,000.
   const { page, context, errors, next, review } = await sampleFamilyIn('PA', { width: 390, height: 844 }, 'Quality review');

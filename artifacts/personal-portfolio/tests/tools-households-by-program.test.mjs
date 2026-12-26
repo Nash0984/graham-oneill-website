@@ -8,8 +8,9 @@ import { test } from 'node:test';
 
 const { evaluateHousehold } = await import('../src/tools/tax-credits-and-benefits-screening/household.js');
 const { snapHousehold } = await import('../src/tools/tax-credits-and-benefits-screening/households-by-program.js');
-const { JURISDICTIONS, STANDARDS_IDS, medicaidAndChip } = await import('../src/tools/tax-credits-and-benefits-screening/medicaid-and-chip.js');
+const { JURISDICTIONS, NEWER_STANDARDS, STANDARDS_IDS, medicaidAndChip } = await import('../src/tools/tax-credits-and-benefits-screening/medicaid-and-chip.js');
 const { basicHealthProgramFor } = await import('../src/tools/tax-credits-and-benefits-screening/basic-health-programs.js');
+const { pregnancyProgramFor } = await import('../src/tools/tax-credits-and-benefits-screening/pregnancy-programs.js');
 const { MEDICAID_AND_CHIP_RULES } = await import('../src/tools/benefit-and-tax-rules/rule-files.js');
 const { snapScreen, checkHousehold } = await import('../src/tools/tax-credits-and-benefits-screening/run-screening.js');
 
@@ -99,6 +100,90 @@ test('a pregnant woman counts herself and one expected baby: family of 2 in Penn
   // 220 x $21,640 / 1,200 = $3,967.33; pay is $3,333.33 a month.
   assert.deepEqual(filer.groups.map((group) => [group.id, group.limitMonthlyCents, group.pass]), [['pregnant', 396733, true]]);
   assert.equal(filer.result, 'medicaid');
+});
+
+// Until December 26, 2026 a pregnant person over the Medicaid limit was told "not likely" in the five jurisdictions whose CHIP
+// covers the pregnancy from conception at a higher limit, and nothing named the program or the insurance it allows.
+const pregnant = (wagesCents, code, overrides = {}, people = []) => byKey(screen(roster(people, { taxpayer: { age: 28, number: 'ssn_work', pregnant: true }, wagesCents, ...overrides }), code), 'filer');
+const heldValue = (id) => MEDICAID_AND_CHIP_RULES.find((rule) => rule.id === id).versions.at(-1).value;
+
+test('every jurisdiction whose CHIP covers a pregnancy over its Medicaid limit has its program named, and no other', () => {
+  const conception = heldValue('chip.param.conception-to-end-of-pregnancy-income-percent-by-jurisdiction');
+  const named = { women: [], conception: [] };
+  for (const { code } of JURISDICTIONS) {
+    const standards = heldValue(`medicaid.magi-income-standards.${code.toLowerCase()}`);
+    const program = pregnancyProgramFor(code);
+    const women = Number.isInteger(standards.chip_pregnant_women);
+    const fromConception = conception[code] > Math.max(standards.medicaid_pregnant_women, standards.chip_pregnant_women ?? 0);
+    assert.equal(program !== null, women || fromConception, code);
+    if (!program) continue;
+    assert.equal(program.fromConception, fromConception, code);
+    assert.match(program.source.url, /^https:/u);
+    named[fromConception ? 'conception' : 'women'].push(code);
+  }
+  assert.deepEqual(named, { women: ['CO', 'KY', 'MO', 'NJ', 'RI', 'VA', 'WV'], conception: ['AL', 'CA', 'LA', 'NE', 'TX'] });
+});
+
+test('a pregnant person over the Medicaid limit is told of the CHIP program, up to the limit each agency prints', () => {
+  // The most a year for a family of 2, from each agency's percent with the 5 points: percent x $21,640. Alabama prints $5,717 a
+  // month, Louisiana $3,860, Missouri $5,501 and Virginia $44,362 a year.
+  const limits = { AL: 317, CA: 322, CO: 265, KY: 218, LA: 214, MO: 305, NE: 202, NJ: 205, RI: 258, TX: 207, VA: 205, WV: 305 };
+  for (const [code, percent] of Object.entries(limits)) {
+    const yearCents = percent * 21640;
+    const under = pregnant(yearCents - 1200, code);
+    assert.equal(under.result, 'chip', code);
+    assert.equal(under.familySize, 2, `${code}: the expected baby counts`);
+    assert.equal(under.pregnancyProgram.name, pregnancyProgramFor(code).name);
+    assert.ok(under.reason.includes(under.pregnancyProgram.name), under.reason);
+    assert.match(under.reason, code === 'RI' ? /with or without other health insurance\./u : /only for someone with no .*This screen does not ask about other insurance\./u);
+    const over = pregnant(yearCents + 1200, code);
+    assert.equal(over.result, 'not_likely', code);
+    assert.equal(over.pregnancyProgram, null);
+    assert.equal(pregnant(2000000, code).result, 'medicaid', code);
+    assert.equal(pregnant(2000000, code).pregnancyProgram, null, `${code}: under the Medicaid limit`);
+  }
+  assert.equal(pregnant(4500000, 'AL').reason, "Income is over the Medicaid limit but at or under the limit for ALL Babies, Alabama's CHIP coverage in pregnancy. It is only for someone with no comprehensive health coverage. This screen does not ask about other insurance.");
+  for (const code of ['LA', 'NE', 'TX']) assert.match(pregnant(limits[code] * 21640 - 1200, code).reason, /care for the pregnancy and the birth, not other health care/u);
+  assert.equal(pregnant(6000000, 'PA').result, 'not_likely');
+});
+
+test('the CHIP program in pregnancy is not offered after a pregnancy ends, with other income or with status left open', () => {
+  assert.equal(pregnant(6000000, 'CA', { taxpayer: { age: 28, number: 'ssn_work', postpartum: true, inPostpartumPeriod: true } }).result, 'not_likely');
+  // Missouri takes the application only before the birth; Virginia also covers the months after it.
+  const afterBirth = { taxpayer: { age: 28, number: 'ssn_work', postpartum: true, inPostpartumPeriod: true } };
+  assert.equal(pregnant(4200000, 'MO', afterBirth).result, 'not_likely');
+  // $30,000 for 1 after the birth is 188% of $15,960.
+  assert.match(pregnant(3000000, 'VA', afterBirth).reason, /limit for FAMIS MOMS, Virginia's CHIP coverage in pregnancy and after it\./u);
+  const otherIncome = pregnant(6000000, 'CA', { otherIncome: true });
+  assert.deepEqual([otherIncome.result, otherIncome.pregnancyProgram], ['cant_tell', null]);
+  assert.match(otherIncome.reason, /^Wages alone are at or under a limit they could use/u);
+  const statusOpen = pregnant(6000000, 'CA', { statusAtFiling: 'not_sure' });
+  assert.deepEqual([statusOpen.result, statusOpen.pregnancyProgram], ['cant_tell', null]);
+});
+
+test('a pregnant 16-year-old: California names the program, and Nebraska leaves the parents\' income out', () => {
+  const teen = (wagesCents, code) => byKey(screen(roster([person({ age: 16, pregnant: true })], { taxpayer: { age: 45, number: 'ssn_work' }, wagesCents }), code), 'person-0');
+  // Family of 3 with the baby: $80,000 is 293% of $27,320, over California's 266% for children and under 322%.
+  assert.equal(teen(8000000, 'CA').result, 'chip');
+  assert.equal(teen(8000000, 'CA').pregnancyProgram.name, 'the Medi-Cal Access Program');
+  const nebraska = teen(9000000, 'NE');
+  assert.equal(nebraska.result, 'cant_tell');
+  assert.match(nebraska.reason, /599 CHIP does not count the income of a pregnant minor's parents/u);
+  assert.equal(teen(9000000, 'TX').result, 'not_likely');
+  // Alabama's CHIP for children covers the 16-year-old, so no pregnancy program is needed.
+  assert.deepEqual([teen(5700000, 'AL').result, teen(5700000, 'AL').pregnancyProgram], ['chip', null]);
+});
+
+test('Nevada covers pregnant women up to 200% plus 5 since July 2025, until the shared rules hold it', () => {
+  // 205% of $21,640 is $44,362.
+  assert.equal(pregnant(4436000, 'NV').result, 'medicaid');
+  assert.equal(pregnant(4437000, 'NV').result, 'not_likely');
+  assert.match(screen(roster([]), 'NV').newerLimit.source.url, /NV-25-0006/u);
+  assert.equal(screen(roster([]), 'PA').newerLimit, null);
+  for (const [code, { standards }] of Object.entries(NEWER_STANDARDS)) {
+    const held = heldValue(`medicaid.magi-income-standards.${code}`);
+    for (const [name, percent] of Object.entries(standards)) assert.ok(held[name] < percent, `The shared rules now hold ${code}'s ${name}: take the entry out of NEWER_STANDARDS.`);
+  }
 });
 
 test('Alaska uses its own guideline: $2,250 a month passes 138% of $19,950', () => {

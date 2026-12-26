@@ -31,8 +31,9 @@ export const WIC_AND_LIHEAP_ROOTS = [
   'liheap.within-federal-eligibility-limits',
 ];
 // The Medicaid and CHIP coverage group rules the Medicaid and CHIP screen reads: the age 65 limit on MAGI methods, each
-// coverage group test (they read the dependent child and caretaker relative definitions), the 5 point disregard, and
-// Minnesota's standard for young adults 19 and 20, which its income standards record lacks (the group rule's notes).
+// coverage group test (they read the dependent child and caretaker relative definitions), the 5 point disregard,
+// Minnesota's standard for young adults 19 and 20, which its income standards record lacks (the group rule's notes), and
+// each jurisdiction's limit for CHIP from conception to the end of pregnancy.
 export const MEDICAID_AND_CHIP_GROUP_ROOTS = [
   'medicaid.magi.methods-apply-by-age',
   'medicaid.dependent-child.fits',
@@ -48,6 +49,7 @@ export const MEDICAID_AND_CHIP_GROUP_ROOTS = [
   'chip.coverage-group.pregnant-women.fits',
   'medicaid.magi.group-gets-five-point-disregard',
   'medicaid.mn.income-limit-percent.young-adults-19-to-20',
+  'chip.param.conception-to-end-of-pregnancy-income-percent-by-jurisdiction',
 ];
 // The school meals and Summer EBT rules the benefits checks read: each child's free, reduced price or full price
 // result (7 CFR 245.6(c)), categorical eligibility and direct certification (7 CFR 245.2 and 245.6(b)), and Summer EBT

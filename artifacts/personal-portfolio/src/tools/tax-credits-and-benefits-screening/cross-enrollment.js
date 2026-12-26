@@ -115,6 +115,28 @@ export function crossEnrollment({ input, who, jurisdiction, county, uses, snap, 
       const other = others[0]?.otherProgram ?? null;
       const otherWho = someOf(others.length, medicaidPeople.length, plural(medicaidPeople.length, 'person', 'people'));
       const applyForOther = other && `Apply for ${other.name} at ${other.applyAt}.`;
+      // CHIP over the Medicaid limit in pregnancy is a program with its own name and place to apply, and it turns on other
+      // insurance, which the intake does not ask.
+      const inPregnancy = medicaidPeople.filter((person) => person.pregnancyProgram);
+      const pregnancy = inPregnancy[0]?.pregnancyProgram ?? null;
+      if (pregnancy) {
+        const everyone = plural(medicaidPeople.length, 'person', 'people');
+        const turnsOnInsurance = pregnancy.onlyWith !== null;
+        const apply = `Apply for ${pregnancy.name} at ${pregnancy.applyAt}`;
+        // When everyone the answer counts rests on that program, the family needs no second place to apply.
+        const onlyThis = medicaidPeople.every((person) => person.pregnancyProgram || (person.result !== 'medicaid' && person.result !== 'chip'));
+        const forFamily = `${apply}${turnsOnInsurance ? ' and say what other health insurance you have.' : '.'}`;
+        const forVolunteer = `${apply}${turnsOnInsurance ? ', which asks about other health insurance.' : '.'}`;
+        const referral = onlyThis && !referralAgency ? '' : `${referred('Medicaid')} `;
+        return {
+          id, outcome: likely > 0 ? 'likely' : 'cant_tell', opensFrom: null,
+          answer: likely > 0
+            ? `${someOf(likely, medicaidPeople.length, everyone)}${turnsOnInsurance ? `. ${upperFirst(pregnancy.name)} depends on what other health insurance they have` : ''}`
+            : `the family's income is over the Medicaid limit, but ${pregnancy.name} may cover ${someOf(inPregnancy.length, medicaidPeople.length, everyone)}`,
+          nextStep: referral ? `${referral}For the pregnancy: ${lowerFirst(forVolunteer)}` : forVolunteer,
+          plan: onlyThis ? forFamily : `${PLAN_STEPS.medicaidAndChip} For the pregnancy, ${lowerFirst(forFamily)}`,
+        };
+      }
       if (likely > 0) {
         return {
           id, outcome: 'likely', answer: `${someOf(likely, medicaidPeople.length, plural(medicaidPeople.length, 'person', 'people'))}${other ? `. ${upperFirst(other.name)} may cover ${otherWho}` : ''}`,
