@@ -58,6 +58,7 @@
       "programs": [
         "hud",
         "hs",
+        "ccdf",
         "fsa",
         "ui"
       ]
@@ -320,7 +321,7 @@
       "id": "hud",
       "name": "Public housing and Section 8",
       "shortName": "Housing",
-      "rule": "Section 214 lists the eligible groups. HUD's final rule was due to take effect December 14, 2026: every household member is verified, and prorated help for mixed families becomes temporary. The National Low Income Housing Coalition reports that a federal judge in Massachusetts halted it on December 11, 2026 while the case continues. Withholding is contested: the statute lists it, but a January 2026 HUD letter does not. VAWA self-petitioners are contested: HUD's 2017 notice counts them, but the 2026 letter does not. Protection under the Convention Against Torture is not settled: the statute covers removal withheld under section 241(b)(3) and does not name Convention protection.",
+      "rule": "Section 214 lists the eligible groups. HUD's final rule was to start December 14, 2026: every household member would be verified, and prorated help for mixed families would become temporary. A federal court in Massachusetts postponed it on December 11, 2026 while the case continues, and HUD tells housing agencies to keep using the older rules. Withholding is contested: the statute lists it, but a January 2026 HUD letter does not. VAWA self-petitioners are contested: HUD's 2017 notice counts them, but the 2026 letter does not. Protection under the Convention Against Torture is not settled: the statute covers removal withheld under section 241(b)(3) and does not name Convention protection.",
       "sources": [
         {
           "label": "42 U.S.C. 1436a",
@@ -329,6 +330,11 @@
         {
           "label": "91 FR 72978",
           "url": "https://www.federalregister.gov/documents/2026/11/12/2026-23003/housing-and-community-development-act-of-1980-verification-of-eligible-status"
+        },
+        {
+          "label": "HUD, Verification of Eligible Status",
+          "url": "https://www.hud.gov/hud-partners/verification-of-eligible-status",
+          "checkedOn": "2026-12-26"
         },
         {
           "label": "HUD owner letter, January 2026",
@@ -357,6 +363,30 @@
         {
           "label": "W.D. Wash. order",
           "url": "https://www.courtlistener.com/docket/69962650/120/washington-state-association-of-head-start-and-early-childhood-education/"
+        }
+      ]
+    },
+    {
+      "id": "ccdf",
+      "name": "Child care help (CCDF)",
+      "shortName": "Child care",
+      "rule": "Only the child's status counts. The child must be a U.S. citizen, U.S. national or qualified alien, and there is no five-year wait. An agency may not turn a child away over a parent's status, or because the parent did not give it. A VAWA self-petitioner's child counts once the petition is approved or found prima facie. Protection under the Convention Against Torture is not settled. The list of qualified aliens covers people whose removal is withheld under section 241(b)(3), and no source found says whether Convention protection counts.",
+      "goesBy": "Goes by the child's status. A parent's status does not count.",
+      "sources": [
+        {
+          "label": "45 CFR 98.20(c)",
+          "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-98/subpart-C/section-98.20",
+          "checkedOn": "2026-12-26"
+        },
+        {
+          "label": "ACF program instruction ACYF-PI-CC-98-08",
+          "url": "https://www.acf.hhs.gov/occ/policy-guidance/clarification-interpretation-federal-public-benefit-regarding-ccdf-services",
+          "checkedOn": "2026-12-26"
+        },
+        {
+          "label": "8 U.S.C. 1641",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+          "checkedOn": "2026-12-26"
         }
       ]
     },
@@ -780,6 +810,13 @@
     },
     {
       "program": "liheap",
+      "statuses": [
+        "vawa"
+      ],
+      "who": "Once USCIS approves the petition or finds a prima facie case"
+    },
+    {
+      "program": "ccdf",
       "statuses": [
         "vawa"
       ],

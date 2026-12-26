@@ -1,0 +1,744 @@
+{
+  "$comment": "Rules this tool needs that no published rules release has yet, in the release's own record form. rules-release.js reads one only while the pinned release has no rule with the same id, and a test fails once the release has it, so it is removed here. Read the source again before changing an answer.",
+  "rules": [
+    {
+      "id": "immigration.ccdf.status-answer",
+      "title": "Child care help (CCDF): answer by immigration status",
+      "statement": "The answer for a child with this status. Only the child's status counts, not a parent's (45 CFR 98.20(c)), and the child must be a U.S. citizen, U.S. national or qualified alien. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. The fact `immigration_status` takes one of these codes: lpr (Green card holder (family, job or lottery)); lprh (Green card holder who came as a refugee, asylee or entrant); ltr (Lawful temporary resident (1986 legalization)); ref (Refugee, no green card yet); asy (Asylee, no green card yet); wh (Withholding of removal); cat (Protection under the Convention Against Torture); par (Parolee for a year or more); che (Cuban or Haitian entrant); cofa (COFA citizen (Micronesia, Marshall Islands or Palau)); t (Trafficking survivor (T visa or HHS letter)); vawa (VAWA self-petitioner (abuse survivor)); u (U visa holder (crime survivor)); siv (Afghan or Iraqi special immigrant); hp (Afghan or Ukrainian humanitarian parolee); am (Amerasian); ce (Conditional entrant, before 1980); tps (Temporary Protected Status (TPS)); daca (DACA (Deferred Action for Childhood Arrivals)); pasy (Asylum applicant, case pending); padj (Green card applicant, case pending); nim (Visa holder, such as H-1B or F-1); none (No lawful status).",
+      "jurisdiction": "US",
+      "program": "ccdf",
+      "kind": "computation",
+      "entity": "person",
+      "unit": "code",
+      "period": "none",
+      "inputs": [
+        {
+          "fact": "immigration_status",
+          "unit": "code"
+        }
+      ],
+      "versions": [
+        {
+          "effective": {
+            "from": "2026-12-19"
+          },
+          "status": "active",
+          "logic": {
+            "hitPolicy": "UNIQUE",
+            "cases": [
+              {
+                "priority": 1,
+                "when": {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "lpr"
+                  ]
+                },
+                "then": "Y",
+                "legal_basis": [
+                  {
+                    "citation": "45 CFR 98.20(c)",
+                    "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-98/subpart-C/section-98.20",
+                    "role": "authority",
+                    "quote": "only the citizenship and immigration status of the child, who is the primary beneficiary of the CCDF benefit, is relevant.",
+                    "retrieved_at": "2026-12-26"
+                  },
+                  {
+                    "citation": "8 U.S.C. 1641(b), (c)",
+                    "role": "sets",
+                    "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                    "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act [8 U.S.C. 1101 et seq.],",
+                    "quote_sha256": "9a777c17f1ff14c7699125e548f0170bc03b6249fafb886bcdd5e6abb3cfd3f4",
+                    "retrieved_at": "2026-12-19"
+                  }
+                ]
+              },
+              {
+                "priority": 2,
+                "when": {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "lprh"
+                  ]
+                },
+                "then": "Y",
+                "legal_basis": [
+                  {
+                    "citation": "45 CFR 98.20(c)",
+                    "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-98/subpart-C/section-98.20",
+                    "role": "authority",
+                    "quote": "only the citizenship and immigration status of the child, who is the primary beneficiary of the CCDF benefit, is relevant.",
+                    "retrieved_at": "2026-12-26"
+                  },
+                  {
+                    "citation": "8 U.S.C. 1641(b), (c)",
+                    "role": "sets",
+                    "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                    "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act [8 U.S.C. 1101 et seq.],",
+                    "quote_sha256": "9a777c17f1ff14c7699125e548f0170bc03b6249fafb886bcdd5e6abb3cfd3f4",
+                    "retrieved_at": "2026-12-19"
+                  }
+                ]
+              },
+              {
+                "priority": 3,
+                "when": {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "ltr"
+                  ]
+                },
+                "then": "N",
+                "legal_basis": [
+                  {
+                    "citation": "45 CFR 98.20(c)",
+                    "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-98/subpart-C/section-98.20",
+                    "role": "authority",
+                    "quote": "only the citizenship and immigration status of the child, who is the primary beneficiary of the CCDF benefit, is relevant.",
+                    "retrieved_at": "2026-12-26"
+                  },
+                  {
+                    "citation": "8 U.S.C. 1611(a)",
+                    "role": "sets",
+                    "url": "https://www.law.cornell.edu/uscode/text/8/1611",
+                    "quote": "an alien who is not a qualified alien (as defined in section 1641 of this title) is not eligible for any Federal public benefit",
+                    "quote_sha256": "d5833c447abb9414043486f634b3692b822af6dc5d77240602cd2f595ec9ba04",
+                    "retrieved_at": "2026-12-19"
+                  }
+                ]
+              },
+              {
+                "priority": 4,
+                "when": {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "ref"
+                  ]
+                },
+                "then": "Y",
+                "legal_basis": [
+                  {
+                    "citation": "45 CFR 98.20(c)",
+                    "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-98/subpart-C/section-98.20",
+                    "role": "authority",
+                    "quote": "only the citizenship and immigration status of the child, who is the primary beneficiary of the CCDF benefit, is relevant.",
+                    "retrieved_at": "2026-12-26"
+                  },
+                  {
+                    "citation": "8 U.S.C. 1641(b), (c)",
+                    "role": "sets",
+                    "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                    "quote": "a refugee who is admitted to the United States under section 207 of such Act [8 U.S.C. 1157],",
+                    "quote_sha256": "57b22bb73c8c2accd07a04e7017f8f9c06767da068fc85ca52e2d0f362a4d7f2",
+                    "retrieved_at": "2026-12-19"
+                  }
+                ]
+              },
+              {
+                "priority": 5,
+                "when": {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "asy"
+                  ]
+                },
+                "then": "Y",
+                "legal_basis": [
+                  {
+                    "citation": "45 CFR 98.20(c)",
+                    "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-98/subpart-C/section-98.20",
+                    "role": "authority",
+                    "quote": "only the citizenship and immigration status of the child, who is the primary beneficiary of the CCDF benefit, is relevant.",
+                    "retrieved_at": "2026-12-26"
+                  },
+                  {
+                    "citation": "8 U.S.C. 1641(b), (c)",
+                    "role": "sets",
+                    "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                    "quote": "an alien who is granted asylum under section 208 of such Act [8 U.S.C. 1158],",
+                    "quote_sha256": "7e7c028b31fcd6d3b8b0c22cd1ac7f528694534666c7b3bd672658ff1e7ce1c8",
+                    "retrieved_at": "2026-12-19"
+                  }
+                ]
+              },
+              {
+                "priority": 6,
+                "when": {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "wh"
+                  ]
+                },
+                "then": "Y",
+                "legal_basis": [
+                  {
+                    "citation": "45 CFR 98.20(c)",
+                    "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-98/subpart-C/section-98.20",
+                    "role": "authority",
+                    "quote": "only the citizenship and immigration status of the child, who is the primary beneficiary of the CCDF benefit, is relevant.",
+                    "retrieved_at": "2026-12-26"
+                  },
+                  {
+                    "citation": "8 U.S.C. 1641(b), (c)",
+                    "role": "sets",
+                    "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                    "quote": "an alien whose deportation is being withheld under section 243(h) of such Act [8 U.S.C. 1253] (as in effect immediately before the effective date of section 307 of division C of Public Law 104\u2013208) or section 241(b)(3) of such Act [8 U.S.C. 1231(b)(3)] (as amended by section 305(a) of division C of Public Law 104\u2013208),",
+                    "quote_sha256": "45cd8801b42678277c6a0b5aa75393af532ad311c426c52ee538059655a1a858",
+                    "retrieved_at": "2026-12-19"
+                  }
+                ]
+              },
+              {
+                "priority": 7,
+                "when": {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "cat"
+                  ]
+                },
+                "then": "U",
+                "legal_basis": [
+                  {
+                    "citation": "45 CFR 98.20(c)",
+                    "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-98/subpart-C/section-98.20",
+                    "role": "authority",
+                    "quote": "only the citizenship and immigration status of the child, who is the primary beneficiary of the CCDF benefit, is relevant.",
+                    "retrieved_at": "2026-12-26"
+                  },
+                  {
+                    "citation": "8 U.S.C. 1611(a)",
+                    "role": "sets",
+                    "url": "https://www.law.cornell.edu/uscode/text/8/1611",
+                    "quote": "an alien who is not a qualified alien (as defined in section 1641 of this title) is not eligible for any Federal public benefit",
+                    "quote_sha256": "d5833c447abb9414043486f634b3692b822af6dc5d77240602cd2f595ec9ba04",
+                    "retrieved_at": "2026-12-19"
+                  }
+                ]
+              },
+              {
+                "priority": 8,
+                "when": {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "par"
+                  ]
+                },
+                "then": "Y",
+                "legal_basis": [
+                  {
+                    "citation": "45 CFR 98.20(c)",
+                    "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-98/subpart-C/section-98.20",
+                    "role": "authority",
+                    "quote": "only the citizenship and immigration status of the child, who is the primary beneficiary of the CCDF benefit, is relevant.",
+                    "retrieved_at": "2026-12-26"
+                  },
+                  {
+                    "citation": "8 U.S.C. 1641(b), (c)",
+                    "role": "sets",
+                    "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                    "quote": "an alien who is paroled into the United States under section 212(d)(5) of such Act [8 U.S.C. 1182(d)(5)] for a period of at least 1 year,",
+                    "quote_sha256": "961131bb2ebb080cc4cf33e056308b91a2bbec340af5c4e7d21a984e5af31d1a",
+                    "retrieved_at": "2026-12-19"
+                  }
+                ]
+              },
+              {
+                "priority": 9,
+                "when": {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "che"
+                  ]
+                },
+                "then": "Y",
+                "legal_basis": [
+                  {
+                    "citation": "45 CFR 98.20(c)",
+                    "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-98/subpart-C/section-98.20",
+                    "role": "authority",
+                    "quote": "only the citizenship and immigration status of the child, who is the primary beneficiary of the CCDF benefit, is relevant.",
+                    "retrieved_at": "2026-12-26"
+                  },
+                  {
+                    "citation": "8 U.S.C. 1641(b), (c)",
+                    "role": "sets",
+                    "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                    "quote": "an alien who is a Cuban and Haitian entrant (as defined in section 501(e) of the Refugee Education Assistance Act of 1980), or",
+                    "quote_sha256": "3330e6ade1c8f55231c021dbb61bf030d743b17855d2351ca4e9d4499d2fe2b7",
+                    "retrieved_at": "2026-12-19"
+                  }
+                ]
+              },
+              {
+                "priority": 10,
+                "when": {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "cofa"
+                  ]
+                },
+                "then": "Y",
+                "legal_basis": [
+                  {
+                    "citation": "45 CFR 98.20(c)",
+                    "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-98/subpart-C/section-98.20",
+                    "role": "authority",
+                    "quote": "only the citizenship and immigration status of the child, who is the primary beneficiary of the CCDF benefit, is relevant.",
+                    "retrieved_at": "2026-12-26"
+                  },
+                  {
+                    "citation": "8 U.S.C. 1641(b), (c)",
+                    "role": "sets",
+                    "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                    "quote": "an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of this title.",
+                    "quote_sha256": "0c616e704d003a6f445c2ec77484652519aba332143a03a9027890f15542c504",
+                    "retrieved_at": "2026-12-19"
+                  }
+                ]
+              },
+              {
+                "priority": 11,
+                "when": {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "t"
+                  ]
+                },
+                "then": "Y",
+                "legal_basis": [
+                  {
+                    "citation": "45 CFR 98.20(c)",
+                    "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-98/subpart-C/section-98.20",
+                    "role": "authority",
+                    "quote": "only the citizenship and immigration status of the child, who is the primary beneficiary of the CCDF benefit, is relevant.",
+                    "retrieved_at": "2026-12-26"
+                  },
+                  {
+                    "citation": "8 U.S.C. 1641(b), (c)",
+                    "role": "sets",
+                    "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                    "quote": "an alien who has been granted nonimmigrant status under section 101(a)(15)(T) of the Immigration and Nationality Act (8 U.S.C. 1101(a)(15)(T)) or who has a pending application that sets forth a prima facie case for eligibility for such nonimmigrant status.",
+                    "quote_sha256": "882b271d23ff171f892af434e1c987a1d617e7ff79f92c1699f57a77c13640ac",
+                    "retrieved_at": "2026-12-19"
+                  }
+                ]
+              },
+              {
+                "priority": 12,
+                "when": {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "vawa"
+                  ]
+                },
+                "then": "S",
+                "legal_basis": [
+                  {
+                    "citation": "45 CFR 98.20(c)",
+                    "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-98/subpart-C/section-98.20",
+                    "role": "authority",
+                    "quote": "only the citizenship and immigration status of the child, who is the primary beneficiary of the CCDF benefit, is relevant.",
+                    "retrieved_at": "2026-12-26"
+                  },
+                  {
+                    "citation": "8 U.S.C. 1641(b), (c)",
+                    "role": "sets",
+                    "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                    "quote": "has been approved or has a petition pending which sets forth a prima facie case for\u2014",
+                    "quote_sha256": "98b3c9aa32df06d984f42277c271a4a372cb04bd51407b458ac27097a16d8c4c",
+                    "retrieved_at": "2026-12-19"
+                  }
+                ]
+              },
+              {
+                "priority": 13,
+                "when": {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "u"
+                  ]
+                },
+                "then": "N",
+                "legal_basis": [
+                  {
+                    "citation": "45 CFR 98.20(c)",
+                    "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-98/subpart-C/section-98.20",
+                    "role": "authority",
+                    "quote": "only the citizenship and immigration status of the child, who is the primary beneficiary of the CCDF benefit, is relevant.",
+                    "retrieved_at": "2026-12-26"
+                  },
+                  {
+                    "citation": "8 U.S.C. 1611(a)",
+                    "role": "sets",
+                    "url": "https://www.law.cornell.edu/uscode/text/8/1611",
+                    "quote": "an alien who is not a qualified alien (as defined in section 1641 of this title) is not eligible for any Federal public benefit",
+                    "quote_sha256": "d5833c447abb9414043486f634b3692b822af6dc5d77240602cd2f595ec9ba04",
+                    "retrieved_at": "2026-12-19"
+                  }
+                ]
+              },
+              {
+                "priority": 14,
+                "when": {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "siv"
+                  ]
+                },
+                "then": "Y",
+                "legal_basis": [
+                  {
+                    "citation": "45 CFR 98.20(c)",
+                    "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-98/subpart-C/section-98.20",
+                    "role": "authority",
+                    "quote": "only the citizenship and immigration status of the child, who is the primary beneficiary of the CCDF benefit, is relevant.",
+                    "retrieved_at": "2026-12-26"
+                  },
+                  {
+                    "citation": "8 U.S.C. 1641(b), (c)",
+                    "role": "sets",
+                    "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                    "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act [8 U.S.C. 1101 et seq.],",
+                    "quote_sha256": "9a777c17f1ff14c7699125e548f0170bc03b6249fafb886bcdd5e6abb3cfd3f4",
+                    "retrieved_at": "2026-12-19"
+                  }
+                ]
+              },
+              {
+                "priority": 15,
+                "when": {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "hp"
+                  ]
+                },
+                "then": "Y",
+                "legal_basis": [
+                  {
+                    "citation": "45 CFR 98.20(c)",
+                    "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-98/subpart-C/section-98.20",
+                    "role": "authority",
+                    "quote": "only the citizenship and immigration status of the child, who is the primary beneficiary of the CCDF benefit, is relevant.",
+                    "retrieved_at": "2026-12-26"
+                  },
+                  {
+                    "citation": "8 U.S.C. 1641(b), (c)",
+                    "role": "sets",
+                    "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                    "quote": "an alien who is paroled into the United States under section 212(d)(5) of such Act [8 U.S.C. 1182(d)(5)] for a period of at least 1 year,",
+                    "quote_sha256": "961131bb2ebb080cc4cf33e056308b91a2bbec340af5c4e7d21a984e5af31d1a",
+                    "retrieved_at": "2026-12-19"
+                  }
+                ]
+              },
+              {
+                "priority": 16,
+                "when": {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "am"
+                  ]
+                },
+                "then": "Y",
+                "legal_basis": [
+                  {
+                    "citation": "45 CFR 98.20(c)",
+                    "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-98/subpart-C/section-98.20",
+                    "role": "authority",
+                    "quote": "only the citizenship and immigration status of the child, who is the primary beneficiary of the CCDF benefit, is relevant.",
+                    "retrieved_at": "2026-12-26"
+                  },
+                  {
+                    "citation": "8 U.S.C. 1641(b), (c)",
+                    "role": "sets",
+                    "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                    "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act [8 U.S.C. 1101 et seq.],",
+                    "quote_sha256": "9a777c17f1ff14c7699125e548f0170bc03b6249fafb886bcdd5e6abb3cfd3f4",
+                    "retrieved_at": "2026-12-19"
+                  }
+                ]
+              },
+              {
+                "priority": 17,
+                "when": {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "ce"
+                  ]
+                },
+                "then": "Y",
+                "legal_basis": [
+                  {
+                    "citation": "45 CFR 98.20(c)",
+                    "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-98/subpart-C/section-98.20",
+                    "role": "authority",
+                    "quote": "only the citizenship and immigration status of the child, who is the primary beneficiary of the CCDF benefit, is relevant.",
+                    "retrieved_at": "2026-12-26"
+                  },
+                  {
+                    "citation": "8 U.S.C. 1641(b), (c)",
+                    "role": "sets",
+                    "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                    "quote": "an alien who is granted conditional entry pursuant to section 203(a)(7) of such Act [8 U.S.C. 1153(a)(7)] as in effect prior to April 1, 1980,",
+                    "quote_sha256": "01946e9e6459ad677e8a31f0aa4005e7e155c49a255b38eb646f69605ecd3312",
+                    "retrieved_at": "2026-12-19"
+                  }
+                ]
+              },
+              {
+                "priority": 18,
+                "when": {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "tps"
+                  ]
+                },
+                "then": "N",
+                "legal_basis": [
+                  {
+                    "citation": "45 CFR 98.20(c)",
+                    "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-98/subpart-C/section-98.20",
+                    "role": "authority",
+                    "quote": "only the citizenship and immigration status of the child, who is the primary beneficiary of the CCDF benefit, is relevant.",
+                    "retrieved_at": "2026-12-26"
+                  },
+                  {
+                    "citation": "8 U.S.C. 1611(a)",
+                    "role": "sets",
+                    "url": "https://www.law.cornell.edu/uscode/text/8/1611",
+                    "quote": "an alien who is not a qualified alien (as defined in section 1641 of this title) is not eligible for any Federal public benefit",
+                    "quote_sha256": "d5833c447abb9414043486f634b3692b822af6dc5d77240602cd2f595ec9ba04",
+                    "retrieved_at": "2026-12-19"
+                  }
+                ]
+              },
+              {
+                "priority": 19,
+                "when": {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "daca"
+                  ]
+                },
+                "then": "N",
+                "legal_basis": [
+                  {
+                    "citation": "45 CFR 98.20(c)",
+                    "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-98/subpart-C/section-98.20",
+                    "role": "authority",
+                    "quote": "only the citizenship and immigration status of the child, who is the primary beneficiary of the CCDF benefit, is relevant.",
+                    "retrieved_at": "2026-12-26"
+                  },
+                  {
+                    "citation": "8 U.S.C. 1611(a)",
+                    "role": "sets",
+                    "url": "https://www.law.cornell.edu/uscode/text/8/1611",
+                    "quote": "an alien who is not a qualified alien (as defined in section 1641 of this title) is not eligible for any Federal public benefit",
+                    "quote_sha256": "d5833c447abb9414043486f634b3692b822af6dc5d77240602cd2f595ec9ba04",
+                    "retrieved_at": "2026-12-19"
+                  }
+                ]
+              },
+              {
+                "priority": 20,
+                "when": {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "pasy"
+                  ]
+                },
+                "then": "N",
+                "legal_basis": [
+                  {
+                    "citation": "45 CFR 98.20(c)",
+                    "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-98/subpart-C/section-98.20",
+                    "role": "authority",
+                    "quote": "only the citizenship and immigration status of the child, who is the primary beneficiary of the CCDF benefit, is relevant.",
+                    "retrieved_at": "2026-12-26"
+                  },
+                  {
+                    "citation": "8 U.S.C. 1611(a)",
+                    "role": "sets",
+                    "url": "https://www.law.cornell.edu/uscode/text/8/1611",
+                    "quote": "an alien who is not a qualified alien (as defined in section 1641 of this title) is not eligible for any Federal public benefit",
+                    "quote_sha256": "d5833c447abb9414043486f634b3692b822af6dc5d77240602cd2f595ec9ba04",
+                    "retrieved_at": "2026-12-19"
+                  }
+                ]
+              },
+              {
+                "priority": 21,
+                "when": {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "padj"
+                  ]
+                },
+                "then": "N",
+                "legal_basis": [
+                  {
+                    "citation": "45 CFR 98.20(c)",
+                    "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-98/subpart-C/section-98.20",
+                    "role": "authority",
+                    "quote": "only the citizenship and immigration status of the child, who is the primary beneficiary of the CCDF benefit, is relevant.",
+                    "retrieved_at": "2026-12-26"
+                  },
+                  {
+                    "citation": "8 U.S.C. 1611(a)",
+                    "role": "sets",
+                    "url": "https://www.law.cornell.edu/uscode/text/8/1611",
+                    "quote": "an alien who is not a qualified alien (as defined in section 1641 of this title) is not eligible for any Federal public benefit",
+                    "quote_sha256": "d5833c447abb9414043486f634b3692b822af6dc5d77240602cd2f595ec9ba04",
+                    "retrieved_at": "2026-12-19"
+                  }
+                ]
+              },
+              {
+                "priority": 22,
+                "when": {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "nim"
+                  ]
+                },
+                "then": "N",
+                "legal_basis": [
+                  {
+                    "citation": "45 CFR 98.20(c)",
+                    "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-98/subpart-C/section-98.20",
+                    "role": "authority",
+                    "quote": "only the citizenship and immigration status of the child, who is the primary beneficiary of the CCDF benefit, is relevant.",
+                    "retrieved_at": "2026-12-26"
+                  },
+                  {
+                    "citation": "8 U.S.C. 1611(a)",
+                    "role": "sets",
+                    "url": "https://www.law.cornell.edu/uscode/text/8/1611",
+                    "quote": "an alien who is not a qualified alien (as defined in section 1641 of this title) is not eligible for any Federal public benefit",
+                    "quote_sha256": "d5833c447abb9414043486f634b3692b822af6dc5d77240602cd2f595ec9ba04",
+                    "retrieved_at": "2026-12-19"
+                  }
+                ]
+              },
+              {
+                "priority": 23,
+                "when": {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "none"
+                  ]
+                },
+                "then": "N",
+                "legal_basis": [
+                  {
+                    "citation": "45 CFR 98.20(c)",
+                    "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-98/subpart-C/section-98.20",
+                    "role": "authority",
+                    "quote": "only the citizenship and immigration status of the child, who is the primary beneficiary of the CCDF benefit, is relevant.",
+                    "retrieved_at": "2026-12-26"
+                  },
+                  {
+                    "citation": "8 U.S.C. 1611(a)",
+                    "role": "sets",
+                    "url": "https://www.law.cornell.edu/uscode/text/8/1611",
+                    "quote": "an alien who is not a qualified alien (as defined in section 1641 of this title) is not eligible for any Federal public benefit",
+                    "quote_sha256": "d5833c447abb9414043486f634b3692b822af6dc5d77240602cd2f595ec9ba04",
+                    "retrieved_at": "2026-12-19"
+                  }
+                ]
+              }
+            ],
+            "default": "U"
+          },
+          "legal_basis": [
+            {
+              "citation": "45 CFR 98.20(c)",
+              "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-98/subpart-C/section-98.20"
+            },
+            {
+              "citation": "8 U.S.C. 1641(b), (c)",
+              "url": "https://www.law.cornell.edu/uscode/text/8/1641"
+            },
+            {
+              "citation": "8 U.S.C. 1611(a)",
+              "url": "https://www.law.cornell.edu/uscode/text/8/1611"
+            },
+            {
+              "citation": "22 U.S.C. 7105(b)(1)(A)",
+              "url": "https://www.law.cornell.edu/uscode/text/22/7105"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

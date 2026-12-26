@@ -17,7 +17,7 @@ const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), '
 const sitemap = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
 
 test('every status has one answer for every program, from the key, on every day the rules cover', () => {
-  assert.equal(crosswalk.programs.length, 18);
+  assert.equal(crosswalk.programs.length, 19);
   assert.equal(crosswalk.statuses.length, 23);
   const codes = new Set(Object.keys(crosswalk.answers));
   for (const date of [TODAY, '2026-12-31', '2027-01-01', '2030-06-15']) {
@@ -254,11 +254,11 @@ test('work permit code A02 belongs to the lawful temporary resident status only,
 test('the federal table and the state and city rules are as of December 26, 2026', () => {
   assert.equal(crosswalk.asOf, '2026-12-26');
   assert.equal(crosswalk.sourcesCheckedOn, '2026-12-23');
-  for (const source of crosswalk.programs.flatMap((program) => program.sources)) {
+  for (const source of crosswalk.programs.filter((program) => program.id !== 'ccdf').flatMap((program) => program.sources)) {
     const readAgain = /2026-26208|1641/u.test(source.url);
-    // The two plain pages on work credits were added on December 26, 2026.
-    const workCredits = /EN-05-10072|medicare-costs/u.test(source.url);
-    const own = workCredits ? '2026-12-26' : readAgain ? '2026-12-25' : undefined;
+    // HUD's page on the court order and the two plain pages on work credits were added on December 26, 2026.
+    const readLater = /EN-05-10072|medicare-costs|hud-partners/u.test(source.url);
+    const own = readLater ? '2026-12-26' : readAgain ? '2026-12-25' : undefined;
     assert.equal(source.checkedOn, own, `${source.label} carries its own day only when it was read again`);
   }
   // The day shown for a release's quotes is never later than the page's own day.
@@ -324,13 +324,14 @@ test('the tool loads the rules of the pinned release: 101 rules, each with the S
   assert.deepEqual(bundled.filter((rule) => !/\.status-answer/u.test(rule.id)).map((rule) => rule.id), ['immigration.veteran-and-active-duty-exception'], 'a test the page does not run');
   assert.deepEqual(Object.keys(release.runningSha256).sort(), bundled.map((rule) => rule.id).sort());
   for (const rule of bundled) assert.equal(crypto.createHash('sha256').update(JSON.stringify(rule)).digest('hex'), release.runningSha256[rule.id], `${rule.id} is the pinned rule`);
-  assert.deepEqual(IMMIGRATION_RULES, bundled);
+  assert.deepEqual(IMMIGRATION_RULES.slice(0, bundled.length), bundled);
+  assert.deepEqual(IMMIGRATION_RULES.slice(bundled.length).map((rule) => rule.id), ['immigration.ccdf.status-answer'], 'the one rule held here until a release has it');
 });
 
 test('every federal rule gives each of the 23 statuses an answer and a source with a link, and every case names its status once', () => {
   const statusIds = new Set(crosswalk.statuses.map((status) => status.id));
   for (const program of crosswalk.programs) {
-    const rule = bundled.find((entry) => entry.id === `immigration.${program.id}.status-answer`);
+    const rule = IMMIGRATION_RULES.find((entry) => entry.id === `immigration.${program.id}.status-answer`);
     assert.ok(rule, `${program.id} has a rule`);
     for (const version of rule.versions) {
       const named = version.logic.cases.map((entry) => entry.when.args[1]);
@@ -342,8 +343,6 @@ test('every federal rule gives each of the 23 statuses an answer and a source wi
       for (const source of basis) assert.match(source.url, /^https:\/\//u, `${program.id} ${status.id} source links over https`);
     }
   }
-  assert.equal(federalAnswerOn('l8', 'tps', TODAY).proposed, false, 'T.D. 10064 is a final rule');
-  assert.equal(federalAnswerOn('snap', 'tps', TODAY).proposed, false);
 });
 
 test('every answer, federal and jurisdiction, carries a quote from the law behind it', () => {

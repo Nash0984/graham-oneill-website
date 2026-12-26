@@ -1,0 +1,207 @@
+{
+  "$comment": "Where a person applies: an official page for each program, and the one application each jurisdiction on the page uses for SNAP, Medicaid and TANF. Each address was opened on checkedOn.",
+  "checkedOn": "2026-12-26",
+  "programs": {
+    "snap": {
+      "label": "Find your SNAP office",
+      "url": "https://www.usa.gov/food-stamps"
+    },
+    "tanf": {
+      "label": "Find your TANF office",
+      "url": "https://www.usa.gov/welfare-benefits"
+    },
+    "ssi": {
+      "label": "Apply for SSI with Social Security",
+      "url": "https://www.ssa.gov/apply/ssi"
+    },
+    "rca": {
+      "label": "Find your state's refugee contacts",
+      "url": "https://acf.gov/orr/map/find-resources-and-contacts-your-state"
+    },
+    "wic": {
+      "label": "Find your WIC agency",
+      "url": "https://www.fns.usda.gov/wic/program-contacts"
+    },
+    "meals": {
+      "label": "How to get school meals",
+      "url": "https://www.usa.gov/school-meals"
+    },
+    "liheap": {
+      "label": "Find your LIHEAP office",
+      "url": "https://www.usa.gov/help-with-energy-bills"
+    },
+    "mcd": {
+      "label": "Apply for Medicaid or CHIP",
+      "url": "https://www.usa.gov/medicaid-chip-insurance"
+    },
+    "emc": {
+      "label": "Ask the hospital or your Medicaid office",
+      "url": "https://www.usa.gov/medicaid-chip-insurance"
+    },
+    "mcr": {
+      "label": "Sign up for Medicare with Social Security",
+      "url": "https://www.ssa.gov/medicare/sign-up"
+    },
+    "ptc": {
+      "label": "Apply at HealthCare.gov",
+      "url": "https://www.healthcare.gov/get-coverage/"
+    },
+    "hud": {
+      "label": "Find your housing agency",
+      "url": "https://www.hud.gov/contactus/public-housing-contacts"
+    },
+    "hs": {
+      "label": "How to apply for Head Start",
+      "url": "https://headstart.gov/how-apply"
+    },
+    "ccdf": {
+      "label": "Find your state's child care help",
+      "url": "https://childcare.gov/state-resources"
+    },
+    "fsa": {
+      "label": "Fill out the FAFSA form",
+      "url": "https://studentaid.gov/h/apply-for-aid/fafsa"
+    },
+    "ui": {
+      "label": "Find your state's unemployment office",
+      "url": "https://www.usa.gov/unemployment-benefits"
+    },
+    "eitc": {
+      "label": "Find free help with a tax return",
+      "url": "https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers"
+    },
+    "ctc": {
+      "label": "Find free help claiming this credit",
+      "url": "https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers"
+    },
+    "l8": {
+      "label": "Find free help with Schedule 3-A",
+      "url": "https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers"
+    }
+  },
+  "places": {
+    "ca": {
+      "name": "BenefitsCal",
+      "url": "https://benefitscal.com/",
+      "programs": [
+        "snap",
+        "mcd",
+        "tanf"
+      ]
+    },
+    "dc": {
+      "name": "District Direct",
+      "url": "https://districtdirect.dc.gov/",
+      "programs": [
+        "snap",
+        "mcd",
+        "tanf"
+      ]
+    },
+    "nm": {
+      "name": "YesNM",
+      "url": "https://www.yes.nm.gov/",
+      "programs": [
+        "snap",
+        "mcd",
+        "tanf"
+      ]
+    },
+    "ny": {
+      "name": "myBenefits",
+      "url": "https://mybenefits.ny.gov/",
+      "programs": [
+        "snap",
+        "tanf"
+      ]
+    },
+    "nyc": {
+      "name": "ACCESS NYC",
+      "url": "https://access.nyc.gov/",
+      "programs": [
+        "snap",
+        "mcd",
+        "tanf"
+      ]
+    },
+    "pa": {
+      "name": "COMPASS",
+      "url": "https://www.compass.dhs.pa.gov/",
+      "programs": [
+        "snap",
+        "mcd",
+        "tanf"
+      ]
+    },
+    "phl": {
+      "name": "COMPASS",
+      "url": "https://www.compass.dhs.pa.gov/",
+      "programs": [
+        "snap",
+        "mcd",
+        "tanf"
+      ]
+    },
+    "tx": {
+      "name": "Your Texas Benefits",
+      "url": "https://www.yourtexasbenefits.com/",
+      "programs": [
+        "snap",
+        "mcd",
+        "tanf"
+      ]
+    },
+    "va": {
+      "name": "CommonHelp",
+      "url": "https://commonhelp.virginia.gov/",
+      "programs": [
+        "snap",
+        "mcd",
+        "tanf"
+      ]
+    }
+  },
+  "otherHelp": [
+    {
+      "label": "community health centers",
+      "url": "https://findahealthcenter.hrsa.gov/"
+    },
+    {
+      "label": "adult education classes",
+      "url": "https://www.nationalliteracydirectory.org/"
+    },
+    {
+      "label": "emergency shelter",
+      "url": "https://www.usa.gov/emergency-housing"
+    }
+  ],
+  "otherHelpSource": {
+    "label": "New York v. DOJ, No. 1:25-cv-00345 (D.R.I.)",
+    "url": "https://www.govinfo.gov/content/pkg/USCOURTS-rid-1_25-cv-00345/pdf/USCOURTS-rid-1_25-cv-00345-1.pdf",
+    "checkedOn": "2026-12-26"
+  },
+  "legalAid": {
+    "label": "Find legal aid",
+    "url": "https://www.usa.gov/legal-aid"
+  },
+  "publicCharge": {
+    "statuses": [
+      "wh",
+      "cat",
+      "cofa",
+      "par",
+      "hp",
+      "tps",
+      "daca",
+      "pasy",
+      "padj",
+      "nim",
+      "none"
+    ],
+    "source": {
+      "label": "DHS final rule, 91 FR 45324",
+      "url": "https://www.federalregister.gov/documents/2026/07/20/2026-14539/public-charge-ground-of-inadmissibility",
+      "checkedOn": "2026-12-26"
+    }
+  }
+}

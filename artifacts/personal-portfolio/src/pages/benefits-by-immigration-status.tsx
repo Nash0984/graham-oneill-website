@@ -7,7 +7,10 @@ import { SourceLink, ToolAbout, ToolBar, ToolFacts, ToolWalkthrough } from '@/co
 import { TOOL_VIDEOS } from '@/data/tool-videos';
 import CROSSWALK from '@/tools/benefits-by-immigration-status/crosswalk.json' with { type: 'json' };
 import JURISDICTION_RULES from '@/tools/benefits-by-immigration-status/jurisdiction-rules.json' with { type: 'json' };
-import { federalAnswerOn, placeRulesOn, RULES_LOADED, RELEASE_COMMIT, type Basis } from '@/tools/benefits-by-immigration-status/rules-release.js';
+import RULE_CHANGES from '@/tools/benefits-by-immigration-status/rule-changes.json' with { type: 'json' };
+import WHERE_TO_APPLY from '@/tools/benefits-by-immigration-status/where-to-apply.json' with { type: 'json' };
+import { changeBesideAnswer, changesFor, commentsLine, whereItStands, type RuleChange } from '@/tools/benefits-by-immigration-status/rule-changes.js';
+import { federalAnswerOn, nextAnswerOn, placeRulesOn, RULES_LOADED, RELEASE_COMMIT, type Basis } from '@/tools/benefits-by-immigration-status/rules-release.js';
 import { answerInWords, hasNoStatusTest, writtenDay, ANSWER_GROUPS, type AnswerGroup, type AnswerWords } from '@/tools/benefits-by-immigration-status/answer-in-words.js';
 import { readStartDay, waitEndsOn, waitIsOver, type TypedDay } from '@/tools/benefits-by-immigration-status/five-year-wait.js';
 import sampleGreenCard from '@/tools/benefits-by-immigration-status/sample-green-card.webp';
@@ -20,7 +23,7 @@ type Status = (typeof CROSSWALK.statuses)[number];
 
 /** A source a jurisdiction's rule rests on, with its exact words and the day they were read. */
 type QuotedSource = { label: string; url: string; quote?: string; read?: string; archivedCopy?: boolean; notInRelease?: boolean };
-type PlaceRule = { program: string; statuses: string[]; answer: string; word: string; rule: string; opensAfterWait?: boolean; onlyDuringTheWait?: boolean; sources: QuotedSource[] };
+type PlaceRule = { id: string; program: string; statuses: string[]; answer: string; word: string; rule: string; opensAfterWait?: boolean; onlyDuringTheWait?: boolean; sources: QuotedSource[] };
 /** A jurisdiction rule's page words and the quotes this page holds for its sources; the statuses, the answer and the law come from the rules release. */
 type PlaceText = { id: string; answer?: string; word: string; rule: string; opensAfterWait?: boolean; onlyDuringTheWait?: boolean; sources: QuotedSource[] };
 type Unconfirmed = { program: string; statuses: string[]; reason: string };
@@ -39,6 +42,11 @@ type PlaceAnswer =
 
 const RULES = JURISDICTION_RULES as { asOf: string; federalOptions: QuotedSource[]; leftOut: { name: string; reason: string }[]; jurisdictions: Place[] };
 const PLACES: Place[] = RULES.jurisdictions;
+const CHANGES = RULE_CHANGES.changes as RuleChange[];
+type Link = { label: string; url: string };
+const APPLY: Record<string, Link> = WHERE_TO_APPLY.programs;
+/** The one application a jurisdiction uses for several programs, by jurisdiction id. */
+const APPLY_IN: Record<string, { name: string; url: string; programs: string[] } | undefined> = WHERE_TO_APPLY.places;
 const PROGRAMS: Program[] = CROSSWALK.programs;
 const STATUSES: Status[] = CROSSWALK.statuses;
 const KEY_ORDER: AnswerCode[] = ['Y', 'W', 'S', 'E', 'N', 'U'];
@@ -228,7 +236,7 @@ function withQuotes(basis: Basis[], held: QuotedSource[]): QuotedSource[] {
 /** A jurisdiction's rules on a day, with the page's words for each. */
 function rulesOf(book: RuleBook, date: string): PlaceRule[] {
   return placeRulesOn(book.id, book.rules, date).map(({ rule, text }) => (
-    { program: rule.program, statuses: rule.statuses, answer: rule.answer, word: text.word, rule: text.rule, opensAfterWait: text.opensAfterWait, onlyDuringTheWait: text.onlyDuringTheWait, sources: withQuotes(rule.sources, text.sources) }
+    { id: rule.id, program: rule.program, statuses: rule.statuses, answer: rule.answer, word: text.word, rule: text.rule, opensAfterWait: text.opensAfterWait, onlyDuringTheWait: text.onlyDuringTheWait, sources: withQuotes(rule.sources, text.sources) }
   ));
 }
 const placeById = (id: string | undefined) => PLACES.find((place) => place.id === id);
@@ -286,6 +294,19 @@ const noWaitLine = (program: Program) => ('noWaitForPeopleWho' in program ? `No 
  */
 const stateNote = (program: Program, local: PlaceAnswer | null, answered: AnswerWords) =>
   'statesCanAskMore' in program && (!local || (local.kind === 'rule' && local.onlyRead && local.rule.opensAfterWait)) && (answered.waitOver || answered.group === 'after-the-wait' || answered.later) ? program.statesCanAskMore : null;
+
+/** The changes to the rule behind an answer. H.R. 1 and the other federal changes stop deciding it where the jurisdiction has its own rule for the person. */
+function changesBehind(programId: string, statusId: string, local: PlaceAnswer | null, startDay = '') {
+  // California pays for some people only during the five-year wait, so once it ends the federal rule decides again.
+  const endedWithTheWait = local?.kind === 'rule' && local.rule.onlyDuringTheWait === true && startDay !== '' && waitIsOver(startDay, today());
+  return local?.kind === 'rule' && !endedWithTheWait ? [] : changesFor(CHANGES, programId, statusId);
+}
+
+/** Where a person applies for a program: the jurisdiction's own application where the page knows it, or else the program's official page. */
+function applyLink(program: Program, placeId: string): Link {
+  const own = APPLY_IN[placeId];
+  return own?.programs.includes(program.id) ? { label: `Apply for ${program.name} at ${own.name}`, url: own.url } : APPLY[program.id];
+}
 
 /** A sentence with its full stop: most of the page's answer words are fragments that stand alone in a table cell. */
 const sentence = (words: string) => (words.endsWith('.') ? words : `${words}.`);
@@ -952,6 +973,10 @@ function StatusTool() {
         <p className="status-byline">
           Each answer comes from its law, rule or court order, as of {AS_OF}.
         </p>
+        <p className="status-byline" data-testid="text-rules-change">
+          These rules are changing. A rule that starts on a later day changes the answer on that day. A proposed rule, or one a court has paused, is
+          marked and changes no answer. <Link href="/tools/source-changes">See what changed in this tool</Link>
+        </p>
         <section className="status-other-ways" aria-labelledby="status-other-ways-title">
           <h2 id="status-other-ways-title">Other ways to check</h2>
           <ul>
@@ -1319,8 +1344,8 @@ function StatusTool() {
           </li>
           <li>The agency decides after it checks status in SAVE. A card's date alone does not settle it.</li>
           <li>
-            Start with the food, health and cash lines at the top. Then use the groups: what to apply for now, what to come back for after
-            the five-year wait, and what turns on the person or the place.
+            Start with the food, health and cash lines at the top, then "What to do next." The groups below show what is open now, what opens
+            after the five-year wait, and what turns on the person or the place, each with where to apply.
           </li>
           <li>
             Type the Resident Since date from a green card to turn "after the five-year wait" into a date. The wait can end sooner for a
@@ -1345,7 +1370,14 @@ function StatusTool() {
             Tests check that every source is a government page, the Cornell law library or a court record, and that every code a status
             lists appears on the page.
           </li>
-          <li>When a rule changes, the answer changes only after the source is read again, with a new "checked" date.</li>
+          <li>
+            Each rule carries the day it starts, and the page reads the version in force on the day you look. Tests check that a rule with a later
+            start date changes the answer on that day, and that a proposed or paused rule changes none.
+          </li>
+          <li>
+            "What changed," under each "Why?", gives the changes since July 2025: the day, whether the change is in force, proposed, paused or
+            struck down, and its source.
+          </li>
           <li>
             Each jurisdiction answer quotes its statute, regulation or agency manual or notice, with the day it was read. A rule that
             could not be confirmed there says "Not confirmed" and keeps the federal answer.
@@ -1421,6 +1453,48 @@ function HowSure({ status }: { status?: Status }) {
   );
 }
 
+/** A change to the rule behind an answer, in one line: where it stands, the day, and what it does. */
+function ChangeLine({ change }: { change: RuleChange }) {
+  return (
+    <span className="status-row-note status-change" data-testid={`change-${change.id}`}>
+      <strong>{whereItStands(change, today())}:</strong> {change.line}
+    </span>
+  );
+}
+
+/** "What changed": every change behind an answer with its sources, and the next day the rules on the books change it. */
+function WhatChanged({ changes, next }: { changes: RuleChange[]; next?: { date: string; answer: string } }) {
+  // A change with the same day already says it, with its source.
+  const coming = next && !changes.some((change) => change.date === next.date) ? next : null;
+  if (changes.length === 0 && !coming) return null;
+  return (
+    <div className="status-changes">
+      <p><strong>What changed</strong></p>
+      <ul>
+        {coming && (
+          <li>
+            <strong>Starts {writtenDay(coming.date)}:</strong> this answer becomes "{answer(coming.answer).word}."
+          </li>
+        )}
+        {changes.map((change) => (
+          <li key={change.id}>
+            <strong>{whereItStands(change, today())}:</strong> {[change.line, change.detail, commentsLine(change, today())].filter(Boolean).join(' ')}{' '}
+            <span className="status-sources">
+              {change.sources.map((source, position) => (
+                <span key={source.url}>
+                  {position > 0 ? '; ' : ''}
+                  <SourceLink source={source} />
+                </span>
+              ))}
+              .
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 /**
  * One row of an answer: a name, what to know about it, and a tip that opens the rule or the papers under the row. The
  * group's heading already says yes or no, so a plain yes or no is only read out, not drawn again on every row.
@@ -1430,6 +1504,8 @@ function AnswerRow({
   name,
   answered,
   note,
+  change,
+  apply,
   tipLabel,
   local = null,
   children,
@@ -1438,6 +1514,8 @@ function AnswerRow({
   name: string;
   answered: AnswerWords;
   note?: string | null;
+  change?: RuleChange;
+  apply?: Link;
   tipLabel: string;
   local?: PlaceAnswer | null;
   children: ReactNode;
@@ -1454,7 +1532,9 @@ function AnswerRow({
         </span>
         {answered.later && <span className="status-row-note">{sentence(answered.later)}</span>}
         {note && <span className="status-row-note">{note}</span>}
+        {change && <ChangeLine change={change} />}
         {!answered.waitOver && placeMarker(local)}
+        {apply && <a className="status-apply" href={apply.url}>{apply.label}</a>}
       </span>
       {tip.button(tipLabel, `for ${name}`)}
       {tip.panel(children, 'status-row-panel')}
@@ -1584,6 +1664,7 @@ function LeadAnswers({ status, place, startDay, headingRef }: { status: Status; 
           let more = [answered.later && sentence(answered.later), fromState].filter(Boolean).join(' ') || null;
           if (answered.group === 'after-the-wait') more = [noWaitLine(program), fromState].filter(Boolean).join(' ');
           if (id === 'mcd' && answered.group === 'no') more = 'Emergency Medicaid is open to them';
+          const change = changeBesideAnswer(changesBehind(id, status.id, place ? placeAnswer(place, id, status.id) : null, startDay), answered, today());
           return (
             <div key={id} data-testid={`lead-${id}`}>
               <dt>
@@ -1592,6 +1673,7 @@ function LeadAnswers({ status, place, startDay, headingRef }: { status: Status; 
               <dd>
                 <strong>{sentence(answered.words)}</strong>
                 {more && ` ${sentence(more)}`}
+                {change && <ChangeLine change={change} />}
               </dd>
             </div>
           );
@@ -1601,7 +1683,76 @@ function LeadAnswers({ status, place, startDay, headingRef }: { status: Status; 
   );
 }
 
-/** The answer: food, health and cash first, when the wait ends, the next step, then every program or status by what it means for the person. */
+/** What to do next, in order, beside the answer: where to apply, what to bring, and when to look again. */
+function NextSteps({ status, place, startDay }: { status: Status; place: string; startDay: string }) {
+  const headingId = useId();
+  const groupOf = (program: Program) => wordsFor(status, program, place, startDay).group;
+  // A program can be open to some people now and to everyone in the status after the wait, such as Medicaid in Pennsylvania.
+  const waiting = PROGRAMS.filter((program) => {
+    const answered = wordsFor(status, program, place, startDay);
+    return answered.group === 'after-the-wait' || answered.later !== null;
+  }).map((program) => program.name);
+  const own = APPLY_IN[place];
+  const shared = own ? PROGRAMS.filter((program) => own.programs.includes(program.id) && ['now', 'depends'].includes(groupOf(program))).map((program) => program.name) : [];
+  const charge = WHERE_TO_APPLY.publicCharge;
+  return (
+    <section className="status-steps" aria-labelledby={headingId} data-testid="text-next-steps">
+      <h2 id={headingId}>What to do next</h2>
+      <ol>
+        {charge.statuses.includes(status.id) && (
+          <li data-testid="step-public-charge">
+            <strong>If they have asked or plan to ask for a green card, get legal advice first.</strong> Since September 18, 2026, using a benefit with an income limit can
+            count against that request under a <a href={charge.source.url}>Homeland Security rule</a>. Some people are exempt.{' '}
+            <a href={WHERE_TO_APPLY.legalAid.url}>{WHERE_TO_APPLY.legalAid.label}</a>
+          </li>
+        )}
+        <li>
+          <strong>Apply for what is open now.</strong>{' '}
+          {own && shared.length > 0 && <>One application covers {spoken(shared)}: <a href={own.url}>{own.name}</a>. </>}
+          {shared.length > 0 ? 'Each other program they can get now links to where to apply, below.' : 'Each program they can get now links to where to apply, below.'}
+        </li>
+        <li>
+          {status.id === 'none' ? (
+            <><strong>Programs open to everyone have no status to prove.</strong> The agency checks income and its other rules, and decides.</>
+          ) : (
+            <><strong>Bring the papers that show the status.</strong> The agency checks them in SAVE, then checks income and its other rules, and decides.</>
+          )}
+        </li>
+        {waiting.length > 0 && (
+          <li>
+            <strong>{startDay ? `Look again on ${writtenDay(waitEndsOn(startDay))}` : 'Look again when the five-year wait ends'}</strong> for {spoken(waiting)}.
+          </li>
+        )}
+      </ol>
+      <p>This page checks immigration status only.</p>
+    </section>
+  );
+}
+
+/** Who checks what after this page. A program open to everyone has no status to check, and on a tax return the taxpayer answers. */
+function whoDecides(program: Program, open: boolean) {
+  if (open) return 'It has no status test. The agency checks income and its other rules, and decides.';
+  if (['eitc', 'ctc', 'l8'].includes(program.id)) return 'On a tax return, the taxpayer answers for themselves, and the IRS decides.';
+  return `The agency checks ${'goesBy' in program ? "the child's status" : 'status in SAVE'}, then income and its other rules, and decides.`;
+}
+
+/** Help with no status test in force, for a person most programs turn away as much as for anyone else. */
+function OtherHelp() {
+  const headingId = useId();
+  const [centers, classes, shelter] = WHERE_TO_APPLY.otherHelp;
+  return (
+    <section className="status-group" aria-labelledby={headingId} data-testid="text-other-help">
+      <h2 id={headingId}>Other help, whatever their status</h2>
+      <p>
+        No federal rule in force closes <a href={centers.url}>{centers.label}</a>, <a href={classes.url}>{classes.label}</a> or{' '}
+        <a href={shelter.url}>{shelter.label}</a> to people because of immigration status. Federal agencies said in 2025 that status would count.
+        A federal court struck those notices down on September 21, 2026, in <a href={WHERE_TO_APPLY.otherHelpSource.url}>New York v. DOJ</a>.
+      </p>
+    </section>
+  );
+}
+
+/** The answer: food, health and cash first, when the wait ends, what to do next, then every program or status by what it means for the person. */
 function AnswerSheet({
   view,
   backLink,
@@ -1642,7 +1793,7 @@ function AnswerSheet({
 
   const actions = (
     <div className="status-actions">
-      <button type="button" className="usa-button status-primary" onClick={() => window.print()} data-testid="button-print-sheet">
+      <button type="button" className="usa-button usa-button--outline" onClick={() => window.print()} data-testid="button-print-sheet">
         Print this answer
       </button>
       <a
@@ -1659,7 +1810,6 @@ function AnswerSheet({
       </a>
     </div>
   );
-  const next = <p className="status-next">This page checks immigration status only. Next, the agency checks their status in SAVE, then income and its other rules, and decides.</p>;
   const notSettled = 'The law is unclear or contested. Ask the agency or a legal aid office about this person.';
   const openToAll = (programId: string) => hasNoStatusTest(CROSSWALK, programId, (id, statusId) => federalAnswerOn(id, statusId, today())?.answer);
 
@@ -1689,7 +1839,7 @@ function AnswerSheet({
         {picker}
         <LeadAnswers status={status} place={place} startDay={startDay} headingRef={leadHeading} />
         <WaitEnds key={status.id} status={status} startDay={startDay} onChange={chooseStartDay} answerRef={leadHeading} />
-        {next}
+        <NextSteps status={status} place={place} startDay={startDay} />
         {actions}
         <AnswerGroups
           items={programs}
@@ -1701,12 +1851,28 @@ function AnswerSheet({
             const local = place ? placeAnswer(place, program.id, status.id) : null;
             let note: string | null = null;
             const fromState = stateNote(program, local, answered);
-            if (answered.group === 'after-the-wait' || fromState) note = [answered.waitOver ? null : noWaitLine(program), fromState].filter(Boolean).join(' ');
+            const inLead = LEAD_PROGRAMS.some(({ id }) => id === program.id);
+            const changes = changesBehind(program.id, status.id, local, startDay);
+            // Food, health and cash say who has no wait and what changed at the top of the answer, so their rows do not say it again.
+            if (inLead) note = null;
+            else if ('goesBy' in program) note = [program.goesBy, answered.group === 'no' && 'A child who is a U.S. citizen can still get it.'].filter(Boolean).join(' ');
+            else if (answered.group === 'after-the-wait' || fromState) note = [answered.waitOver ? null : noWaitLine(program), fromState].filter(Boolean).join(' ');
             else if ('yesLimit' in program && (answered.group === 'now' || answered.group === 'depends')) note = program.yesLimit ?? null;
             else if (openToAll(program.id)) note = 'Open to everyone, whatever their status.';
             return (
-              <AnswerRow key={program.id} testId={`row-program-${program.id}`} name={program.name} answered={answered} note={note} tipLabel="Why?" local={local}>
+              <AnswerRow
+                key={program.id}
+                testId={`row-program-${program.id}`}
+                name={program.name}
+                answered={answered}
+                note={note}
+                change={inLead ? undefined : changeBesideAnswer(changes, answered, today())}
+                apply={(answered.group === 'no' || answered.group === 'not-settled') && !('goesBy' in program) ? undefined : applyLink(program, place)}
+                tipLabel="Why?"
+                local={local}
+              >
                 <p>{local ? `Federal rule: ${program.rule}` : program.rule}</p>
+                <WhatChanged changes={changes} next={nextAnswerOn(program.id, status.id, today(), local?.kind === 'rule' ? local.rule.id : undefined)} />
                 <p className="status-sources">
                   Sources: <Sources program={program} />.
                 </p>
@@ -1716,11 +1882,16 @@ function AnswerSheet({
             );
           }}
         </AnswerGroups>
+        <OtherHelp />
         <HowSure status={status} />
       </>
     );
   } else {
     const program = PROGRAMS[Math.max(0, programIndexById(view.program))];
+    // A change that touches every status is said once, under the program's name. One that touches some statuses is on their rows.
+    const changes = changesFor(CHANGES, program.id);
+    const forAll = changeBesideAnswer(changes, { group: 'now', words: '' }, today());
+    const apply = applyLink(program, place);
     sheet = (
       <>
         <h1 id={STEP_TITLE} tabIndex={-1} data-testid="text-detail-title">
@@ -1728,13 +1899,18 @@ function AnswerSheet({
         </h1>
         {picker}
         {openToAll(program.id) && <p className="status-lead-line">Open to everyone, whatever their status.</p>}
+        {'goesBy' in program && <p className="status-lead-line">{program.goesBy}</p>}
+        {forAll && <p className="status-program-change"><ChangeLine change={forAll} /></p>}
         <Tip label="What is the rule?" testId="button-rule">
           <p>{program.rule}</p>
+          <WhatChanged changes={changes} />
           <p className="status-sources">
             Sources: <Sources program={program} />.
           </p>
         </Tip>
-        {next}
+        <p className="status-next">
+          <a href={apply.url}>{apply.label}</a>. This page checks immigration status only. {whoDecides(program, openToAll(program.id))}
+        </p>
         {actions}
         <AnswerGroups
           items={STATUSES}
@@ -1747,16 +1923,19 @@ function AnswerSheet({
         >
           {(entry, answered) => {
             const local = place ? placeAnswer(place, program.id, entry.id) : null;
+            const own = changesBehind(program.id, entry.id, local).filter((change) => change.statuses !== 'all');
             return (
               <AnswerRow
                 key={entry.id}
                 testId={`row-status-${entry.id}`}
                 name={entry.name}
                 answered={answered}
+                change={changeBesideAnswer(own, answered, today())}
                 tipLabel={local && local.kind !== 'same' ? 'Why?' : 'Papers'}
                 local={local}
               >
                 <p>Look for: {entry.documents}.</p>
+                <WhatChanged changes={own} next={nextAnswerOn(program.id, entry.id, today(), local?.kind === 'rule' ? local.rule.id : undefined)} />
                 {local?.kind !== 'rule' && <FederalBasis programId={program.id} statusId={entry.id} />}
                 {local && <PlaceNote local={local} />}
               </AnswerRow>

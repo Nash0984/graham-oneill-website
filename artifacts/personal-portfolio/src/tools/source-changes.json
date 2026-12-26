@@ -33,6 +33,42 @@
     },
     {
       "date": "2026-12-26",
+      "tool": "Benefits by Immigration Status",
+      "change": "Child care help (CCDF) is the 19th program, with an answer for each status. It goes by the child's status, not a parent's.",
+      "reason": "45 CFR 98.20(c) counts only the child's status. HHS proposed on December 22, 2026 to count the parents' too and to add the five-year wait (91 FR 85112). The proposal is marked and changes no answer."
+    },
+    {
+      "date": "2026-12-26",
+      "tool": "Benefits by Immigration Status",
+      "change": "Each answer now says what changed in its rule, the day, and whether the change is in force, proposed, paused or struck down by a court.",
+      "reason": "The rules changed many times since July 2025, and some changes are still in court or open for comment."
+    },
+    {
+      "date": "2026-12-26",
+      "tool": "Benefits by Immigration Status",
+      "change": "Public housing and Section 8 now cites HUD for the court order that postponed its rule, and names a Justice Department opinion on Cuban and Haitian entrants, VAWA self-petitioners and the five-year wait.",
+      "reason": "HUD's own page now says the rule is stayed (No. 1:26-cv-15176, D. Mass.). The opinion is dated February 18, 2026, and HUD has not changed its rules to match."
+    },
+    {
+      "date": "2026-12-26",
+      "tool": "Benefits by Immigration Status",
+      "change": "SNAP and Medicaid now say that the government appealed the two court orders behind their answers.",
+      "reason": "The appeals were filed November 25 and 27, 2026 (9th Cir. Nos. 26-8026 and 26-7891)."
+    },
+    {
+      "date": "2026-12-26",
+      "tool": "Benefits by Immigration Status",
+      "change": "The answer now has a part on what to do next, a link to apply for each program, and a note on health centers, adult education and shelter.",
+      "reason": "A federal court struck down the 2025 notices that would have limited that help by status on September 21, 2026 (New York v. DOJ, No. 1:25-cv-00345, D.R.I.)."
+    },
+    {
+      "date": "2026-12-26",
+      "tool": "Benefits by Immigration Status",
+      "change": "People who may ask for a green card are told to get legal advice before they apply.",
+      "reason": "A Homeland Security rule in force since September 18, 2026 can count benefits with an income limit against that request (91 FR 45324)."
+    },
+    {
+      "date": "2026-12-26",
       "tool": "Plain Language Benefits Glossary",
       "change": "Eight new terms: Schedule 3-A, the Form 1040 work authorization question, stay of a rule, filing-deadline waiver, chip-and-tap EBT card lock, passkey, ex parte verification and administrative churn. The glossary now has 267 terms.",
       "reason": "They come from {{refund-rule.short-name}} ({{refund-rule.citation}}), {{cambridge.case}} ({{cambridge.number}}), {{kansas-order.name}}, USDA's proposed EBT card rule ({{ebt-proposal.printed-number}} / {{ebt-proposal.impact-analysis}}), {{sign-in-guideline.name}}, 42 CFR 435.557, and USDA and HHS studies of churn. The Form 1040 question comes from the 2026 form."

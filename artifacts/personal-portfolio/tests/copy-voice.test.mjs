@@ -318,7 +318,7 @@ test('Tools states the limits of the screening and immigration rows from their r
   assert.deepEqual([rules.jurisdictions.filter((place) => !place.onlyRead).length, rules.jurisdictions.filter((place) => place.onlyRead).length], [9, 33]);
   assert.match(rules.about, /for Medicaid and CHIP, SNAP and TANF only/);
   // Dec 19, 2026: 7 of the 9 hold rules of their own; New York City and Philadelphia only follow their state.
-  assert.match(tools, /against rules for 18 federal programs after H\.R\. 1 \(July 4, 2025\) and T\.D\. 10064 \(December 23, 2026\), Treasury\\'s tax credit rule\. Seven jurisdictions add their own Medicaid and CHIP rules, and some add SNAP or TANF rules\. In 33 more, it says which green card holders get Medicaid or CHIP with no five-year wait\. New York City follows New York rules, and Philadelphia follows Pennsylvania rules\./);
+  assert.match(tools, /against rules for 19 federal programs after H\.R\. 1 \(July 4, 2025\) and T\.D\. 10064 \(December 23, 2026\), Treasury\\'s tax credit rule\. Seven jurisdictions add their own Medicaid and CHIP rules, and some add SNAP or TANF rules\. In 33 more, it says which green card holders get Medicaid or CHIP with no five-year wait\. New York City follows New York rules, and Philadelphia follows Pennsylvania rules\./);
   assert.match(screening, /SNAP utility allowances the shared rules do not hold,/);
   // Dec 26, 2026: the shared rules hold Alaska's and Hawaii's SNAP figures and a TANF income test for the 50 States and DC.
   assert.match(screening, /SNAP for the 50 States and DC, .* with Alaska's and Hawaii's own figures/);
