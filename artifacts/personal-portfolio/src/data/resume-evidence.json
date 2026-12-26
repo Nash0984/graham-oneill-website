@@ -86,7 +86,7 @@
     },
     {
       "path": "roles[1].bullets[2]",
-      "value": "Replanned SUN Bucks to Supplemental Nutrition Assistance Program (SNAP) outreach with mRelief: texts delivered to {{claim:results.sunbucks-households}} phone numbers; {{claim:results.sunbucks-enrolled}} households enrolled in SNAP, bringing in {{claim:results.sunbucks-benefits}} in estimated federal food assistance.",
+      "value": "Replanned SUN Bucks to Supplemental Nutrition Assistance Program (SNAP) outreach with mRelief: more than {{claim:results.sunbucks-households}} texts delivered; {{claim:results.sunbucks-enrolled}} households enrolled in SNAP, bringing in {{claim:results.sunbucks-benefits}} in estimated federal food assistance.",
       "status": "source_verified",
       "basis": "Maryland DHS and mRelief's impact report counts over 170,700 successful text deliveries to 194,402 unique phone numbers, 2,700+ households newly enrolled in SNAP, and $5.5 million in estimated federal food assistance, with no time period given."
     },
