@@ -40,6 +40,13 @@ export const TOOL_VIDEOS = {
     shows:
       'A benefits navigator in Philadelphia helps a parent of two, starting from the Tools page and opening the policy navigator. The 40-program household screener runs on Philadelphia, Pennsylvania and federal rules with explanations written for a caseworker: one parent and two children in the household roster, wages of $2,300 a month, rent of $1,100 and heat paid, the homeowner box cleared, and the IRC section 7216 tax consent form checked. Running all programs at once estimates $3,002.87 a month in recurring benefits and $11,628.76 a year in tax credits and forgiveness, shows how SNAP, tax and Medicaid rules each group the same household differently, and displays the SNAP calculation worksheet with primary sources.',
   },
+  'free-tax-prep-roundtable': {
+    file: 'free-tax-prep-roundtable',
+    seconds: 121,
+    narrated: true,
+    shows:
+      'A VITA volunteer moves from home-page search and Command-K quick jump through role-based training steps, plain-language guides and U.S. Letter printable sheets, verified publication corrections with client-side privacy blocking, side-by-side tax numbers, IRS notices and e-file rejects, the refundable credits check under T.D. 10064, desk calculators and a live NHTSA VIN assembly lookup, audience-filtered handouts, site operations, and the cited tax law assistant.',
+  },
 } satisfies Record<string, ToolVideo>;
 
 /** The rules catalog runs on its own address, so its video sits on the Rules API guide. */
