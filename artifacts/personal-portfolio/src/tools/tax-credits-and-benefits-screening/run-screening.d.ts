@@ -108,7 +108,7 @@ export interface SnapScreen {
   liquidResourcesCents: number | null;
   netLimitCents: number;
   /** Whether a member is at or over the elderly age (rule snap.elig.elderly-age) or gets disability benefits. */
-  elderlyOrDisabled: { elderlyOrDisabled: boolean; elderly: number; disabilityBenefits: boolean; age: number };
+  elderlyOrDisabled: { elderlyOrDisabled: boolean; elderly: number; disabilityBenefits: boolean; age: number; everyMember: boolean | null; everyAdult: boolean | null };
   /** The medical deduction (rule snap.medical-deduction), and whether the jurisdiction's standard took the place of the costs. */
   medical: { deductionCents: number; standard: boolean; thresholdCents: number };
   /** The utilities: whether the shared rules hold the jurisdiction's allowance, the allowance, and what the worksheet took. */

@@ -187,28 +187,67 @@ function openFacts(code, adults, { rentCents = null, newYorkArea = null }) {
 }
 
 /**
- * The most an agency takes off pay for one child's care, in cents a month, as the shared rules' notes give it for Alaska and
- * Montana, with DC's lower figure for a child 2 or older. The other tests leave child care out with no figure, so the first
- * stands in for theirs. Vermont takes none off: it pays for care another way.
+ * The most an agency takes off pay for one child's care, in cents a month, where the shared rules hold no figure for it: the
+ * highest any of them holds. Its test says it leaves child care out, and not how much.
  */
-const CHILD_CARE_CENTS = 20000;
-const DC_OLDER_CHILD_CARE_CENTS = 17500;
-const DC_OLDER_CHILD_AGE = 2;
-/** What Maine adds to its standard for a family whose housing costs reach half of its income. */
-const MAINE_HOUSING_CENTS = 30000;
-/** The most New York adds to its standard for a family that pays for its own heat. */
-const NEW_YORK_HEAT_CENTS = 18600;
+const CHILD_CARE_NOT_HELD_CENTS = 20000;
+/** The keys a child care record can give its most under, by the child's age; the first that fits is the one. */
+const CARE_BY_AGE = [
+  { key: 'max_cents_each_child_any_age', fits: () => true },
+  { key: 'max_cents_under_age_2', fits: (age) => age < 2 },
+  { key: 'max_cents_age_2_or_older', fits: (age) => age >= 2 },
+  { key: 'max_cents_under_age_6', fits: (age) => age < 6 },
+  { key: 'max_cents_age_6_or_older', fits: (age) => age >= 6 },
+];
+/** Some records give the most by hours of work, which the intake does not ask. The full-time one is the most it can be. */
+const FULL_TIME_CARE = ['full_time', 'full_time_131_or_more_hours_a_month', 'full_time_gross_377_or_more'];
+/** The most the agency takes off this family's pay for child care (tanf.child-care-deduction.<code>), before what it pays. No cap is Infinity. */
+export function mostForChildCare(code, ages) {
+  const id = `tanf.child-care-deduction.${code.toLowerCase()}`;
+  if (!RULES_BY_ID.has(id)) return ages.length * CHILD_CARE_NOT_HELD_CENTS;
+  const held = value(id, {});
+  if (held.no_cap) return Infinity;
+  const caps = held[FULL_TIME_CARE.find((key) => key in held)] ?? held;
+  return ages.reduce((sum, age) => {
+    const cap = CARE_BY_AGE.find((entry) => entry.key in caps && entry.fits(age));
+    if (!cap) throw new Error(`${id} gives no most for a child of ${age}; update CARE_BY_AGE.`);
+    return sum + caps[cap.key];
+  }, 0);
+}
+/**
+ * What Maine adds to its standard for a family whose rent or mortgage reaches its share of income, or 0. The income is what the
+ * agency counts after its deductions, so it is read from how far that is over the standard: the least that, taken off, passes the
+ * test. A family more than the addition over the standard is over the limit with it too.
+ */
+function maineHousing(size, rentCents, passesWithLess) {
+  const need = value('tanf.special-housing-need.me', {});
+  const most = need.addition_to_standard_of_need_cents;
+  if (!passesWithLess(most)) return 0;
+  const overBy = most - highestPassing((cents) => cents <= most && passesWithLess(most - cents));
+  const countedCents = value('tanf.standard-of-need.me', { tanf_budget_group_size: size, caretaker_included_in_unit: true }) + overBy;
+  return rentCents * 100 >= countedCents * need.housing_costs_at_least_percent_of_income ? most : 0;
+}
+/**
+ * The most New York adds for a family that pays for its own heat: the highest of its three fuel tables for the family's size, in
+ * the county group the family can live in. The intake asks neither the fuel nor, outside New York City and Long Island, the county.
+ */
+function newYorkHeat(familySize, area) {
+  const byFuel = Object.values(value('tanf.fuel-for-heating-allowance.ny', {}).monthly_cents_for_1_to_8_or_more_people);
+  const inCityOrLongIsland = area === 'new-york-city' || area === 'nassau-or-suffolk';
+  return Math.max(...byFuel.flatMap((groups) => (inCityOrLongIsland ? [groups.nyc_nassau_suffolk_westchester] : Object.values(groups))).map((bySize) => bySize[Math.min(familySize, bySize.length) - 1]));
+}
 
 /**
- * Costs on the intake that a new applicant's test leaves out, as the notes of the shared rules name them, each with the most it
- * could lift the family's limit. A family over the limit that these could bring under it gets "can't tell", with the cost named.
+ * Costs on the intake that a new applicant's test leaves out, each with the most it could lift the family's limit. A family over
+ * the limit that these could bring under it gets "can't tell", with the cost named. Vermont takes no child care off: it pays for
+ * care another way.
  */
-function costsLeftOut(code, group, monthlyEarningsCents, { childCareCents = 0, rentCents = null, utilityCostsCents = 0, utilityKind = 'none' }) {
-  const mostForCare = group.filter(isMinorChild).reduce((sum, child) => sum + (code === 'DC' && child.age >= DC_OLDER_CHILD_AGE ? DC_OLDER_CHILD_CARE_CENTS : CHILD_CARE_CENTS), 0);
+function costsLeftOut(code, group, passesWithLess, { childCareCents = 0, rentCents = null, utilityKind = 'none', newYorkArea = null }) {
+  const care = code === 'VT' ? 0 : Math.min(childCareCents, mostForChildCare(code, group.filter(isMinorChild).map((child) => child.age)));
   return [
-    { cents: code === 'VT' ? 0 : Math.min(childCareCents, mostForCare), words: 'what the family pays for child care' },
-    { cents: code === 'ME' && ((rentCents ?? 0) + utilityCostsCents) * 2 >= monthlyEarningsCents ? MAINE_HOUSING_CENTS : 0, words: "housing costs that reach half of the family's income" },
-    { cents: code === 'NY' && utilityKind === 'heating-and-cooling' ? NEW_YORK_HEAT_CENTS : 0, words: 'what the family pays for its own heat' },
+    { cents: care, words: 'what the family pays for child care' },
+    { cents: code === 'ME' ? maineHousing(group.length, rentCents ?? 0, (cents) => passesWithLess(care + cents)) : 0, words: "housing costs that reach half of the family's income" },
+    { cents: code === 'NY' && utilityKind === 'heating-and-cooling' ? newYorkHeat(group.length, newYorkArea) : 0, words: 'what the family pays for its own heat' },
   ].filter((cost) => cost.cents > 0);
 }
 
@@ -376,7 +415,7 @@ function newApplicantAnswer({ base, group, code, id, adults, monthlyFplCents, in
   const { jurisdiction, familySize } = base;
   const { sureCents, mostCents, turnsOn, passesWith } = newApplicantBounds(code, id, { size: familySize, adults, monthlyFplCents, input });
   const over = monthlyEarningsCents > mostCents;
-  const leftOut = over ? costsLeftOut(code, group, monthlyEarningsCents, input) : [];
+  const leftOut = over ? costsLeftOut(code, group, (cents) => passesWith(monthlyEarningsCents, cents), input) : [];
   let result; let reason;
   if (leftOut.length > 0 && passesWith(monthlyEarningsCents, leftOut.reduce((sum, cost) => sum + cost.cents, 0))) {
     result = 'cant_tell';

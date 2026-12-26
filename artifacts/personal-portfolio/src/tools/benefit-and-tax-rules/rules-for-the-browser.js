@@ -15,7 +15,11 @@ export const SNAP_WORKSHEET_ROOTS = [
   'snap.exp.entitled', 'snap.exp.issue-days', 'snap.msfw.new-source-income-threshold-cents', 'snap.msfw.new-source-days-after-application',
   'snap.elig.elderly-age', 'snap.medical-deduction', 'snap.standard-medical-deduction-applies',
   'snap.standard-utility-allowance', 'snap.standard-utility-allowance.published',
+  // The federal asset limits (7 CFR 273.8(b)), without and with an elderly or disabled member.
+  'snap.param.resource-limit', 'snap.param.resource-limit-ed',
 ];
+// Each SNAP agency's own gross income and asset limits under broad-based categorical eligibility (7 CFR 273.2(j)(2)).
+export const SNAP_LIMIT_PREFIXES = ['snap.categorical-eligibility-limits.'];
 // The WIC and LIHEAP rules the benefits checks read: WIC category, family size, income guideline and income test, and
 // the LIHEAP published-figures check, federal limits, 110 percent floor and categorical eligibility.
 export const WIC_AND_LIHEAP_ROOTS = [
@@ -50,7 +54,11 @@ export const MEDICAID_AND_CHIP_GROUP_ROOTS = [
   'medicaid.magi.group-gets-five-point-disregard',
   'medicaid.mn.income-limit-percent.young-adults-19-to-20',
   'chip.param.conception-to-end-of-pregnancy-income-percent-by-jurisdiction',
+  // California's CHIP limit for a child, by age, county and whether the parent had the Medi-Cal Access Program.
+  'workbook.chip-income-limit.fpl-pct.ca',
 ];
+// The Basic Health Program of each jurisdiction whose income standards record does not hold its percent: DC and Oregon.
+export const BASIC_HEALTH_PROGRAM_PREFIX = 'basic-health-program.standards.';
 // The school meals and Summer EBT rules the benefits checks read: each child's free, reduced price or full price
 // result (7 CFR 245.6(c)), categorical eligibility and direct certification (7 CFR 245.2 and 245.6(b)), and Summer EBT
 // eligibility, streamlined certification, the agency's plan and the benefit per child (7 CFR 292).
@@ -115,6 +123,9 @@ export const TANF_ROOTS = [
 // The other 23 jurisdictions' income tests for a new applicant, one rule each, with the deductions the agency takes off
 // earnings worked in the rule. tanf.js tests every rule with this prefix, so the pin decides which jurisdictions have one.
 export const TANF_INCOME_TEST_PREFIX = 'tanf.screen.income-under-limit.';
+// What those tests leave out, for a family that has the cost: the most each agency takes off pay for child care, Maine's special
+// housing need and New York's allowance for a family that pays for its own heat.
+export const TANF_LEFT_OUT_PREFIXES = ['tanf.child-care-deduction.', 'tanf.special-housing-need.', 'tanf.fuel-for-heating-allowance.'];
 // The largest TANF grant by family size, for every jurisdiction the rules repository holds one for.
 export const TANF_PARAMETER_PREFIXES = ['workbook.snap-tanf-config.tanf-max-benefit.'];
 // The State earned income credit on the tax year 2026 State return, from the federal credit.
@@ -146,9 +157,9 @@ export const ROOTS = [
   ...STATE_EITC_ROOTS,
   ...SNAP_WORKSHEET_ROOTS,
 ];
-// Every jurisdiction's Medicaid and CHIP income standards, TANF income test and largest TANF grants: the screening picks
+// Every jurisdiction's Medicaid and CHIP income standards, SNAP income and asset limits, TANF income test and largest TANF grants: the screening picks
 // the records for the place the household lives.
-export const ROOT_PREFIXES = ['medicaid.magi-income-standards.', TANF_INCOME_TEST_PREFIX, ...TANF_PARAMETER_PREFIXES];
+export const ROOT_PREFIXES = ['medicaid.magi-income-standards.', ...SNAP_LIMIT_PREFIXES, TANF_INCOME_TEST_PREFIX, ...TANF_LEFT_OUT_PREFIXES, BASIC_HEALTH_PROGRAM_PREFIX, ...TANF_PARAMETER_PREFIXES];
 
 // The typographic marks the rules use, each with its plain ASCII form, written as escapes so this file stays ASCII.
 const MARKS = new Map([
@@ -211,7 +222,7 @@ function references(node, out) {
 
 // The Medicaid and CHIP income rules and every jurisdiction's standards go in a file of their own, which the results
 // screen loads only when it shows Medicaid and CHIP, so the rest of the results stays small.
-const MEDICAID_AND_CHIP_PREFIXES = ['medicaid.magi-income-standards.', ...MEDICAID_AND_CHIP_GROUP_ROOTS, 'fpl.annual.', 'medicaid.magi.family-size', 'medicaid.magi.poverty-guideline-for-family-size', 'medicaid.magi-income-at-or-under-standard'];
+const MEDICAID_AND_CHIP_PREFIXES = ['medicaid.magi-income-standards.', BASIC_HEALTH_PROGRAM_PREFIX, ...MEDICAID_AND_CHIP_GROUP_ROOTS, 'fpl.annual.', 'medicaid.magi.family-size', 'medicaid.magi.poverty-guideline-for-family-size', 'medicaid.magi-income-at-or-under-standard'];
 // The WIC and LIHEAP rules go in a file of their own too.
 const WIC_AND_LIHEAP_PREFIXES = ['wic.', 'liheap.'];
 // The school meals and Summer EBT, TANF and State earned income credit rules each go in a file of their own too.
@@ -239,14 +250,16 @@ export function splitRuleFiles(records) {
   const decides = (id) => byId.get(id).versions.some((version) => version.status === 'active');
   const prefixRoots = [...byId.keys()].filter((id) => ROOT_PREFIXES.some((prefix) => id.startsWith(prefix)) && decides(id)).sort(byCodeUnit);
   const wanted = reachedFrom([...ROOTS, ...prefixRoots], byId);
-  const plainRules = [...wanted].sort(byCodeUnit).map((id) => toAscii(byId.get(id)));
+  // Only what the browser gets, and the tests the build runs, must have a plain form: a quote from a source stays in the rules repository.
+  const plainRules = [...wanted].sort(byCodeUnit).map((id) => byId.get(id)).map((rule) => toAscii({ ...forBrowser(rule), ...pick(rule, ['tests']) }));
   const isMedicaidAndChip = (rule) => MEDICAID_AND_CHIP_PREFIXES.some((prefix) => rule.id.startsWith(prefix));
   const isWicAndLiheap = (rule) => WIC_AND_LIHEAP_PREFIXES.some((prefix) => rule.id.startsWith(prefix));
   const inOwnFile = (rule) => OWN_FILES.some((own) => own.prefixes.some((prefix) => rule.id.startsWith(prefix)));
   // The SNAP worksheet rules go in a file of their own too, which the build puts in its own chunk. A rule another root
   // also reads stays in rules.json.
-  const readByOthers = reachedFrom([...ROOTS.filter((root) => !SNAP_WORKSHEET_ROOTS.includes(root)), ...prefixRoots], byId);
-  const snapOnly = new Set([...reachedFrom(SNAP_WORKSHEET_ROOTS, byId)].filter((id) => !readByOthers.has(id)));
+  const isSnapLimit = (id) => SNAP_LIMIT_PREFIXES.some((prefix) => id.startsWith(prefix));
+  const readByOthers = reachedFrom([...ROOTS.filter((root) => !SNAP_WORKSHEET_ROOTS.includes(root)), ...prefixRoots.filter((id) => !isSnapLimit(id))], byId);
+  const snapOnly = new Set([...reachedFrom([...SNAP_WORKSHEET_ROOTS, ...prefixRoots.filter(isSnapLimit)], byId)].filter((id) => !readByOthers.has(id)));
   const isSnapWorksheet = (rule) => snapOnly.has(rule.id);
   const lists = {
     rules: plainRules.filter((rule) => !isMedicaidAndChip(rule) && !isSnapWorksheet(rule) && !isWicAndLiheap(rule) && !inOwnFile(rule)),

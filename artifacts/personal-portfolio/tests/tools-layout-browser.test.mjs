@@ -125,7 +125,7 @@ test('the immigration status start page says when the federal answers and the st
     assert.doesNotMatch(byline, /Pennsylvania/u);
     await page.locator('#tool-about-title').click();
     const about = page.locator('.tool-about');
-    await about.getByText('State and city rules are as of December 25, 2026').first().waitFor();
+    await about.getByText('State and city rules are as of December 26, 2026').first().waitFor();
     assert.match(await about.textContent(), /Pennsylvania's list of its newest operations memos could not be read/u);
   } finally {
     await context.close();
@@ -148,7 +148,7 @@ test('the immigration status tool fetches its bundled rules asset when the rules
     await page.goto(`${site.baseURL}/tools/benefits-by-immigration-status?step=table`);
     await page.getByRole('heading', { level: 1, name: 'Every status and program' }).waitFor();
     const records = await (await bundledResponse).json();
-    assert.equal(records.length, 51, 'the fallback returns the pinned rule list');
+    assert.equal(records.length, 53, 'the fallback returns the pinned rule list');
     assert.ok(await page.locator('tbody tr').count() > 0, 'the table renders answers from the bundled records');
   } finally {
     await context.close();
@@ -302,6 +302,29 @@ test('a pregnant parent in Alabama over the Medicaid limit is told of ALL Babies
     assert.match(await parent.innerText(), /limit for ALL Babies, Alabama's CHIP coverage in pregnancy\. It is only for someone with no comprehensive health coverage\.[\s\S]*Apply at the ALL Babies website\./u);
     assert.equal(await parent.getByRole('link', { name: 'Alabama Department of Public Health, ALL Babies' }).getAttribute('href'), 'https://www.alabamapublichealth.gov/allbabies/about.html');
     assert.match(await page.getByTestId('plan-medicaidAndChip').innerText(), /apply for ALL Babies at the ALL Babies website and say what other health insurance you have\./iu);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'the results fit a phone');
+    assert.deepEqual(errors, []);
+  } finally {
+    await context.close();
+  }
+});
+
+test('a Georgia family over the asset limit is told when the limit for older or disabled adults applies, at phone width', async () => {
+  const { page, context, errors, next, review } = await sampleFamilyIn('GA', { width: 390, height: 844 }, 'Quality review');
+  try {
+    await page.goto(`${site.baseURL}/tools/tax-credits-and-benefits-screening?step=income&change=1`);
+    await page.getByTestId('input-wages').fill('36600');
+    await page.getByTestId('button-disability-benefits-yes').check();
+    await next();
+    await review();
+    await page.goto(`${site.baseURL}/tools/tax-credits-and-benefits-screening?step=expenses&change=1`);
+    await page.getByTestId('input-cash-and-bank').fill('6000');
+    await next();
+    await review();
+    await page.getByRole('button', { name: 'See the results' }).click();
+    // $3,050 a month for 3 is over 130 percent ($2,960) and under 200 ($4,554), with cash over the federal $4,750.
+    await page.getByTestId('text-snap-estimate').filter({ hasText: 'Their cash and bank accounts, $6,000, are over the $4,750 SNAP limit in Georgia.' }).waitFor();
+    assert.equal(await page.getByTestId('text-snap-agency-note').innerText(), "Apply anyway if every adult in the household is 60 or older or gets disability benefits: Georgia's limit is then $4,554 a month, with no limit on cash and bank accounts.");
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'the results fit a phone');
     assert.deepEqual(errors, []);
   } finally {

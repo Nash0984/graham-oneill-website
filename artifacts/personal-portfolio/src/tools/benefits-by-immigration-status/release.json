@@ -1,9 +1,9 @@
 {
   "repository": "Nash0984/rules-jawn",
-  "commit": "8e9063c77ca879723be87f0da8147b42186b9168",
+  "commit": "36787f1751a5efbd94d2983fdd1afaf50b9818bd",
   "version": "1.2.0-pre",
   "api": "https://benefit-and-tax-rules-api.graham-oneill.workers.dev",
-  "manifestSha256": "7a45cc9dcec2370a77549aac64489230f8f80bde9c356e3cf81f11d031623cfa",
+  "manifestSha256": "40cbd268bccd22059c4d8b2deda4728fca5ce8782ce50a0c83f3b3a9dca70c15",
   "roots": [],
   "prefixes": [
     "immigration"
@@ -38,6 +38,7 @@
     "immigration.mcd.status-answer-ref-and-6-more.ca": "dade478368c3cf576a22043f203036a9bd2d8e562c12c1f2ba20c2a50c7a5787",
     "immigration.mcd.status-answer-ref-and-6-more.nm": "de38d368b10253b1f391c8f52a901dfcdb6b238f323496c6f6778b448819b41c",
     "immigration.mcd.status-answer-ref-and-6-more.ny": "5602efcd116d7fa86a425fc8a47acc37ad36c3b41b43a4cf8833f696319776ad",
+    "immigration.mcd.status-answer-tps-and-5-more.ca": "7375d717f6e4f4604245f3a9fd2bece9105278b0114ffca02c9271d49f59f01c",
     "immigration.mcr.status-answer": "72eae3ef05e59a18978e7a3fdecafe2b30289ce1ae81b7b2dedaf398ded42f2b",
     "immigration.meals.status-answer": "9a87302c9d5381a208571c9274d6d568e409b860f657dc02cf5f00eaea577b96",
     "immigration.ptc.status-answer": "afdc613836f4d785843e2206a9d3d584b3f806eb83f51c70cab95f76f9fe697e",
@@ -59,6 +60,7 @@
     "immigration.tanf.status-answer-pasy.ny": "a59b07602c815243b8cb8123ba049aa7abe29d690d31a14bf052a76522603ae1",
     "immigration.tanf.status-answer-tps-cat-daca-u.ny": "df9a2394b06edfc82cabe8e25e7c1e8ede0cd7b37949d74be4d175d91baa4780",
     "immigration.ui.status-answer": "8e93cadeb5ad4c9d8990512322768ead803f4312b0dce570e58da545aa5bb1d6",
+    "immigration.veteran-and-active-duty-exception": "eff15dcccc79076df6176531f291ec3b16f4abc7743155d52664dc5b59a15a8d",
     "immigration.wic.status-answer": "6088b2eafdc2e34f479fda90cd3b2732519299ca65ba8f93be44538c05704e03"
   }
 }
