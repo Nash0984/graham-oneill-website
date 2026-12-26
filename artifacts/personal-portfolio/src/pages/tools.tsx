@@ -125,7 +125,7 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open the partner reporting system',
     testId: 'link-tool-partner-change-reporting-run',
-    answers: 'Households apply for several benefits and tax credits in one place, including Philadelphia city programs, and answer each question once. Community organizations send signed reports of a person\'s SNAP or Medicaid work hours or exemption, and caseworkers review them and see each month\'s result. Staff also run volunteer tax help (VITA), from preparing a return through quality review to a preview of the federal and jurisdiction returns.',
+    answers: 'Households apply for six programs at once, including SNAP, Medicaid, WIC and heating help, and answer each question once. They also see whether SNAP can come within 7 days. Community organizations send signed reports of a person\'s SNAP or Medicaid work hours or exemption, and caseworkers review them and see each month\'s result. Staff also run volunteer tax help (VITA), from preparing a return through quality review to a preview of the federal and jurisdiction returns.',
     purpose: 'H.R. 1 work rules ask more people to show their hours each month, and the proof often sits with a job program or food pantry. With the person\'s consent, that organization sends it directly, so no one carries papers between offices.',
     forWhom: 'Households, community organizations and agency caseworkers',
     where: OWN_SITE,
@@ -134,7 +134,7 @@ const TOOLS: Tool[] = [
         <details className="tools-tip">
           <summary>Before you open it</summary>
           <p id="tool-partner-change-reporting-note">
-            The program list and the API directory are open to anyone. Staff sign in to work reports and to
+            Anyone can try the application with a made-up agency, and nothing typed there is saved. The API directory is open to anyone too. Staff sign in to work reports and to
             review Medicaid records before asking for more. Organizations send reports through the signed API, and a person
             gives consent with a one-time code. Use made-up details, never real personal or taxpayer information.
           </p>
