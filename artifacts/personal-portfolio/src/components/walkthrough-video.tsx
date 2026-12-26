@@ -31,7 +31,10 @@ export interface WalkthroughVideoProps {
  *
  * Descriptions start on. Able Player would also pause for each one and play again only when the browser's voice
  * finishes, and the first one comes at 0:00. With no voice, or one not ready at the first press, the video stopped
- * there. So pausing starts off, and a visitor can turn it on in the player's Preferences.
+ * there. So pausing starts off, and a visitor can turn it on in the player's Preferences. Both attributes stay on
+ * every video, including narrated ones with no description track: Able Player saves those defaults on the first
+ * video opened, so leaving them off a narrated video saves descriptions as off and pausing as on for silent videos.
+ * Able Player hides description controls whenever no description track is present.
  */
 export function WalkthroughVideo({
   id,
@@ -76,8 +79,8 @@ export function WalkthroughVideo({
         aria-label={title}
         aria-describedby={captionId}
         data-testid={testId}
-        data-state-descriptions={descriptionsSrc ? 'on' : undefined}
-        data-desc-pause-default={descriptionsSrc ? 'off' : undefined}
+        data-state-descriptions="on"
+        data-desc-pause-default="off"
       >
         <source src={src} type="video/mp4" />
         {descriptionsSrc && <track kind="descriptions" src={descriptionsSrc} srcLang="en" label="Scene descriptions" />}
