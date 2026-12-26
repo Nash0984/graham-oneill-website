@@ -49,6 +49,22 @@ const STATUS_NOTES = {
   },
 };
 
+/**
+ * Where a jurisdiction has two groups, the part of the source's label that names the one for an open status, by program: the record
+ * lists the other group's source first.
+ */
+const OPEN_STATUS_SOURCE = {
+  CA: { 'Medi-Cal pregnancy coverage': 'Immigration Status and Changes to Medi-Cal Eligibility' },
+  CO: { 'Cover All Coloradans': 'Cover All Coloradans' },
+  NJ: { 'the New Jersey Supplemental Prenatal and Contraceptive Program': 'Communication 22-03' },
+  RI: { 'RIte Care for pregnant people': '1.6(A)(2)(c)' },
+  VA: { 'FAMIS Prenatal Coverage': 'M2310.100' },
+};
+/** The jurisdictions whose record says the rule prints no test on other insurance, so the answer says nothing of insurance. */
+const NO_INSURANCE_TEST = new Set(['MA', 'NJ', 'OR', 'RI', 'WA']);
+/** A name that does not read as a program without the record's brackets. */
+const NAMES = { 'Unborn Child (Pregnant Woman)': 'the Unborn Child (Pregnant Woman) program' };
+
 /** Nebraska's rule on a pregnant minor (477 NAC 19-005.01(D)) reads "minor"; there a person is one until 19 (Neb. Rev. Stat. 43-2101). */
 export const MINOR_UNDER_AGE = 19;
 
@@ -58,9 +74,12 @@ const FROM_CONCEPTION = 'chip_from_conception_to_end_of_pregnancy';
 
 /** A record's name for a program as it reads in a sentence: without what it says in brackets or after a comma, and with "the" where it needs one. */
 function nameOf(program) {
+  if (Object.hasOwn(NAMES, program.program_name)) return NAMES[program.program_name];
   const name = program.program_name.replace(/ \([^)]*\)/gu, '').replace(/,.*$/u, '');
   return /(Program|Plan)$/u.test(name) ? `the ${name}` : name;
 }
+/** The cost as it reads after "Cost:", without a remark on the source, such as "(the page does not name 599 CHIP)", which stays in the record. */
+const costOf = (words) => words?.replace(/ \(the page [^)]*\)/u, '').replace(/^No cost: (.*)\.$/u, 'None ($1).').replace(/^Free: (.*)\.$/u, 'Free ($1).').replace(/^No cost\.$/u, 'None.') ?? null;
 /** Where to apply, as it reads after "Apply at". */
 function placeOf(words) {
   if (/^(A|The) /u.test(words)) return `${words.charAt(0).toLowerCase()}${words.slice(1)}`;
@@ -69,21 +88,21 @@ function placeOf(words) {
 
 const heldFor = (code) => (BOOK.rules.has(`${PREGNANCY_PREFIX}${code.toLowerCase()}`) ? BOOK.value(`${PREGNANCY_PREFIX}${code.toLowerCase()}`, {}, BENEFIT_RULES_DAY).programs : []);
 
-function shown(code, program) {
-  const [first] = BOOK.explain(`${PREGNANCY_PREFIX}${code.toLowerCase()}`, BENEFIT_RULES_DAY).sources;
+function shown(code, program, sourceFor = {}) {
+  const { sources } = BOOK.explain(`${PREGNANCY_PREFIX}${code.toLowerCase()}`, BENEFIT_RULES_DAY);
+  const source = sources.find(({ label }) => label.includes(sourceFor[nameOf(program)] ?? '')) ?? sources[0];
   return {
     name: nameOf(program),
     fromConception: program.kind === FROM_CONCEPTION,
     upToPercent: program.income_up_to_percent_of_poverty,
     beforeTheBirthOnly: program.takes_applications_only_before_the_birth === true,
     onlyWith: null, covers: null,
-    insuranceRule: program.other_insurance_rule,
-    // A remark on the source, such as "(the page does not name 599 CHIP)", stays in the record.
-    cost: program.cost?.replace(/ \(the page [^)]*\)/u, '') ?? null,
+    insuranceRule: NO_INSURANCE_TEST.has(code) ? null : program.other_insurance_rule,
+    cost: costOf(program.cost),
     leavesOutAMinorsParents: program.leaves_out_the_income_of_a_pregnant_minors_parents === true,
     statusNote: STATUS_NOTES[code] ?? null,
     applyAt: placeOf(program.apply_at),
-    source: { ...first, checkedOn: PREGNANCY_READ_ON },
+    source: { ...source, checkedOn: PREGNANCY_READ_ON },
   };
 }
 
@@ -97,12 +116,12 @@ export function pregnancyProgramFor(jurisdictionCode) {
 
 /**
  * The program that covers a pregnancy where the person's status is open or keeps them out of Medicaid, or null. `isUnder` says whether
- * the family's income is at or under a percent of poverty, with the 5 points the programs add. `anyStatus` is false when the program is
- * only for someone Medicaid turns down for status.
+ * the family's income is at or under a percent of poverty, with the 5 points the programs add. `statusRule` is
+ * the record's word for whom it takes.
  */
 export function pregnancyProgramWhateverTheStatus(jurisdictionCode, isUnder) {
   const code = jurisdictionCode.toUpperCase();
   const program = heldFor(code).find((entry) => OPEN_STATUS[entry.immigration_status_rule]
     && isUnder(entry.income_up_to_percent_of_poverty) && (entry.income_above_percent_of_poverty === 0 || !isUnder(entry.income_above_percent_of_poverty)));
-  return program ? { ...shown(code, program), covers: WORDS[code]?.covers ?? null, anyStatus: program.immigration_status_rule === 'any_status' } : null;
+  return program ? { ...shown(code, program, OPEN_STATUS_SOURCE[code]), covers: WORDS[code]?.covers ?? null, statusRule: program.immigration_status_rule } : null;
 }

@@ -35,6 +35,8 @@ export interface PersonCoverage {
   /** The Basic Health Program that may cover an adult over the Medicaid limit, or null. */
   otherProgram: BasicHealthProgram | null;
   /** The CHIP program that covers a pregnancy over the Medicaid limit, when this answer rests on it, or null. */
+  /** True when wages are over the limit of every Medicaid group the person fits or may fit. */
+  overMedicaid: boolean;
   pregnancyProgram: PregnancyProgram | null;
   /** The agency's page behind a "can't tell" on a CHIP program that covers only some children, or null. */
   source: { label: string; url: string; detail: null; checkedOn: string } | null;

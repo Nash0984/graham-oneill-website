@@ -69,9 +69,9 @@ const namedOr = (people, counted) => (people.length > 0 && people.length <= 2 &&
 const wicAnswer = (likely, served) => namedOr(likely, `${someOfPeople(likely.length, served)} WIC serves`);
 
 /** The Medicaid and CHIP answer where a program covers a pregnancy that Medicaid leaves out for income or for immigration status. It reads on after "May qualify:". */
-function pregnancyAnswer(program, statusOpen, likely, inPregnancy, people) {
+function pregnancyAnswer(program, turnsOnStatus, likely, inPregnancy, people) {
   const covered = someOfPeople(inPregnancy, people);
-  if (statusOpen) return likely > 0 ? `${someOfPeople(likely, people)}, and ${program.name} may cover the pregnancy` : `Medicaid turns on immigration status, and ${program.name} may cover ${covered}`;
+  if (turnsOnStatus) return likely > 0 ? `${someOfPeople(likely, people)}, and ${program.name} may cover the pregnancy` : `Medicaid turns on immigration status, and ${program.name} may cover ${covered}`;
   if (likely === 0) return `the family's income is over the Medicaid limit, but ${program.name} may cover ${covered}`;
   if (program.onlyWith === null) return someOfPeople(likely, people);
   return likely === inPregnancy ? `${someOfPeople(likely, people)}, if they have ${program.onlyWith}` : `${someOfPeople(likely, people)}, counting the pregnancy only with ${program.onlyWith}`;
@@ -129,18 +129,20 @@ export function crossEnrollment({ input, who, jurisdiction, county, uses, snap, 
       const pregnancy = inPregnancy[0]?.pregnancyProgram ?? null;
       if (pregnancy) {
         // A program for an open status question stands beside Medicaid, which that person may still get.
-        const statusOpen = pregnancy.anyStatus !== undefined;
+        const statusOpen = pregnancy.statusRule !== undefined;
+        // Income over every Medicaid limit rules Medicaid out for that person before status does.
+        const turnsOnStatus = statusOpen && !inPregnancy.every((person) => person.overMedicaid);
         const turnsOnInsurance = pregnancy.onlyWith !== null || (statusOpen && pregnancy.insuranceRule !== null);
         const apply = `Apply for ${pregnancy.name} at ${pregnancy.applyAt}`;
         // When everyone the answer counts rests on that program, the family needs no second place to apply.
-        const onlyThis = !statusOpen && medicaidPeople.every((person) => person.pregnancyProgram || (person.result !== 'medicaid' && person.result !== 'chip'));
+        const onlyThis = !turnsOnStatus && medicaidPeople.every((person) => person.pregnancyProgram || (statusOpen ? person.result === 'not_likely' : person.result !== 'medicaid' && person.result !== 'chip'));
         const note = pregnancy.statusNote ? ` ${pregnancy.statusNote.short}` : '';
-        const forFamily = `${apply}${turnsOnInsurance ? ' and say what other health insurance you have.' : '.'}${note}`;
-        const forVolunteer = `${apply}${turnsOnInsurance ? ', which asks about other health insurance.' : '.'}${note}`;
+        const forFamily = `${apply}.${turnsOnInsurance ? ' Say what other health insurance you have.' : ''}${note}`;
+        const forVolunteer = `${apply}.${turnsOnInsurance ? ' The application asks about other health insurance.' : ''}${note}`;
         const referral = onlyThis && !referralAgency ? '' : `${referred('Medicaid')} `;
         return {
           id, outcome: likely > 0 ? 'likely' : 'cant_tell', opensFrom: null,
-          answer: pregnancyAnswer(pregnancy, statusOpen, likely, inPregnancy.length, medicaidPeople.length),
+          answer: pregnancyAnswer(pregnancy, turnsOnStatus, likely, inPregnancy.length, medicaidPeople.length),
           nextStep: referral ? `${referral}For the pregnancy: ${lowerFirst(forVolunteer)}` : forVolunteer,
           plan: onlyThis ? forFamily : `${PLAN_STEPS.medicaidAndChip} For the pregnancy, ${lowerFirst(forFamily)}`,
         };

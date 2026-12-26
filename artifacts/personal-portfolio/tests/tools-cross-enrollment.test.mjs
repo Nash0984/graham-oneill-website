@@ -74,8 +74,8 @@ test('a pregnancy over the Medicaid limit: the summary and the family\'s plan na
   const alone = health('AL', 4500000);
   assert.equal(alone.outcome, 'likely');
   assert.equal(alone.answer, 'the one person, if they have no comprehensive health coverage');
-  assert.equal(alone.nextStep, 'Apply for ALL Babies at the ALL Babies online application, or the paper application to ALL Kids, which asks about other health insurance. Ask the agency how immigration status counts, since sources disagree.');
-  assert.equal(planStep(alone), 'Apply for ALL Babies at the ALL Babies online application, or the paper application to ALL Kids and say what other health insurance you have. Ask the agency how immigration status counts, since sources disagree.');
+  assert.equal(alone.nextStep, 'Apply for ALL Babies at the ALL Babies online application, or the paper application to ALL Kids. The application asks about other health insurance. Ask the agency how immigration status counts, since sources disagree.');
+  assert.equal(planStep(alone), 'Apply for ALL Babies at the ALL Babies online application, or the paper application to ALL Kids. Say what other health insurance you have. Ask the agency how immigration status counts, since sources disagree.');
   // $57,000 is under California's $57,562 for the 7-year-old, who counts 2 people, so the family also applies for Medicaid.
   const family = health('CA', 5700000, [child(7)]);
   assert.equal(family.outcome, 'likely');
@@ -85,12 +85,28 @@ test('a pregnancy over the Medicaid limit: the summary and the family\'s plan na
   assert.equal(rhodeIsland.answer, 'the one person');
   assert.equal(planStep(rhodeIsland), 'Apply for RIte Care for pregnant people at HealthSource RI.');
   // A signed referral stays in the next step.
-  assert.match(health('VA', 4000000, [], undefined, 'the Example Food Bank').nextStep, /^Referral ready for the Example Food Bank, .* For the pregnancy: apply for FAMIS MOMS at Cover Virginia, which asks about other health insurance\.$/u);
+  assert.match(health('VA', 4000000, [], undefined, 'the Example Food Bank').nextStep, /^Referral ready for the Example Food Bank, .* For the pregnancy: apply for FAMIS MOMS at Cover Virginia\. The application asks about other health insurance\.$/u);
   // A pregnant minor in Nebraska: the parents' income is over the limit and does not count.
   const nebraska = health('NE', 9000000, [child(16, { pregnant: true })], { age: 45, number: 'ssn_work' });
   assert.equal(nebraska.outcome, 'cant_tell');
   assert.equal(nebraska.answer, "the family's income is over the Medicaid limit, but 599 CHIP may cover 1 of 2 people");
-  assert.equal(planStep(nebraska), 'Apply for 599 CHIP at iServe Nebraska and say what other health insurance you have.');
+  assert.equal(planStep(nebraska), 'Apply for 599 CHIP at iServe Nebraska. Say what other health insurance you have.');
+});
+
+test('over the Medicaid limit with the status question open, the family is sent to the program that may cover the pregnancy, not to Medicaid first', () => {
+  const health = (jurisdiction, wagesCents, people = []) => {
+    const home = { maritalStatus: 'single', taxpayer: { age: 28, number: 'ssn_work', pregnant: true }, keepsUpHome: true, statusAtFiling: 'not_sure', people };
+    return row(crossEnrollment(visit({ input: { ...home, wagesCents, otherIncome: false }, who: evaluateHousehold(home), jurisdiction, county: '' })), 'medicaidAndChip');
+  };
+  const california = health('CA', 6000000);
+  assert.equal(california.outcome, 'cant_tell');
+  assert.equal(california.answer, "the family's income is over the Medicaid limit, but the Medi-Cal Access Program may cover the one person");
+  assert.equal(planStep(california), 'Apply for the Medi-Cal Access Program at Covered California. Say what other health insurance you have.');
+  // Under the limit, status is what Medicaid turns on, so the Medicaid office comes first.
+  assert.match(health('CA', 3000000).answer, /^Medicaid turns on immigration status/u);
+  assert.match(planStep(health('CA', 3000000)), /^Apply at the Medicaid office/u);
+  // Oregon's rule prints no test on other insurance, so the plan does not ask for it.
+  assert.doesNotMatch(`${health('OR', 3000000).nextStep} ${planStep(health('OR', 3000000))}`, /insurance/u);
 });
 
 test('no result has a full stop in the middle or counts "1 of 1", in any jurisdiction, for a pregnant person or an adult over the limit', () => {

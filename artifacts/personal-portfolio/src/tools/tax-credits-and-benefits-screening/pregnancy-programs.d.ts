@@ -10,7 +10,7 @@ export interface PregnancyProgram {
   beforeTheBirthOnly: boolean;
   /** The insurance a person may have, as it reads after "for someone with", or null when insurance does not matter or only `insuranceRule` says. */
   onlyWith: string | null;
-  /** The rule on other insurance in the shared record's own sentence, or null when no source read says. */
+  /** The rule on other insurance in the shared record's own sentence, or null when no source read says or the rule prints no test. */
   insuranceRule: string | null;
   /** What it covers, when that is less than full health care. */
   covers: string | null;
@@ -19,8 +19,8 @@ export interface PregnancyProgram {
   leavesOutAMinorsParents: boolean;
   /** Where sources disagree on immigration status, or what the agency does with it, or null. */
   statusNote: { full: string; short: string } | null;
-  /** Given for an open status: true when the program looks at no status, false when it is only for someone Medicaid turns down for status. */
-  anyStatus?: boolean;
+  /** Given for an open status: whom the program takes, in the shared record's words. */
+  statusRule?: 'any_status' | 'only_people_medicaid_leaves_out_for_status' | 'sources_disagree';
   /** The website or office that takes the application, as it reads after "Apply at". */
   applyAt: string;
   source: { label: string; url: string; detail: string | null; checkedOn: string };

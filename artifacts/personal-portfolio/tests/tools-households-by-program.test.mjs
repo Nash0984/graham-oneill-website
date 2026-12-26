@@ -10,6 +10,7 @@ const { evaluateHousehold } = await import('../src/tools/tax-credits-and-benefit
 const { snapHousehold } = await import('../src/tools/tax-credits-and-benefits-screening/households-by-program.js');
 const { JURISDICTIONS, STANDARDS_IDS, medicaidAndChip } = await import('../src/tools/tax-credits-and-benefits-screening/medicaid-and-chip.js');
 const { basicHealthProgramFor } = await import('../src/tools/tax-credits-and-benefits-screening/basic-health-programs.js');
+const { default: LINK_CHECKS } = await import('../src/tools/source-link-checks.json', { with: { type: 'json' } });
 const { pregnancyProgramFor, pregnancyProgramWhateverTheStatus } = await import('../src/tools/tax-credits-and-benefits-screening/pregnancy-programs.js');
 const { MEDICAID_AND_CHIP_RULES } = await import('../src/tools/benefit-and-tax-rules/rule-files.js');
 const { snapScreen, checkHousehold } = await import('../src/tools/tax-credits-and-benefits-screening/run-screening.js');
@@ -131,15 +132,38 @@ test('each program\'s name and place to apply read well in a sentence, with no c
   const programs = JURISDICTIONS.flatMap(({ code }) => [pregnancyProgramFor(code), pregnancyProgramWhateverTheStatus(code, (percent) => percent > 0)].filter(Boolean).map((program) => ({ code, ...program })));
   assert.equal(new Set(programs.map((program) => program.code)).size, 29);
   for (const { code, name, applyAt, cost, insuranceRule, source } of programs) {
-    assert.doesNotMatch(name, /[(),]|^The /u, code);
+    if (code !== 'AR') assert.doesNotMatch(name, /[(),]|^The /u, code);
+    assert.doesNotMatch(cost ?? '', /^no cost/iu, `${code}: "Cost: no cost"`);
     assert.doesNotMatch(applyAt, /^(A|The) |\.$/u, code);
     for (const words of [cost, insuranceRule]) if (words) assert.match(words, /\.$/u, `${code}: ${words}`);
     assert.equal(source.checkedOn, '2026-12-26', code);
   }
   const byCode = Object.fromEntries(programs.map((program) => [program.code, `${program.name} at ${program.applyAt}`]));
+  assert.match(byCode.AR, /^the Unborn Child \(Pregnant Woman\) program at /u, 'a program, not a child');
   assert.equal(byCode.WI, 'the BadgerCare Plus Prenatal Program at Wisconsin ACCESS');
   assert.equal(byCode.SD, 'the Unborn Children Prenatal Care Program at the South Dakota Department of Social Services');
   assert.equal(byCode.MN, 'CHIP-funded Medical Assistance for pregnant people at the Department of Human Services online application, or MNsure');
+});
+
+test('with the status question open, the source shown is the one for the program named, not for the other group', () => {
+  const sourceOf = (code, percent) => pregnancyProgramWhateverTheStatus(code, (limit) => percent <= limit + 5).source;
+  assert.match(sourceOf('VA', 100).label, /M2310\.100/u);
+  assert.equal(sourceOf('CO', 100).url, 'https://hcpf.colorado.gov/coverallcoloradans');
+  assert.match(sourceOf('NJ', 100).label, /Communication 22-03/u);
+  assert.match(sourceOf('RI', 100).label, /1\.6\(A\)\(2\)\(c\)/u);
+  assert.equal(sourceOf('CA', 100).url, 'https://www.dhcs.ca.gov/isc');
+  assert.match(sourceOf('CA', 300).url, /Affordability-and-Benefit-Program/u);
+});
+
+test('where the rule prints no test on other insurance, nothing says the program has one', () => {
+  const noTest = JURISDICTIONS.map(({ code }) => code).filter((code) => pregnancyPrograms(code).some((entry) => /^No (rule|separate)|(no test|no insurance test)/u.test(entry.other_insurance_rule ?? '') && entry.immigration_status_rule !== 'citizen_or_lawfully_residing'
+    && !/covered by an employer/u.test(entry.other_insurance_rule)));
+  assert.deepEqual(noTest, ['MA', 'NJ', 'OR', 'RI', 'WA']);
+  for (const code of noTest) {
+    const { reason, pregnancyProgram } = pregnant(3000000, code, { statusAtFiling: 'not_sure' });
+    assert.equal(pregnancyProgram.insuranceRule, null, code);
+    assert.doesNotMatch(reason, /insurance/u, code);
+  }
 });
 
 test('a pregnant person over the Medicaid limit is told of the CHIP program, up to the limit each agency prints', () => {
@@ -189,11 +213,13 @@ test('with the status question open or answered no, a pregnancy still leads to t
   }
   // California has one program up to 208% plus 5 and another above it: $46,092 for 2.
   assert.deepEqual([4600000, 4620000, 6000000].map((cents) => open(cents, 'CA').pregnancyProgram.name), ['Medi-Cal pregnancy coverage', 'the Medi-Cal Access Program', 'the Medi-Cal Access Program']);
-  assert.match(open(6000000, 'CA').reason, /can cover a pregnancy at this income whatever the person's immigration status\. Its rule on other insurance, which this screen does not ask about: cannot have other health insurance, unless/u);
+  // Over the Medicaid limit, status is not what keeps them out of Medicaid.
+  assert.match(open(6000000, 'CA').reason, /^Income is over the Medicaid limit\. The Medi-Cal Access Program can cover a pregnancy at this income whatever the person's immigration status\. Its rule on other insurance, which this screen does not ask about: cannot have other health insurance, unless/u);
   // Texas covers people Medicaid leaves out for status from the first dollar, and stops at 202% plus 5: $44,794.
   assert.deepEqual([open(1000000, 'TX').pregnancyProgram?.name, open(4480000, 'TX').pregnancyProgram], ['CHIP Perinatal', null]);
   // Alabama's sources disagree, and Oklahoma's agency warns that it notifies law enforcement.
-  assert.match(open(3000000, 'AL').reason, /Sources disagree on immigration status here/u);
+  assert.match(open(3000000, 'AL').reason, /ALL Babies may cover a pregnancy at this income\. .*Sources disagree on immigration status here/u);
+  assert.doesNotMatch(open(3000000, 'AL').reason, /keeps them out of Medicaid/u);
   assert.match(open(3000000, 'OK').reason, /tells law enforcement when it cannot verify a person's legal status, so talk to a legal aid office before applying\./u);
   // Kentucky and West Virginia cover only people here lawfully, and Pennsylvania has no such program.
   for (const code of ['KY', 'WV', 'PA']) assert.equal(open(3000000, code).pregnancyProgram, null, code);
@@ -204,12 +230,14 @@ test('with the status question open or answered no, a pregnancy still leads to t
   assert.doesNotMatch(open(3000000, 'AL').reason, /whatever the person's immigration status/u);
 });
 
-test('every source beside a person\'s answer shows the day it was read', () => {
+test('every source beside a person\'s answer, and every rule under it, shows the day it was read', () => {
+  const linkChecked = new Set(LINK_CHECKS.urls);
   for (const { code } of JURISDICTIONS) for (const statusAtFiling of ['yes', 'no']) for (const wagesCents of [2000000, 3500000, 6000000, 8000000]) {
     const result = screen(roster([person({ age: 1 }), person({ age: 7 })], { taxpayer: { age: 28, number: 'ssn_work', pregnant: true }, statusAtFiling, wagesCents }), code);
     for (const { key, source, otherProgram, pregnancyProgram } of result.people) {
       for (const shown of [source, otherProgram?.source, pregnancyProgram?.source].filter(Boolean)) assert.match(shown.checkedOn ?? '', /^\d{4}-\d{2}-\d{2}$/u, `${code} ${key}: ${shown.label}`);
     }
+    for (const { sources } of result.rules) for (const { label, url, checkedOn } of sources) assert.ok(checkedOn || linkChecked.has(url.split('#')[0]), `${code}: ${label} has no day`);
   }
 });
 

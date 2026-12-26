@@ -113,7 +113,7 @@ const BRING: Record<CrossEnrollmentId, { words: string; ask?: boolean; source?: 
   },
   medicaidAndChip: {
     words: 'Photo ID and the W-2. The agency checks most facts through its own data sources and asks for papers only when those fall short.',
-    source: { label: '42 CFR 435.952(c)', url: 'https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-J/section-435.952#p-435.952(c)', detail: 'when the agency may ask for documents' },
+    source: { label: '42 CFR 435.952(c)', url: 'https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-J/subject-group-ECFRc649656b2ed45a8/section-435.952#p-435.952(c)', detail: 'when the agency may ask for documents' },
   },
   wic: {
     words: 'Proof of identity and of where you live, and proof of income. Proof that you get SNAP or Medicaid meets the income test.',

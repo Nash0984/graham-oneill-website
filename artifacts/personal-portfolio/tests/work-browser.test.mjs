@@ -890,6 +890,8 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     assert.match(await row('plan-schoolMeals'), /Once you get SNAP, your child gets free school meals\. You do not need to apply\. Nothing to bring for that\.$/);
     assert.match(await row('plan-liheap'), /Ask what to bring\. Each office sets its own list\.$/);
     assert.equal(await page.getByTestId('plan-tanf').count(), 0, 'a program not likely is not in the plan');
+    // Some programs in the plan are "can't tell yet", so its first line does not say the checks found each one.
+    assert.match(await row('family-plan'), /What to do next for each program the family may get or that the checks can't tell yet\. Each agency decides\./);
     await page.getByTestId('button-print-plan').waitFor();
     // How the results were checked: both cross-checks agree, the consent rule, and nothing sent.
     assert.match(await row('checked-tax'), /both give the same amount/);
@@ -905,6 +907,7 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     assert.match(await row('basis-snap'), /^Rests on the consent to use, signed [A-Z][a-z]+ \d{1,2}, \d{4}, for SNAP screening\.$/);
     await page.getByTestId('medicaid-and-chip').waitFor();
     assert.match(await page.getByTestId('medicaid-and-chip').innerText(), /The taxpayer, age 34: Medicaid likely/, 'the rules\' "filer" reads as the taxpayer');
+    assert.equal(await row('text-coverage-count'), 'All 3 people may qualify for Medicaid or CHIP.');
     // WIC: only the 4-year-old is someone WIC serves, and $1,850 a month is under the $4,212 limit for 3. The sample names the children.
     await page.getByTestId('wic').waitFor();
     assert.match(await row('wic-person-0'), /^Maya, age 4, a child under 5: WIC likely\./);

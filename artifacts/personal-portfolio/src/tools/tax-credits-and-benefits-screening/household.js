@@ -102,7 +102,7 @@ function childTests(person, filerAges) {
     relationship: test('relationship', 'Is the filer\'s child, brother, sister or a descendant of one', kin.child,
       kin.child ? kin.label : `${kin.label}: not a relationship the child test accepts`, cite(source, '152(c)(2)')),
     home: test('home', 'Lived with the filer in the United States for more than half the year', homeMet,
-      person.bornOrDied ? `${person.monthsInHome} of the ${monthsAlive} months alive in 2026; more than half the months alive counts for a child born or who died during the year`
+      person.bornOrDied ? `${monthsAlive === 1 ? `${person.monthsInHome === 1 ? 'The' : 'Not in the'} one month alive in 2026` : `${person.monthsInHome} of the ${monthsAlive} months alive in 2026`}; more than half the months alive counts for a child born or who died during the year`
         : `${person.monthsInHome} of 12 months; more than half means 7 or more`, cite(source, '152(c)(1)(B); 32(c)(3)(C); Publication 501, death or birth of child')),
     age: test('age', 'Is younger than the filer, and under 19, or a student under 24, or permanently and totally disabled', ageLimitMet,
       `Age ${person.age} on December 31, 2026${person.student ? ', full-time student' : ''}${person.disabled ? ', permanently and totally disabled' : ''}; the filer is ${filerAges.join(' and the spouse is ')}`,

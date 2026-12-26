@@ -216,4 +216,6 @@ test('Publication 501: a child born during the year lived with the filer more th
   assert.equal(qualifies(baby({ monthsInHome: 3, bornOrDied: true, monthsAlive: 5 })), true, '3 of 5 months alive');
   assert.throws(() => checkHouseholdPeople(household([baby({ monthsInHome: 1, bornOrDied: true })])), /months/u);
   assert.throws(() => checkHouseholdPeople(household([baby({ monthsInHome: 3, bornOrDied: true, monthsAlive: 2 })])), /months/u);
+  // A December baby was alive one month, so the line does not read "1 of the 1 months".
+  assert.match(JSON.stringify(evaluateHousehold(household([baby({ monthsInHome: 1, bornOrDied: true, monthsAlive: 1 })]))), /The one month alive in 2026; /u);
 });
