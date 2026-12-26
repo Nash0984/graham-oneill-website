@@ -901,6 +901,10 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     assert.equal(await page.locator('.screener-actions').isVisible(), false, 'the buttons do not print');
     await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
     await page.emulateMedia({ media: 'screen' });
+    await page.waitForFunction(() => {
+      const closed = [...document.querySelectorAll('.screener-results .screener-tip:not([open]) > .screener-tip-panel')];
+      return closed.length > 0 && closed.every((panel) => panel.hidden);
+    });
 
     // A household the volunteer sets, one part of the intake a screen: married filing jointly, three children,
     // $39,000, $1,400 rent with no utilities apart from it (hand-worked in expected-results.json). Blank optional amounts count as $0.
@@ -1191,7 +1195,9 @@ test('the SNAP check uses the jurisdiction\'s utility allowance, the medical ded
     assert.equal(await page.getByTestId('text-snap-expedited').locator('code').count(), 2, 'both rules sit in the rule details');
     await page.getByTestId('tip-snap').locator(':scope > summary').click();
     const tip = page.getByTestId('tip-snap');
-    await tip.getByText('Standard utility allowance, heating and cooling').waitFor();
+    const allowanceAmount = tip.locator('tr', { hasText: 'Standard utility allowance, heating and cooling' }).locator('td').first();
+    await allowanceAmount.waitFor();
+    assert.equal(await allowanceAmount.textContent(), '$686', 'the check counts the allowance it shows on the expenses screen');
     await tip.getByText('Medical deduction: the State\'s standard, for costs over $35').waitFor();
     assert.equal(await tip.locator('code', { hasText: /^snap\.medical-deduction$/ }).count(), 1);
     assert.ok(await tip.locator('a[href^="https://cdss.ca.gov/"]').count() > 0, 'the allowance links to the State notice');
@@ -1350,6 +1356,17 @@ test('consents saved before the forms asked for names are not in effect until th
     assert.match(await page.getByTestId('text-not-checked').innerText(), /lacks the taxpayer's or the tax site's name/);
     assert.match(await page.getByTestId('text-no-referral').innerText(), /lacks the taxpayer's or the tax site's name/);
     assert.equal(await page.getByTestId('basis-snap').count(), 0, 'no check rests on an unnamed consent');
+    // Blank names are not in effect even where the signature was recorded with the names blank.
+    await page.evaluate(() => {
+      const saved = JSON.parse(sessionStorage.getItem('tax-credits-and-benefits-screening'));
+      const { consents } = saved.answers;
+      consents.parties = { taxpayer: '', site: '', preparer: '' };
+      for (const form of ['use', 'disclose']) consents[form].signedFor = `${consents[form].signedFor.split('#')[0]}#||`;
+      sessionStorage.setItem('tax-credits-and-benefits-screening', JSON.stringify(saved));
+    });
+    await page.reload();
+    await page.getByTestId('text-snap-not-checked').waitFor();
+    assert.equal(await page.getByTestId('basis-snap').count(), 0, 'no check rests on a consent signed with the names blank');
     // Typing the names in does not revive the old signature: the taxpayer signs again.
     await page.goto(`${baseURL}/tools/tax-credits-and-benefits-screening?step=consents&change=1`);
     await page.getByTestId('input-taxpayer-name').fill('Jordan Rivera');
@@ -1507,6 +1524,8 @@ test('the Medical Exemption Form Checker answers Do I need a form? and builds a 
     assert.equal(await page.getByTestId('letter').isVisible(), true, 'the letter prints');
     assert.equal(await page.locator('.letter-form').isVisible(), false, 'the fields do not print');
     assert.equal(await page.locator('.tool-about').isVisible(), false, 'the rest of the page does not print');
+    const printed = await page.locator('.letter-step > *').evaluateAll((parts) => parts.filter((part) => part.getClientRects().length > 0).map((part) => part.className));
+    assert.deepEqual(printed, ['letter'], 'the title, the introduction and the way back do not print with the letter');
     assert.deepEqual(errors, []);
   } finally {
     await page.close();
