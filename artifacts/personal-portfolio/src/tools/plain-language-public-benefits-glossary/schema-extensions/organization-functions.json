@@ -1,5 +1,5 @@
 {
-  "description": "Additive terms for organization functions (technology, procurement, budget and audit, data matching) and jurisdiction eligibility systems. Federal terms cite eCFR sections read on 2026-12-04. Each eligibility system name was read on 2026-12-25 on the page its source link opens.",
+  "description": "Additive terms for organization functions (technology, procurement, budget and audit, data matching) and jurisdiction eligibility systems. Federal terms cite eCFR sections read on 2026-12-04. Each eligibility system name was read on 2026-12-25 on the page its source link opens. Administrative churn cites federal studies read on 2026-12-26.",
   "jurisdictions": [
     {
       "jurisdiction_code": "US-AL",
@@ -830,6 +830,36 @@
       ],
       "parameter_refs": [],
       "last_verified_date": "2026-12-04"
+    },
+    {
+      "entry_id": "org-administrative-churn",
+      "jurisdiction_code": "US",
+      "replaces_entry_id": null,
+      "verification_status": "verified",
+      "term": "Administrative Churn",
+      "term_lang": "en",
+      "primary_layer": "Resident & Notice Copy",
+      "canonical_domain": "Budget, Cost & Audit",
+      "audience": "resident",
+      "checker_action": "keep_and_explain",
+      "program_overview": false,
+      "not_used_in": [],
+      "resident_plain_term": "losing benefits over paperwork, then coming back",
+      "resident_definition": "When people who still qualify lose their benefits because of a missed form, letter or deadline, then sign up again soon after. They go without help in between, and the agency does the same work twice.",
+      "resident_example": "A family misses a renewal letter and loses food help. They apply again the next month and get it back.",
+      "ui_code_rule": "Say 'losing benefits over paperwork, then coming back'. Never use 'churn' on a letter or screen for residents.",
+      "banned_ui_patterns": [],
+      "match_tokens": [],
+      "search_aliases": [
+        "churn",
+        "churning",
+        "case closed then reopened",
+        "procedural closure",
+        "lost benefits over paperwork",
+        "coverage gap"
+      ],
+      "parameter_refs": [],
+      "last_verified_date": "2026-12-26"
     },
     {
       "entry_id": "org-ievs",
@@ -2550,6 +2580,40 @@
       "authority_url": "https://www.ecfr.gov/current/title-2/section-200.514",
       "staff_qc_operational_note": "2 CFR 200.501: required at $1,000,000 or more in federal awards expended in the fiscal year. A program-specific audit may be allowed in some cases.",
       "last_verified_date": "2026-12-04"
+    },
+    {
+      "binding_id": "bind-org-administrative-churn-primary",
+      "entry_id": "org-administrative-churn",
+      "binding_role": "primary",
+      "program_code": "ORG_FUNCTIONS",
+      "program_context": "SNAP",
+      "authority_type": "agency_guidance",
+      "cfr_title": null,
+      "cfr_part": null,
+      "cfr_section": null,
+      "usc_title": null,
+      "usc_section": null,
+      "citation_label": "USDA, Understanding the Rates, Causes, and Costs of Churning in SNAP",
+      "authority_url": "https://www.fns.usda.gov/research/snap/understanding-rates-causes-and-costs-churning-supplemental-nutrition-assistance-program-snap",
+      "staff_qc_operational_note": "USDA counts a SNAP household as churning when it leaves and returns within 4 months. Some of those households had a real change, such as a rise in pay; administrative churn is the part caused by paperwork while the household still qualified. Count the two apart.",
+      "last_verified_date": "2026-12-26"
+    },
+    {
+      "binding_id": "bind-org-administrative-churn-medicaid",
+      "entry_id": "org-administrative-churn",
+      "binding_role": "federal_enabling",
+      "program_code": "ORG_FUNCTIONS",
+      "program_context": "Medicaid",
+      "authority_type": "agency_guidance",
+      "cfr_title": null,
+      "cfr_part": null,
+      "cfr_section": null,
+      "usc_title": null,
+      "usc_section": null,
+      "citation_label": "HHS, Medicaid Churning and Continuity of Care",
+      "authority_url": "https://aspe.hhs.gov/reports/medicaid-churning-continuity-care",
+      "staff_qc_operational_note": "HHS links Medicaid churning to trouble with renewals among people who still qualify, and to changes in income.",
+      "last_verified_date": "2026-12-26"
     },
     {
       "binding_id": "bind-org-ievs-primary",

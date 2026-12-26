@@ -14,6 +14,7 @@
     "resume:evidence-report": "node --experimental-strip-types scripts/check-resume-evidence.mjs --report ../../generated-artifacts/resume-evidence.html",
     "videos:record": "node scripts/record-tool-videos/record-tool-videos.mjs",
     "videos:check": "node --experimental-strip-types --test --test-concurrency=1 tests/tool-videos.check.mjs tests/film-plan.check.mjs tests/videos-browser.check.mjs",
+    "glossary:offline": "node --experimental-strip-types scripts/build-offline-glossary.mjs",
     "claims:check": "node --experimental-strip-types scripts/check-website-claims.mjs"
   },
   "devDependencies": {

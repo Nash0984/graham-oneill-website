@@ -49,13 +49,13 @@ export const CURE_SCENARIOS: readonly CureScenario[] = [
     steps: [
       {
         id: 'confirm-status',
-        en: 'Check that the filer, or either spouse on a joint return, is a U.S. citizen, a U.S. national or a qualified alien.',
-        es: 'Confirme que el contribuyente, o uno de los cónyuges en una declaración conjunta, es ciudadano, nacional o extranjero calificado de EE. UU.',
+        en: 'Ask the filer to answer for themselves: are they, or either spouse on a joint return, a U.S. citizen, a U.S. national or a qualified alien? The filer answers under penalty of perjury.',
+        es: 'Pida al contribuyente que responda por sí mismo: ¿es él o ella, o uno de los cónyuges en una declaración conjunta, ciudadano, nacional o extranjero calificado de EE. UU.? El contribuyente responde bajo pena de perjurio.',
       },
       {
         id: 'complete-3a',
-        en: 'If so, fill out Schedule 3-A with the Form 1040. Choose the opt-out only if no one filing the return qualifies.',
-        es: 'Si es así, llene el Anexo 3-A con el Formulario 1040. Marque la opción de exclusión solo si ninguno de los que presentan la declaración califica.',
+        en: 'If so, fill out the final Schedule 3-A with the Form 1040. Do not file the draft. Choose the opt-out only if no one filing the return qualifies.',
+        es: 'Si es así, llene la versión final del Anexo 3-A con el Formulario 1040. No presente el borrador. Marque la opción de exclusión solo si ninguno de los que presentan la declaración califica.',
       },
       {
         id: 'nonrefundable-check',
@@ -63,8 +63,8 @@ export const CURE_SCENARIOS: readonly CureScenario[] = [
         es: 'Si nadie califica, revise que la declaración todavía use la parte de cada crédito que baja el impuesto que se debe.',
       },
     ],
-    reminderEn: 'Tax reminder: Bring your Social Security card, photo ID and any citizenship or immigration papers so we can fill out Schedule 3-A.',
-    reminderEs: 'Recordatorio de impuestos: Traiga su tarjeta de Seguro Social, una identificación con foto y sus documentos de ciudadanía o inmigración para llenar el Anexo 3-A.',
+    reminderEn: 'Tax reminder: Bring your Social Security card and photo ID. Schedule 3-A asks about citizenship and status, and you answer it yourself.',
+    reminderEs: 'Recordatorio de impuestos: Traiga su tarjeta de Seguro Social y una identificación con foto. El Anexo 3-A pregunta sobre ciudadanía y estatus, y usted mismo lo responde.',
     sources: [
       {
         label: 'T.D. 10064, 91 FR 85190-85212 (Dec. 23, 2026)',

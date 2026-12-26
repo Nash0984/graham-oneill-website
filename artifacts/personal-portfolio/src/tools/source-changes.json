@@ -1,6 +1,54 @@
 {
-  "$comment": "Each change to a source the tools on this site cite, newest first: the day it was made, the tool, what changed and why. The Source changes page lists these; add an entry with every change to a tool's sources. Shared facts match the Applied Policy Systems copy; each site lists the changes made to its own tools.",
+  "$comment": "Each change to a source the tools on this site cite, newest first: the day it was made, the tool, what changed and why. The Source changes page lists these; add an entry with every change to a tool's sources. Shared facts match the Applied Policy Systems copy; each site lists the changes made to its own tools. A {{fact-name}} is read from shared-policy-facts/policy-facts.json.",
   "changes": [
+    {
+      "date": "2026-12-26",
+      "tool": "Tax Help and Benefits in One Visit",
+      "change": "The page now says where the tax refund rule stands: the final rule, the form and the two lawsuits, each on its own.",
+      "reason": "{{refund-rule.short-name}} ({{refund-rule.citation}}) is final. Schedule 3-A is still a draft. {{cambridge.case}}, {{cambridge.number}}, and {{taxpayer-rights.case}}, {{taxpayer-rights.number}}, ask a court to block the rule."
+    },
+    {
+      "date": "2026-12-26",
+      "tool": "Tax Help and Benefits in One Visit",
+      "change": "The page now shows the largest EITC, {{eitc.maximum-dollars-2026}} for 2026 and {{eitc.maximum-dollars-2027}} for 2027, and the earliest day the IRS can send a refund that has the EITC or the Additional Child Tax Credit.",
+      "reason": "The IRS set the 2027 amounts on November 5, 2026 (Rev. Proc. 2026-35). The PATH Act holds these refunds until February 15, 2027 (26 U.S.C. 6402(m))."
+    },
+    {
+      "date": "2026-12-26",
+      "tool": "Tax Help and Benefits in One Visit",
+      "change": "The page now sets apart the new question on page 1 of Form 1040, about citizenship or permission to work, from the question on Schedule 3-A.",
+      "reason": "The two questions cover different people. A separate lawsuit, {{form-1040-question.case}}, {{form-1040-question.number}}, is about the Form 1040 question."
+    },
+    {
+      "date": "2026-12-26",
+      "tool": "Benefits by Immigration Status",
+      "change": "The page now shows the same note on the tax refund rule, its form and the lawsuits.",
+      "reason": "The rule is {{refund-rule.short-name}} ({{refund-rule.citation}}). The newest lawsuit is {{cambridge.case}}, {{cambridge.number}}."
+    },
+    {
+      "date": "2026-12-26",
+      "tool": "Benefits by Immigration Status",
+      "change": "A new part keeps two checks apart: the agency's document check for SNAP and Medicaid, and the taxpayer's own answer on a tax return.",
+      "reason": "SNAP and Medicaid agencies verify status (7 CFR 273.2(f) and 42 CFR 435.956). On a tax return, the taxpayer answers under penalty of perjury ({{refund-rule.short-name}})."
+    },
+    {
+      "date": "2026-12-26",
+      "tool": "Plain Language Benefits Glossary",
+      "change": "Eight new terms: Schedule 3-A, the Form 1040 work authorization question, stay of a rule, filing-deadline waiver, chip-and-tap EBT card lock, passkey, ex parte verification and administrative churn. The glossary now has 267 terms.",
+      "reason": "They come from {{refund-rule.short-name}} ({{refund-rule.citation}}), {{cambridge.case}} ({{cambridge.number}}), {{kansas-order.name}}, USDA's proposed EBT card rule ({{ebt-proposal.printed-number}} / {{ebt-proposal.impact-analysis}}), {{sign-in-guideline.name}}, 42 CFR 435.557, and USDA and HHS studies of churn. The Form 1040 question comes from the 2026 form."
+    },
+    {
+      "date": "2026-12-26",
+      "tool": "Plain Language Benefits Glossary",
+      "change": "IRS letter help and the older Schedule 3-A term now say to use the final form, and that the taxpayer answers the status question. The reminder no longer asks people to bring immigration papers.",
+      "reason": "Schedule 3-A is still a draft, and {{refund-rule.short-name}} does not ask a tax preparer to check papers."
+    },
+    {
+      "date": "2026-12-26",
+      "tool": "Plain Language Benefits Glossary",
+      "change": "The copy you can save for use with no internet now holds every term on the page.",
+      "reason": "It had 142 of the terms. It is now built from the same data as the page."
+    },
     {
       "date": "2026-12-25",
       "tool": "Plain Language Benefits Glossary",

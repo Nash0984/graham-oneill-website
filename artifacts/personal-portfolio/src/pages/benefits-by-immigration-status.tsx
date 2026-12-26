@@ -2,6 +2,7 @@ import '@/styles/uswds-tools.scss';
 import './benefits-by-immigration-status.css';
 import { useEffect, useId, useRef, useState, type FormEvent, type MouseEvent, type ReactNode, type RefObject } from 'react';
 import { Link } from 'wouter';
+import { RefundRuleStatus, TwoStatusChecks } from '@/components/refund-rule-status';
 import { SourceLink, ToolAbout, ToolBar, ToolFacts, ToolWalkthrough } from '@/components/tool-parts';
 import { TOOL_VIDEOS } from '@/data/tool-videos';
 import CROSSWALK from '@/tools/benefits-by-immigration-status/crosswalk.json' with { type: 'json' };
@@ -1276,6 +1277,14 @@ function StatusTool() {
         {step}
       </section>
 
+      {/* The question steps stay on their one question; the notes show with the start, the answers and the full table. */}
+      {!['document', 'code', 'choose', 'list', 'program'].includes(view.step) && (
+        <>
+          <TwoStatusChecks />
+          <RefundRuleStatus />
+        </>
+      )}
+
       <ToolAbout>
 
         <ToolWalkthrough video={TOOL_VIDEOS['benefits-by-immigration-status']} name={TOOL_NAME} />
@@ -1303,7 +1312,11 @@ function StatusTool() {
         </p>
         <h3>Use it with clients</h3>
         <ul>
-          <li>Ask to see the card. The code is on the front, under Category, or on the I-94 as the Class of Admission.</li>
+          <li>For SNAP, Medicaid and other benefits, ask to see the card. The code is on the front, under Category, or on the I-94 as the Class of Admission.</li>
+          <li>
+            For a tax return, the taxpayer answers the status question on Schedule 3-A under penalty of perjury. The rule does not ask
+            a volunteer to check immigration papers or decide the answer.
+          </li>
           <li>The agency decides after it checks status in SAVE. A card's date alone does not settle it.</li>
           <li>
             Start with the food, health and cash lines at the top. Then use the groups: what to apply for now, what to come back for after

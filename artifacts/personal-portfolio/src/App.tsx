@@ -37,12 +37,14 @@ const ElectronicTaxAdministrationAndFedStateData = lazy(() => import('@/pages/no
 
 type PublicPath = keyof typeof PORTFOLIO_METADATA.pages;
 
-/** Addresses retired on Dec 6, 2026, and where each now leads. */
+/** Retired addresses, and where each now leads. Dec 26, 2026: Graham asked that the immigration lookup's old address open the tool. */
 const OLD_ADDRESSES = [
   ['/writing', '/publications'],
   ['/writing/', '/publications'],
   ['/articles', '/publications#notes'],
   ['/articles/', '/publications#notes'],
+  ['/tools/look-up-benefits-by-immigration-status', '/tools/benefits-by-immigration-status'],
+  ['/tools/look-up-benefits-by-immigration-status/', '/tools/benefits-by-immigration-status'],
 ] as const;
 
 /** An old /articles or /writing address for a note leads to the note's own page. */

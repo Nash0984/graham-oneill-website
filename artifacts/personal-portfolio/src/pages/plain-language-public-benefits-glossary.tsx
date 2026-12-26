@@ -7,7 +7,6 @@ import { TOOL_VIDEOS } from '@/data/tool-videos';
 import {
   JURISDICTIONS,
   OFFLINE_FILE,
-  OFFLINE_TERM_COUNT,
   PROGRAMS,
   SAMPLES,
   TERMS,
@@ -579,7 +578,7 @@ export default function PlainLanguagePublicBenefitsGlossary() {
             { term: 'Covers', detail: `${TERMS.length} terms in ${programCount} topics, federal and ${placeCount} jurisdictions` },
             { term: 'Checked', detail: `Version ${VERSION}. Each source shows the day it was last checked` },
             { term: 'Leaves out', detail: 'Medicare, immigration law and unemployment insurance' },
-            { term: 'No internet', detail: <a href={OFFLINE_URL} download data-testid="link-offline-copy">Save {OFFLINE_TERM_COUNT} of the terms and the text checker as one file</a> },
+            { term: 'No internet', detail: <a href={OFFLINE_URL} download data-testid="link-offline-copy">Save the {TERMS.length} terms and the text checker as one file</a> },
           ]}
         />
         <h3>Why I built it</h3>
