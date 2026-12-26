@@ -12,7 +12,7 @@
     },
     "S": {
       "mark": "S",
-      "word": "Some people or some places"
+      "word": "Depends on the person or the place"
     },
     "E": {
       "mark": "E",
@@ -77,6 +77,7 @@
       "name": "SNAP",
       "shortName": "SNAP",
       "rule": "Since July 4, 2025, only green card holders, Cuban and Haitian entrants and COFA citizens qualify among noncitizens. Green card holders who were refugees or asylees have no five-year wait: a federal court said so on September 17, 2026, and USDA reissued its guidance to match on November 19, 2026. Green card holders also have no wait if they are under 18, are blind or disabled, have 40 work quarters (about 10 years of work) or have a U.S. military connection. A few smaller groups are exempt too.",
+      "noWaitForPeopleWho": "are under 18, get benefits for blindness or a disability, have 40 work quarters (about 10 years of work) or have a U.S. military tie",
       "sources": [
         {
           "label": "8 U.S.C. 1255a(h)",
@@ -113,6 +114,8 @@
       "name": "TANF",
       "shortName": "TANF",
       "rule": "The federal rule follows PRWORA's qualified alien list and five-year wait. Each state sets its own rules within it. Protection under the Convention Against Torture is not settled. The list of qualified aliens covers people whose removal is withheld under section 241(b)(3), and no source found says whether Convention protection counts.",
+      "noWaitForPeopleWho": "have a U.S. military tie",
+      "statesCanAskMore": "Some states, such as Texas, also ask for 40 work quarters after the wait.",
       "sources": [
         {
           "label": "8 U.S.C. 1255a(h)",
@@ -154,6 +157,7 @@
       "name": "Refugee cash and medical help",
       "shortName": "Refugee aid",
       "rule": "Up to 12 months from the date a person first became eligible, for dates on or after January 1, 2026. Afghan and Ukrainian parolees' months have run out, because their parole dates ended in 2023 and 2024.",
+      "yesLimit": "Only in the first 12 months after they first qualified.",
       "sources": [
         {
           "label": "ORR DCL 26-05",
@@ -219,6 +223,8 @@
       "name": "Medicaid and CHIP",
       "shortName": "Medicaid",
       "rule": "Since October 1, 2026, full coverage is limited to green card holders, Cuban and Haitian entrants and COFA citizens. Some means children and pregnant people in states that chose to cover them without the wait, plus qualified noncitizens on SSI in Washington under a court order. Afghan and Iraqi special immigrants have green cards and, like refugees, no five-year wait. Amerasians with a green card have no wait either; without one they do not qualify.",
+      "noWaitForPeopleWho": "have a U.S. military tie, or are children or pregnant in a state that covers them without the wait",
+      "statesCanAskMore": "Some states, such as Texas, also ask for 40 work quarters after the wait.",
       "sources": [
         {
           "label": "8 U.S.C. 1255a(h)",
@@ -251,6 +257,7 @@
       "name": "Medicare",
       "shortName": "Medicare",
       "rule": "Limited to citizens, green card holders, Cuban and Haitian entrants and COFA citizens. SSA says people already enrolled outside those groups lose coverage February 1, 2027. Green card holders need five years of living in the United States first, unless they have enough Social Security work credits (40 credits, about 10 years of work). Until January 1, 2027, the buy-in rule in 42 CFR 406.20 names only citizens and green card holders. A CMS final rule published November 9, 2026 adds Cuban and Haitian entrants and COFA citizens from January 1, 2027, and this page shows Yes for them from that day.",
+      "noWaitForPeopleWho": "have enough Social Security work credits (about 10 years of work)",
       "sources": [
         {
           "label": "42 U.S.C. 1395mmm",
@@ -285,6 +292,7 @@
       "name": "Marketplace tax credit",
       "shortName": "Marketplace credit",
       "rule": "In 2026, lawfully present people under the poverty line who are barred from Medicaid lose the credit. From 2027, only citizens, green card holders, entrants and COFA citizens qualify. Asylum applicants count only with a work permit or under age 14. DACA has been outside lawfully present since August 25, 2025.",
+      "yesLimit": "Not with income under the poverty line, if their status keeps them from Medicaid.",
       "sources": [
         {
           "label": "CMS section 71302 FAQ",
@@ -688,6 +696,208 @@
         "C18"
       ],
       "codeFamilies": []
+    }
+  ],
+  "whoItDependsOn": [
+    {
+      "program": "ssi",
+      "statuses": [
+        "lpr"
+      ],
+      "who": "With 40 work quarters after five years, or a U.S. military tie. Some people here since 1996 qualify too"
+    },
+    {
+      "program": "ssi",
+      "statuses": [
+        "lprh",
+        "siv",
+        "am"
+      ],
+      "who": "In the first seven years after their first qualifying status. After that, with 40 work quarters"
+    },
+    {
+      "program": "ssi",
+      "statuses": [
+        "ref",
+        "asy",
+        "wh",
+        "che",
+        "t"
+      ],
+      "who": "In the first seven years after they got this status"
+    },
+    {
+      "program": "ssi",
+      "statuses": [
+        "par",
+        "vawa",
+        "ce"
+      ],
+      "who": "With a U.S. military tie. Some people here since 1996 qualify too"
+    },
+    {
+      "program": "ssi",
+      "statuses": [
+        "hp"
+      ],
+      "who": "While the parole that gives them refugee benefits lasts"
+    },
+    {
+      "program": "tanf",
+      "statuses": [
+        "hp"
+      ],
+      "who": "While the parole that gives them refugee benefits lasts"
+    },
+    {
+      "program": "tanf",
+      "statuses": [
+        "ce"
+      ],
+      "who": "In states that cover people who came before August 22, 1996"
+    },
+    {
+      "program": "rca",
+      "statuses": [
+        "hp"
+      ],
+      "who": "Some spouses and children who were paroled later"
+    },
+    {
+      "program": "wic",
+      "statuses": [
+        "ltr",
+        "cat",
+        "u",
+        "tps",
+        "daca",
+        "pasy",
+        "padj",
+        "nim",
+        "none"
+      ],
+      "who": "Yes, unless their state limits WIC by immigration status"
+    },
+    {
+      "program": "liheap",
+      "statuses": [
+        "vawa"
+      ],
+      "who": "Once USCIS approves the petition or finds a prima facie case"
+    },
+    {
+      "program": "mcd",
+      "statuses": [
+        "ltr"
+      ],
+      "who": "Emergency and pregnancy care. Children in states that cover them"
+    },
+    {
+      "program": "mcd",
+      "statuses": [
+        "ref",
+        "asy",
+        "wh",
+        "cat",
+        "par",
+        "t",
+        "vawa",
+        "u",
+        "hp",
+        "ce",
+        "tps",
+        "pasy",
+        "padj",
+        "nim"
+      ],
+      "who": "Children and pregnant people, in states that cover them"
+    },
+    {
+      "program": "mcd",
+      "statuses": [
+        "am"
+      ],
+      "who": "Yes, with a green card"
+    },
+    {
+      "program": "mcr",
+      "statuses": [
+        "che",
+        "cofa"
+      ],
+      "who": "With enough Social Security work credits until January 1, 2027. After that, yes"
+    },
+    {
+      "program": "ptc",
+      "statuses": [
+        "cat"
+      ],
+      "who": "For 2026, if withholding was granted under the Convention. Ends in 2027"
+    },
+    {
+      "program": "ptc",
+      "statuses": [
+        "pasy"
+      ],
+      "who": "For 2026, with a work permit or under age 14. Ends in 2027"
+    },
+    {
+      "program": "fsa",
+      "statuses": [
+        "par"
+      ],
+      "who": "With papers that show parole for a year or more and not for a temporary purpose"
+    },
+    {
+      "program": "fsa",
+      "statuses": [
+        "cofa"
+      ],
+      "who": "Some kinds of federal student aid, not all"
+    },
+    {
+      "program": "ui",
+      "statuses": [
+        "pasy",
+        "padj",
+        "nim",
+        "none"
+      ],
+      "who": "If they were authorized to work when they earned the wages"
+    },
+    {
+      "program": "eitc",
+      "statuses": [
+        "pasy",
+        "padj",
+        "nim",
+        "none"
+      ],
+      "who": "With Social Security numbers valid for work and U.S. residency for tax all year"
+    },
+    {
+      "program": "ctc",
+      "statuses": [
+        "pasy",
+        "padj",
+        "nim",
+        "none"
+      ],
+      "who": "With Social Security numbers valid for work"
+    },
+    {
+      "program": "l8",
+      "statuses": [
+        "vawa"
+      ],
+      "who": "If the abuse is tied to the need for the money and the abuser has left the household"
+    },
+    {
+      "program": "l8",
+      "statuses": [
+        "hp"
+      ],
+      "who": "With parole for a year or more"
     }
   ]
 }
