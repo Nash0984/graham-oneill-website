@@ -42,7 +42,14 @@ export function CaseCard({ c, index }: { c: CaseStudy; index: number }) {
                 </section>
                 {c.source && (
                   <p className="case-source">
-                    Source: <a href={c.source.href} data-testid={`link-source-${c.id}`}><LinkLabelWithArrow label={c.source.label} /></a>
+                    {c.secondSource ? 'Sources: ' : 'Source: '}
+                    <a href={c.source.href} data-testid={`link-source-${c.id}`}><LinkLabelWithArrow label={c.source.label} /></a>
+                    {c.secondSource && (
+                      <>
+                        {' and '}
+                        <a href={c.secondSource.href} data-testid={`link-second-source-${c.id}`}><LinkLabelWithArrow label={c.secondSource.label} /></a>
+                      </>
+                    )}
                   </p>
                 )}
                 {c.reading && <RelatedReading items={c.reading} className="case-reading" testId={`reading-${c.id}`} />}

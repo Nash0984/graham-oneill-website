@@ -609,6 +609,22 @@ export const CLAIMS = {
       reviewedAt: "2026-11-13",
     },
   ),
+  "results.prison-prep-returns": publicClaim(
+    "results.prison-prep-returns",
+    "more than 400",
+    {
+      type: "public_source",
+      label: "Code for America, GetCTC analytics report, March 2022, section 3.4.2.1",
+      url: "https://files.codeforamerica.org/2022/03/15163515/lessons-from-simplified-filing-in-2021-getctc-analytics-report-march-2022.pdf",
+    },
+    {
+      status: "source_verified",
+      numericValue: 400,
+      sourceScope:
+        "Says Campaign for Working Families completed over 400 stimulus-only returns with local correctional facilities in Philadelphia in 2021. It doesn't use the name Prison Prep or name the owner.",
+      reviewedAt: "2026-12-26",
+    },
+  ),
   "results.bdt-benefit-programs": ownerClaim("results.bdt-benefit-programs", "20+", {
     numericValue: 20,
     reviewedAt: "2026-11-13",

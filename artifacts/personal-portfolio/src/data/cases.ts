@@ -16,12 +16,15 @@ export interface CaseStudy {
   outcome: string;
   /** A public source, shown only when one exists. */
   source?: { label: string; href: string };
+  /** A second public source, when the case covers two pieces of work. */
+  secondSource?: { label: string; href: string };
   /** My notes, or the firm's guides, that go further on what the example is about. */
   reading?: Reading[];
 }
 
 const navigatorSource = getClaim('results.navigator-count').sources[0];
 const etaacSource = getClaim('career.etac-start').sources[0];
+const prisonPrepSource = getClaim('results.prison-prep-returns').sources[0];
 
 /** Each case appears once on the site. Work lists them in this order, most recent work first; Home links to three. */
 export const CASES: CaseStudy[] = [
@@ -160,11 +163,12 @@ export const CASES: CaseStudy[] = [
       'Wrote Maryland\'s departmental reentry bill, House Bill 224 (2026), so people can apply for SNAP, cash assistance and Medicaid in their last 90 days inside.',
       'Built the bill around three departments: corrections staff help gather the birth certificate, Social Security card and proof documents, and the agencies share data so benefits can start on release.',
     ],
-    outcome: 'The result is an interagency partnership among the departments of Human Services, Health, and Public Safety and Correctional Services, which the Governor\'s office confirmed.',
+    outcome: `The result is an interagency partnership among the departments of Human Services, Health, and Public Safety and Correctional Services, which the Governor's office confirmed. In Philadelphia, Campaign for Working Families completed ${claimText('results.prison-prep-returns')} stimulus-only returns in a few visits to correctional facilities. Code for America called it the most efficient in-person effort it saw in 2021.`,
     source: {
       label: 'Text of House Bill 224 (2026), the departmental reentry bill',
       href: 'https://mgaleg.maryland.gov/2026RS/bills/hb/hb0224f.pdf',
     },
+    secondSource: { label: prisonPrepSource.label, href: prisonPrepSource.url! },
   },
   {
     id: 'chop',
