@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { readPdfText, readZipEntry } from "./document-text.mjs";
+import { readPdfText, readPdfWordBoxes, readZipEntry } from "./document-text.mjs";
 import {
   claimsNeedingConfirmation,
   getClaim,
@@ -170,9 +170,11 @@ test("evidence check catches new, changed, stale, and unreviewed claims", () => 
   );
 });
 
-test("generated resume is one page and leads with the approved positioning", () => {
-  const pdf = fs.readFileSync(path.join(artifactDir, "public/downloads/graham-oneill-resume.pdf"));
+test("generated resume is one page and leads with the approved positioning", async () => {
+  const pdfPath = path.join(artifactDir, "public/downloads/graham-oneill-resume.pdf");
+  const pdf = fs.readFileSync(pdfPath);
   assert.equal(pdf.subarray(0, 4).toString("ascii"), "%PDF");
+  assert.equal((await readPdfWordBoxes(pdfPath)).length, 1, "the PDF has one page");
   // Owner-approved headline from the November 2026 content plan; the old four-noun executive title was retired.
   // Dec 20, 2026: Graham asked that the site not read as scoped to one program job, so the headline names policy too.
   assert.equal(resumeData.headline, "Public benefits and tax policy leader");

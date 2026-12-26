@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { CASES } from '../src/data/cases.ts';
 import { PUBLICATIONS, TALKS } from '../src/data/publications.ts';
 import { BOARDS } from '../src/data/boards.ts';
@@ -14,6 +16,16 @@ const publications = readFileSync(new URL('../src/pages/publications.tsx', impor
 const resume = readFileSync(new URL('../src/pages/resume.tsx', import.meta.url), 'utf8');
 const contact = readFileSync(new URL('../src/pages/contact.tsx', import.meta.url), 'utf8');
 const guide = readFileSync(new URL('../../../docs/website-voice.md', import.meta.url), 'utf8');
+
+/** Every text file under these paths, which are relative to the portfolio's own folder. */
+function textFiles(paths) {
+  const root = fileURLToPath(new URL('..', import.meta.url));
+  const files = paths.flatMap((path) => {
+    const full = join(root, path);
+    return statSync(full).isDirectory() ? readdirSync(full, { recursive: true }).map((name) => join(full, name)) : [full];
+  });
+  return files.filter((path) => !path.includes('/node_modules/') && (/\.(?:tsx?|m?js|json|html|css|md|txt|vtt|xml|svg)$/.test(path) || /\/_(?:headers|redirects)$/.test(path)));
+}
 
 test('portfolio narrative uses first person and keeps the approved positioning', () => {
   assert.match(home, /I make <em>complex public programs<\/em> easier to use—and easier to run\./);
@@ -97,27 +109,19 @@ test('portfolio shows only the public contact address', () => {
   const resumeData = JSON.parse(readFileSync(new URL('../src/data/resume-data.json', import.meta.url), 'utf8'));
   assert.equal(EMAIL, 'contact@grahamoneill.com');
   assert.equal(resumeData.contact.email, EMAIL);
-  const site = readFileSync(new URL('../src/data/site.ts', import.meta.url), 'utf8');
-  for (const [name, source] of Object.entries({ home, work, publications, resume, contact, site, resumeData: JSON.stringify(resumeData) })) {
-    for (const [address] of source.matchAll(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g)) {
-      assert.equal(address, EMAIL, `${name} shows ${address}`);
+  // Government offices the consent forms and the glossary name, and a made-up address in a code comment.
+  const others = new Set(['complaints@tigta.treas.gov', 'DPW-BMS@dphss.guam.gov', 'juntaadjudicativa@familia.pr.gov', 'mail@agency.gov']);
+  for (const path of textFiles(['src', 'public', 'index.html', '../../lib'])) {
+    for (const [address] of readFileSync(path, 'utf8').matchAll(/[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}/gi)) {
+      assert.ok(address === EMAIL || others.has(address), `${path} shows ${address}`);
     }
   }
 });
 
-test('portfolio source spells Resume without accent marks', async () => {
+test('portfolio source spells Resume without accent marks', () => {
   // Owner rule: the sites write "Resume", never the accented spelling.
-  const { readdirSync, statSync } = await import('node:fs');
-  const { join } = await import('node:path');
-  const root = new URL('..', import.meta.url).pathname;
-  const pending = ['src', 'index.html', 'scripts'];
-  while (pending.length) {
-    const path = join(root, pending.pop());
-    if (statSync(path).isDirectory()) {
-      for (const name of readdirSync(path)) pending.push(join(path, name).slice(root.length));
-    } else if (/\.(tsx?|mjs|json|html|css|md)$/.test(path)) {
-      assert.doesNotMatch(readFileSync(path, 'utf8'), /r\u00e9sum\u00e9/i, `${path} spells Resume with accents`);
-    }
+  for (const path of textFiles(['src', 'public', 'index.html', 'scripts', '../../lib'])) {
+    assert.doesNotMatch(readFileSync(path, 'utf8'), /r\u00e9sum\u00e9/i, `${path} spells Resume with accents`);
   }
 });
 

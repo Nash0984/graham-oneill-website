@@ -93,6 +93,7 @@ test('mobile navigation opens, closes with Escape, and remains keyboard accessib
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   try {
     await page.goto(`${baseURL}/work`);
+    await page.getByRole('heading', { level: 1 }).waitFor();
     const menu = page.getByTestId('button-menu');
     const nav = page.getByRole('navigation', { name: 'Main' });
 
@@ -126,6 +127,7 @@ test('skip link and the list of example titles work with the keyboard on desktop
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   try {
     await page.goto(`${baseURL}/work`);
+    await page.getByRole('heading', { level: 1 }).waitFor();
     assert.equal(await page.getByTestId('button-menu').isVisible(), false);
     assert.equal(await page.getByRole('navigation', { name: 'Main' }).isVisible(), true);
 
@@ -247,6 +249,7 @@ for (const viewport of [
     const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height }, reducedMotion: 'reduce' });
     try {
       await page.goto(`${baseURL}/work`);
+      await page.getByRole('heading', { level: 1 }).waitFor();
       const cases = page.locator('ol.cases > li');
       assert.equal(await cases.count(), 10);
       assert.equal(await page.getByRole('searchbox').count(), 0);
@@ -471,7 +474,12 @@ test('Back to top shows after a screen of scrolling and returns to the page head
     await back.waitFor({ state: 'hidden' });
     // A short page never shows it.
     await page.goto(`${baseURL}/contact`);
-    await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight }));
+    await page.getByRole('heading', { level: 1 }).waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => new Promise((resolveFrame) => {
+      window.scrollTo({ top: document.documentElement.scrollHeight });
+      requestAnimationFrame(() => requestAnimationFrame(resolveFrame));
+    }));
     assert.equal(await back.isVisible(), false, 'Contact is too short to need it');
   } finally {
     await page.close();
@@ -751,9 +759,11 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
   const next = async () => {
     await page.getByRole('button', { name: 'Continue' }).click();
   };
-  // Each explanation sits closed beside the thing it explains; this opens one.
+  // Each explanation sits closed beside the thing it explains; this opens one. The browser reports the tip open in an event
+  // after the click, and only then does the panel show, so a read right after the click can come too soon.
   const openTip = async (testId) => {
     await page.getByTestId(testId).locator(':scope > summary').click();
+    await page.getByTestId(testId).locator(':scope > .screener-tip-panel').waitFor();
   };
   const row = (testId) => page.getByTestId(testId).innerText();
   // A rule's entry in a closed "Rule details" list: its id and the day its version took effect, for a reviewer.
@@ -881,8 +891,13 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     await page.getByText(/over the \$2,960 monthly limit for 3 people/).waitFor();
     // A printed result opens every tip, so its figures and sources are on paper.
     await page.emulateMedia({ media: 'print' });
-    await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+    // Measured in the same step as the print event, because the browser prints straight after it.
+    const panels = await page.evaluate(() => {
+      window.dispatchEvent(new Event('beforeprint'));
+      return [...document.querySelectorAll('.screener-results .screener-tip-panel')].map((panel) => panel.getBoundingClientRect().height);
+    });
     assert.equal(await page.locator('.screener-results details:not([open])').count(), 0, 'printing opens every tip');
+    assert.ok(panels.length > 5 && panels.every((height) => height > 0), 'the panel of every tip prints');
     assert.equal(await page.locator('.screener-actions').isVisible(), false, 'the buttons do not print');
     await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
     await page.emulateMedia({ media: 'screen' });
@@ -919,8 +934,6 @@ test('one tax-site visit connects tax results with optional benefit checks at ph
     await page.getByRole('alert').getByRole('link', { name: 'Select yes, no or not sure for the citizenship and status question.' }).click();
     assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-testid')), 'button-status-yes', 'the summary links to the first answer');
     await openTip('tip-qualified-alien');
-    // The panel shows once the browser reports the tip open, a moment after the click.
-    await page.getByTestId('tip-qualified-alien').getByText(/green card holders/).waitFor();
     // Abuse survivors count under conditions, and the law does not settle protection from torture: "Not sure" is open to both.
     assert.match(await page.getByTestId('tip-qualified-alien').innerText(), /substantial connection between the abuse[\s\S]*Convention Against Torture[\s\S]*Not sure/);
     assert.match(await row('tip-qualified-alien'), /green card holders[\s\S]*A work permit or a Social Security number does not settle it[\s\S]*T\.D\. 10064[\s\S]*8 U\.S\.C\. 1641/);
@@ -1240,7 +1253,7 @@ test('a spouse with only an ITIN: no Earned Income Tax Credit with its reason, a
 });
 
 // T.D. 10064: from tax year 2026 the IRS pays the refunded part of these credits only to a citizen, national or qualified alien.
-for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900]]) {
+for (const [label, width, height] of [['phone', 390, 844], ['tablet', 768, 1000], ['desktop', 1280, 900]]) {
   test(`the status question decides the refund, the year total, the plan and the chart on ${label}`, async () => {
     const { page, errors } = await filledInResults();
     const text = (testId) => page.getByTestId(testId).innerText();
@@ -1731,6 +1744,7 @@ test('old Writing and Articles addresses lead to Publications and each note, and
     await page.getByRole('heading', { level: 2, name: 'Notes on this site' }).waitFor();
     assert.equal(new URL(page.url()).hash, '#notes');
     await page.goto(`${baseURL}/resume`);
+    await page.getByRole('heading', { level: 1 }).waitFor();
     assert.equal(await page.locator('#boards ~ ul > li').count(), 3);
   } finally {
     await page.close();

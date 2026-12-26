@@ -20,7 +20,7 @@ Run from the repository root. Node 26 and pnpm 10.26.1 are declared in `package.
 - `pnpm run lint` is `tsc` plus ESLint with `--max-warnings=0` on `artifacts/personal-portfolio/src`.
 - `pnpm test` first runs `check-workspace-tests.mjs` and `check-test-coverage.mjs`, which fail when a package has tests that no `test` script runs. A new test file must be reachable from its package's `test` script.
 - One test file: `pnpm --filter @workspace/personal-portfolio exec node --experimental-strip-types --test tests/<name>.test.mjs`. Repo-wide guards live in `scripts/*.test.mjs` and run with `node --experimental-strip-types --test scripts/<name>.test.mjs`.
-- `pnpm --filter @workspace/personal-portfolio run claims:check` validates the shared claim register on demand; `pnpm run claims:check-links` checks citation links. `pnpm run check:dependencies` is a separate gate (see [docs/getting-started.md](docs/getting-started.md)).
+- `pnpm --filter @workspace/personal-portfolio run claims:check` validates the shared claim register and the copy that uses it, and `pnpm test` runs it too, so a figure whose yearly source review is overdue fails the build; `pnpm run claims:check-links` checks citation links. `pnpm run check:dependencies` is a separate gate (see [docs/getting-started.md](docs/getting-started.md)).
 
 ## Architecture
 

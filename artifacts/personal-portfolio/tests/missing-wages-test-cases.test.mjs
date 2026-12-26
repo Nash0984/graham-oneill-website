@@ -10,6 +10,7 @@ import {
 
 const ENGINE = '../src/tools/rules-engine/qc-platform/server/';
 const { calc } = await import(`${ENGINE}domain/calc.ts`);
+const { evaluate } = await import(`${ENGINE}rules/evaluate.ts`);
 const { loadSnapWorksheetRuleSet } = await import('../src/tools/rules-engine/qc-platform-snap-worksheet-rules.js');
 const rules = loadSnapWorksheetRuleSet();
 const page = readFileSync(new URL('../src/pages/notes/test-cases-for-missing-wages-in-snap-and-medicaid.tsx', import.meta.url), 'utf8');
@@ -35,6 +36,21 @@ test('every SNAP result follows from the published figures, whichever rounding a
   for (const sample of SNAP_CASES) {
     assert.equal(snapBenefit(sample), sample.benefit, `${sample.id} to the cent`);
     assert.equal(snapBenefit(sample, true), sample.benefit, `${sample.id} in whole dollars`);
+  }
+});
+
+test('every SNAP figure the note shows is the one the rules engine reads for that year', () => {
+  const ids = {
+    grossLimit: 'snap.param.gross_limit', netLimit: 'snap.param.net_limit', standardDeduction: 'snap.param.std_ded',
+    shelterCap: 'snap.param.shelter_cap', maximumBenefit: 'snap.param.tfp', minimumBenefit: 'snap.param.min_benefit',
+  };
+  for (const [year, { from, through, ...figures }] of Object.entries(SNAP_FIGURES)) {
+    assert.deepEqual([from, through], [`October 1, ${year - 1}`, `September 30, ${year}`]);
+    assert.deepEqual(Object.keys(figures).sort(), Object.keys(ids).sort());
+    for (const [name, dollars] of Object.entries(figures)) {
+      const value = evaluate(rules, {}, { jurisdiction: 'US', rulesInForceOn: `${year}-01-01` }, [ids[name]]).values[ids[name]];
+      assert.equal(typeof value === 'object' ? value[1] : value, dollars * 100, `${name} in fiscal year ${year}`);
+    }
   }
 });
 

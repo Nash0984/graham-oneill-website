@@ -142,7 +142,17 @@ test('the vendor contract note has eight checks, a matching checklist, and marks
   assert.ok(prose.includes('leave its terms out of the contract'));
   assert.ok(prose.includes("cfr42('435.559', '(a)')") && prose.includes('through December 31, 2028 at the latest'));
   assert.ok(prose.includes('"need not act if the household reports a change for another public assistance program in which it is participating"'));
-  assert.ok(400 * 4.3 === 1720 && 1720 - 400 * 4 === 120, 'the pay example adds up');
+  // 7 CFR 273.10(c)(2)(i): SNAP multiplies weekly pay by 4.3. The example appears in the check and in the checklist.
+  const dollars = (text) => Number(text.replaceAll(',', ''));
+  const examples = [...source.matchAll(/Enter \$([\d,]+) a week\. At ([\d.]+), SNAP counts \$([\d,]+) a month\./g)];
+  assert.equal(examples.length, 2, 'the pay example in the check and in the checklist');
+  for (const [, week, multiplier, month] of examples) {
+    assert.equal(multiplier, '4.3');
+    assert.equal(dollars(month), Math.round(dollars(week) * 4.3), 'the pay example adds up');
+  }
+  const [, wrongMonth, leftOut] = /multiplies by 4 gets \$([\d,]+) and leaves out \$([\d,]+)\./.exec(source);
+  const [, week, , month] = examples[0];
+  assert.deepEqual([dollars(wrongMonth), dollars(leftOut)], [dollars(week) * 4, dollars(month) - dollars(week) * 4]);
   // Left out on purpose: the federal rules do not support these multipliers or a step that blocks wage checks.
   assert.doesNotMatch(source, /4\.333|2\.167/);
 });
