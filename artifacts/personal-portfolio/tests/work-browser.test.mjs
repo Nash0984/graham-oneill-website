@@ -600,7 +600,7 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
       return top >= 0 && top < window.innerHeight;
     }, testId);
     try {
-      // The answers follow the visitor's day: on January 1, 2027 an asylee loses the Marketplace credit, so the counts below hold for 2026.
+      // The answers follow the visitor's day: on January 1, 2027 an asylee loses the Marketplace credit, so the answers below hold for 2026.
       await page.clock.setFixedTime(new Date('2026-12-26T17:00:00Z'));
       await page.goto(`${baseURL}/tools/benefits-by-immigration-status`);
       // The start screen reads like the other tools': its title, one primary action, a second way in, and nothing sent.
@@ -634,7 +634,17 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
       await page.getByTestId('text-detail-title').filter({ hasText: 'Asylee, no green card yet' }).waitFor();
       await focusIsOn('#status-step-title');
       assert.equal(await page.getByTestId('text-code-entered').innerText(), 'A5');
-      assert.match(await page.getByTestId('text-lead').innerText(), /^14 of 18\s+federal programs they can get now$/, 'asylees can get 14 of 18 programs now');
+      // The answer leads with food, health and cash help in words, then groups every program by what it means for the person.
+      const lead = page.getByTestId('text-lead');
+      assert.match(await lead.innerText(), /^Food, health and cash help under federal rules/);
+      assert.match(await page.getByTestId('lead-snap').innerText(), /Food\s+\(SNAP\)\s+No\.$/);
+      assert.match(await page.getByTestId('lead-mcd').innerText(), /Children and pregnant people, in states that cover them\.$/);
+      assert.match(await page.getByTestId('lead-tanf').innerText(), /Cash\s+\(TANF\)\s+Yes\.$/);
+      assert.doesNotMatch(await page.getByTestId('panel-detail').innerText(), /\d+ of 18/, 'no score');
+      assert.deepEqual(await page.locator('.status-group h2').allInnerTexts(), ['Can get now', 'Depends on the person or the place', 'Cannot get']);
+      assert.equal(await page.getByTestId('group-no').getByTestId('row-program-snap').count(), 1, 'SNAP sits with the programs an asylee cannot get');
+      assert.equal(await page.getByTestId('text-wait-ends').count(), 0, 'an asylee has no five-year wait to date');
+      assert.equal(await page.getByTestId('button-show-wait').count(), 0);
       assert.match(page.url(), /\?step=answers$/, 'the address shows the step, not the code or the status');
       // The rule and its sources wait behind "Why?", one click away.
       const snapRow = page.getByTestId('row-program-snap');
@@ -642,13 +652,14 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
       await snapRow.getByRole('button', { name: 'Why? for SNAP' }).click();
       assert.equal(await snapRow.getByRole('button').getAttribute('aria-expanded'), 'true');
       assert.ok(await snapRow.locator('.status-tip-panel').getByRole('link', { name: 'P.L. 119-21, sec. 10108' }).isVisible(), 'the SNAP rule links the law');
-      // Where they live: California pays for an asylee's Medi-Cal, so the count and the Medicaid row change and quote DHCS.
+      // Where they live: California pays for an asylee's Medi-Cal, so the health line and the Medicaid row change and quote DHCS.
       const medicaidRow = page.getByTestId('row-program-mcd');
-      assert.match(await medicaidRow.getByTestId('text-answer').innerText(), /Some people or some places$/);
+      assert.match(await medicaidRow.getByTestId('text-answer').innerText(), /Children and pregnant people, in states that cover them\.$/);
       await page.getByTestId('select-place').selectOption('ca');
-      await page.getByTestId('text-lead').filter({ hasText: 'programs they can get now in California' }).waitFor();
-      assert.match(await page.getByTestId('text-lead').innerText(), /^15 of 18\s+programs they can get now in California$/, 'Medi-Cal adds one program in California');
-      assert.match(await medicaidRow.getByTestId('text-answer').innerText(), /Full Medi-Cal until June 30, 2027, paid by California; limited after that$/);
+      await lead.filter({ hasText: 'Food, health and cash help in California' }).waitFor();
+      assert.match(await page.getByTestId('lead-mcd').innerText(), /Full Medi-Cal until June 30, 2027, paid by California; limited after that\.$/, 'California pays for Medi-Cal');
+      assert.equal(await page.getByTestId('group-now').getByTestId('row-program-mcd').count(), 1, 'Medicaid moves to the programs they can get now');
+      assert.match(await medicaidRow.getByTestId('text-answer').innerText(), /Full Medi-Cal until June 30, 2027, paid by California; limited after that\.$/);
       assert.equal(await medicaidRow.getByTestId('text-place-mark').innerText(), 'Changes in California');
       assert.equal(await snapRow.getByTestId('text-place-mark').count(), 0, 'SNAP stays federal for an asylee in California');
       await medicaidRow.getByRole('button', { name: 'Why? for Medicaid and CHIP' }).click();
@@ -658,8 +669,8 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
       // Dec 19, 2026: each source shows the day it was last checked, here the day the DHCS page was read again.
       assert.match(await medicaidTip.innerText(), /DHCS: Medi-Cal changes \(last checked December 19, 2026\)/);
       await page.getByTestId('select-place').selectOption('');
-      await page.getByTestId('text-lead').filter({ hasText: 'federal programs they can get now' }).waitFor();
-      assert.match(await page.getByTestId('text-lead').innerText(), /^14 of 18\s+federal programs they can get now$/, 'federal rules only puts the count back');
+      await lead.filter({ hasText: 'under federal rules' }).waitFor();
+      assert.match(await page.getByTestId('lead-mcd').innerText(), /in states that cover them\.$/, 'federal rules only puts the federal answer back');
       await page.goBack();
       await title.filter({ hasText: 'What code is under Category on the work permit?' }).waitFor();
 
@@ -686,6 +697,45 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
       await page.getByTestId('button-continue').click();
       await page.getByTestId('text-detail-title').filter({ hasText: 'Green card holder (family, job or lottery)' }).waitFor();
 
+      // With no date the wait stays in words, and the answer asks for the date on the card.
+      assert.match(await page.getByTestId('lead-snap').innerText(), /After the five-year wait\. No wait for people who are under 18, /);
+      await page.getByTestId('button-show-wait').click();
+      await page.getByTestId('text-day-error').filter({ hasText: 'Enter the date' }).waitFor();
+      await focusIsOn('[data-testid="input-start-month"]');
+      await page.getByTestId('input-start-month').fill('3');
+      await page.getByTestId('input-start-day').fill('3');
+      await page.getByTestId('input-start-year').fill('25');
+      await page.getByTestId('input-start-year').press('Enter');
+      await page.getByTestId('text-wait-ends').filter({ hasText: 'The five-year wait ends March 3, 2030 at the latest.' }).waitFor();
+      await focusIsOn('[data-testid="text-lead"] h2');
+      assert.match(await page.getByTestId('lead-snap').innerText(), /From March 3, 2030 at the latest\. No wait for people who/);
+      // A reload keeps the date with the tab. A wait that is over moves its programs to "Can get now".
+      await page.reload();
+      await page.getByTestId('text-wait-ends').filter({ hasText: 'March 3, 2030' }).waitFor();
+      await page.getByTestId('button-change-start-day').click();
+      await focusIsOn('[data-testid="input-start-month"]');
+      await page.getByTestId('input-start-year').fill('2019');
+      await page.getByTestId('button-show-wait').click();
+      await page.getByTestId('text-wait-ends').filter({ hasText: 'The five-year wait ended March 3, 2024.' }).waitFor();
+      assert.equal(await page.getByTestId('group-after-the-wait').count(), 0, 'nothing is left to wait for');
+      assert.match(await page.getByTestId('group-now').getByTestId('row-program-snap').innerText(), /The five-year wait is over/);
+
+      // The card step takes the date beside the code, checks it, and the next card starts with none.
+      await page.getByTestId('button-another-card').click();
+      await title.filter({ hasText: 'What papers does the person have?' }).waitFor();
+      await page.getByTestId('radio-document-i551').check();
+      await page.getByTestId('button-continue').click();
+      await page.getByTestId('input-code').fill('IR1');
+      assert.equal(await page.getByTestId('input-start-year').inputValue(), '', 'the last person\'s date is gone');
+      await page.getByTestId('input-start-month').fill('2');
+      await page.getByTestId('input-start-day').fill('30');
+      await page.getByTestId('input-start-year').fill('2025');
+      await page.getByTestId('button-code-lookup').click();
+      await page.getByTestId('error-summary').filter({ hasText: 'The day must be a number from 1 to 28 for that month' }).waitFor();
+      await page.getByTestId('input-start-day').fill('28');
+      await page.getByTestId('button-code-lookup').click();
+      await page.getByTestId('text-wait-ends').filter({ hasText: 'February 28, 2030' }).waitFor();
+
       // An I-94 class no status uses, and a student visa that must not read as a green card.
       await page.getByTestId('button-another-card').click();
       await title.filter({ hasText: 'What papers does the person have?' }).waitFor();
@@ -704,7 +754,7 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
       await page.getByTestId('button-status-tps').click();
       await page.getByTestId('text-detail-title').filter({ hasText: 'Temporary Protected Status' }).waitFor();
       await inView('text-detail-title');
-      assert.match(await page.getByTestId('row-program-snap').getByTestId('text-answer').innerText(), /\sNo$/, 'SNAP reads No for TPS');
+      assert.match(await page.getByTestId('row-program-snap').getByTestId('text-answer').textContent(), /^\s*No$/, 'SNAP reads No for TPS');
 
       // The answer prints alone, with every rule and source opened.
       await page.emulateMedia({ media: 'print' });

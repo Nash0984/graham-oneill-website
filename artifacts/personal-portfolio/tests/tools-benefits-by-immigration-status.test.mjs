@@ -8,6 +8,8 @@ const jurisdictionRulesText = JSON.parse(readFileSync(new URL('../src/tools/bene
 const release = JSON.parse(readFileSync(new URL('../src/tools/benefits-by-immigration-status/release.json', import.meta.url), 'utf8'));
 const bundled = JSON.parse(readFileSync(new URL('../src/tools/benefits-by-immigration-status/rules.json', import.meta.url), 'utf8'));
 const { tablesOn, federalAnswerOn, placeRulesOn, opensAfterTheWait, versionOn, IMMIGRATION_RULES, RULES_SOURCE } = await import('../src/tools/benefits-by-immigration-status/rules-release.js');
+const { answerInWords, hasNoStatusTest, whoItDependsOn, ANSWER_GROUPS } = await import('../src/tools/benefits-by-immigration-status/answer-in-words.js');
+const { readStartDay, waitEndsOn, waitIsOver } = await import('../src/tools/benefits-by-immigration-status/five-year-wait.js');
 const TODAY = '2026-12-25';
 const answerAt = (programId, statusId, date = TODAY) => federalAnswerOn(programId, statusId, date)?.answer;
 const page = readFileSync(new URL('../src/pages/benefits-by-immigration-status.tsx', import.meta.url), 'utf8');
@@ -395,4 +397,101 @@ test('the browser takes the pack from the API only when every rule matches the p
   } finally {
     Object.assign(console, quiet);
   }
+});
+
+/** An answer as the page words it, for a status and program where a person lives. */
+function wordsAt(programId, statusId, { placeId = '', startDay, today = TODAY } = {}) {
+  const live = (tablesOn(today).places.get(placeId) ?? []).find((entry) => entry.program === programId && entry.statuses.includes(statusId));
+  const text = live && jurisdictionRulesText.jurisdictions.find((place) => place.id === placeId).rules.find((entry) => entry.id === live.id);
+  return answerInWords({ crosswalk, programId, statusId, federal: answerAt(programId, statusId, today), place: live && { ...live, ...text }, startDay, today });
+}
+
+test('the page never scores a person: no count of programs or statuses leads an answer', () => {
+  assert.doesNotMatch(page, /\{PROGRAMS\.length\}\s*<\/span>|status-figure|of \{STATUSES\.length\}/u);
+  assert.match(page, /LEAD_PROGRAMS/u, 'food, health and cash help lead in words');
+});
+
+test('the five-year wait ends on the same day five years on, and March 1 for a wait that starts on February 29', () => {
+  assert.equal(waitEndsOn('2025-03-03'), '2030-03-03');
+  assert.equal(waitEndsOn('2024-02-29'), '2029-03-01');
+  assert.equal(waitEndsOn('2019-12-31'), '2024-12-31');
+  assert.equal(waitIsOver('2021-12-26', '2026-12-25'), false, 'the day before');
+  assert.equal(waitIsOver('2021-12-25', '2026-12-25'), true, 'the day itself');
+});
+
+test('the date question reads a card\'s two-digit year, and says what to fix', () => {
+  const read = (month, day, year) => readStartDay({ month, day, year }, TODAY);
+  assert.equal(read('10', '25', '20').day, '2020-10-25', 'as USCIS prints it on the sample card');
+  assert.equal(read(' 3', '3 ', '2025').day, '2025-03-03');
+  assert.equal(read('7', '4', '98').day, '1998-07-04', 'a two-digit year after this one is in the last century');
+  assert.equal(read('12', '25', '26').day, '2026-12-25', 'today is allowed');
+  assert.equal(read('10', '26', '32').error, 'The date must be today or in the past', 'the sample card\'s expiry date is not read as 1932');
+  assert.equal(read('10', '26', '37').day, '1937-10-26');
+  assert.deepEqual(read('', '', ''), { empty: true });
+  assert.deepEqual(read('10', '', ''), { error: 'The date must include a day and a year', field: 'day' });
+  assert.equal(read('13', '1', '2020').field, 'month');
+  assert.equal(read('2', '30', '2020').error, 'The day must be a number from 1 to 29 for that month');
+  assert.equal(read('2', '29', '2021').field, 'day');
+  assert.equal(read('1', '1', '202').field, 'year');
+  assert.equal(read('1', '1', '0020').field, 'year');
+  assert.equal(read('1', 'x', '2020').field, 'day');
+  assert.equal(read('12', '26', '2026').error, 'The date must be today or in the past');
+});
+
+test('every answer falls in one group, and every "depends" answer says who it depends on, on every day the rules cover', () => {
+  for (const day of [TODAY, '2026-12-31', '2027-01-01', '2030-06-15']) {
+    for (const placeId of ['', ...jurisdictionRulesText.jurisdictions.filter((place) => place.rules).map((place) => place.id)]) {
+      for (const status of crosswalk.statuses) {
+        for (const program of crosswalk.programs) {
+          const { group, words } = wordsAt(program.id, status.id, { placeId, today: day });
+          assert.ok(ANSWER_GROUPS.includes(group), `${status.id} ${program.id} ${placeId} on ${day}`);
+          if (group === 'depends') assert.notEqual(words, crosswalk.answers.S.word, `${status.id} ${program.id} ${placeId} on ${day} names who`);
+        }
+      }
+    }
+  }
+  const seen = new Set();
+  for (const entry of crosswalk.whoItDependsOn) {
+    for (const status of entry.statuses) {
+      assert.equal(answerAt(entry.program, status), 'S', `${entry.program} ${status} still depends on the person or the place`);
+      assert.ok(!seen.has(`${entry.program}/${status}`), `${entry.program} ${status} is worded once`);
+      seen.add(`${entry.program}/${status}`);
+    }
+  }
+  assert.equal(whoItDependsOn(crosswalk, 'snap', 'lpr'), undefined);
+});
+
+test('the start of the wait turns an answer into a date, then into a yes, and only where the wait is what stands in the way', () => {
+  assert.deepEqual(wordsAt('snap', 'lpr'), { group: 'after-the-wait', words: 'After the five-year wait', later: null, waitOver: false });
+  assert.deepEqual(wordsAt('snap', 'lpr', { startDay: '2025-03-03' }), { group: 'after-the-wait', words: 'From March 3, 2030 at the latest', later: null, waitOver: false });
+  assert.deepEqual(wordsAt('snap', 'lpr', { startDay: '2021-12-25' }), { group: 'now', words: 'Yes. The five-year wait is over', later: null, waitOver: true });
+  // 42 CFR 406.20(b)(2)(ii): Medicare counts five years of living in the United States, so a date alone does not settle it.
+  assert.equal(wordsAt('mcr', 'lpr', { startDay: '2025-03-03' }).words, 'From March 3, 2030, if they live in the United States until then');
+  assert.equal(wordsAt('mcr', 'lpr', { startDay: '2019-03-03' }).words, 'Yes, if they lived in the United States for all of the last five years');
+  // Pennsylvania covers some people during the wait and everyone after it, and pays for cash help only during it.
+  assert.deepEqual(wordsAt('mcd', 'lpr', { placeId: 'pa', startDay: '2025-03-03' }), { group: 'depends', words: 'Children under 21, pregnant people and some adults', later: 'Everyone else with this status: from March 3, 2030 at the latest', waitOver: false });
+  assert.equal(wordsAt('mcd', 'lpr', { placeId: 'pa' }).later, 'Everyone else with this status: after the five-year wait');
+  assert.equal(wordsAt('tanf', 'lpr', { placeId: 'pa', startDay: '2025-03-03' }).words, 'Yes, cash assistance paid by Pennsylvania during the wait');
+  assert.equal(wordsAt('tanf', 'lpr', { placeId: 'pa', startDay: '2019-03-03' }).words, 'Yes. The five-year wait is over');
+  // Texas asks for 40 work quarters even after five years, so no date opens these.
+  for (const program of ['mcd', 'tanf']) assert.equal(wordsAt(program, 'lpr', { placeId: 'tx', startDay: '2010-01-01' }).group, 'depends', `Texas ${program}`);
+  // California's food help for parolees stops with the wait (CDSS ACIN I-29-26), and SNAP stays closed to them.
+  assert.equal(wordsAt('snap', 'par', { placeId: 'ca', startDay: '2025-03-03' }).group, 'depends');
+  assert.equal(wordsAt('snap', 'par', { placeId: 'ca', startDay: '2019-03-03' }).group, 'no');
+  // A status with no wait does not change with a date.
+  for (const program of crosswalk.programs) {
+    assert.deepEqual(wordsAt(program.id, 'ref', { startDay: '2010-01-01' }), wordsAt(program.id, 'ref'), `${program.id} for a refugee`);
+  }
+});
+
+test('each program with a five-year wait names the people it leaves out, and the three programs with no status test are marked', () => {
+  // 8 U.S.C. 1612(a)(2) and 1613(b), FNS Q&A #1 (question 5), and 42 U.S.C. 426(a) for Medicare work credits.
+  const waiting = crosswalk.programs.filter((program) => crosswalk.statuses.some((status) => answerAt(program.id, status.id) === 'W'));
+  assert.deepEqual(waiting.map((program) => program.id), ['snap', 'tanf', 'mcd', 'mcr']);
+  for (const program of crosswalk.programs) assert.equal(Boolean(program.noWaitForPeopleWho), waiting.includes(program), `${program.id}`);
+  assert.match(waiting[0].noWaitForPeopleWho, /under 18.*get benefits for blindness or a disability.*40 work quarters.*military/u);
+  // 8 U.S.C. 1612(b)(1) lets a state set who qualifies for TANF and Medicaid after the wait, as Texas does.
+  assert.deepEqual(crosswalk.programs.filter((program) => program.statesCanAskMore).map((program) => program.id), ['tanf', 'mcd']);
+  const open = crosswalk.programs.filter((program) => hasNoStatusTest(crosswalk, program.id, (id, statusId) => answerAt(id, statusId))).map((program) => program.id);
+  assert.deepEqual(open, ['meals', 'emc', 'hs']);
 });
