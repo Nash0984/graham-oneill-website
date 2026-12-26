@@ -109,7 +109,7 @@ export default function InternationalLessonsOnBenefitsAiAndDataSecurity() {
       </p>
       <p>
         So far Kansas has found no sign of changed claims or fraudulent ones. The first harm was lost time. For 11 days
-        they couldn't file the weekly certification that gets them paid. A temporary form opened on December 19, and
+        people couldn't file the weekly certification that gets them paid. A temporary form opened on December 19, and
         payments started again on December 21 (<Cite href={SOURCES.kansasDec22}>Kansas Department of Labor</Cite>). That
         same day the governor declared a disaster and signed{' '}
         <Cite href={SOURCES.kansasOrder}>Executive Order 26-08</Cite>, which lifts the two-week limit on backdated claims.
