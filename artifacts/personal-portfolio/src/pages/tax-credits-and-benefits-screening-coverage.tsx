@@ -20,9 +20,15 @@ const MEDICAID_AND_CHIP_HELP = { label: 'HealthCare.gov, Medicaid and CHIP', url
 /** The line over the Medicaid and CHIP answers. */
 function coverageLead(likely: number, cantTell: number, people: number) {
   if (likely > 0) return `${likely} of ${people} people may qualify for Medicaid or CHIP.`;
-  if (cantTell === 0) return 'No one is likely to qualify on income alone.';
+  if (cantTell === 0) return 'No one is likely to qualify for Medicaid or CHIP on income alone.';
   if (cantTell === people) return people === 1 ? "The screen can't tell yet for the one person." : `The screen can't tell yet for any of the ${people} people.`;
-  return `No one is likely to qualify on income alone, and the screen can't tell yet for ${cantTell} of the ${people} people.`;
+  return `No one is likely to qualify for Medicaid or CHIP on income alone, and the screen can't tell yet for ${cantTell} of the ${people} people.`;
+}
+
+/** The line on the jurisdiction's Basic Health Program, when it may cover someone over the Medicaid limit. */
+function mayCover(name: string, count: number, people: number) {
+  const who = people === 1 ? 'the one person' : count === people ? `all ${people} people` : `${count} of the ${people} people`;
+  return `${name.charAt(0).toUpperCase()}${name.slice(1)} may cover ${who}.`;
 }
 
 /** The day of CMS's newest table of Medicaid and CHIP limits, which most jurisdictions' limits come from. */
@@ -37,16 +43,19 @@ export default function HealthCoverage({ roster, who, jurisdiction, wagesCents, 
   const coverage = useMemo(() => medicaidAndChip({ ...roster, wagesCents, otherIncome }, who, jurisdiction), [roster, who, jurisdiction, wagesCents, otherIncome]);
   const likely = coverage.people.filter((person) => person.result === 'medicaid' || person.result === 'chip').length;
   const cantTell = coverage.people.filter((person) => person.result === 'cant_tell').length;
+  const others = coverage.people.filter((person) => person.otherProgram !== null);
   return (
     <div className="screener-coverage" data-testid="medicaid-and-chip">
       <h4 className="screener-coverage-place">Medicaid and CHIP in {coverage.jurisdiction.name}</h4>
       <p className="screener-snap-lead" data-testid="text-coverage-count">
         {coverageLead(likely, cantTell, coverage.people.length)}
+        {others.length > 0 && ` ${mayCover(others[0].otherProgram?.name ?? '', others.length, coverage.people.length)}`}
       </p>
       <ul className="usa-list screener-coverage-list">
         {coverage.people.map((person) => (
           <li key={person.key} data-testid={`coverage-${person.key}`}>
             <span className="screener-strong">{inTaxpayerWords(person.label)}{person.key.startsWith('person-') ? '' : `, age ${person.age}`}: {COVERAGE_WORDS[person.result]}.</span>{' '}{inTaxpayerWords(person.reason)}
+            {person.otherProgram && <> To apply, see <SourceLink source={person.otherProgram.source} />.</>}
           </li>
         ))}
       </ul>

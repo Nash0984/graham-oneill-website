@@ -43,6 +43,24 @@ test('the SNAP result opens school meals with no application, Summer EBT and WIC
   assert.match(row(summary, 'wic').opensFrom, /^Once they get SNAP, that meets WIC's income test\.$/);
 });
 
+test('an adult over the Medicaid limit in DC: the summary and the family\'s plan say where to apply', () => {
+  const alone = { maritalStatus: 'single', taxpayer: { age: 40, number: 'ssn_work' }, keepsUpHome: true, people: [] };
+  const single = row(crossEnrollment(visit({ input: { ...alone, wagesCents: 2300000, otherIncome: false }, who: evaluateHousehold(alone), jurisdiction: 'DC', county: '' })), 'medicaidAndChip');
+  assert.equal(single.outcome, 'cant_tell');
+  assert.equal(single.answer, 'income is over the Medicaid limit, but the Healthy DC Plan may cover the one person');
+  assert.equal(planStep(single), 'Apply for the Healthy DC Plan at DC Health Link.');
+  // $45,000 for 3: the children are under DC's limit and the parent is over it.
+  const family = row(crossEnrollment(visit({ input: { ...input, wagesCents: 4500000 }, jurisdiction: 'DC', county: '' })), 'medicaidAndChip');
+  assert.equal(family.outcome, 'likely');
+  assert.equal(family.answer, '2 of 3 people. The Healthy DC Plan may cover 1 of 3 people');
+  assert.match(family.nextStep, / For an adult over the Medicaid limit: apply for the Healthy DC Plan at DC Health Link\.$/u);
+  assert.match(planStep(family), /^Apply at the Medicaid office .* apply for the Healthy DC Plan at DC Health Link\.$/u);
+  // The same family elsewhere gets the usual words.
+  const elsewhere = row(crossEnrollment(visit({ input: { ...input, wagesCents: 4500000 } })), 'medicaidAndChip');
+  assert.equal(elsewhere.answer, '2 of 3 people');
+  assert.equal(planStep(elsewhere), 'Apply at the Medicaid office where you live or at HealthCare.gov.');
+});
+
 test('without the SNAP consent, no program is opened through SNAP', () => {
   const summary = crossEnrollment(visit({ uses: { ...ALL, snap: false } }));
   assert.equal(row(summary, 'snap').outcome, 'not_consented');

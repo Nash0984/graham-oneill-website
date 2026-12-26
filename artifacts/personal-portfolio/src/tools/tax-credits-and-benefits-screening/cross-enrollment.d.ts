@@ -15,6 +15,8 @@ export interface CrossEnrollmentRow {
   nextStep: string;
   /** Where another program's result opens this one, or null. */
   opensFrom: string | null;
+  /** What the family's plan says to do, where it differs from the program's usual step. */
+  plan?: string;
 }
 export interface CrossEnrollment {
   rows: CrossEnrollmentRow[];
@@ -40,5 +42,5 @@ export function crossEnrollment(visit: {
 /** Whether the family fills out no application, because another program's result enrolls them. */
 export function needsNoApplication(row: Pick<CrossEnrollmentRow, 'nextStep'>): boolean;
 /** What the family's plan tells the family to do for a program. */
-export function planStep(row: Pick<CrossEnrollmentRow, 'id' | 'nextStep'>): string;
+export function planStep(row: Pick<CrossEnrollmentRow, 'id' | 'nextStep' | 'plan'>): string;
 export function summaryLead(summary: { checked: number; consented: number; likely: number; cantTell: number }, total?: number): string;

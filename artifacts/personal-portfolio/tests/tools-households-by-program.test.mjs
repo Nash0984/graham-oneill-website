@@ -9,6 +9,8 @@ import { test } from 'node:test';
 const { evaluateHousehold } = await import('../src/tools/tax-credits-and-benefits-screening/household.js');
 const { snapHousehold } = await import('../src/tools/tax-credits-and-benefits-screening/households-by-program.js');
 const { JURISDICTIONS, STANDARDS_IDS, medicaidAndChip } = await import('../src/tools/tax-credits-and-benefits-screening/medicaid-and-chip.js');
+const { basicHealthProgramFor } = await import('../src/tools/tax-credits-and-benefits-screening/basic-health-programs.js');
+const { MEDICAID_AND_CHIP_RULES } = await import('../src/tools/benefit-and-tax-rules/rule-files.js');
 const { snapScreen, checkHousehold } = await import('../src/tools/tax-credits-and-benefits-screening/run-screening.js');
 
 const person = (overrides = {}) => ({
@@ -59,6 +61,33 @@ test('a single adult in a State without the adult group has no Medicaid group to
   assert.equal(byKey(result, 'filer').groups.length, 0);
   assert.equal(byKey(result, 'filer').result, 'not_likely');
   assert.match(byKey(result, 'filer').reason, /Texas has no Medicaid group/);
+});
+
+test('an adult just over the Medicaid limit is pointed to the Basic Health Program where the jurisdiction runs one', () => {
+  const adult = (wagesCents, code, age = 40, people = []) => byKey(screen(roster(people, { taxpayer: { age, number: 'ssn_work' }, wagesCents }), code), 'filer');
+  // The yearly amounts each agency prints for 1 and 3 people: $31,920 and $54,640.
+  for (const [code, name] of [['DC', 'The Healthy DC Plan'], ['OR', 'OHP Bridge'], ['NY', 'The Essential Plan'], ['MN', 'MinnesotaCare']]) {
+    const over = adult(2300000, code);
+    assert.equal(over.result, 'not_likely', code);
+    assert.ok(over.reason.includes(`${name} may cover them`) && over.reason.includes('up to $31,920 a year for a family of 1'), over.reason);
+    assert.match(over.otherProgram.source.url, /^https:/u);
+    assert.equal(adult(2200000, code).otherProgram, null, `${code}: under the Medicaid limit`);
+    assert.notEqual(adult(3192000, code).otherProgram, null, `${code}: at 200 percent`);
+    assert.equal(adult(3192100, code).otherProgram, null, `${code}: over 200 percent`);
+    assert.equal(adult(5000000, code, 40, [person({ age: 4 }), person({ age: 7 })]).otherProgram.limitCents, 5464000, code);
+  }
+  assert.equal(adult(2300000, 'PA').otherProgram, null);
+  assert.equal(adult(3000000, 'DC', 65).otherProgram, null, 'the ages stop at 64');
+  assert.match(adult(2300000, 'DC').reason, /adults 21 to 64/u);
+});
+
+test('the Basic Health Program percent matches the shared rules where they hold it', () => {
+  const heldFor = ['dc', 'mn', 'ny', 'or'].filter((code) => {
+    const held = MEDICAID_AND_CHIP_RULES.find((rule) => rule.id === `medicaid.magi-income-standards.${code}`).versions.at(-1).value.basic_health_program_adults_up_to;
+    if (held !== undefined) assert.equal(basicHealthProgramFor(code, { age: 40, yearlyIncomeCents: 0, guidelineCents: 100 }).limitCents, held, code);
+    return held !== undefined;
+  });
+  assert.ok(heldFor.includes('ny') && heldFor.includes('mn'), 'the shared rules hold New York\'s and Minnesota\'s');
 });
 
 test('a pregnant woman counts herself and one expected baby: family of 2 in Pennsylvania', () => {
