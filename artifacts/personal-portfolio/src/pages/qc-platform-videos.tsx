@@ -2,14 +2,19 @@ import { WalkthroughVideo } from '@/components/walkthrough-video';
 
 const ROOT = `${import.meta.env.BASE_URL}videos/qc-platform/`;
 
-const FIRST = ['01-rent-variance', 'A reviewer finds a rent variance'] as const;
+const FIRST = ['01-overview', 'A QC director starts the week'] as const;
 
 const WALKTHROUGHS = [
-  ['02-rule-check', 'A reviewer checks the rule'],
-  ['03-supervisory-clearance', 'A supervisor clears the review'],
-  ['04-monthly-rate', "A director gets the month's rate"],
-  ['05-error-actions', 'A director acts on the errors'],
-  ['06-reviewer-access', 'An administrator gives a new reviewer access'],
+  ['02-reviewer-submission', 'A reviewer finishes a case and sends it on'],
+  ['03-supervisory-clearance', "A supervisor clears a reviewer's case"],
+  ['04-casework', 'A supervisor runs the casework day'],
+  ['05-policy', 'A reviewer checks policy before deciding'],
+  ['06-quality', 'A director checks that reviews are accurate'],
+  ['07-performance', 'A director prepares the monthly report'],
+  ['08-administration', "A new system administrator's first day"],
+  ['09-integrations-ai', 'A director checks connections and AI governance'],
+  ['10-reviewer-work-queue', 'A reviewer works through assigned cases'],
+  ['11-policy-reader', 'A reviewer reads the policy behind a rule'],
 ] as const;
 
 // The words are burned into the picture and spoken, so the player gets no text track that would repeat them.
@@ -23,8 +28,8 @@ function Recording({ id, title, first = false }: { id: string; title: string; fi
       transcriptSrc={`${ROOT}${id}.txt`}
       transcriptLabel={`Read the scene descriptions: ${title}`}
       downloadLabel={`Download ${title}`}
-      width={1920}
-      height={1366}
+      width={1440}
+      height={1024}
       preload={first ? 'metadata' : 'none'}
       testId={first ? 'video-qc-review' : `video-${id}`}
       captionId={`qc-video-${id}`}
@@ -47,10 +52,11 @@ export function QcPlatformVideos() {
       </details>
       <p>Recorded in the Benefits Quality Control System with practice cases. Each video follows one staff member in their own role.</p>
       <details className="tools-tip">
-        <summary>Watch the other five walkthroughs</summary>
+        <summary>Watch the other ten walkthroughs</summary>
         <p>
-          A reviewer checks a rule. A supervisor clears the first review. A director gets the month&apos;s rate and acts on errors.
-          An administrator gives a new reviewer access.
+          Reviewers send completed cases and check policy. Supervisors clear reviews and manage casework. Directors check
+          review quality, prepare reports and review AI governance. Administrators manage the system, and reviewers work
+          assigned cases and read the policy behind a rule.
         </p>
         {WALKTHROUGHS.map(([id, title]) => (
           <details className="tools-video" key={id}>
@@ -62,10 +68,9 @@ export function QcPlatformVideos() {
       <details className="tools-tip">
         <summary>Read what the walkthroughs show</summary>
         <p>
-          A reviewer finds that the rent was $1,150, not $1,350. The benefit stays the same, and the difference is still
-          recorded. The reviewer then looks up the shelter rule. A supervisor clears the review. A director adds a missing
-          case count, sees an estimate of the payment error rate, and checks a dispute deadline and a plan to fix a common
-          error. An administrator gives a new reviewer a role, and the change is recorded.
+          The first walkthrough shows a director reviewing the week's work. The other clips cover case submission,
+          supervisory clearance, daily casework, policy lookup, quality reviews, monthly reporting, system administration,
+          AI governance, the reviewer work queue and the source behind a rule.
         </p>
       </details>
     </section>

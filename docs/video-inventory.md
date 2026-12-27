@@ -1,10 +1,10 @@
 # Video inventory
 
-Taken on 2026-12-11 from branch `claude/re-record-every-video-2026-12-11`, after every tool and QC Platform video was re-recorded. It lists every video on grahamoneill.com, where it is shown and how it is made. Lengths and sizes come from `ffprobe` and `du` on the files in `artifacts/personal-portfolio/public/videos`. The row of the screening video (re-made 2026-12-19 the film way) and the rows of the immigration status, form checker and glossary videos (re-recorded 2026-12-19 with the shorter captions and the faster recorder) are current; the navigator row was not updated.
+Updated 2026-12-27 from the current repository. Counts and sizes come from the MP4 files in `artifacts/personal-portfolio/public/videos`. The QC Platform section reflects the eleven refreshed walkthroughs and their current manifest.
 
-The site has 17 videos, about 66 MB, all MP4. The 6 QC Platform videos and the 6 narrated product videos below have sound. It has no GIFs, WebM files, iframes or embedded players. One external link goes to a video: the 2023 Prosperity Now webinar on YouTube, which is not embedded.
+The site has 22 videos, about 50 MiB, all MP4. The 11 QC Platform videos and the 6 narrated product videos below have sound. It has no GIFs, WebM files, iframes or embedded players. One external link goes to a video: the 2023 Prosperity Now webinar on YouTube, which is not embedded.
 
-Every tool, QC Platform, and Partner Change Reporting video follows one person's task to an outcome. Full sign-in is shown once per series (`01-rent-variance` for QC Platform, `01-review-a-report` for Partner Change Reporting staff sign-in, plus the one-time code handoff in `02-your-consent`); the remaining clips start already signed in. None starts on an owner page, and none uses Maryland as the example jurisdiction.
+Every tool, QC Platform, and Partner Change Reporting video follows one person's task to an outcome. Full sign-in is shown once per series (`01-overview` for QC Platform, `01-review-a-report` for Partner Change Reporting staff sign-in, plus the one-time code handoff in `02-your-consent`); the remaining clips start already signed in. None starts on an owner page, and none uses Maryland as the example jurisdiction.
 
 ## Tool walkthroughs (5)
 
@@ -20,18 +20,23 @@ Shown on each tool's own page through `ToolWalkthrough` (`src/components/tool-pa
 
 The navigator runs on its own host, which the recorder cannot reach. Its video is recorded from a local copy of `Nash0984/tax-benefits-policy-system` (`uv run policy-system serve --seed-sql-dev`), named with `NAVIGATOR_URL`; the recorder serves that copy's pages at the public address, so the video shows the real journey from the Tools page.
 
-## QC Platform walkthroughs (6)
+## QC Platform walkthroughs (11)
 
-Shown together on `/tools` through `QcPlatformVideos` (`src/pages/qc-platform-videos.tsx`). Recorded in the separate `Nash0984/qc_platform` repo (`test/platform_video_recording.browser.ts`, then `scripts/render_platform_videos.py`) on 2026-12-25 from commit `a86e2ee`, and copied here on the same day with the owner's approval to publish all six. Each is 1920 by 1366 with spoken narration and captions burned into the picture, so the player loads no text track. There is no overview clip; `01-rent-variance` is shown first and is the one that shows sign-in.
+Shown together on `/tools` through `QcPlatformVideos` (`src/pages/qc-platform-videos.tsx`). Recorded in the separate `Nash0984/qc_platform` repo (`test/platform_video_recording.browser.ts`, then `scripts/render_platform_videos.py`) and copied here on 2026-12-27 with the owner's approval to replace the six older examples. These eleven general role-based walkthroughs cover director oversight, reviewer submission and policy lookup, supervisory clearance and casework, quality review, reporting, administration, AI governance, the reviewer queue and the policy reader. Each is 1440 by 1024 with spoken narration and captions burned into the picture, so the player loads no text track. `01-overview` shows sign-in.
 
 | File | Title on the page | Seconds | Size |
 | --- | --- | --- | --- |
-| `01-rent-variance` | A reviewer finds a rent variance | 88 | 4066 KB |
-| `02-rule-check` | A reviewer checks the rule | 50 | 12963 KB |
-| `03-supervisory-clearance` | A supervisor clears the review | 41 | 1481 KB |
-| `04-monthly-rate` | A director gets the month's rate | 62 | 1946 KB |
-| `05-error-actions` | A director acts on the errors | 44 | 1515 KB |
-| `06-reviewer-access` | An administrator gives a new reviewer access | 31 | 838 KB |
+| `01-overview` | A QC director starts the week | 41 | 877 KB |
+| `02-reviewer-submission` | A reviewer finishes a case and sends it on | 32 | 618 KB |
+| `03-supervisory-clearance` | A supervisor clears a reviewer's case | 21 | 427 KB |
+| `04-casework` | A supervisor runs the casework day | 34 | 688 KB |
+| `05-policy` | A reviewer checks policy before deciding | 22 | 355 KB |
+| `06-quality` | A director checks that reviews are accurate | 34 | 528 KB |
+| `07-performance` | A director prepares the monthly report | 42 | 797 KB |
+| `08-administration` | A new system administrator's first day | 28 | 531 KB |
+| `09-integrations-ai` | A director checks connections and AI governance | 23 | 444 KB |
+| `10-reviewer-work-queue` | A reviewer works through assigned cases | 25 | 479 KB |
+| `11-policy-reader` | A reviewer reads the policy behind a rule | 15 | 250 KB |
 
 Each has `.jpg` (poster), `.vtt` and `.txt` files. The page links the `.txt`. `videos.json` lists the clips for the browser test.
 

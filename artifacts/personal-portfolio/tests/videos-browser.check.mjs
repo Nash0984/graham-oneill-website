@@ -112,7 +112,7 @@ for (const width of [390, 1280]) {
     page.on('pageerror', (error) => errors.push(error.message));
     try {
       await page.goto(`${baseURL}/tools`);
-      await page.locator('summary', { hasText: 'A reviewer finds a rent variance' }).click();
+      await page.locator('summary', { hasText: 'A QC director starts the week' }).click();
       const video = page.getByTestId('video-qc-review');
       const figure = video.locator('xpath=ancestor::figure');
       const player = figure.locator('.able-player');
@@ -124,13 +124,13 @@ for (const width of [390, 1280]) {
         const style = getComputedStyle(input);
         return [style.writingMode, style.direction];
       }), ['vertical-lr', 'rtl'], 'the volume slider uses standard vertical range styling');
-      assert.ok((await figure.ariaSnapshot()).includes('figure "A reviewer finds a rent variance"'),
+      assert.ok((await figure.ariaSnapshot()).includes('figure "A QC director starts the week"'),
         'QC walkthrough is identified by its descriptive figure title');
       assert.equal(await player.getByRole('button', { name: 'Play', exact: true }).count(), 1);
       assert.equal(await player.getByRole('slider', { name: 'video timeline' }).count(), 1);
       assert.equal(await video.locator('track').count(), 0, 'no text track repeats the words burned into the picture');
       assert.equal(await player.getByRole('button', { name: /descriptions|captions/ }).count(), 0);
-      assert.match(await video.getAttribute('poster'), /videos\/qc-platform\/01-rent-variance\.jpg$/);
+      assert.match(await video.getAttribute('poster'), /videos\/qc-platform\/01-overview\.jpg$/);
       assert.equal(await page.locator('#site-nav a', { hasText: 'Software' }).count(), 0);
       const duration = await video.evaluate((element) => new Promise((resolve) => {
         if (element.readyState >= 1) resolve(element.duration);
