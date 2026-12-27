@@ -3448,22 +3448,40 @@
  ],
  "fr-ks-tanf-income-38fpl": [
   {
-   "name": "One cent under 30 percent passes",
-   "on": "2025-10-01",
+   "name": "Three people in a high cost county, own home: $1 under the $429 standard",
+   "on": "2026-12-26",
    "facts": {
-    "gross_monthly_income": 66599,
-    "federal_poverty_level": 222000
+    "countable_income": 42800,
+    "tanf_need_standard": 42900
    },
    "expect": true
   },
   {
-   "name": "Exactly 30 percent fails",
-   "on": "2025-10-01",
+   "name": "Countable income equal to the standard",
+   "on": "2026-12-26",
    "facts": {
-    "gross_monthly_income": 66600,
-    "federal_poverty_level": 222000
+    "countable_income": 42900,
+    "tanf_need_standard": 42900
    },
    "expect": false
+  },
+  {
+   "name": "New applicant earning $600: $510 counts, over $429, though under 30 percent of the poverty level",
+   "on": "2026-12-26",
+   "facts": {
+    "countable_income": 51000,
+    "tanf_need_standard": 42900
+   },
+   "expect": false
+  },
+  {
+   "name": "Already on TANF, earning $800: $284 counts",
+   "on": "2026-12-26",
+   "facts": {
+    "countable_income": 28400,
+    "tanf_need_standard": 40300
+   },
+   "expect": true
   }
  ],
  "fr-ky-tanf-income-56fpl": [

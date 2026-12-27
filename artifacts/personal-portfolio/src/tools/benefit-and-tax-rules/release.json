@@ -1,10 +1,10 @@
 {
   "repository": "Nash0984/rules-jawn",
-  "commit": "20a9d35e3f07ddeb9143244b326b27e6b03d95c4",
+  "commit": "28fc6342ff3ea5421d8ce859cb0e406ba4490175",
   "branch": "main",
   "version": "1.2.0-pre",
   "api": "https://benefit-and-tax-rules-api.graham-oneill.workers.dev",
-  "manifestSha256": "d1d517172307eb0339b2b84ca55f8368aecbaf4dbc4984e3df26940bee864cef",
+  "manifestSha256": "6a181c86a095e137acd3145714ecce03ec9ae2eff46c596bd1fb396531f8dbc0",
   "prefixes": [
     "medicaid.magi-income-standards.",
     "snap.categorical-eligibility-limits.",
@@ -158,13 +158,13 @@
   "medicaidAndChipRulesJsonSha256": "9dcae78022b801366fd11bbfaf1e6f25e015daaeeef14375ecece7ac1cae0520",
   "wicAndLiheapRulesJsonSha256": "4c0546d888991588ce99b5637db96bdb94fa2273f889dd15cd526ccab890dd76",
   "schoolMealsAndSummerEbtRulesJsonSha256": "d5250e25be8e67381cdc50c60d81f2eb771c21bb8a91c5cdf888e03a09492683",
-  "tanfRulesJsonSha256": "5f323cf4b8c24e68068bc2acfa59e073091281d2485319bb91651b778eb68a9b",
+  "tanfRulesJsonSha256": "6c97387e37f2cbb8db18d2de3fe565931bb424b6348faf3c429b47762acdc955",
   "stateEitcRulesJsonSha256": "26503811dfe3515bcfb2077ec92b18f7a4fa5c9038007e59d95d48f5afd7b21e",
   "engineSha256": {
     "rule-engine/rule-book.js": "30c83d79ceaf3b6c6c41ee2bd69ad149c7a0ceb6e7cb7bf57164149c82cbcb50",
     "rule-engine/rule-book.d.ts": "ae04ccf38ad25aea4e0cf4e171627b67da8e2c8d86b3bc2a7bf2628ca7d6cbda"
   },
-  "workedExamplesJsonSha256": "404da4c6a8cbad7576f16ea5beb18d0cb1a406949bb04a765bfb5f8aea6a0ae7",
+  "workedExamplesJsonSha256": "d36a2c310bd8706a848eda03dcba838de95855ddba2915413a770e5fa8db1f72",
   "runningSha256": {
     "basic-health-program.standards.dc": "980a269697ab3d99832d418926cfd8dde75c835003bbf3d0d640e30e24b2218d",
     "basic-health-program.standards.or": "181da54edd95e1ab8231fadc770c9b6c222725d4aac0d3f95f6ae26b9fa85971",
@@ -211,7 +211,7 @@
     "fr-id-tanf-income-gross": "2765c90ab9a82c6be6adfd411eb6931c7481e7c72f6a142b5bfa6cf9739e3812",
     "fr-il-tanf-income-gross": "7f3bb4e156c40822a4a392e0f1dc269cbe634583e6bc5008ed4cb6cfdf6b4b5d",
     "fr-in-tanf-income-gross": "29c1d4fb7ad6269f18632489d8be7f28fed11601e9531384366f09d75c979019",
-    "fr-ks-tanf-income-38fpl": "fec6b313f25988e32fe1ba5107fa5dde78936462bc420e50ea8f45e42ff3d793",
+    "fr-ks-tanf-income-38fpl": "734d535b6b314ddd3fecea80fc0120ef50885deed9cc885b9c2622357d8e7984",
     "fr-ky-tanf-income-56fpl": "5a7c41bffc830d3c1ffae5bdcd2b068642ad48420bb652d47fc85f605988cd63",
     "fr-la-tanf-income-15fpl": "6c245afbb1063422833a380ca1dda4883e1ea65a03843325d8f3b5520ea4859d",
     "fr-nj-tanf-income-gross": "a78f64a2bdd555531a981d52d59a814d19bc06465784e91dc95d9694a2450c31",
