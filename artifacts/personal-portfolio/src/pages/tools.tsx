@@ -143,6 +143,29 @@ const TOOLS: Tool[] = [
     ),
   },
   {
+    id: 'tool-vita-tax-preparation',
+    name: 'VITA Tax Preparation Practice Site',
+    linkId: 'vitaTaxPreparation',
+    external: true,
+    action: 'Open the practice site',
+    testId: 'link-tool-vita-tax-preparation-run',
+    answers: 'Walks a practice return across five separate roles, from intake and Form 1040 line checks to quality review, Form 8879 signing, returning-client lookup, and Pennsylvania PA-40 drafts. Covers 2025 and 2026 rules while keeping unfinalized 2026 forms labeled as draft.',
+    purpose: 'Shows how a free tax site separates preparation, quality review, and taxpayer consent so no single account signs off on its own return and every tax figure links to its dated source.',
+    forWhom: 'Free tax-site coordinators, volunteer preparers, quality reviewers, and product teams',
+    where: OWN_SITE,
+    more: (
+      <details className="tools-tip">
+        <summary>Before you open it</summary>
+        <p id="tool-vita-tax-preparation-note">
+          Pick one of five practice accounts: taxpayer, spouse, preparer, quality reviewer, or site coordinator.
+          Every sample household uses a 900-70 number, and the site rejects real-looking Social Security numbers.
+          Nothing is sent to the IRS or any tax agency. The first page can take a moment to wake after an idle
+          spell (reload once if needed), and practice data resets on wake and every 6 hours.
+        </p>
+      </details>
+    ),
+  },
+  {
     id: 'tool-partner-change-reporting',
     name: 'Community Partner Reporting System',
     linkId: 'partnerReporting',
@@ -227,6 +250,7 @@ const READING = new Map<string, Reading[]>([
   ['tool-form-checker', [readingFor('missing-is-not-no'), APS_GUIDE.verifyFromData]],
   ['tool-policy-navigator', [readingFor('five-questions-before-an-ai-tool-touches-a-benefits-case'), APS_GUIDE.guardrails]],
   ['tool-tax-roundtable', [readingFor('filing-season-2027-and-td-10064')]],
+  ['tool-vita-tax-preparation', [readingFor('filing-season-2027-and-td-10064'), readingFor('electronic-tax-administration-and-fed-state-data')]],
   ['tool-partner-change-reporting', [readingFor('missing-is-not-no')]],
   ['tool-qc-review', [
     readingFor('did-the-error-rate-move-or-did-the-ruler'),

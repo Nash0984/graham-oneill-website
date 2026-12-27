@@ -5,9 +5,14 @@ import { DEFAULT_TOOL_LINKS, readToolLink, readToolLinks } from '../src/data/too
 test('tool addresses come from build settings', () => {
   assert.deepEqual(readToolLinks({}), DEFAULT_TOOL_LINKS);
   assert.equal(DEFAULT_TOOL_LINKS.qcPlatform, 'https://qc.appliedpolicysystems.com');
-  assert.doesNotMatch(Object.values(DEFAULT_TOOL_LINKS).join(' '), /onrender\.com|vercel\.app/);
-  const links = readToolLinks({ VITE_TOOL_URL_QC_PLATFORM: 'https://qc.example.org/app' });
+  assert.equal(DEFAULT_TOOL_LINKS.vitaTaxPreparation, 'https://vita.appliedpolicysystems.com');
+  assert.doesNotMatch(Object.values(DEFAULT_TOOL_LINKS).join(' '), /onrender\.com|vercel\.app|up\.railway\.app/);
+  const links = readToolLinks({
+    VITE_TOOL_URL_QC_PLATFORM: 'https://qc.example.org/app',
+    VITE_TOOL_URL_VITA_TAX_PREPARATION: 'https://vita.example.org/',
+  });
   assert.equal(links.qcPlatform, 'https://qc.example.org/app');
+  assert.equal(links.vitaTaxPreparation, 'https://vita.example.org/');
   assert.equal(links.policyNavigator, DEFAULT_TOOL_LINKS.policyNavigator);
 });
 
