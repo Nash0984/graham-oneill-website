@@ -259,7 +259,8 @@ export function checkTextMessage(input: string, language: Language): TextMessage
   const asksForPin = PIN_RULES.some((rule) => matchesRule(text, rule));
   const accountAlarm = ACCOUNT_ALARM.test(text);
   const findings = checkText(text, 'resident', language, null, 'ALL', todayIso()).findings as { category?: string }[];
-  const callsItANotice = findings.some((finding) => finding.category === 'legal_conflation');
+  const NOTICE_HEADER_CUE = /\b(?:legal|official)\s+notice\b|\bnotificaci[o\u00f3]n\s+(?:legal|oficial)\b/i;
+  const callsItANotice = findings.some((finding) => finding.category === 'legal_conflation') || NOTICE_HEADER_CUE.test(text);
   // Spanish needs letters, such as an a or o with an acute accent, that the standard alphabet lacks, so for Spanish the alphabet is a note.
   const alphabetOk = count.encoding === 'GSM-7' || language === 'es';
   const perMessage = count.messages > 1 ? limit.part : limit.single;
