@@ -47,6 +47,12 @@ export const TOOL_VIDEOS = {
     shows:
       'A VITA volunteer moves from home-page search and Command-K quick jump through role-based training steps, plain-language guides and U.S. Letter printable sheets, verified publication corrections with client-side privacy blocking, side-by-side tax numbers, IRS notices and e-file rejects, the refundable credits check under T.D. 10064, desk calculators and a live NHTSA VIN assembly lookup, audience-filtered handouts, site operations, and the cited tax law assistant.',
   },
+  'vita-tax-preparation': {
+    file: 'vita-tax-preparation',
+    seconds: 70,
+    shows:
+      'A site coordinator opens the VITA Tax Preparation Practice Site from the Tools page, reviews the practice-only safeguard banner and five separate roles, opens the Pat Practice-Single intake with its 900-70 practice SSN and Pennsylvania wages, checks separation of duties and disabled IRS transmission on the quality review queue, opens returning-client blind-index lookup and dated tax rules with nonfinal 2026 forms marked draft, and finishes on the site coordinator dashboard.',
+  },
 } satisfies Record<string, ToolVideo>;
 
 /** The rules catalog runs on its own address, so its video sits on the Rules API guide. */
