@@ -32,11 +32,11 @@ export const video = {
     await r.say('Tax and benefit rules, each with its source',
       page.getByRole('heading', { name: 'Tax and Benefits Policy Navigator' }));
     await r.click(tool, false);
-    const help = page.getByRole('link', { name: 'Find benefits and tax help' }).last();
+    const help = page.getByRole('link', { name: 'Find benefits help' }).first();
     await r.show(help);
     await r.say('What can the family get?', help);
     await r.click(help, false);
-    const check = page.getByRole('link', { name: 'Check household program rules' });
+    const check = page.getByRole('link', { name: 'Explore programs for a household' });
     await r.show(check);
     await r.say('Check the household against every program', check);
     await r.click(check, false);
