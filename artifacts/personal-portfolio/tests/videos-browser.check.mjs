@@ -552,6 +552,7 @@ for (const width of [390, 1280]) {
         ['tool-form-checker', 'medical-exemption-form-checker', 'Medical Exemption Form Checker'],
         ['tool-plain-language-glossary', 'plain-language-public-benefits-glossary', 'Plain Language Benefits Glossary'],
         ['tool-policy-navigator', 'tax-and-benefits-policy-navigator', 'Tax and Benefits Policy Navigator'],
+        ['tool-tax-roundtable', 'free-tax-prep-roundtable', 'Free Tax Prep Roundtable'],
       ]) {
         const row = page.locator('.tools-item', { has: page.locator(`#${rowId}`) });
         const video = row.getByTestId(`video-row-${file}`);

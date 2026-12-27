@@ -119,6 +119,30 @@ const TOOLS: Tool[] = [
     ),
   },
   {
+    id: 'tool-tax-roundtable',
+    name: 'Free Tax Prep Roundtable',
+    linkId: 'taxRoundtable',
+    external: true,
+    action: 'Open the tax reference',
+    testId: 'link-tool-tax-roundtable-run',
+    answers: 'Guides VITA and TCE volunteers with IRS-cited how-to articles, publication corrections, effective-dated tax numbers, IRS notice and e-file reject checklists, a client-side refundable credits check, six desk calculators, printable handouts, coordinator operations, and a grounded tax law assistant.',
+    purpose: 'Keeps volunteers from hunting across separate IRS publications during a live tax-site visit, while blocking Social Security numbers, emails, and phone numbers in the browser before search or feedback is sent.',
+    forWhom: 'VITA and TCE volunteers, quality reviewers, and site coordinators',
+    where: OWN_SITE,
+    more: (
+      <>
+        <details className="tools-tip">
+          <summary>Before you open it</summary>
+          <p id="tool-tax-roundtable-note">
+            This is an independent volunteer reference, not an official IRS website, and it does not prepare returns or
+            book appointments. Never enter a client&apos;s name, Social Security number, or other personal details.
+          </p>
+        </details>
+        <ToolRowVideo video={TOOL_VIDEOS['free-tax-prep-roundtable']} name="Free Tax Prep Roundtable" />
+      </>
+    ),
+  },
+  {
     id: 'tool-partner-change-reporting',
     name: 'Community Partner Reporting System',
     linkId: 'partnerReporting',
@@ -202,6 +226,7 @@ const READING = new Map<string, Reading[]>([
   ['tool-screening', [readingFor('test-cases-for-missing-wages-in-snap-and-medicaid'), APS_GUIDE.verifyFromData]],
   ['tool-form-checker', [readingFor('missing-is-not-no'), APS_GUIDE.verifyFromData]],
   ['tool-policy-navigator', [readingFor('five-questions-before-an-ai-tool-touches-a-benefits-case'), APS_GUIDE.guardrails]],
+  ['tool-tax-roundtable', [readingFor('filing-season-2027-and-td-10064')]],
   ['tool-partner-change-reporting', [readingFor('missing-is-not-no')]],
   ['tool-qc-review', [
     readingFor('did-the-error-rate-move-or-did-the-ruler'),

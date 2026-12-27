@@ -30,12 +30,13 @@ import { video as immigration } from './benefits-by-immigration-status.mjs';
 import { video as formChecker } from './medical-exemption-form-checker.mjs';
 import { video as glossary } from './plain-language-public-benefits-glossary.mjs';
 import { video as navigator } from './tax-and-benefits-policy-navigator.mjs';
+import { video as roundtable } from './free-tax-prep-roundtable.mjs';
 
 /** Longest a video should run before the recording warns, and the length it may never pass. Viewers of a product walkthrough give it 1 to 3 minutes. */
 export const TARGET_SECONDS = 150;
 export const MAX_SECONDS = 180;
 
-export const VIDEOS = [screening, immigration, formChecker, glossary, navigator];
+export const VIDEOS = [screening, immigration, formChecker, glossary, navigator, roundtable];
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const outDir = path.resolve(here, '../../public/videos');
