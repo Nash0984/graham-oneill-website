@@ -47,8 +47,7 @@ export function Reveal({
   return (
     <Tag
       ref={ref}
-      className={`reveal ${seen ? 'is-in' : ''} ${className}`}
-      style={{ transitionDelay: `${delay}ms` }}
+      className={`reveal ${delay > 0 ? `reveal-step-${Math.min(12, Math.max(1, Math.round(delay / 70)))}` : ''} ${seen ? 'is-in' : ''} ${className}`.trim()}
       {...rest}
     >
       {children}
