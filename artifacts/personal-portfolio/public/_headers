@@ -7,7 +7,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://benefit-and-tax-rules-api.graham-oneill.workers.dev https://cloudflareinsights.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://benefit-and-tax-rules-api.graham-oneill.workers.dev https://cloudflareinsights.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'
 
 /fonts/*.woff2
   Cache-Control: public, max-age=31536000, immutable
@@ -19,6 +19,12 @@
 /downloads/graham-oneill-resume.docx
   Content-Type: application/vnd.openxmlformats-officedocument.wordprocessingml.document
   Content-Disposition: attachment; filename="graham-oneill-resume.docx"
+
+# The form checker's one-file offline copy carries its styles inside the file, so a visitor who saves it
+# can open it with no internet. It runs no script; only its own style block is allowed.
+/downloads/medical-exemption-form-checker.html
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 
 # The offline glossary runs its own scripts from the saved file. The policy above blocks them in a page opened from
 # this site, which left the glossary with no terms, so its address saves the file instead of opening it. The star
