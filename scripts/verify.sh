@@ -15,7 +15,11 @@ done
 
 cd "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 if [[ "$FULL" -eq 1 ]]; then
-  pnpm run ci:cloudflare
+  # ci:cloudflare's scan step only runs inside Cloudflare Pages; check:security
+  # runs the same scan with --local so it works here and in GitHub Actions.
+  pnpm run ci
+  pnpm run check:dependencies
+  pnpm run check:security
 else
   pnpm run ci
 fi
