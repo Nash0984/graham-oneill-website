@@ -121,6 +121,14 @@ export const APS_GUIDE = {
     label: 'Agency Readiness for the PRWORA Refundable Credit Rule',
     href: `${APS_GUIDES}/prwora-final-rule-operational-readiness`,
   },
+  recipientSecurity: {
+    label: 'Recipient-Side Security, Vendor Continuity, and Fair AI: Checkable Requirements for State Benefits Systems',
+    href: `${APS_GUIDES}/recipient-security-vendor-continuity-and-fair-ai`,
+  },
+  stateAccessOptions: {
+    label: 'Jurisdiction Options in Public Benefits Programs',
+    href: `${APS_GUIDES}/state-access-options`,
+  },
 } as const;
 
 /** A link to related reading: one of my pieces on this site, or one of the firm's guides. */
