@@ -681,9 +681,9 @@ export default function Results({ household: input, who, roster, jurisdiction, c
               </p>
               {snap.eligible && (
                 <div className="screener-bar">
-                  <div className="screener-bar-track" aria-hidden="true">
-                    <div className="screener-bar-fill" style={{ width: percentOf(snap.benefitCents, snap.maximumBenefitCents) }} />
-                  </div>
+                  <svg className="screener-bar-track" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true">
+                    <rect className="screener-bar-fill" x={0} y={0} width={Number.parseFloat(percentOf(snap.benefitCents, snap.maximumBenefitCents)) || 0} height={16} />
+                  </svg>
                   <p>{money(snap.benefitCents)} of the {money(snap.maximumBenefitCents)} maximum for {peopleIn(snap.householdSize)}.</p>
                 </div>
               )}

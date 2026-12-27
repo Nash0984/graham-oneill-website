@@ -31,7 +31,9 @@ test('the app allows only its own scripts and Cloudflare Web Analytics, never in
 
   assert.match(appHeaders, /script-src 'self' https:\/\/static\.cloudflareinsights\.com;/);
   assert.match(appHeaders, /connect-src[^;]*https:\/\/cloudflareinsights\.com/);
+  const pagePolicy = appHeaders.split('\n').find((line) => line.includes("default-src 'self'"));
   assert.doesNotMatch(appHeaders, /script-src[^;]*unsafe-inline/);
+  assert.doesNotMatch(pagePolicy, /style-src[^;]*unsafe-inline/);
 });
 
 test('an offline copy that runs its own scripts is saved, not opened, since a page here may not run them', () => {
