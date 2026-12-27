@@ -259,7 +259,7 @@ test('Tools lists partner change reporting at its public address and names no JA
   assert.doesNotMatch(tools, /Partner change reporting|Open partner change reporting/);
   assert.match(tools, /testId: 'link-tool-partner-change-reporting-run'/);
   assert.match(tools, /Staff sign in to work reports/);
-  // Dec 26, 2026: the Roundtable adds a fourth addressed system; the Policy Navigator, partner reporting and QC systems also have configured addresses.
+  // Dec 27, 2026: the VITA practice site adds a fifth addressed system; Policy Navigator, Roundtable, partner reporting and QC also have configured addresses.
   assert.match(tools, /const OWN_SITE = 'Opens on its own site\.';/);
   const partnerRow = tools.slice(tools.indexOf("id: 'tool-partner-change-reporting'"), tools.indexOf("id: 'tool-qc-review'"));
   assert.match(partnerRow, /where: OWN_SITE,/);
@@ -281,7 +281,7 @@ test('Tools lists partner change reporting at its public address and names no JA
   assert.match(partnerRow, /review Medicaid records before asking for more/);
   assert.doesNotMatch(partnerRow, /Maryland|\bfiled with\b/);
   const ownSiteRows = tools.match(/where: OWN_SITE,/g) ?? [];
-  assert.equal(ownSiteRows.length, 4, 'the four tools with configured addresses share one own-site line');
+  assert.equal(ownSiteRows.length, 5, 'the five tools with configured addresses share one own-site line');
   // Both retired Vercel copies are gone; no vercel.app addresses remain in tool-links.ts.
   assert.doesNotMatch(tools, /github\.com\/Nash0984\/partner-change-reporting|partner-change-reporting[\w-]*\.vercel\.app/);
   assert.doesNotMatch(links, /https:\/\/[\w.-]+\.vercel\.app/);
