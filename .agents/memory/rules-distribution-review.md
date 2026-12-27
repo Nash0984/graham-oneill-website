@@ -58,3 +58,6 @@ When the rules API cannot be reached from a session, the release can be rebuilt 
 - `legal_status` on a rule version says whether the law is proposed, final, challenged or stopped. No tool reads it yet.
 - Wyoming: an older advocates' chart lists it as asking for 40 work quarters and the October 2026 one (NILC) does not. Its manual's Table 6 is a picture and its state plan amendment WY-26-0008 did not come out as text, so the page says to ask the agency.
 - `federal.filing-status.head-of-household` now takes some married filers (26 U.S.C. 2(b)(2)(B), 2(c) and 7703(b)). `household.js` works filing status itself and sends that rule no facts, so its answer for a married filer says the case is not worked out here. The screener rebuild asks the new questions.
+
+2026-12-27, release 28fc6342 (`28fc6342ff3ea5421d8ce859cb0e406ba4490175`, published 2026-12-26T20:25:28Z, 7,740 rules): both the screening (901 rules) and immigration (101 rules) tools moved from `20a9d35e` with the same reviewed engine SHA-256 (`30c83d79ceaf3b6c6c41ee2bd69ad149c7a0ceb6e7cb7bf57164149c82cbcb50`). Eleven records changed in the release diff (`fr-fed-nslp-school-enrollment`, `fr-fed-ssi-*-fbr-fy2025`, `fr-ks-tanf-income-38fpl`, `fr-ky/nj/nm/or-snap-*`, `ontology.nj-snap-bbce-185fpl`, `ontology.nm-snap-bbce`); 0 added and 0 removed.
+

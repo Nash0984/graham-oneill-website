@@ -1,8 +1,7 @@
 /**
  * The address of each tool that opens on its own site. These are build settings, not code: set them in the host's
- * project settings as VITE_TOOL_URL_POLICY_NAVIGATOR, VITE_TOOL_URL_TAX_ROUNDTABLE,
- * VITE_TOOL_URL_VITA_TAX_PREPARATION, VITE_TOOL_URL_QC_PLATFORM,
- * VITE_TOOL_URL_PARTNER_REPORTING and VITE_TOOL_URL_PROGRAM_CASES.
+ * project settings as VITE_TOOL_URL_POLICY_NAVIGATOR, VITE_TOOL_URL_TAX_ROUNDTABLE, VITE_TOOL_URL_VITA_TAX_PREPARATION,
+ * VITE_TOOL_URL_QC_PLATFORM, VITE_TOOL_URL_PARTNER_REPORTING and VITE_TOOL_URL_PROGRAM_CASES.
  * This site has no server, so a changed setting takes effect at the next build.
  */
 export const TOOL_LINK_IDS = ['policyNavigator', 'taxRoundtable', 'vitaTaxPreparation', 'qcPlatform', 'partnerReporting', 'programCases'] as const;

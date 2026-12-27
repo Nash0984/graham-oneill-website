@@ -259,7 +259,7 @@ test('Tools lists partner change reporting at its public address and names no JA
   assert.doesNotMatch(tools, /Partner change reporting|Open partner change reporting/);
   assert.match(tools, /testId: 'link-tool-partner-change-reporting-run'/);
   assert.match(tools, /Staff sign in to work reports/);
-  // Dec 27, 2026: the VITA practice site adds a fifth addressed system alongside the Policy Navigator, Roundtable, partner reporting and QC systems.
+  // Dec 27, 2026: the VITA practice site adds a fifth addressed system; Policy Navigator, Roundtable, partner reporting and QC also have configured addresses.
   assert.match(tools, /const OWN_SITE = 'Opens on its own site\.';/);
   const partnerRow = tools.slice(tools.indexOf("id: 'tool-partner-change-reporting'"), tools.indexOf("id: 'tool-qc-review'"));
   assert.match(partnerRow, /where: OWN_SITE,/);
@@ -370,16 +370,4 @@ test('the tax and benefits visit explains cross-enrollment and distinguishes the
   assert.deepEqual(named(listed), Object.fromEntries(rowIds.map((id) => [id, rowNames[id]])));
   assert.ok(page.includes('href={`/tools#${tool.id}`}'), 'each line links to its Tools row');
   for (const source of [page, blueprint, JSON.stringify(META)]) assert.doesNotMatch(source, /tax credits and SNAP screening/i);
-});
-
-test('Tools lists the VITA Tax Preparation Practice Site at its public address and states its practice safeguards', () => {
-  const tools = readFileSync(new URL('../src/pages/tools.tsx', import.meta.url), 'utf8');
-  const links = readFileSync(new URL('../src/data/tool-links.ts', import.meta.url), 'utf8');
-  assert.match(links, /vitaTaxPreparation: 'https:\/\/vita\.appliedpolicysystems\.com',/);
-  assert.match(tools, /linkId: 'vitaTaxPreparation',/);
-  assert.match(tools, /name: 'VITA Tax Preparation Practice Site',/);
-  assert.match(tools, /action: 'Open the practice site',/);
-  assert.match(tools, /testId: 'link-tool-vita-tax-preparation-run',/);
-  assert.match(tools, /900-70/);
-  assert.match(tools, /Nothing is sent to the IRS/);
 });

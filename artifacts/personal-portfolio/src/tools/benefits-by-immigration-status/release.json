@@ -1,9 +1,9 @@
 {
   "repository": "Nash0984/rules-jawn",
-  "commit": "20a9d35e3f07ddeb9143244b326b27e6b03d95c4",
+  "commit": "28fc6342ff3ea5421d8ce859cb0e406ba4490175",
   "version": "1.2.0-pre",
   "api": "https://benefit-and-tax-rules-api.graham-oneill.workers.dev",
-  "manifestSha256": "d1d517172307eb0339b2b84ca55f8368aecbaf4dbc4984e3df26940bee864cef",
+  "manifestSha256": "6a181c86a095e137acd3145714ecce03ec9ae2eff46c596bd1fb396531f8dbc0",
   "roots": [],
   "prefixes": [
     "immigration"
