@@ -40,8 +40,8 @@ export const CURE_SCENARIOS: readonly CureScenario[] = [
     kind: 'notice',
     titleEn: 'Citizenship and status check for tax credit refunds',
     titleEs: 'Revisión de ciudadanía y estatus para reembolsos de créditos',
-    deadlineEn: 'The rule starts February 22, 2027 and covers 2026 tax returns. If the IRS changes your credit, you have 60 days from the date on its notice to disagree.',
-    deadlineEs: 'La regla empieza el 22 de febrero de 2027 y cubre las declaraciones de 2026. Si el IRS cambia su crédito, tiene 60 días desde la fecha del aviso para decir que no está de acuerdo.',
+    deadlineEn: 'The rule takes effect February 22, 2027 and applies to tax years ending on or after December 23, 2026 (including 2026 returns); filing early does not bypass it. If the IRS sends a math-error notice changing your credit, you have 60 days from the date on the notice to disagree.',
+    deadlineEs: 'La regla entra en vigor el 22 de febrero de 2027 y aplica a los años fiscales que terminan el 23 de diciembre de 2026 o después (incluyendo 2026); presentar antes no la evita. Si el IRS envía un aviso por error matemático cambiando su crédito, tiene 60 días desde la fecha del aviso para decir que no está de acuerdo.',
     summaryEn:
       'A new IRS rule limits who gets the cash-back part of four tax credits: the EITC, the Child Tax Credit, the American Opportunity Tax Credit and the Adoption Credit. You must be a U.S. citizen, a U.S. national or a qualified alien. Some abuse survivors count as qualified aliens. On a joint return, one spouse is enough. The part of a credit that lowers the tax you owe does not change.',
     summaryEs:
@@ -181,14 +181,14 @@ export const CURE_SCENARIOS: readonly CureScenario[] = [
     deadlineEn: 'Send Form 8862 with the next return that claims the credit.',
     deadlineEs: 'Envíe el Formulario 8862 con la próxima declaración en la que pida el crédito.',
     summaryEn:
-      'The IRS lowered or denied your EITC, Child Tax Credit or American Opportunity Tax Credit in an earlier year. To get the credit again, you must file Form 8862 to show that you qualify.',
+      'The IRS lowered or denied your EITC, Child Tax Credit (or ACTC), Credit for Other Dependents (ODC) or American Opportunity Tax Credit in an earlier year. To get the credit again, you must file Form 8862 to show that you qualify.',
     summaryEs:
       'El IRS redujo o negó su EITC, su Crédito Tributario por Hijos o su Crédito de Oportunidad Americana en un año anterior. Para recibirlo otra vez, debe presentar el Formulario 8862 y mostrar que califica.',
     steps: [
       {
         id: 'attach-8862',
-        en: 'Fill out Form 8862 in the tax software before you e-file.',
-        es: 'Llene el Formulario 8862 en el programa de impuestos antes de enviar la declaración.',
+        en: 'Fill out Form 8862 with your return. If you are still inside a 2-year or 10-year ban period, you must mail a paper return because e-file will be rejected.',
+        es: 'Llene el Formulario 8862 con su declaración. Si todavía está dentro de una prohibición de 2 o 10 años, debe enviar la declaración en papel porque la electrónica será rechazada.',
       },
       {
         id: 'verify-ban',
@@ -218,7 +218,7 @@ export const CURE_SCENARIOS: readonly CureScenario[] = [
     steps: [
       {
         id: 'check-cp01a',
-        en: 'Look for this year\'s IRS Notice CP01A, which comes in December or January. Or sign in to your IRS Online Account to see your IP PIN.',
+        en: 'Look for this year\'s IRS Notice CP01A, which comes in December or January. Or sign in to your IRS Online Account (note: the online IP PIN tool is offline until mid-January 2027).',
         es: 'Busque el aviso CP01A del IRS de este año, que llega en diciembre o enero. O entre a su cuenta en línea del IRS para ver su IP PIN.',
       },
       {
@@ -240,7 +240,7 @@ export const CURE_SCENARIOS: readonly CureScenario[] = [
     kind: 'reject',
     titleEn: 'E-file rejected: last year\'s income does not match',
     titleEs: 'Declaración electrónica rechazada: el ingreso del año pasado no coincide',
-    deadlineEn: 'Fix last year\'s income (AGI) and e-file again.',
+    deadlineEn: 'Fix last year\'s income (AGI), or enter a valid current-year IP PIN, and e-file again.',
     deadlineEs: 'Corrija el ingreso (AGI) del año pasado y vuelva a enviar.',
     summaryEn:
       'The IRS checks who you are with last year\'s adjusted gross income (AGI) or your self-select PIN. The number on the return did not match IRS records.',
@@ -267,14 +267,14 @@ export const CURE_SCENARIOS: readonly CureScenario[] = [
   },
   {
     id: 'seic-501-02',
-    code: 'SEIC-F1040-501-02 / IND-517',
+    code: 'SEIC-F1040-501-02 / IND-517-01 / IND-517-02',
     kind: 'reject',
     titleEn: 'E-file rejected: a problem with a child\'s SSN',
     titleEs: 'Declaración electrónica rechazada: problema con el SSN de un menor',
     deadlineEn: 'Fix the name, birth date or SSN and e-file again. If the SSN is already on another return, e-file with an IP PIN or mail a paper return.',
     deadlineEs: 'Corrija el nombre, la fecha de nacimiento o el SSN y vuelva a enviar. Si el SSN ya aparece en otra declaración, envíe con un IP PIN o mande la declaración en papel.',
     summaryEn:
-      'There are two possible reasons. With SEIC-F1040-501-02, the child\'s name, birth date or SSN does not match Social Security records. With IND-517, the child\'s SSN is already on another tax return.',
+      'There are two possible reasons. With SEIC-F1040-501-02, the child\'s name, birth date or SSN does not match Social Security records. With IND-517-01 or IND-517-02, the child\'s SSN is already the primary or secondary SSN on another return (often a dependent who filed their own return without checking that someone can claim them).',
     summaryEs:
       'Hay dos razones posibles. Con SEIC-F1040-501-02, el nombre, la fecha de nacimiento o el SSN del menor no coincide con los registros del Seguro Social. Con IND-517, el SSN del menor ya aparece en otra declaración.',
     steps: [
