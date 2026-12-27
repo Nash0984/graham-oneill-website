@@ -287,6 +287,8 @@ export default function ChecksToWriteIntoAVendorContract() {
         These checks apply whether or not the vendor uses AI. If the tool does use it, ask
         my <Link href={notePath('five-questions-before-an-ai-tool-touches-a-benefits-case')}>five evaluation criteria</Link> first,
         then my firm's <a href={APS_GUIDE.vendorQuestions.href}>14 questions for an AI vendor</a>.
+        For sign-in security, EBT card controls, system outages, and human review of denials, see my firm's{' '}
+        <a href={APS_GUIDE.recipientSecurity.href}>17 requirements for state benefits systems</a>.
       </p>
     </NotePage>
   );
