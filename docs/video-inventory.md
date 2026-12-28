@@ -2,7 +2,7 @@
 
 Updated 2026-12-27 from the current repository. Counts and sizes come from the MP4 files in `artifacts/personal-portfolio/public/videos`. The QC Platform section reflects the eleven refreshed walkthroughs and their current manifest.
 
-The site has 22 videos, about 50 MiB, all MP4. The 11 QC Platform videos and the 6 narrated product videos below have sound. It has no GIFs, WebM files, iframes or embedded players. One external link goes to a video: the 2023 Prosperity Now webinar on YouTube, which is not embedded.
+The site has 23 videos, about 50 MiB, all MP4. The 11 QC Platform videos and the 7 narrated product videos below have sound. It has no GIFs, WebM files, iframes or embedded players. One external link goes to a video: the 2023 Prosperity Now webinar on YouTube, which is not embedded.
 
 Every tool, QC Platform, and Partner Change Reporting video follows one person's task to an outcome. Full sign-in is shown once per series (`01-overview` for QC Platform, `01-review-a-report` for Partner Change Reporting staff sign-in, plus the one-time code handoff in `02-your-consent`); the remaining clips start already signed in. None starts on an owner page, and none uses Maryland as the example jurisdiction.
 
@@ -40,9 +40,9 @@ Shown together on `/tools` through `QcPlatformVideos` (`src/pages/qc-platform-vi
 
 Each has `.jpg` (poster), `.vtt` and `.txt` files. The page links the `.txt`. `videos.json` lists the clips for the browser test.
 
-## Narrated product videos (6), December 26, 2026
+## Narrated product videos (7), December 26 to 27, 2026
 
-These six follow one shared standard: 1920 by 1080 at 30 frames per second, a computer-generated voice (Kokoro, voice `af_heart`) at -16 LUFS, one-line captions burned into a navy band under the page, a zoom on each figure, an opening that names the problem and a closing card with the result. They are built from close-up pictures of the live sites taken on December 25 and 26, 2026, with the pointer, typing and camera added in the edit. The player gets no text track, because the words are already in the picture.
+These seven follow one shared standard: 1920 by 1080 at 30 frames per second, spoken narration, captions burned into a dark band under the page, a zoom on each figure, an opening that names the problem and a closing card with the result. The first six are built from close-up pictures of the live sites taken on December 25 and 26, 2026 with Kokoro (`af_heart` at -16 LUFS); the Roundtable walkthrough was added in pull request 298. The player gets no text track, because the words are already in the picture.
 
 | File | Shown on | Seconds | Filmed from |
 | --- | --- | --- | --- |
@@ -52,6 +52,7 @@ These six follow one shared standard: 1920 by 1080 at 30 frames per second, a co
 | `benefit-and-tax-rules-catalog` | Rules API guide | 42 | rules.appliedpolicysystems.com, catalog dated 2026-12-26 |
 | `tax-credits-and-benefits-screening` | its tool page and Tools | 62 | grahamoneill.com after pull request 285 |
 | `benefits-by-immigration-status` | its tool page and Tools | 62 | grahamoneill.com after pull request 290 |
+| `free-tax-prep-roundtable` | Tools | 121 | tax-roundtable.cloud.run on December 26, 2026 (added in pull request 298) |
 
 The recording scripts in `scripts/record-tool-videos` make the older silent versions of the form checker, glossary, screening and immigration videos. Do not run them for these four tools. Their rows in the first table describe those older versions.
 
@@ -70,7 +71,7 @@ Shown together on `/tools` in the Benefits Program Case System row through `Prog
 
 ## Still to check
 
-- Checked 2026-12-19 against each source repo's main (review notes in the project folder `website-review-2026-12-19`). All 3 partner clips wait on a re-record: their end cards show a local test address, their cards use the old name, and sign-in, the person page and staff accounts changed on main. The navigator and glossary tool videos also wait on a re-record.
+- Checked 2026-12-27: the three older partner clips were retired in pull request 278 in favor of `partner-change-reporting/01-apply-once-for-six-programs`, and the narrated glossary walkthrough shipped in pull request 278. Only `tax-and-benefits-policy-navigator` remains un-narrated at 1280 by 800.
 
 - The program case clips show the app's own page names (`pa_medicaid`, a source package) and a case number, and the resident's outcome clip ends on the practice receipt. The resident sees no formal notice, because the case has no notice drafted in these clips.
 - The navigator video shows the header from tax-benefits-policy-system pull request 21 (Tax and Benefits Policy Navigator); the live navigator shows it once that pull request is merged.

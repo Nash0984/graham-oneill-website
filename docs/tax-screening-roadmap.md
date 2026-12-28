@@ -2,6 +2,19 @@
 
 Written 2026-12-04. The tool is at `/tools/tax-credits-and-benefits-screening` (page `src/pages/tax-credits-and-benefits-screening.tsx`, engine `src/tools/tax-credits-and-benefits-screening/run-screening.js`). This is a plan, not a record of work done. Nothing in it has been built.
 
+**Status review 2026-12-27** (from `main` at `1d5336d`, pinning `Nash0984/rules-jawn` release `28fc6342`):
+
+- **Shipped on `main` (December 5 to 27, 2026):**
+  - **Phase 0:** Cents rounding and per-error validation.
+  - **Phase 1:** 6-step Form 13614-C guided interview (`Household`, `Filing status`, `Income`, `Expenses`, `Consents`, `Quality review`) with `VisitSummary`, person-by-person household table (`household.js`: `26 U.S.C. 152(c)`, `32(c)/(m)`, `24(c)/(h)`, `2(b)`), and T.D. 10064 / Schedule 3-A refunded-portion handling.
+  - **Phase 3:** Separate SNAP (`7 CFR 273.1`), Medicaid MAGI (`42 CFR 435.603(f)`), and TANF household units plus 50-State + DC SNAP (including Alaska/Hawaii figures, BBCE limits, standard utility allowances, medical deduction, and 7-day expedited tests), Medicaid/CHIP, pregnancy coverage programs, WIC, LIHEAP, school meals, Summer EBT, TANF, and 26-jurisdiction State EITC pinned to `Nash0984/rules-jawn` (`28fc6342`) with dual-check verification.
+  - **Phase 4:** IRC sec. 7216 consents to use/disclose, cross-enrollment links, and printable family plan/referral.
+  - **Phase 5:** 16 hand-worked households and 320px/keyboard/browser test suites.
+- **Still open for future pull requests:**
+  - Child and Dependent Care Credit (`26 U.S.C. 21`, Pub. L. 119-21 sec. 70405) — awaits a runnable `cents` calculation rule in `Nash0984/rules-jawn` (only 5 text/bool fact-register records exist today) and per-spouse earned income fields on joint returns.
+  - Extra standard deductions for age 65+ or blindness, qualifying-relative (`152(d)`) determinations, non-W-2 Form 1040 income types, and tax computation above `$100,000`.
+  - Reconciling the 1,474 differing rows in `docs/loaded-rules/values-that-differ-from-sources.csv` that await owner review.
+
 ## Direction from the owner
 
 - **Goal:** make the tool match the real SNAP application and the real tax filing applications, cover more families, be more accurate, be easier to use and be easier to trust.

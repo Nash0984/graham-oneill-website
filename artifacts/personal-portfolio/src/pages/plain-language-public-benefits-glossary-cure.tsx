@@ -22,7 +22,14 @@ export default function CurePacketBuilder() {
   const [announcement, setAnnouncement] = useState('');
   const spoken = useCalmAnnouncement(announcement);
 
-  const packet = buildCurePacket(selectedId, flags, lang);
+  const showOptOut = selectedId === 'schedule-3a';
+  const showNumident = selectedId === 'schedule-3a' || selectedId === 'cp12';
+  const effectiveFlags: CureFlags = {
+    softwareOptOut: showOptOut && flags.softwareOptOut,
+    naturalizedNumident: showNumident && flags.naturalizedNumident,
+    hardship: flags.hardship,
+  };
+  const packet = buildCurePacket(selectedId, effectiveFlags, lang);
 
   useEffect(() => {
     setCheckedSteps({});
@@ -106,6 +113,7 @@ export default function CurePacketBuilder() {
 
       <fieldset className="usa-fieldset cure-flags">
         <legend className="usa-legend">Add steps for your situation (optional)</legend>
+        {showOptOut && (
         <div className="usa-checkbox">
           <input
             className="usa-checkbox__input"
@@ -119,6 +127,8 @@ export default function CurePacketBuilder() {
             The tax software showed an opt-out box for Schedule 3-A
           </label>
         </div>
+        )}
+        {showNumident && (
         <div className="usa-checkbox">
           <input
             className="usa-checkbox__input"
@@ -132,6 +142,7 @@ export default function CurePacketBuilder() {
             A naturalized U.S. citizen has not told Social Security about the change yet (adds Form SS-5)
           </label>
         </div>
+        )}
         <div className="usa-checkbox">
           <input
             className="usa-checkbox__input"

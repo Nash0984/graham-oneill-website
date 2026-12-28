@@ -171,4 +171,7 @@ test('the vendor contract note has eight checks, a matching checklist, and marks
   assert.deepEqual([dollars(wrongMonth), dollars(leftOut)], [dollars(week) * 4, dollars(month) - dollars(week) * 4]);
   // Left out on purpose: the federal rules do not support these multipliers or a step that blocks wage checks.
   assert.doesNotMatch(source, /4\.333|2\.167/);
+  assert.ok(source.includes('APS_GUIDE.recipientSecurity.href'), 'links the 17 requirements guide');
+  assert.ok(APS_GUIDE.recipientSecurity.href.endsWith('/recipient-security-vendor-continuity-and-fair-ai'));
+  assert.ok(APS_GUIDE.stateAccessOptions.href.endsWith('/state-access-options'));
 });

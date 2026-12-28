@@ -98,10 +98,10 @@ export function Layout({ children }: { children: ReactNode }) {
           </button>
           <nav id="site-nav" className={`site-nav ${open ? 'is-open' : ''}`} aria-label="Main">
             <ul>
-              {NAV.map((item, i) => {
+              {NAV.map((item) => {
                 const cur = isCurrent(item, location);
                 return (
-                  <li key={item.key} style={{ ['--i' as string]: i }}>
+                  <li key={item.key}>
                     <Link
                       href={item.href}
                       aria-current={cur ? 'page' : undefined}

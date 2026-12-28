@@ -16,11 +16,11 @@ export default function Home() {
     <>
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-text">
-          <p className="eyebrow stagger" style={{ ['--d' as string]: 0 }}>Benefits access, tax and public programs</p>
-          <h1 id="hero-title" className="stagger" style={{ ['--d' as string]: 1 }}>
+          <p className="eyebrow stagger">Benefits access, tax and public programs</p>
+          <h1 id="hero-title" className="stagger stagger-1">
             I make <em>complex public programs</em> easier to use—and easier to run.
           </h1>
-          <p className="lede stagger" style={{ ['--d' as string]: 2 }}>
+          <p className="lede stagger stagger-2">
             For {claimText('career.experience-years')} I've led public programs and the teams and partners behind them, and the campaigns that change them—from
             Philadelphia's EITC campaign and national VITA coalitions to directing Maryland's Office of Benefits Access.
           </p>
@@ -32,7 +32,7 @@ export default function Home() {
             <Link className="button secondary" href="/resume" data-testid="link-hero-resume">View resume</Link>
           </div>
         </div>
-        <div className="hero-portrait stagger" style={{ ['--d' as string]: 2 }}>
+        <div className="hero-portrait stagger stagger-2">
           <div className="portrait-frame">
             <img src={portrait} alt={`Portrait of ${claimText('identity.founder-name')}`} width={385} height={385} data-testid="img-portrait" />
           </div>
