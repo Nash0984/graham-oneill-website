@@ -18,7 +18,7 @@ const TaxCreditsAndBenefitsScreening = lazy(() => import('@/pages/tax-credits-an
 // The status crosswalk carries its data and sample image, so it also loads in its own chunk.
 const BenefitsByImmigrationStatus = lazy(() => import('@/pages/benefits-by-immigration-status'));
 const MedicalExemptionFormChecker = lazy(() => import('@/pages/medical-exemption-form-checker'));
-// The glossary carries its engine and 142 terms with their sources, so it also loads in its own chunk.
+// The glossary carries its engine and 267 terms with their sources, so it also loads in its own chunk.
 const PlainLanguagePublicBenefitsGlossary = lazy(() => import('@/pages/plain-language-public-benefits-glossary'));
 const SourceChanges = lazy(() => import('@/pages/source-changes'));
 const RulesApiGuide = lazy(() => import('@/pages/rules-api-guide'));
@@ -90,7 +90,7 @@ function Router() {
   return (
     <Layout>
       <RoutedErrorBoundary>
-        <Suspense fallback={<p role="status">Loading the page.</p>}>
+        <Suspense fallback={<p role="status" data-page-loading>Loading the page.</p>}>
           <Switch>
             {(Object.keys(pages) as PublicPath[]).flatMap((path) => {
               const Page = pages[path];
