@@ -23,7 +23,7 @@ export const META = {
   home: {
     title: 'Home',
     description:
-      'I lead public programs, coalitions and delivery teams across benefits access, tax credits, renewals, payment accuracy and AI policy—turning rules into practice.',
+      'I lead public programs, coalitions and delivery teams on benefits access, tax credits, renewals, payment accuracy and AI policy, turning rules into practice.',
   },
   work: {
     title: 'Selected work',
