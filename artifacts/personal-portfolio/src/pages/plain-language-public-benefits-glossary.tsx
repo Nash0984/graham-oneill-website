@@ -545,11 +545,8 @@ export default function PlainLanguagePublicBenefitsGlossary() {
       <ToolBar
         name={TOOL_NAME}
         links={[
-          { href: viewHref(LOOKUP), label: 'Look up a term' },
-          { href: viewHref(CHECK), label: 'Check text' },
-          { href: viewHref(TEXT), label: 'Check a text message' },
-          { href: viewHref(CURE), label: 'IRS letter help' },
           { href: '#tool-about-title', label: 'How it works' },
+          { href: '/tools', label: 'All tools' },
         ]}
       />
       <header className="page-head glossary-head">
