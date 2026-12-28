@@ -285,6 +285,7 @@ export function ConsentsScreen({ heading, consents, errors, fieldId, onChange, p
 
       <section className="screener-form" aria-labelledby={`${fieldId('use')}-title`} data-testid="consent-to-use">
         <h2 id={`${fieldId('use')}-title`} className="screener-form-title">Consent to use tax return information</h2>
+      <p className="usa-hint screener-hint">In plain words: checking a program and signing below lets this screen check that program using the answers from the return. Leaving the PIN blank skips the benefits checks and changes nothing about the return.</p>
         <PartiesOnForm parties={consents.parties} />
         <p className="screener-mandatory">{STATEMENTS.useFirst}</p>
         <fieldset className={`usa-fieldset screener-form-choices${useChoiceError ? ' screener-group-error' : ''}`} aria-describedby={useChoiceError ? `${fieldId('useChoice')}-group-error` : undefined}>
@@ -318,7 +319,8 @@ export function ConsentsScreen({ heading, consents, errors, fieldId, onChange, p
           </div>
         ) : (
           <>
-            <PartiesOnForm parties={consents.parties} />
+            <p className="usa-hint screener-hint">In plain words: checking the box and signing below prepares a referral naming only the fields listed here. Leaving the PIN blank skips the referral and changes nothing about the return.</p>
+          <PartiesOnForm parties={consents.parties} />
             <p className="screener-mandatory">{STATEMENTS.discloseFirst}</p>
             <p>
               <strong>Who would receive it:</strong> {agencyFor(place)}, as a referral for SNAP, Medicaid and CHIP, and TANF.
