@@ -11,6 +11,7 @@ if (!root) throw new Error('The app root element is missing.');
 
 function AppMountedMarker() {
   useEffect(() => {
+    if (!root) return;
     root.dataset.appMounted = 'true';
     return () => { delete root.dataset.appMounted; };
   }, []);
