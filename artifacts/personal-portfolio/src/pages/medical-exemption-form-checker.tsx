@@ -732,12 +732,13 @@ export default function MedicalExemptionFormChecker() {
     <div className="form-checker tool-page uswds-tool" data-screen={check ? 'question' : step || 'start'} ref={pageRef}>
       <ToolBar
         name={TOOL_NAME}
-        links={onQuestion ? [] : [
+        links={onQuestion ? [{ href: '/tools', label: 'All tools' }] : [
           { href: stepHref(PROGRAM_STEP), label: 'Check a form' },
           { href: stepHref(NEED), label: 'Need a form?' },
           { href: stepHref(LETTER_STEP), label: 'Letter' },
           { href: stepHref(MODEL), label: 'Model form' },
           { href: '#tool-about-title', label: 'How it works' },
+          { href: '/tools', label: 'All tools' },
         ]}
       />
       {screen}
