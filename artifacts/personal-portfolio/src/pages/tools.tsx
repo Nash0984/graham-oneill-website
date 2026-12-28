@@ -184,7 +184,7 @@ const TOOLS: Tool[] = [
         <details className="tools-tip">
           <summary>Before you open it</summary>
           <p id="tool-partner-change-reporting-note">
-            The link opens Apply, and the top bar reaches Your case, Partners and Staff sign in. Anyone can try the application with a made-up agency, and nothing typed there is saved. The API directory is open to anyone too. Staff sign in to work reports and to
+            The link opens Apply, and the top bar reaches Your case, Community partners and Staff sign in. Anyone can try the application with a made-up agency, and nothing typed there is saved. The API directory is open to anyone too. Staff sign in to work reports and to
             review Medicaid records before asking for more. Organizations send reports through the signed API, and a person
             gives consent with a one-time code. Use made-up details, never real personal or taxpayer information.
           </p>
