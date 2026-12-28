@@ -1,6 +1,10 @@
+export type PageRenderMode = 'static' | 'interactive';
+
 export type PageCopy = {
   title: string;
   description: string;
+  /** Interactive pages with date-dependent answers use a safe HTML shell until their client code runs. */
+  renderMode?: PageRenderMode;
 };
 
 export type SiteMetadata = {

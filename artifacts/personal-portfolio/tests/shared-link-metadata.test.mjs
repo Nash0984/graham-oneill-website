@@ -7,6 +7,7 @@ import test from 'node:test';
 import { chromium } from 'playwright';
 import { build, preview } from 'vite';
 import { PORTFOLIO_METADATA } from '../src/data/site.ts';
+import { prerenderRoutes } from '../scripts/prerender-public-pages.mjs';
 import { chromiumExecutablePath } from './chromium-path.mjs';
 
 const sites = [
@@ -14,7 +15,7 @@ const sites = [
     root: fileURLToPath(new URL('..', import.meta.url)),
     name: 'Portfolio',
     metadata: PORTFOLIO_METADATA,
-    paths: ['/', '/work', '/tools', '/tools/tax-credits-and-benefits-screening', '/tools/benefits-by-immigration-status', '/tools/medical-exemption-form-checker', '/tools/plain-language-public-benefits-glossary', '/notes/missing-is-not-no', '/publications', '/resume', '/contact'],
+    paths: Object.keys(PORTFOLIO_METADATA.pages),
     navigationPath: '/work',
   },
 ];
@@ -68,6 +69,15 @@ for (const { root, name, metadata, paths, navigationPath } of sites) {
       args: ['--no-sandbox'],
     });
     t.after(() => browser.close());
+    const rendered = await prerenderRoutes({
+      site: metadata,
+      routes: Object.keys(metadata.pages),
+      outDir,
+      base: '/',
+      baseUrl: address,
+      browser,
+    });
+    assert.equal(rendered.prerendered + rendered.interactive, Object.keys(metadata.pages).length);
 
     const crawler = await browser.newPage({ javaScriptEnabled: false });
     const titles = new Set();
@@ -76,6 +86,13 @@ for (const { root, name, metadata, paths, navigationPath } of sites) {
       const response = await crawler.goto(`${address}${path}`);
       assert.equal(response.status(), 200, path);
       await assertHead(crawler, metadata, path);
+      assert.ok(await crawler.locator('#root main h1').count(), `${path}: page content is present without JavaScript`);
+      assert.match(await response.text(), /id="root" data-prerendered="(?:static|interactive)"/, `${path}: render mode is marked`);
+      if (metadata.pages[path].renderMode === 'interactive') {
+        assert.equal((await crawler.locator('#root main h1').textContent())?.trim(), metadata.pages[path].title.split(' | ')[0]);
+        assert.equal((await crawler.locator('#root .lede').textContent())?.trim(), metadata.pages[path].description);
+        assert.match(await crawler.locator('#root').textContent(), /Enable JavaScript to use it/);
+      }
       titles.add(await crawler.title());
       descriptions.add(await headValue(crawler, 'meta[name="description"]', 'content'));
       if (path !== '/') assert.ok(!(await response.text()).includes(metadata.pages['/'].description));
@@ -97,7 +114,11 @@ for (const { root, name, metadata, paths, navigationPath } of sites) {
     const visitor = await browser.newPage();
     const runtimeErrors = [];
     visitor.on('pageerror', (error) => runtimeErrors.push(error.message));
+    visitor.on('console', (message) => {
+      if (message.type() === 'error') runtimeErrors.push(message.text());
+    });
     await visitor.goto(`${address}/`);
+    await visitor.waitForFunction(() => document.getElementById('root')?.dataset.appMounted === 'true');
     await visitor.locator(`nav a[href="${navigationPath}"]`).first().click();
     await visitor.waitForFunction((title) => document.title === title, metadata.pages[navigationPath].title);
     await assertHead(visitor, metadata, navigationPath);
@@ -112,5 +133,26 @@ for (const { root, name, metadata, paths, navigationPath } of sites) {
     await visitor.waitForFunction((title) => document.title === title, metadata.pages['/'].title);
     await assertHead(visitor, metadata, '/');
     assert.deepEqual(runtimeErrors, []);
+
+    const responsive = await browser.newPage();
+    for (const width of [390, 768, 1280]) {
+      await responsive.setViewportSize({ width, height: 900 });
+      await responsive.goto(`${address}/tools`);
+      await responsive.waitForFunction(() => document.getElementById('root')?.dataset.appMounted === 'true');
+      const metrics = await responsive.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        document: document.documentElement.scrollWidth,
+        headings: document.querySelectorAll('#root main h1').length,
+      }));
+      assert.ok(metrics.document <= metrics.viewport + 1, `tools page fits ${width}px viewport`);
+      assert.equal(metrics.headings, 1, `tools page has one main heading at ${width}px`);
+      if (width === 390) {
+        const menu = responsive.getByTestId('button-menu');
+        await menu.click();
+        assert.equal(await menu.getAttribute('aria-expanded'), 'true');
+        await menu.click();
+      }
+    }
+    await responsive.close();
   });
 }
