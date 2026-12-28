@@ -1296,6 +1296,7 @@ function StatusTool() {
             label: 'Every status and program',
           },
           { href: '#tool-about-title', label: 'How it works' },
+          { href: '/tools', label: 'All tools' },
         ]}
       />
       <section key={view.step} className={`status-flow status-flow-${view.step}`} aria-labelledby={STEP_TITLE}>
