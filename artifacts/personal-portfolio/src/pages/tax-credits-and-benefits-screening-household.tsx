@@ -116,12 +116,12 @@ const readAge = (text: string, maximum: number, minimum = 0) => {
 export function householdProblems(answers: HouseholdAnswers): HouseholdErrors {
   const errors: HouseholdErrors = {};
   if (readAge(answers.filerAge, MAXIMUM_AGE, MINIMUM_ADULT_AGE) === null) errors.filerAge = `Enter the taxpayer's age on December 31, ${TAX_YEAR}, from ${MINIMUM_ADULT_AGE} to ${MAXIMUM_AGE}.`;
-  if (answers.filerNumber === '') errors.filerNumber = 'Choose which number the taxpayer has.';
+  if (answers.filerNumber === '') errors.filerNumber = 'Choose the taxpayer\'s tax identification number (Social Security number, ITIN or none yet).';
   if (answers.claimedByOther) errors.claimedByOther = 'This screen cannot work a return for a taxpayer someone else can claim as a dependent. Prepare that return in the site\'s tax software.';
   if (answers.maritalStatus === null) errors.maritalStatus = `Select whether the taxpayer was married on December 31, ${TAX_YEAR}.`;
   if (answers.maritalStatus === 'married') {
     if (readAge(answers.spouseAge, MAXIMUM_AGE, MINIMUM_ADULT_AGE) === null) errors.spouseAge = `Enter the spouse's age on December 31, ${TAX_YEAR}, from ${MINIMUM_ADULT_AGE} to ${MAXIMUM_AGE}.`;
-    if (answers.spouseNumber === '') errors.spouseNumber = 'Choose which number the spouse has.';
+    if (answers.spouseNumber === '') errors.spouseNumber = 'Choose the spouse\'s tax identification number (Social Security number, ITIN or none yet).';
   }
   answers.people.forEach((person, index) => {
     if (person.relationship === '') errors[`person-${index}-relationship`] = `Person ${index + 1}: choose how they are related to the taxpayer.`;
@@ -136,7 +136,7 @@ export function householdProblems(answers: HouseholdAnswers): HouseholdErrors {
         errors[`person-${index}-monthsInHome`] = `Person ${index + 1}: months in the home cannot be more than the ${person.monthsAlive} months they were alive.`;
       }
     }
-    if (person.number === '') errors[`person-${index}-number`] = `Person ${index + 1}: choose which number they have.`;
+    if (person.number === '') errors[`person-${index}-number`] = `Person ${index + 1}: choose their tax identification number (Social Security number, ITIN or none yet).`;
   });
   return errors;
 }
