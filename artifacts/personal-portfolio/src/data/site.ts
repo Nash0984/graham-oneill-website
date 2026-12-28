@@ -116,6 +116,11 @@ export const META = {
     description:
       'Thirteen SNAP and Medicaid test cases that show why a blank wage box is not zero, with expected results, the math and a one-page test sheet.',
   },
+  internationalLessons: {
+    title: note('international-lessons-on-benefits-ai-and-data-security').title,
+    description:
+      'Four lessons from Estonia, Singapore, South Korea, Canada and others for US benefits offices, after the December 2026 attack on Kansas unemployment records.',
+  },
   resume: {
     title: 'Resume',
     description:
@@ -169,6 +174,7 @@ export const PORTFOLIO_METADATA = {
     '/notes/electronic-tax-administration-and-fed-state-data': withSiteTitle(META.electronicTaxAdministrationAndFedStateData),
     '/notes/checks-to-write-into-a-vendor-contract': withSiteTitle(META.checksToWriteIntoAVendorContract),
     '/notes/test-cases-for-missing-wages-in-snap-and-medicaid': withSiteTitle(META.testCasesForMissingWages),
+    '/notes/international-lessons-on-benefits-ai-and-data-security': withSiteTitle(META.internationalLessons),
     '/publications': withSiteTitle(META.publications),
     '/resume': withSiteTitle(META.resume),
     '/contact': withSiteTitle(META.contact),

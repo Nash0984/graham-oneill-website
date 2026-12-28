@@ -43,7 +43,7 @@ const SECTIONS = [
     id: 'notes',
     title: 'Notes on this site',
     count: NOTES.length,
-    intro: 'Short notes on SNAP, Medicaid, tax credits, reentry, and testing and buying agency systems.',
+    intro: 'Short notes on SNAP, Medicaid, tax credits, reentry, testing and buying agency systems, and lessons from other countries.',
     list: <div className="pub-card-list"><NoteList /></div>,
   },
 ];
