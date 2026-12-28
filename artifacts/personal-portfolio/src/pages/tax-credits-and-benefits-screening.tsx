@@ -740,7 +740,7 @@ export default function TaxCreditsAndBenefitsScreening() {
     <div className="tool-page screener uswds-tool">
       <ToolBar
         name={TOOL_NAME}
-        links={screen === 'start' || screen === 'results' ? [{ href: '#refund-rule-status', label: 'Refund rule' }, { href: '#tool-about-title', label: 'How it works' }] : []}
+        links={screen === 'start' || screen === 'results' ? [{ href: '#refund-rule-status', label: 'Refund rule' }, { href: '#tool-about-title', label: 'How it works' }] : [{ href: '/tools', label: 'All tools' }]}
       />
 
       <div id="screener" key={screen} className={`screener-screen${question ? ' screener-screen-intake' : ' screener-screen-wide'}${moved ? ' screener-screen-moved' : ''}`}>
@@ -1022,7 +1022,7 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
         <p className="screener-start-actions">
           <button type="button" className="usa-button screener-primary" onClick={onStart}>Start the intake</button>
         </p>
-        <p className="usa-hint screener-hint">6 steps: household, filing status, income, expenses, consents and quality review. Nothing you type is sent.</p>
+        <p className="usa-hint screener-hint">6 steps: household, filing status, income, expenses, consents and quality review. Built for a tax-site volunteer sitting with a family, or you can try it yourself with your own numbers or the sample household. Nothing you type is sent.</p>
         <h2 className="screener-start-title">What the taxpayer brings</h2>
         <ul className="usa-list screener-bring">
           <li>Every Form W-2 from {TAX_YEAR}</li>
