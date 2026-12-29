@@ -415,9 +415,9 @@ const INDEXED_PAGES = [
   { path: '/notes/checks-to-write-into-a-vendor-contract', index: 'nav-note-index', sections: '.article-body > h2' },
   { path: '/notes/test-cases-for-missing-wages-in-snap-and-medicaid', index: 'nav-note-index', sections: '.article-body > h2' },
   { path: '/notes/international-lessons-on-benefits-ai-and-data-security', index: 'nav-note-index', sections: '.article-body > h2' },
-  { path: '/notes/ai-oversight-and-shared-infrastructure-in-tax-filing', index: 'nav-note-index', sections: '.article-body > h2' },
+  { path: '/notes/ai-oversight-and-review-capacity-in-tax-filing', index: 'nav-note-index', sections: '.article-body > h2' },
   { path: '/notes/snap-cost-shifts-sampling-noise-and-asset-tests', index: 'nav-note-index', sections: '.article-body > h2' },
-  { path: '/notes/snap-paperwork-error-rates-and-fair-hearing-rights', index: 'nav-note-index', sections: '.article-body > h2' },
+  { path: '/notes/snap-paperwork-and-fair-hearing-rights', index: 'nav-note-index', sections: '.article-body > h2' },
 ];
 
 for (const viewport of [
@@ -541,9 +541,9 @@ test('every page names its menu tab, marks it current, and titles the browser ta
     ['/notes/checks-to-write-into-a-vendor-contract', 'Publications'],
     ['/notes/test-cases-for-missing-wages-in-snap-and-medicaid', 'Publications'],
     ['/notes/international-lessons-on-benefits-ai-and-data-security', 'Publications'],
-    ['/notes/ai-oversight-and-shared-infrastructure-in-tax-filing', 'Publications'],
+    ['/notes/ai-oversight-and-review-capacity-in-tax-filing', 'Publications'],
     ['/notes/snap-cost-shifts-sampling-noise-and-asset-tests', 'Publications'],
-    ['/notes/snap-paperwork-error-rates-and-fair-hearing-rights', 'Publications'],
+    ['/notes/snap-paperwork-and-fair-hearing-rights', 'Publications'],
     ['/resume', 'Resume'],
     ['/contact', 'Contact'],
   ];
