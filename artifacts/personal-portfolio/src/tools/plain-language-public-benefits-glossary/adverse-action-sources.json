@@ -1,0 +1,45 @@
+{
+  "checkedOn": "2026-12-29",
+  "sources": {
+    "snapAdvanceNotice": {
+      "label": "7 CFR 273.13",
+      "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-E/section-273.13"
+    },
+    "snapFairHearing": {
+      "label": "7 CFR 273.15",
+      "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-F/section-273.15"
+    },
+    "snapBilingual": {
+      "label": "7 CFR 272.4",
+      "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-272/section-272.4"
+    },
+    "medicaidInform": {
+      "label": "42 CFR 431.206",
+      "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-431/subpart-E/subject-group-ECFR14123c518724401/section-431.206"
+    },
+    "medicaidContent": {
+      "label": "42 CFR 431.210",
+      "url": "https://www.ecfr.gov/current/title-42/part-431/section-431.210"
+    },
+    "medicaidAdvance": {
+      "label": "42 CFR 431.211",
+      "url": "https://www.ecfr.gov/current/title-42/part-431/section-431.211"
+    },
+    "medicaidContinue": {
+      "label": "42 CFR 431.230",
+      "url": "https://www.ecfr.gov/current/title-42/part-431/section-431.230"
+    },
+    "medicaidAccess": {
+      "label": "42 CFR 435.905",
+      "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-J/subject-group-ECFR9b4bff9082050a1/section-435.905"
+    },
+    "medicaidRenewal": {
+      "label": "42 CFR 435.916",
+      "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-J/subject-group-ECFR0717d3fdf4a090c/section-435.916"
+    },
+    "hhsLanguage": {
+      "label": "45 CFR Part 92",
+      "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-92"
+    }
+  }
+}

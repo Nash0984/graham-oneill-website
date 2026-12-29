@@ -129,7 +129,7 @@ const TOOLS: Tool[] = [
     href: '/tools/plain-language-public-benefits-glossary',
     action: 'Look up a term',
     testId: 'link-tool-plain-language-glossary-run',
-    answers: 'Explains 267 benefit and tax terms with their source rules, checks notices and texts for plain language, and prints a checklist for answering an IRS letter or fixing a rejected e-file.',
+    answers: 'Explains 267 benefit and tax terms with their source rules (with Spanish support across the interface and core terms), checks notices for plain language and 7 required federal items, decodes a received letter, checks texts, and prints IRS letter checklists.',
     purpose: 'Helps residents and VITA volunteers respond to a letter or a rejected return, and helps agencies write clearer ones without changing the rules.',
     forWhom: 'Residents, VITA volunteers, navigators and agency writers',
     where: IN_BROWSER,

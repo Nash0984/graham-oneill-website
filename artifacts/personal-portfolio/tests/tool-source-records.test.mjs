@@ -51,6 +51,7 @@ test('each tool records the day its own sources were checked', () => {
     'tax-credits-and-benefits-screening/federal-tax-rules-2026.json',
     'medical-exemption-form-checker/form-checks.json',
     'plain-language-public-benefits-glossary/text-message-sources.json',
+    'plain-language-public-benefits-glossary/adverse-action-sources.json',
     'tax-refund-asset-shield/sources.json',
     'benefit-cliff-explorer/sources.json',
     'denial-cure-and-fair-hearing/sources.json',

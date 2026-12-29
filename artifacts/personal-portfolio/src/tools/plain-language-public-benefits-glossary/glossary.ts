@@ -12,7 +12,16 @@ import MANIFEST from './schema/manifest.json' with { type: 'json' };
 import EXTENSION from './schema-extensions/organization-functions.json' with { type: 'json' };
 import VITA_TAX_EXTENSION from './schema-extensions/vita-tax-and-hearings.json' with { type: 'json' };
 import NEW_RULES_EXTENSION from './schema-extensions/new-rules-and-court-orders.json' with { type: 'json' };
+import SPANISH_TERMS_DATA from './spanish-terms.json' with { type: 'json' };
 import { fillFacts, sourceFor } from '../shared-policy-facts/policy-facts.ts';
+
+interface SpanishTermOverlay {
+  plainTermEs: string;
+  definitionEs: string;
+  exampleEs: string;
+  aliasesEs?: string[];
+}
+const SPANISH_OVERLAYS = SPANISH_TERMS_DATA as Record<string, SpanishTermOverlay>;
 
 export interface Jurisdiction { jurisdiction_code: string; name: string; select_label: string }
 export interface Entry {
@@ -28,6 +37,7 @@ export interface Entry {
   program_overview?: boolean;
   not_used_in?: string[];
   resident_plain_term: string;
+  resident_plain_term_es?: string;
   resident_definition: string;
   resident_example: string;
   checker_suggestion?: string;
@@ -95,6 +105,10 @@ interface Engine {
   createRepository: (bundle: unknown) => Repository;
   lintTextV3: (text: string, repo: Repository, mode: string, language: string, source: string | null, jurisdiction: string, asOf: string) => Report;
   applyInflectedRewrites: (text: string, spec: unknown, language: string) => { rewritten_text: string; replacement_count: number };
+  extractPreservedTokens: (text: string, spec: unknown) => { citations: string[]; dates: string[]; numbers: string[] };
+  normalizePreserved: (group: 'citations' | 'dates' | 'numbers', value: string) => string;
+  splitSentenceSpans: (text: string, spec: unknown) => [number, number][];
+  findSwaps: (text: string, spec: unknown, language: string) => { start: number; end: number; matched: string; replacement: string }[];
   formatPlainDate: (iso: string) => string;
 }
 
@@ -151,6 +165,10 @@ export const BUNDLE_FINGERPRINT = MANIFEST.bundle_sha256;
 export const OFFLINE_FILE = 'downloads/plain-language-public-benefits-glossary.html';
 export const JURISDICTIONS: Jurisdiction[] = REPO.jurisdictions;
 export const formatPlainDate = (iso: string) => ENGINE.formatPlainDate(iso);
+export const extractPreservedTokens = (text: string) => ENGINE.extractPreservedTokens(text, REPO.lint_spec);
+export const normalizePreserved = (group: 'citations' | 'dates' | 'numbers', value: string) => ENGINE.normalizePreserved(group, value);
+export const splitSentenceSpans = (text: string) => ENGINE.splitSentenceSpans(text, REPO.lint_spec);
+export const findSwaps = (text: string, language: 'en' | 'es') => ENGINE.findSwaps(text, REPO.lint_spec, language);
 const TWO_DIGITS = 2;
 const twoDigits = (value: number) => String(value).padStart(TWO_DIGITS, '0');
 export const todayIso = () => {
@@ -194,12 +212,16 @@ export interface Term {
   nameLang: string;
   program: string;
   plainTerm: string;
+  plainTermEs?: string;
   definition: string;
+  definitionEs?: string;
   example: string;
+  exampleEs?: string;
   isStyle: boolean;
   isOverview: boolean;
   plainWord: string;
   searchAlso: string;
+  searchAlsoEs?: string;
   staffNote: string;
   screenRule: string;
   parameterRefs: string[];
@@ -249,6 +271,9 @@ export const TERMS: Term[] = REPO.entries
     const notes = bindings
       .filter((binding) => binding.binding_role === 'primary' || binding.binding_role === 'jurisdiction_agency')
       .map((binding) => binding.staff_qc_operational_note);
+    const overlay = SPANISH_OVERLAYS[entry.entry_id];
+    const plainTermEs = overlay?.plainTermEs ?? entry.resident_plain_term_es;
+    const aliasesEs = overlay?.aliasesEs?.join(' | ');
     return {
       id: entry.entry_id,
       replaces: entry.replaces_entry_id ?? null,
@@ -258,12 +283,16 @@ export const TERMS: Term[] = REPO.entries
       nameLang: entry.term_lang ?? 'en',
       program: entry.canonical_domain,
       plainTerm: entry.resident_plain_term,
+      ...(plainTermEs ? { plainTermEs } : {}),
       definition: entry.resident_definition,
+      ...(overlay?.definitionEs ? { definitionEs: overlay.definitionEs } : {}),
       example: entry.resident_example,
+      ...(overlay?.exampleEs ? { exampleEs: overlay.exampleEs } : {}),
       isStyle: entry.primary_layer === 'Plain Writing Substitution',
       isOverview: Boolean(entry.program_overview),
       plainWord: entry.checker_suggestion ?? entry.resident_plain_term,
       searchAlso: aliases.join(' | '),
+      ...(aliasesEs ? { searchAlsoEs: aliasesEs } : {}),
       staffNote: [...new Set(notes)].join(' '),
       screenRule: entry.ui_code_rule,
       parameterRefs: entry.parameter_refs ?? [],
@@ -308,6 +337,7 @@ const WHOLE_WORDS = 2;
 
 /** Lower case with accent marks dropped, so "notificacion" finds "Notificación" and "año" finds "ano". */
 const fold = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/gu, '').toLowerCase();
+export const foldText = fold;
 
 // A word that starts after the start of the field or a non-letter: "come" starts "income"? No; it starts "come in".
 // Tester: https://regex101.com/?regex=(%3F%3A%5E%7C%5B%5Ea-z0-9%5D)come&testString=come%20in%20%7C%20income
@@ -350,6 +380,7 @@ function matchRank(term: Term, tokens: string[]): number {
   if (onName === WHOLE_WORDS) return new RegExp(`^${phrase}(?![a-z0-9])`).test(name) ? RANK.nameStart : RANK.nameWhole;
   const cites = [...term.citations, ...term.statuteCitations, ...term.federalCitations].map((c) => c.label).join(' | ');
   const plain = fieldMatch(term.plainTerm, tokens);
+  const plainEs = term.plainTermEs ? fieldMatch(term.plainTermEs, tokens) : NO_MATCH;
   const checks: [boolean, number][] = [
     [onName === STARTS_WORDS, RANK.namePart],
     [fieldMatch(term.searchAlso, tokens) !== NO_MATCH, RANK.namePart],
@@ -358,6 +389,11 @@ function matchRank(term: Term, tokens: string[]): number {
     [fieldMatch(cites, tokens) !== NO_MATCH, RANK.citation],
     [fieldMatch(`${term.definition} ${term.example}`, tokens) !== NO_MATCH, RANK.meaning],
     [fieldMatch([term.program, programLabel(term.program), term.screenRule, term.staffNote].join(' '), tokens) !== NO_MATCH, RANK.notes],
+    // Spanish fields are checked after every English field so existing English rankings never shift.
+    [Boolean(term.searchAlsoEs) && fieldMatch(term.searchAlsoEs ?? '', tokens) !== NO_MATCH, RANK.namePart],
+    [plainEs === WHOLE_WORDS, RANK.plainWhole],
+    [plainEs === STARTS_WORDS, RANK.plainPart],
+    [Boolean(term.definitionEs || term.exampleEs) && fieldMatch(`${term.definitionEs ?? ''} ${term.exampleEs ?? ''}`, tokens) !== NO_MATCH, RANK.meaning],
   ];
   return checks.find(([hit]) => hit)?.[1] ?? RANK.none;
 }

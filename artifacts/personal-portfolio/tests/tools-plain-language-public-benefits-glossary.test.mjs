@@ -12,6 +12,9 @@ const glossary = await import('../src/tools/plain-language-public-benefits-gloss
 const { REPO, TERMS, JURISDICTIONS, BUNDLE_FINGERPRINT, OFFLINE_FILE, SAMPLES, checkText, lookUp, notCoveredHint, plainWordFixes, ruleValues } = glossary;
 const { offlineGlossaryPage } = await import('../scripts/build-offline-glossary.mjs');
 const { CURE_SCENARIOS, buildCurePacket } = await import('../src/tools/plain-language-public-benefits-glossary/cure-packets.ts');
+const { ADVERSE_ACTION_SAMPLES, ADVERSE_ACTION_SOURCES, checkAdverseActionNotice } = await import('../src/tools/plain-language-public-benefits-glossary/adverse-action-check.ts');
+const { CHECK_SAMPLES_ES, SPANISH_TERMS_BY_ID, UI_COPY, AREAS_ES, DOMAIN_LABELS_ES, checkTextExtended, plainWordFixesExtended, notCoveredHintLocalized } = await import('../src/tools/plain-language-public-benefits-glossary/spanish-support.ts');
+const { DECODER_SAMPLES, decodeNoticeText, formatDecodedGuideText } = await import('../src/tools/plain-language-public-benefits-glossary/notice-decoder.ts');
 
 const extension = JSON.parse(readFileSync(new URL('schema-extensions/organization-functions.json', TOOL_DIR), 'utf8'));
 const vitaTaxExtension = JSON.parse(readFileSync(new URL('schema-extensions/vita-tax-and-hearings.json', TOOL_DIR), 'utf8'));
@@ -387,4 +390,152 @@ test('a search finds a Spanish term with or without its accent marks', () => {
   assert.ok(id, 'the Puerto Rico notice term is in the glossary');
   assert.ok(names('notificacion de accion tomada').includes(id));
   assert.ok(names('notificación de acción tomada').includes(id));
+});
+
+test('7-element adverse-action checklist handles EN incomplete, ES complete, partial element 7, repayment note, and zero-network', () => {
+  for (const source of Object.values(ADVERSE_ACTION_SOURCES)) {
+    assert.match(source.url, /^https:\/\/www\.ecfr\.gov\/current\//u, `expected eCFR HTTPS URL: ${source.url}`);
+  }
+  const incomplete = checkAdverseActionNotice(ADVERSE_ACTION_SAMPLES.incompleteEn, 'en');
+  assert.equal(incomplete.empty, false);
+  assert.equal(incomplete.totalCount, 7);
+  assert.equal(incomplete.presentCount, 3);
+  assert.equal(incomplete.complete, false);
+  assert.equal(incomplete.elements.find((e) => e.elementId === 'legal_authority')?.present, false);
+
+  const completeEs = checkAdverseActionNotice(ADVERSE_ACTION_SAMPLES.completeEs, 'es');
+  assert.equal(completeEs.presentCount, 7);
+  assert.equal(completeEs.complete, true);
+  assert.equal(completeEs.elements.find((e) => e.elementId === 'continued_benefits_pending_appeal')?.repaymentNote, undefined);
+
+  const noRepayment = checkAdverseActionNotice('You may keep your benefits while you appeal.', 'en');
+  const elem6 = noRepayment.elements.find((e) => e.elementId === 'continued_benefits_pending_appeal');
+  assert.equal(elem6?.present, true);
+  assert.match(elem6?.repaymentNote ?? '', /pay back/i);
+
+  const contactOnly = checkAdverseActionNotice('Call 1-800-555-0100 with questions.', 'en');
+  const e7a = contactOnly.elements.find((e) => e.elementId === 'contact_and_free_assistance');
+  assert.equal(e7a?.present, false);
+  assert.equal(e7a?.hasContact, true);
+  assert.equal(e7a?.hasAccess, false);
+  assert.match(e7a?.guidance ?? '', /interpreter/i);
+
+  const accessOnly = checkAdverseActionNotice('Free interpreter and disability accommodation available.', 'en');
+  const e7b = accessOnly.elements.find((e) => e.elementId === 'contact_and_free_assistance');
+  assert.equal(e7b?.present, false);
+  assert.equal(e7b?.hasContact, false);
+  assert.equal(e7b?.hasAccess, true);
+  assert.match(e7b?.guidance ?? '', /phone number/i);
+
+  const code = readFileSync(new URL('adverse-action-check.ts', TOOL_DIR), 'utf8');
+  ['fetch(', 'XMLHttpRequest', 'sendBeacon', 'WebSocket', 'EventSource', 'import(', 'localStorage', 'sessionStorage', 'document.cookie', 'indexedDB']
+    .forEach((forbidden) => assert.ok(!code.includes(forbidden), `adverse-action-check.ts must not use ${forbidden}`));
+});
+
+test('Spanish support validates entry IDs, extends lint and swaps, preserves quotes and case, and passes accent checks', () => {
+  const overlayIds = Object.keys(SPANISH_TERMS_BY_ID);
+  assert.ok(overlayIds.length >= 55, `expected at least 55 Spanish term overlays, got ${overlayIds.length}`);
+  for (const id of overlayIds) {
+    assert.ok(REPO.entriesById[id], `spanish-terms.json key missing from REPO: ${id}`);
+  }
+
+  // English rankings remain stable after adding Spanish fallback checks.
+  assert.equal(lookUp('SNAP').terms[0]?.id, 'snap-program');
+  assert.ok(lookUp('beneficios continuos').terms.some((t) => t.id === 'fh-continued-benefits'));
+  assert.ok(lookUp('emision excesiva').terms.some((t) => t.id === 'fh-over-issuance'));
+  assert.match(notCoveredHintLocalized('carga publica', 'es'), /inmigración/i);
+  assert.match(notCoveredHintLocalized('desempleo', 'es'), /desempleo/i);
+
+  // Extended Spanish lint flags v6.x phrases and dropped Spanish dates.
+  const lintReport = checkTextExtended(CHECK_SAMPLES_ES.noticeEs.text, 'resident', 'es', CHECK_SAMPLES_ES.noticeEs.source, 'US', '2026-12-29', 'es');
+  assert.ok(lintReport.findings.some((f) => f.matched.toLowerCase() === 'mediante la presente'));
+  assert.ok(lintReport.findings.some((f) => f.matched.toLowerCase() === 'a tenor con'));
+
+  const droppedDate = checkTextExtended(
+    'Su ayuda cambia pronto.',
+    'resident',
+    'es',
+    'Su ayuda baja el 15 de diciembre de 2026.',
+    'US',
+    '2026-12-29',
+    'es',
+  );
+  assert.ok(droppedDate.findings.some((f) => f.severity === 'error' && f.matched.includes('15 de diciembre de 2026')));
+
+  // Swaps preserve capitalization and skip quoted phrases.
+  const swapped = plainWordFixesExtended('Mediante la presente, "de conformidad con la ley", de conformidad con 7 CFR 273.13.', 'es');
+  assert.match(swapped.text, /^Con esta carta,/u);
+  assert.ok(swapped.text.includes('"de conformidad con la ley"'));
+  assert.ok(swapped.text.includes('según 7 CFR 273.13'));
+  assert.ok(swapped.count >= 2);
+
+  // Every new Spanish string passes UNACCENTED_SPANISH.
+  const esStrings = [];
+  for (const overlay of Object.values(SPANISH_TERMS_BY_ID)) {
+    esStrings.push(overlay.plainTermEs, overlay.definitionEs, overlay.exampleEs, ...(overlay.aliasesEs ?? []));
+  }
+  const esLintJson = JSON.parse(readFileSync(new URL('spanish-lint-rules.json', TOOL_DIR), 'utf8'));
+  for (const r of esLintJson.legaleseTermsEs) esStrings.push(r.suggestionEs);
+  for (const r of esLintJson.inflectedSubstitutionsEs) esStrings.push(r.to);
+  const aaJson = JSON.parse(readFileSync(new URL('adverse-action-rules.json', TOOL_DIR), 'utf8'));
+  for (const e of aaJson.elements) {
+    esStrings.push(e.labelEs, e.guidanceEs);
+    if (e.repaymentNoteEs) esStrings.push(e.repaymentNoteEs);
+    if (e.missingContactGuidanceEs) esStrings.push(e.missingContactGuidanceEs);
+    if (e.missingAccessGuidanceEs) esStrings.push(e.missingAccessGuidanceEs);
+  }
+  esStrings.push(aaJson.samples.completeEs, CHECK_SAMPLES_ES.noticeEs.text, CHECK_SAMPLES_ES.noticeEs.source, CHECK_SAMPLES_ES.screenEs.text);
+  esStrings.push(DECODER_SAMPLES.prPanEs.text, ...Object.values(AREAS_ES), ...Object.values(DOMAIN_LABELS_ES), ...Object.values(UI_COPY.es));
+  for (const text of esStrings) assert.doesNotMatch(text, UNACCENTED_SPANISH, `unaccented Spanish word in: ${text}`);
+
+  const code = readFileSync(new URL('spanish-support.ts', TOOL_DIR), 'utf8');
+  ['fetch(', 'XMLHttpRequest', 'sendBeacon', 'WebSocket', 'EventSource', 'import(', 'localStorage', 'sessionStorage', 'document.cookie', 'indexedDB']
+    .forEach((forbidden) => assert.ok(!code.includes(forbidden), `spanish-support.ts must not use ${forbidden}`));
+});
+
+test('reverse notice decoder extracts facts, auto-detects jurisdictions, avoids law.cornell.edu, links IRS cure, and stays offline', () => {
+  const snap = decodeNoticeText(DECODER_SAMPLES.snapEn.text, 'en', 'en', 'ALL', '2026-12-01');
+  assert.equal(snap.detectedJurisdictionCode, 'US-PA');
+  assert.equal(snap.preservedAllFacts, true);
+  assert.ok(snap.keyFacts.amounts.includes('$312'));
+  assert.ok(snap.keyFacts.phones.includes('1-800-692-7462'));
+  assert.ok(snap.keyFacts.citations.some((c) => /273\.13/.test(c.label)));
+  assert.ok(snap.keyFacts.dates.some((d) => d.role === 'deadline'));
+  assert.ok(snap.keyFacts.dates.some((d) => d.role === 'effective_date'));
+  assert.ok(formatDecodedGuideText(snap, DECODER_SAMPLES.snapEn.text, 'en').includes('Plain-language reading guide'));
+
+  const pr = decodeNoticeText(DECODER_SAMPLES.prPanEs.text, 'es', 'es', 'ALL', '2026-12-01');
+  assert.equal(pr.detectedJurisdictionCode, 'US-PR');
+  assert.equal(pr.preservedAllFacts, true);
+  assert.ok(pr.keyFacts.dates.some((d) => d.matched.includes('31 de diciembre de 2026')));
+  const pse2 = pr.keyFacts.citations.find((c) => /PSE-2/i.test(c.label));
+  if (pse2) assert.equal(pse2.url, null, 'state/territory form PSE-2 must not link to irs.gov');
+
+  const cp75 = decodeNoticeText(DECODER_SAMPLES.irsCp75En.text, 'en', 'en', 'ALL', '2026-12-29');
+  assert.equal(cp75.matchedCureScenarioId, 'cp75');
+  const uscCite = cp75.keyFacts.citations.find((c) => /U\.S\.C\./.test(c.label));
+  if (uscCite?.url) {
+    assert.ok(!uscCite.url.includes('law.cornell.edu'), `must not link to law.cornell.edu: ${uscCite.url}`);
+    assert.match(uscCite.url, /^https:\/\/[^/]*\.gov(\/|$)/u);
+  }
+
+  // Fallback U.S.C. link uses uscode.house.gov, never law.cornell.edu.
+  const customUsc = decodeNoticeText('Under 42 U.S.C. 1396a and 7 U.S.C. 2020, call 1-800-555-0101.', 'en', 'en', 'US', '2026-12-29');
+  for (const cite of customUsc.keyFacts.citations) {
+    if (cite.url) {
+      assert.ok(!cite.url.includes('law.cornell.edu'), cite.url);
+      assert.match(cite.url, /^https:\/\/[^/]*\.gov(\/|$)/u, cite.url);
+    }
+  }
+
+  // SMS scam reuse + Form 8879 / Section 7216 bundling uses real vita-irc-7216-consent entry ID.
+  const scam = decodeNoticeText('URGENT: SNAP account closed. Send your PIN at http://bit.ly/fix', 'en', 'en', 'US', '2026-12-29');
+  assert.ok(scam.signals.includes('sms_scam_risk'));
+  const bundle = decodeNoticeText('Sign Form 8879 and the 7216 consent together.', 'en', 'en', 'US', '2026-12-29');
+  assert.ok(bundle.rights.some((r) => r.entryId === 'vita-irc-7216-consent'));
+
+  // Zero network/storage calls and no law.cornell.edu anywhere in decoder source.
+  const decoderCode = readFileSync(new URL('notice-decoder.ts', TOOL_DIR), 'utf8');
+  ['fetch(', 'XMLHttpRequest', 'sendBeacon', 'WebSocket', 'EventSource', 'import(', 'localStorage', 'sessionStorage', 'document.cookie', 'indexedDB', 'law.cornell.edu']
+    .forEach((forbidden) => assert.ok(!decoderCode.includes(forbidden), `notice-decoder.ts must not use ${forbidden}`));
 });

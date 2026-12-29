@@ -5,13 +5,23 @@ import {
   type CureFlags,
   type CureLanguage,
 } from '@/tools/plain-language-public-benefits-glossary/cure-packets.ts';
-import { Sources, useCalmAnnouncement } from './plain-language-public-benefits-glossary-parts';
+import { Sources, useCalmAnnouncement, type Language } from './plain-language-public-benefits-glossary-parts';
 
-export default function CurePacketBuilder() {
+export default function CurePacketBuilder({
+  uiLang = 'en',
+  initialScenarioId,
+}: {
+  uiLang?: Language;
+  initialScenarioId?: string;
+}) {
+  const isEs = uiLang === 'es';
   const scenarioId = useId();
   const langId = useId();
-  const [selectedId, setSelectedId] = useState<string>(CURE_SCENARIOS[0].id);
-  const [lang, setLang] = useState<CureLanguage>('en');
+  const initialValid = initialScenarioId && CURE_SCENARIOS.some((s) => s.id === initialScenarioId)
+    ? initialScenarioId
+    : CURE_SCENARIOS[0].id;
+  const [selectedId, setSelectedId] = useState<string>(initialValid);
+  const [lang, setLang] = useState<CureLanguage>(uiLang === 'es' ? 'es' : 'en');
   const [flags, setFlags] = useState<CureFlags>({
     naturalizedNumident: false,
     softwareOptOut: false,
@@ -21,6 +31,16 @@ export default function CurePacketBuilder() {
   const [copied, setCopied] = useState<'idle' | 'copied' | 'failed'>('idle');
   const [announcement, setAnnouncement] = useState('');
   const spoken = useCalmAnnouncement(announcement);
+
+  useEffect(() => {
+    if (initialScenarioId && CURE_SCENARIOS.some((s) => s.id === initialScenarioId)) {
+      setSelectedId(initialScenarioId);
+    }
+  }, [initialScenarioId]);
+
+  useEffect(() => {
+    if (uiLang === 'es') setLang('es');
+  }, [uiLang]);
 
   const showOptOut = selectedId === 'schedule-3a';
   const showNumident = selectedId === 'schedule-3a' || selectedId === 'cp12';
@@ -45,7 +65,7 @@ export default function CurePacketBuilder() {
   const toggleFlag = (key: keyof CureFlags, label: string) => {
     const nextValue = !flags[key];
     setFlags((prev) => ({ ...prev, [key]: nextValue }));
-    setAnnouncement(`${label}: ${nextValue ? 'added' : 'removed'}`);
+    setAnnouncement(`${label}: ${nextValue ? (isEs ? 'agregado' : 'added') : (isEs ? 'quitado' : 'removed')}`);
   };
 
   const toggleStep = (id: string) => {
@@ -56,7 +76,7 @@ export default function CurePacketBuilder() {
     try {
       await navigator.clipboard.writeText(packet.reminderText);
       setCopied('copied');
-      setAnnouncement('Reminder copied');
+      setAnnouncement(isEs ? 'Recordatorio copiado' : 'Reminder copied');
     } catch {
       setCopied('failed');
     }
@@ -77,7 +97,9 @@ export default function CurePacketBuilder() {
     <div className="cure-builder" data-testid="panel-cure-builder">
       <div className="glossary-controls">
         <div className="usa-form-group glossary-field">
-          <label className="usa-label" htmlFor={scenarioId}>IRS letter or e-file reject code</label>
+          <label className="usa-label" htmlFor={scenarioId}>
+            {isEs ? 'Carta del IRS o código de rechazo e-file' : 'IRS letter or e-file reject code'}
+          </label>
           <select
             id={scenarioId}
             className="usa-select"
@@ -85,18 +107,22 @@ export default function CurePacketBuilder() {
             onChange={(e) => {
               setSelectedId(e.target.value);
               const next = CURE_SCENARIOS.find((s) => s.id === e.target.value);
-              if (next) setAnnouncement(`Showing the checklist for ${next.code}`);
+              if (next) {
+                setAnnouncement(isEs ? `Mostrando la lista para ${next.code}` : `Showing the checklist for ${next.code}`);
+              }
             }}
             data-testid="select-cure-scenario"
           >
             {CURE_SCENARIOS.map((item) => (
-              <option key={item.id} value={item.id}>{item.code}: {item.titleEn}</option>
+              <option key={item.id} value={item.id}>{item.code}: {isEs ? item.titleEs : item.titleEn}</option>
             ))}
           </select>
         </div>
 
         <div className="usa-form-group glossary-field">
-          <label className="usa-label" htmlFor={langId}>Checklist language</label>
+          <label className="usa-label" htmlFor={langId}>
+            {isEs ? 'Idioma de la lista' : 'Checklist language'}
+          </label>
           <select
             id={langId}
             className="usa-select"
@@ -106,13 +132,15 @@ export default function CurePacketBuilder() {
           >
             <option value="en">English</option>
             <option value="es" lang="es">Español</option>
-            <option value="bilingual">Bilingual (English and Español)</option>
+            <option value="bilingual">{isEs ? 'Bilingüe (English y Español)' : 'Bilingual (English and Español)'}</option>
           </select>
         </div>
       </div>
 
       <fieldset className="usa-fieldset cure-flags">
-        <legend className="usa-legend">Add steps for your situation (optional)</legend>
+        <legend className="usa-legend">
+          {isEs ? 'Agregar pasos según su caso (opcional)' : 'Add steps for your situation (optional)'}
+        </legend>
         {showOptOut && (
         <div className="usa-checkbox">
           <input
@@ -120,11 +148,13 @@ export default function CurePacketBuilder() {
             id="cure-flag-optout"
             type="checkbox"
             checked={flags.softwareOptOut}
-            onChange={() => { toggleFlag('softwareOptOut', 'Schedule 3-A opt-out step'); }}
+            onChange={() => { toggleFlag('softwareOptOut', isEs ? 'Opción de exclusión del Anexo 3-A' : 'Schedule 3-A opt-out step'); }}
             data-testid="checkbox-cure-optout"
           />
           <label className="usa-checkbox__label" htmlFor="cure-flag-optout">
-            The tax software showed an opt-out box for Schedule 3-A
+            {isEs
+              ? 'El programa de impuestos mostró una casilla para excluirse del Anexo 3-A'
+              : 'The tax software showed an opt-out box for Schedule 3-A'}
           </label>
         </div>
         )}
@@ -135,11 +165,13 @@ export default function CurePacketBuilder() {
             id="cure-flag-numident"
             type="checkbox"
             checked={flags.naturalizedNumident}
-            onChange={() => { toggleFlag('naturalizedNumident', 'Social Security records step'); }}
+            onChange={() => { toggleFlag('naturalizedNumident', isEs ? 'Paso de registros del Seguro Social' : 'Social Security records step'); }}
             data-testid="checkbox-cure-numident"
           />
           <label className="usa-checkbox__label" htmlFor="cure-flag-numident">
-            A naturalized U.S. citizen has not told Social Security about the change yet (adds Form SS-5)
+            {isEs
+              ? 'Un ciudadano naturalizado aún no actualizó su registro con el Seguro Social (agrega Formulario SS-5)'
+              : 'A naturalized U.S. citizen has not told Social Security about the change yet (adds Form SS-5)'}
           </label>
         </div>
         )}
@@ -149,11 +181,13 @@ export default function CurePacketBuilder() {
             id="cure-flag-hardship"
             type="checkbox"
             checked={flags.hardship}
-            onChange={() => { toggleFlag('hardship', 'Form 911 step'); }}
+            onChange={() => { toggleFlag('hardship', isEs ? 'Paso de Formulario 911' : 'Form 911 step'); }}
             data-testid="checkbox-cure-hardship"
           />
           <label className="usa-checkbox__label" htmlFor="cure-flag-hardship">
-            Urgent money trouble, such as eviction, a utility shutoff or a medical need (adds Form 911)
+            {isEs
+              ? 'Dificultad económica urgente, como desalojo, corte de servicios o necesidad médica (agrega Formulario 911)'
+              : 'Urgent money trouble, such as eviction, a utility shutoff or a medical need (adds Form 911)'}
           </label>
         </div>
       </fieldset>
@@ -165,7 +199,7 @@ export default function CurePacketBuilder() {
           onClick={() => { window.print(); }}
           data-testid="button-print-cure"
         >
-          Print the checklist
+          {isEs ? 'Imprimir la lista' : 'Print the checklist'}
         </button>
         <button
           type="button"
@@ -173,11 +207,13 @@ export default function CurePacketBuilder() {
           onClick={copyReminder}
           data-testid="button-copy-reminder"
         >
-          Copy the reminder
+          {isEs ? 'Copiar el recordatorio' : 'Copy the reminder'}
         </button>
         {copied !== 'idle' && (
           <span role="status" className="glossary-copy-status">
-            {copied === 'copied' ? 'Copied' : 'Copy did not work. Select the text below.'}
+            {copied === 'copied'
+              ? (isEs ? 'Copiado' : 'Copied')
+              : (isEs ? 'No se pudo copiar. Seleccione el texto de abajo.' : 'Copy did not work. Select the text below.')}
           </span>
         )}
       </div>

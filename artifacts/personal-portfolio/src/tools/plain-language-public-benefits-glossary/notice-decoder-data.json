@@ -1,0 +1,120 @@
+{
+  "ambiguousPortalTokens": ["IES", "BEACON", "ACES", "FAMIS", "ONE", "CHIP", "ACCESS", "ANSWER"],
+  "portalsByJurisdiction": {
+    "US-AK": { "label": "Alaska", "tokens": ["ARIES", "EIS", "myalaska.gov"] },
+    "US-AL": { "label": "Alabama", "tokens": ["MyDHR", "myalabamabenefits", "Alabama DHR"] },
+    "US-AR": { "label": "Arkansas", "tokens": ["Access Arkansas", "access.arkansas.gov", "Arkansas New Statewide Workforce and Eligibility Redesign", "ANSWER system"] },
+    "US-AZ": { "label": "Arizona", "tokens": ["HEAplus", "Health-e-Arizona Plus", "AZTECS", "healthearizonaplus.gov"] },
+    "US-CA": { "label": "California", "tokens": ["BenefitsCal", "CalSAWS", "benefitscal.com"] },
+    "US-CO": { "label": "Colorado", "tokens": ["PEAK", "CBMS", "Colorado Benefits Management System", "coloradopeak.force.com"] },
+    "US-CT": { "label": "Connecticut", "tokens": ["ImpaCT", "ConneCT", "connect.ct.gov"] },
+    "US-DC": { "label": "District of Columbia", "tokens": ["DCAS", "District Direct", "districtdirect.dc.gov"] },
+    "US-DE": { "label": "Delaware", "tokens": ["Delaware ASSIST", "ASSIST Worker Web", "assist.dhss.delaware.gov"] },
+    "US-FL": { "label": "Florida", "tokens": ["MyACCESS Florida", "ACCESS Florida", "FLORIDA System", "myflfamilies.com"] },
+    "US-GA": { "label": "Georgia", "tokens": ["Georgia Gateway", "gateway.ga.gov"] },
+    "US-GU": { "label": "Guam", "tokens": ["PHPro", "DPHSS MyBenefits", "mybenefits.guam.gov", "Guam Quest", "dphss.guam.gov", "Medically Indigent Program", "BHCFA", "Bureau of Management Support"] },
+    "US-HI": { "label": "Hawaii", "tokens": ["HiQuES", "HAWI", "humanservices.hawaii.gov"] },
+    "US-IA": { "label": "Iowa", "tokens": ["Iowa HHS Eligibility System", "IABC", "hhs.iowa.gov"] },
+    "US-ID": { "label": "Idaho", "tokens": ["IBES", "idalink.idaho.gov"] },
+    "US-IL": { "label": "Illinois", "tokens": ["ABE Illinois", "abe.illinois.gov", "IES"] },
+    "US-IN": { "label": "Indiana", "tokens": ["ICES", "IEDSS", "fssabenefits.in.gov"] },
+    "US-KS": { "label": "Kansas", "tokens": ["KEES", "cssp.kees.ks.gov"] },
+    "US-KY": { "label": "Kentucky", "tokens": ["kynect", "KAMES", "IEES", "kynect.ky.gov"] },
+    "US-LA": { "label": "Louisiana", "tokens": ["CAFE portal", "Common Access Front-End", "LITE", "cafe-cp.ldh.la.gov"] },
+    "US-MA": { "label": "Massachusetts", "tokens": ["DTA Connect", "dtaconnect.eohhs.mass.gov", "BEACON"] },
+    "US-MD": { "label": "Maryland", "tokens": ["MD THINK", "mymdthink.maryland.gov"] },
+    "US-ME": { "label": "Maine", "tokens": ["My Maine Connection", "mymaineconnection.gov", "ACES"] },
+    "US-MI": { "label": "Michigan", "tokens": ["MI Bridges", "Michigan Bridges", "mibridges.michigan.gov"] },
+    "US-MN": { "label": "Minnesota", "tokens": ["MAXIS", "MNbenefits", "mnbenefits.mn.gov"] },
+    "US-MO": { "label": "Missouri", "tokens": ["myDSS", "mydss.mo.gov", "FAMIS"] },
+    "US-MS": { "label": "Mississippi", "tokens": ["MAVERICS", "access.ms.gov"] },
+    "US-MT": { "label": "Montana", "tokens": ["SAVERR", "CHIMES", "apply.mt.gov"] },
+    "US-NC": { "label": "North Carolina", "tokens": ["NC FAST", "ePASS", "epass.nc.gov"] },
+    "US-ND": { "label": "North Dakota", "tokens": ["iERM", "SPACES", "applyforhelp.nd.gov"] },
+    "US-NE": { "label": "Nebraska", "tokens": ["ACCESSNebraska", "N-FOCUS", "iserve.nebraska.gov"] },
+    "US-NH": { "label": "New Hampshire", "tokens": ["New HEIGHTS", "nheasy.nh.gov"] },
+    "US-NJ": { "label": "New Jersey", "tokens": ["NJHelps", "njhelps.gov", "FAMIS"] },
+    "US-NM": { "label": "New Mexico", "tokens": ["ASPEN", "YES-NM", "yes.nm.gov"] },
+    "US-NV": { "label": "Nevada", "tokens": ["NOMADS", "Access Nevada", "accessnevada.dwss.nv.gov"] },
+    "US-NY": { "label": "New York", "tokens": ["myBenefits NY", "mybenefits.ny.gov", "ACCESS HRA", "WMS"] },
+    "US-OH": { "label": "Ohio", "tokens": ["Ohio Benefits", "benefits.ohio.gov"] },
+    "US-OK": { "label": "Oklahoma", "tokens": ["FACS", "OKDHSLive", "okdhslive.org"] },
+    "US-OR": { "label": "Oregon", "tokens": ["ONE Applicant Portal", "Oregon Eligibility System", "one.oregon.gov"] },
+    "US-PA": { "label": "Pennsylvania", "tokens": ["COMPASS", "eCIS", "compass.state.pa.us", "LIHEAP Cash Grant", "LIHEAP Crisis Grant", "Child Care Works", "Early Learning Resource Center"] },
+    "US-PR": { "label": "Puerto Rico", "tokens": ["ADSEF Digital", "SAIC", "serviciosenlinea.adsef.pr.gov", "Plan Vital", "Programa de Asistencia Nutricional", "Tarjeta de la Familia", "Junta Adjudicativa", "PSE-2", "ADSEF-126", "Reglamento 8684", "Reglamento 7653", "Reglamento 9491", "ases.pr.gov", "medicaid.pr.gov"] },
+    "US-RI": { "label": "Rhode Island", "tokens": ["UHIP", "RIBridges", "healthyrhode.ri.gov"] },
+    "US-SC": { "label": "South Carolina", "tokens": ["SC BRIDGES", "benefitsportal.scdhhs.gov"] },
+    "US-SD": { "label": "South Dakota", "tokens": ["SDWORKS", "sd.gov"] },
+    "US-TN": { "label": "Tennessee", "tokens": ["EBMS", "ACCENT", "onedhs.tn.gov"] },
+    "US-TX": { "label": "Texas", "tokens": ["YourTexasBenefits.com", "Your Texas Benefits", "TIERS"] },
+    "US-UT": { "label": "Utah", "tokens": ["eREP", "jobs.utah.gov"] },
+    "US-VA": { "label": "Virginia", "tokens": ["VaCMS", "CommonHelp", "commonhelp.virginia.gov"] },
+    "US-VI": { "label": "U.S. Virgin Islands", "tokens": ["VIBES", "VIMMIS", "Health PAS-Online", "dhs.vi.gov", "VIMAP", "Virgin Islands Medical Assistance Program", "Office of Hearings and Appeals"] },
+    "US-VT": { "label": "Vermont", "tokens": ["MyBenefits Vermont", "mybenefits.vt.gov", "BEACON"] },
+    "US-WA": { "label": "Washington", "tokens": ["Washington Connection", "washingtonconnection.org", "ACES"] },
+    "US-WI": { "label": "Wisconsin", "tokens": ["CWW", "CARES Worker Web", "access.wi.gov"] },
+    "US-WV": { "label": "West Virginia", "tokens": ["WV PATH", "WV NAVIGATOR", "wvpath.wv.gov"] },
+    "US-WY": { "label": "Wyoming", "tokens": ["WyACCESS", "EPICS", "wywes.wyo.gov"] }
+  },
+  "inlineGlosses": {
+    "en": [
+      ["Notice of Adverse Action", "letter before benefits are cut or stopped"],
+      ["assistance unit", "people counted together on your case"],
+      ["allotment", "monthly food benefit dollars"],
+      ["recertification", "benefit renewal"],
+      ["redetermination", "eligibility renewal check"],
+      ["over-issuance", "extra benefits the agency says must be paid back"],
+      ["overissuance", "extra benefits the agency says must be paid back"],
+      ["adjudication", "official decision on your case"],
+      ["ex parte renewal", "automatic renewal using records on file"]
+    ],
+    "es": [
+      ["unidad de asistencia", "las personas incluidas en su caso"],
+      ["emisión excesiva", "beneficios pagados de más que debe devolver"],
+      ["auxilio pendiente de apelación", "mantener sus beneficios mientras apela"],
+      ["renovación ex parte", "renovación automática con archivos que ya tiene la agencia"],
+      ["revalidación", "revisión para seguir con su ayuda"],
+      ["adjudicación", "decisión oficial sobre su caso"]
+    ]
+  },
+  "irsCodeTriggers": [
+    { "scenarioId": "schedule-3a", "pattern": "(?<![\\p{L}\\p{N}])(?:Schedule\\s+3-?A|Anexo\\s+3-?A|T\\.D\\.\\s*10064)(?![\\p{L}\\p{N}])" },
+    { "scenarioId": "cp75", "pattern": "(?<![\\p{L}\\p{N}])CP75A?(?![\\p{L}\\p{N}])" },
+    { "scenarioId": "5071c", "pattern": "(?<![\\p{L}\\p{N}])(?:5071C|4883C|5747C)(?![\\p{L}\\p{N}])" },
+    { "scenarioId": "cp12", "pattern": "(?<![\\p{L}\\p{N}])(?:CP11|CP12)(?![\\p{L}\\p{N}])" },
+    { "scenarioId": "cp79", "pattern": "(?<![\\p{L}\\p{N}])(?:CP79|(?:Form|Formulario)\\s+8862)(?![\\p{L}\\p{N}])" },
+    { "scenarioId": "ind-181-01", "pattern": "(?<![\\p{L}\\p{N}])IND-181(?:-01)?(?![\\p{L}\\p{N}])" },
+    { "scenarioId": "ind-031-04", "pattern": "(?<![\\p{L}\\p{N}])IND-031(?:-04)?(?![\\p{L}\\p{N}])" },
+    { "scenarioId": "seic-501-02", "pattern": "(?<![\\p{L}\\p{N}])(?:SEIC-F1040-501(?:-02)?|IND-517(?:-0[12])?)(?![\\p{L}\\p{N}])" }
+  ],
+  "samples": {
+    "snapEn": {
+      "labelEn": "SNAP cut notice (EN)",
+      "labelEs": "Aviso de corte SNAP (EN)",
+      "lang": "en",
+      "jurisdiction": "US-PA",
+      "text": "Case notice from eCIS: Pursuant to 7 CFR 273.13, this Notice of Adverse Action informs your assistance unit that your SNAP allotment of $312 will terminate subsequent to December 15, 2026 unless you furnish mandatory verification documentation prior to December 10, 2026. Upload proof in COMPASS or call 1-800-692-7462 to request a fair hearing and continued benefits."
+    },
+    "medicaidEn": {
+      "labelEn": "Medicaid renewal notice (EN)",
+      "labelEs": "Aviso de renovación Medicaid (EN)",
+      "lang": "en",
+      "jurisdiction": "US-CA",
+      "text": "Important Medicaid redetermination notice: Under 42 CFR 435.916 and 42 CFR Part 431, we could not complete an ex parte renewal from data on file. Submit proof in BenefitsCal prior to January 20, 2027 so your Medicaid coverage does not terminate after January 31, 2027. You may ask for a fair hearing."
+    },
+    "prPanEs": {
+      "labelEn": "Puerto Rico PAN letter (ES)",
+      "labelEs": "Carta del PAN de Puerto Rico (ES)",
+      "lang": "es",
+      "jurisdiction": "US-PR",
+      "text": "Notificación de Acción Tomada (Formulario PSE-2): a tenor con el Reglamento 8684 de ADSEF y 7 CFR 285.3, su ayuda del Programa de Asistencia Nutricional bajará de $280 a $165 después del 31 de diciembre de 2026 porque no recibimos verificación de ingresos antes del 20 de diciembre de 2026. Puede subir pruebas en ADSEF Digital o pedir una vista administrativa ante la Junta Adjudicativa para mantener sus beneficios mientras apela. Llame al 311 o al 1-800-981-7641 para intérprete gratis."
+    },
+    "irsCp75En": {
+      "labelEn": "IRS Notice CP75 (EN)",
+      "labelEs": "Aviso del IRS CP75 (EN)",
+      "lang": "en",
+      "jurisdiction": "US",
+      "text": "IRS Notice CP75: We are holding your Earned Income Tax Credit refund of $3,400 under 26 U.S.C. 32 while we verify your qualifying child. Send copies of the documents listed on Form 886-H-EIC within 30 days using the IRS Document Upload Tool at irs.gov/dut or by certified mail prior to January 28, 2027. Call 1-800-829-1040 if you need help."
+    }
+  }
+}

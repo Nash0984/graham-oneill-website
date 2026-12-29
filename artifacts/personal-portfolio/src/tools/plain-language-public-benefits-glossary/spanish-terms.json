@@ -1,0 +1,380 @@
+{
+  "snap-program": {
+    "plainTermEs": "ayuda mensual para comida en una tarjeta",
+    "definitionEs": "Programa federal que pone dinero cada mes en una tarjeta para comprar alimentos en tiendas.",
+    "exampleEs": "Si su hogar cumple con las reglas de ingresos, recibe dinero SNAP cada mes en su tarjeta EBT.",
+    "aliasesEs": ["estampillas de comida", "cupones", "comida"]
+  },
+  "snap-allotment": {
+    "plainTermEs": "dinero mensual para comida",
+    "definitionEs": "La cantidad de dólares de SNAP que su hogar recibe cada mes para comprar alimentos.",
+    "exampleEs": "Su carta dice que su ayuda mensual de SNAP será de $312.",
+    "aliasesEs": ["asignación", "monto mensual"]
+  },
+  "snap-assistance-unit": {
+    "plainTermEs": "las personas incluidas en su caso",
+    "definitionEs": "El grupo de personas en su hogar cuyas necesidades e ingresos se cuentan juntos en un caso de beneficios.",
+    "exampleEs": "Si vive con sus dos hijos y compran comida juntos, los tres forman parte del mismo caso.",
+    "aliasesEs": ["unidad de asistencia", "grupo del caso"]
+  },
+  "snap-household": {
+    "plainTermEs": "personas que viven, compran y cocinan juntas",
+    "definitionEs": "En SNAP, es el grupo de personas que comparten una casa y normalmente compran y preparan alimentos juntas.",
+    "exampleEs": "Un compañero de cuarto que compra y cocina su propia comida aparte suele ser otro hogar para SNAP.",
+    "aliasesEs": ["hogar SNAP"]
+  },
+  "snap-gross-income": {
+    "plainTermEs": "todos sus ingresos antes de impuestos",
+    "definitionEs": "El total de dinero que entra a su hogar antes de restar impuestos o gastos permitidos.",
+    "exampleEs": "Si su cheque muestra $1,200 antes de impuestos, ese monto es su ingreso bruto.",
+    "aliasesEs": ["ingreso bruto"]
+  },
+  "snap-net-income": {
+    "plainTermEs": "ingresos que quedan después de descuentos permitidos",
+    "definitionEs": "La cantidad de ingresos que cuenta para SNAP después de restar descuentos estándar y ciertos gastos de vivienda, cuidado o salud.",
+    "exampleEs": "Después de restar su renta y gastos de luz, su ingreso neto baja y su ayuda puede subir.",
+    "aliasesEs": ["ingreso neto"]
+  },
+  "countable-income": {
+    "plainTermEs": "dinero que el programa sí cuenta",
+    "definitionEs": "La parte de sus ingresos que la regla del programa usa para decidir si califica y cuánto recibirá.",
+    "exampleEs": "El salario de un trabajo suele ser ingreso contable para SNAP y Medicaid.",
+    "aliasesEs": ["ingreso contable"]
+  },
+  "snap-excluded-income": {
+    "plainTermEs": "dinero que no cuenta contra su ayuda",
+    "definitionEs": "Dinero que las reglas dejan fuera para que no reduzca su beneficio ni le impida calificar.",
+    "exampleEs": "Los reembolsos de impuestos federales no cuentan como ingreso cuando llegan.",
+    "aliasesEs": ["ingreso excluido"]
+  },
+  "snap-standard-utility-allowance": {
+    "plainTermEs": "monto fijo mensual por luz, gas o agua",
+    "definitionEs": "Una cantidad fija que usa su estado para contar sus gastos de servicios básicos en lugar de pedir cada recibo.",
+    "exampleEs": "Si paga calefacción o aire acondicionado, el estado suma la deducción estándar de servicios a su cálculo de SNAP.",
+    "aliasesEs": ["deducción de utilidades", "servicios básicos"]
+  },
+  "snap-bbce": {
+    "plainTermEs": "regla que sube los límites de ingresos y ahorros en algunos estados",
+    "definitionEs": "Una opción de SNAP que muchos estados usan para permitir que hogares con algo más de ingresos o ahorros también califiquen.",
+    "exampleEs": "Con esta regla, la mayoría de los estados revisa si su hogar recibe un servicio o folleto financiado por TANF.",
+    "aliasesEs": ["elegibilidad categórica amplia"]
+  },
+  "snap-expedited-processing": {
+    "plainTermEs": "revisión rápida en 7 días para comida urgente",
+    "definitionEs": "Un trámite más rápido para hogares con muy poco dinero o cuyos gastos mensuales de renta y servicios superan sus ingresos mensuales y efectivo.",
+    "exampleEs": "Si su hogar tiene menos de $100 en efectivo y casi no tuvo ingresos este mes, puede recibir SNAP en 7 días.",
+    "aliasesEs": ["SNAP urgente", "procesamiento expedito"]
+  },
+  "snap-certification-period": {
+    "plainTermEs": "los meses en que su ayuda está aprobada",
+    "definitionEs": "El plazo durante el cual recibe beneficios antes de tener que renovar su caso.",
+    "exampleEs": "Si su plazo de certificación es de 12 meses, tendrá que renovar antes de que termine el mes 12.",
+    "aliasesEs": ["período de certificación"]
+  },
+  "snap-recertification": {
+    "plainTermEs": "renovación de SNAP para seguir recibiendo comida",
+    "definitionEs": "La revisión periódica que hace la agencia para confirmar que su hogar sigue calificando para SNAP.",
+    "exampleEs": "Envíe su formulario de renovación antes de la fecha límite para evitar un corte en sus beneficios.",
+    "aliasesEs": ["recertificación", "renovar SNAP"]
+  },
+  "snap-issuance": {
+    "plainTermEs": "depósito de beneficios en su tarjeta o cuenta",
+    "definitionEs": "El momento en que la agencia pone sus dólares aprobados en su tarjeta EBT o los envía a su banco.",
+    "exampleEs": "Si su día de depósito es el 5 de cada mes, sus beneficios aparecen en la tarjeta ese día.",
+    "aliasesEs": ["emisión de beneficios"]
+  },
+  "snap-ebt": {
+    "plainTermEs": "su tarjeta electrónica de beneficios",
+    "definitionEs": "La tarjeta que funciona como débito para pagar comida autorizada en tiendas con sus fondos de SNAP.",
+    "exampleEs": "Nunca comparta el PIN de su tarjeta EBT ni responda mensajes de texto que lo pidan.",
+    "aliasesEs": ["tarjeta EBT", "transferencia electrónica"]
+  },
+  "snap-abawd": {
+    "plainTermEs": "regla de horas de trabajo y límite de meses para algunos adultos",
+    "definitionEs": "Un límite de tiempo de SNAP para adultos sin dependientes en el rango de edad vigente que no cumplan horas de trabajo o una exención.",
+    "exampleEs": "Una condición médica, embarazo o cuidar a un niño menor puede eximirle de este límite.",
+    "aliasesEs": ["límite de 3 meses", "requisito de trabajo SNAP"]
+  },
+  "snap-nomi": {
+    "plainTermEs": "carta que dice que faltó a su entrevista de SNAP",
+    "definitionEs": "Un aviso que envía la agencia cuando no se completó la entrevista en la fecha programada y le indica cómo reprogramarla.",
+    "exampleEs": "Si recibe un aviso de entrevista perdida, llame lo antes posible para agendar otra antes del día 30.",
+    "aliasesEs": ["entrevista perdida"]
+  },
+  "snap-verification": {
+    "plainTermEs": "prueba de los datos de su solicitud",
+    "definitionEs": "Documentos o registros que confirman ingresos, dirección, identidad o gastos cuando la agencia no puede verificarlos en sus archivos.",
+    "exampleEs": "Un talonario de pago o una carta de su empleador sirve como prueba de sus ingresos.",
+    "aliasesEs": ["verificación", "comprobantes", "documentos"]
+  },
+  "rule-ebt-card-lock": {
+    "plainTermEs": "opción para apagar y prender su tarjeta EBT",
+    "definitionEs": "Una función de seguridad en la aplicación oficial de su estado que bloquea compras hasta que usted la vuelva a encender.",
+    "exampleEs": "Apague su tarjeta EBT después de hacer compras y bloquee compras fuera de su estado si la app lo permite.",
+    "aliasesEs": ["bloquear tarjeta EBT", "candado EBT"]
+  },
+  "med-program": {
+    "plainTermEs": "seguro médico gratis o de bajo costo",
+    "definitionEs": "Programa público de salud para personas y familias que cumplen con las reglas de ingresos, edad, embarazo o discapacidad.",
+    "exampleEs": "Medicaid cubre visitas médicas, medicinas y hospitalizaciones para quienes califican.",
+    "aliasesEs": ["seguro médico público", "asistencia médica"]
+  },
+  "med-magi": {
+    "plainTermEs": "ingresos de su declaración de impuestos para Medicaid y CHIP",
+    "definitionEs": "La fórmula de ingresos basada en impuestos que usan muchos estados para revisar Medicaid, CHIP y créditos del mercado de salud.",
+    "exampleEs": "Con las reglas de Medicaid MAGI no se aplica límite de activos ni se cuenta el valor de un carro.",
+    "aliasesEs": ["ingreso bruto ajustado modificado"]
+  },
+  "med-renewal": {
+    "plainTermEs": "revisión para seguir con su seguro médico",
+    "definitionEs": "El chequeo regular que hace el estado para confirmar si usted y su familia siguen calificando para Medicaid o CHIP.",
+    "exampleEs": "Revise su correo y su cuenta en línea una vez al año para no perder su renovación de salud.",
+    "aliasesEs": ["renovación Medicaid", "revalidación"]
+  },
+  "med-ex-parte-renewal": {
+    "plainTermEs": "renovación automática con archivos que ya tiene la agencia",
+    "definitionEs": "Cuando el estado confirma su Medicaid o CHIP usando datos oficiales que ya existen, sin pedirle que llene ni devuelva un formulario.",
+    "exampleEs": "Según 42 CFR 435.916(a)(2), solo debe comunicarse si algún dato en la carta cambió.",
+    "aliasesEs": ["renovación ex parte", "renovación automática"]
+  },
+  "med-redetermination": {
+    "plainTermEs": "nueva revisión de su caso por un cambio",
+    "definitionEs": "Cuando la agencia vuelve a evaluar su elegibilidad porque cambió su ingreso, hogar o fecha de renovación.",
+    "exampleEs": "Si informa un trabajo nuevo, la agencia revisa si sigue calificando antes de hacer cualquier cambio.",
+    "aliasesEs": ["redeterminación"]
+  },
+  "med-prior-authorization": {
+    "plainTermEs": "permiso previo del plan médico antes de un cuidado",
+    "definitionEs": "La aprobación que su plan de salud exige antes de pagar ciertos medicamentos, estudios o tratamientos.",
+    "exampleEs": "Si su plan niega una autorización previa, puede apelar la decisión y pedir una audiencia.",
+    "aliasesEs": ["autorización previa", "preautorización"]
+  },
+  "med-medically-necessary": {
+    "plainTermEs": "cuidado necesario para su salud",
+    "definitionEs": "Servicios o medicinas que un médico indica para prevenir, detectar o tratar una enfermedad o lesión.",
+    "exampleEs": "Guarde la carta de su médico explicando por qué el tratamiento es médicamente necesario si decide apelar.",
+    "aliasesEs": ["necesidad médica"]
+  },
+  "med-mco": {
+    "plainTermEs": "plan médico de Medicaid",
+    "definitionEs": "La compañía de seguro de salud contratada por el estado para administrar sus doctores, hospitales y medicinas de Medicaid.",
+    "exampleEs": "Si no está de acuerdo con un servicio negado por su plan, primero revise el plazo para apelar ante el plan.",
+    "aliasesEs": ["organización de cuidado dirigido", "plan de salud"]
+  },
+  "med-chip": {
+    "plainTermEs": "seguro médico y dental gratis o de bajo costo para niños",
+    "definitionEs": "Programa para niños y adolescentes en familias cuyos ingresos son algo altos para Medicaid pero no alcanzan para un seguro privado.",
+    "exampleEs": "CHIP cubre consultas, vacunas, dentista y atención de emergencia para menores que califican.",
+    "aliasesEs": ["seguro para niños"]
+  },
+  "med-non-magi": {
+    "plainTermEs": "Medicaid para personas mayores, ciegas o con discapacidad",
+    "definitionEs": "Cobertura de Medicaid con reglas distintas de ingresos y ahorros para adultos mayores de 65 años o con discapacidad.",
+    "exampleEs": "A diferencia de Medicaid familiar, estas categorías suelen revisar el saldo en sus cuentas bancarias.",
+    "aliasesEs": ["Medicaid no MAGI", "cuidado a largo plazo"]
+  },
+  "fh-adverse-action": {
+    "plainTermEs": "decisión para bajar, pausar o terminar su ayuda",
+    "definitionEs": "Cualquier cambio oficial que reduce, suspende o cierra sus beneficios o niega una solicitud.",
+    "exampleEs": "Antes de un cambio negativo, la agencia debe enviarle una carta escrita con el motivo y la fecha.",
+    "aliasesEs": ["acción adversa"]
+  },
+  "fh-notice-of-adverse-action": {
+    "plainTermEs": "carta escrita antes de bajar o terminar su ayuda",
+    "definitionEs": "El aviso formal por escrito que explica qué cambiará, por qué, cuándo empieza y cómo apelar.",
+    "exampleEs": "Un mensaje de texto corto no reemplaza la carta escrita de acción adversa.",
+    "aliasesEs": ["aviso de acción adversa", "notificación escrita"]
+  },
+  "fh-notification-alert": {
+    "plainTermEs": "mensaje de texto o alerta automática",
+    "definitionEs": "Un recordatorio breve enviado por texto, correo o app que no reemplaza la carta oficial con sus derechos de apelación.",
+    "exampleEs": "Cuando reciba una alerta, entre a su portal oficial o revise su correo para leer la carta completa.",
+    "aliasesEs": ["alerta", "mensaje de texto"]
+  },
+  "fh-due-process": {
+    "plainTermEs": "su derecho legal a recibir aviso justo y apelar",
+    "definitionEs": "La protección constitucional y federal que exige aviso claro por escrito y oportunidad de una audiencia antes de quitarle ayuda.",
+    "exampleEs": "Si una carta omite el motivo o la fecha del cambio, puede señalar ese error en su apelación.",
+    "aliasesEs": ["debido proceso"]
+  },
+  "fh-fair-hearing": {
+    "plainTermEs": "audiencia imparcial para revisar su caso",
+    "definitionEs": "Una reunión oficial con una persona que no tomó la decisión original para revisar si la agencia aplicó bien las reglas.",
+    "exampleEs": "Puede pedir una audiencia imparcial por teléfono, por correo, en línea o en persona.",
+    "aliasesEs": ["vista administrativa", "apelación"]
+  },
+  "fh-continued-benefits": {
+    "plainTermEs": "mantener sus mismos beneficios mientras apela",
+    "definitionEs": "El derecho en muchos casos a seguir recibiendo su misma ayuda mientras espera el resultado si apela antes de la fecha del cambio.",
+    "exampleEs": "Tenga en cuenta que si pierde la audiencia, podría tener que devolver los beneficios recibidos durante la espera.",
+    "aliasesEs": ["beneficios continuos", "ayuda pendiente de apelación"]
+  },
+  "fh-reasonable-accommodation": {
+    "plainTermEs": "ayuda gratis por idioma o discapacidad",
+    "definitionEs": "Su derecho a pedir intérprete gratis, cartas traducidas, letra grande o cambios por discapacidad sin pagar nada.",
+    "exampleEs": "Las agencias no deben pedirle que un niño de su familia le sirva de intérprete.",
+    "aliasesEs": ["acomodo razonable", "intérprete gratis", "acceso lingüístico"]
+  },
+  "fh-over-issuance": {
+    "plainTermEs": "beneficios pagados de más que debe devolver",
+    "definitionEs": "Una reclamación donde la agencia dice que usted recibió más ayuda de la que le tocaba según las reglas.",
+    "exampleEs": "Tiene derecho a pedir que la agencia le muestre el cálculo exacto y a apelar el monto.",
+    "aliasesEs": ["sobrepago", "emisión excesiva"]
+  },
+  "fh-procedural-termination": {
+    "plainTermEs": "cierre del caso porque faltó un formulario o prueba",
+    "definitionEs": "Cuando la agencia cierra sus beneficios no porque gane demasiado dinero, sino porque no se registró un papel o entrevista.",
+    "exampleEs": "En Medicaid suele tener 90 días para enviar el formulario de renovación y reabrir el caso sin empezar de cero.",
+    "aliasesEs": ["terminación procesal", "cierre por papeleo"]
+  },
+  "fh-determination": {
+    "plainTermEs": "decisión oficial sobre su caso",
+    "definitionEs": "La respuesta escrita de la agencia aprobando, cambiando o negando su solicitud o renovación.",
+    "exampleEs": "Guarde copia de cada decisión escrita junto con la fecha en que llegó el sobre.",
+    "aliasesEs": ["determinación"]
+  },
+  "fh-adjudication": {
+    "plainTermEs": "resolución oficial de su caso o apelación",
+    "definitionEs": "El proceso mediante el cual un oficial decide formalmente si se aprueba o rechaza un caso o reclamo.",
+    "exampleEs": "Si su pantalla dice 'pendiente de adjudicación', todavía esperan revisar su información.",
+    "aliasesEs": ["adjudicación"]
+  },
+  "fh-intentional-program-violation": {
+    "plainTermEs": "romper las reglas del programa a propósito",
+    "definitionEs": "Dar datos falsos u ocultar información a propósito para obtener beneficios, o vender ayuda de comida intencionalmente.",
+    "exampleEs": "Una agencia necesita una audiencia, fallo judicial o formulario firmado antes de imponer esta sanción.",
+    "aliasesEs": ["violación intencional"]
+  },
+  "fh-disqualification": {
+    "plainTermEs": "quedar fuera de los beneficios por un tiempo",
+    "definitionEs": "Una sanción que impide que una persona reciba ayuda durante un período definido tras incumplir una regla.",
+    "exampleEs": "Revise siempre si el resto de los niños del hogar puede seguir recibiendo ayuda.",
+    "aliasesEs": ["descalificación"]
+  },
+  "tanf-program": {
+    "plainTermEs": "ayuda en efectivo para familias con niños",
+    "definitionEs": "Programa federal y estatal que da pagos mensuales en efectivo y apoyo laboral a familias con hijos menores y bajos ingresos.",
+    "exampleEs": "Cada estado pone sus propios montos y reglas de trabajo para TANF.",
+    "aliasesEs": ["asistencia temporal", "ayuda en efectivo"]
+  },
+  "tanf-sanction": {
+    "plainTermEs": "recorte o pausa en su efectivo por faltar a una regla de trabajo",
+    "definitionEs": "Reducción o suspensión de TANF cuando la agencia dice que faltó a una cita o requisito laboral sin justa causa.",
+    "exampleEs": "Si tuvo una emergencia médica o falta de cuidado infantil, pida que revisen si aplica justa causa.",
+    "aliasesEs": ["sanción TANF"]
+  },
+  "tanf-time-limited-benefits": {
+    "plainTermEs": "límite de meses de por vida para recibir TANF federal",
+    "definitionEs": "El máximo de meses (60 meses a nivel federal) que un adulto suele poder recibir ayuda en efectivo de TANF.",
+    "exampleEs": "Algunos estados tienen plazos más cortos o exenciones por dificultad o violencia familiar.",
+    "aliasesEs": ["reloj de 60 meses", "límite de tiempo TANF"]
+  },
+  "wic-program": {
+    "plainTermEs": "alimentos saludables para embarazadas, madres, bebés y niños pequeños",
+    "definitionEs": "Programa de nutrición que ofrece comida saludable, fórmula y apoyo de lactancia a familias elegibles con niños menores de 5 años.",
+    "exampleEs": "Si ya tiene Medicaid, SNAP o TANF, suele cumplir automáticamente el requisito de ingresos de WIC.",
+    "aliasesEs": ["nutrición WIC"]
+  },
+  "wic-adjunctive-eligibility": {
+    "plainTermEs": "cumplir el ingreso de WIC automáticamente si ya tiene Medicaid, SNAP o TANF",
+    "definitionEs": "Regla que le permite pasar el límite de ingresos de WIC mostrando su carta activa de otro programa.",
+    "exampleEs": "Lleve su tarjeta o carta de Medicaid a su cita de WIC.",
+    "aliasesEs": ["elegibilidad adjunta"]
+  },
+  "ssi-program": {
+    "plainTermEs": "ayuda en efectivo mensual para mayores, ciegos o personas con discapacidad",
+    "definitionEs": "Programa federal administrado por el Seguro Social para personas con ingresos y ahorros limitados.",
+    "exampleEs": "Puede calificar para SSI aunque nunca haya trabajado ni pagado impuestos de nómina.",
+    "aliasesEs": ["ingreso suplementario", "seguro suplementario"]
+  },
+  "sec8-hcv": {
+    "plainTermEs": "vale de vivienda Sección 8 que paga parte de la renta",
+    "definitionEs": "Programa donde la autoridad de vivienda paga directamente al dueño una parte de su alquiler mensual.",
+    "exampleEs": "Usted suele pagar cerca del 30% de sus ingresos ajustados para la renta.",
+    "aliasesEs": ["Sección 8", "vale de vivienda"]
+  },
+  "liheap-heating-cooling": {
+    "plainTermEs": "ayuda para pagar cuentas de luz, gas o calefacción",
+    "definitionEs": "Programa federal que ayuda a familias de bajos ingresos a cubrir facturas de energía o evitar cortes.",
+    "exampleEs": "Si le van a cortar la luz, pregunte por asistencia de crisis.",
+    "aliasesEs": ["subsidio de energía", "ayuda de luz"]
+  },
+  "ccdf-subsidy": {
+    "plainTermEs": "ayuda para pagar el cuidado de niños mientras trabaja o estudia",
+    "definitionEs": "Subvención que cubre gran parte del costo del cuidado infantil para padres trabajadores o estudiantes.",
+    "exampleEs": "La familia paga solo un copago ajustado a sus ingresos.",
+    "aliasesEs": ["subsidio de cuidado infantil", "subsidio de cuido infantil", "cuidado de niños"]
+  },
+  "tax-eitc": {
+    "plainTermEs": "crédito tributario reembolsable por ingresos del trabajo",
+    "definitionEs": "Un crédito federal de impuestos que reduce lo que debe o devuelve dinero en efectivo a trabajadores con ingresos bajos o moderados.",
+    "exampleEs": "Presentar una declaración gratis en VITA le ayuda a reclamar el EITC correctamente.",
+    "aliasesEs": ["crédito por ingreso del trabajo", "EITC"]
+  },
+  "tax-ctc": {
+    "plainTermEs": "crédito tributario por hijos que califican",
+    "definitionEs": "Un crédito federal que baja los impuestos o aumenta el reembolso para familias con hijos menores que cumplen las reglas.",
+    "exampleEs": "El niño debe cumplir reglas de edad, residencia y número de Seguro Social.",
+    "aliasesEs": ["crédito por hijos", "CTC"]
+  },
+  "tax-refundable-credit": {
+    "plainTermEs": "crédito de impuestos que puede devolverle efectivo aunque no deba impuestos",
+    "definitionEs": "A diferencia de un crédito que solo baja su deuda, un crédito reembolsable le paga la diferencia como reembolso.",
+    "exampleEs": "El EITC y parte del Crédito por Hijos son reembolsables si cumple todos los requisitos.",
+    "aliasesEs": ["crédito reembolsable"]
+  },
+  "tax-notice-cp75": {
+    "plainTermEs": "carta del IRS pidiendo pruebas para su EITC antes de pagar su reembolso",
+    "definitionEs": "Aviso donde el IRS retiene parte del reembolso mientras usted envía pruebas de que el niño vivió con usted.",
+    "exampleEs": "Tiene 30 días para subir copias claras en irs.gov/dut o enviarlas por correo certificado.",
+    "aliasesEs": ["aviso CP75", "auditoría EITC"]
+  },
+  "rule-schedule-3-a": {
+    "plainTermEs": "formulario de impuestos sobre ciudadanía o estatus para reembolsos",
+    "definitionEs": "Anexo nuevo del IRS que pregunta si usted o su cónyuge es ciudadano, nacional o extranjero calificado para cobrar la parte reembolsable de ciertos créditos.",
+    "exampleEs": "El propio contribuyente responde esta pregunta bajo pena de perjurio.",
+    "aliasesEs": ["Anexo 3-A", "Schedule 3-A"]
+  },
+  "vita-program": {
+    "plainTermEs": "ayuda gratis para preparar impuestos por voluntarios certificados",
+    "definitionEs": "Programa apoyado por el IRS donde voluntarios entrenados preparan y revisan su declaración sin cobrar.",
+    "exampleEs": "Un segundo voluntario revisa su declaración antes de enviarla electrónicamente.",
+    "aliasesEs": ["impuestos gratis", "VITA"]
+  },
+  "vita-form-8879": {
+    "plainTermEs": "formulario que firma para autorizar el envío electrónico",
+    "definitionEs": "Documento que da permiso al sitio de impuestos para transmitir su declaración ya terminada al IRS.",
+    "exampleEs": "No es obligatorio firmar un consentimiento para compartir sus datos con otros servicios para poder presentar su declaración.",
+    "aliasesEs": ["Formulario 8879"]
+  },
+  "vita-irc-7216-consent": {
+    "plainTermEs": "permiso opcional para usar o compartir sus datos tributarios",
+    "definitionEs": "Consentimiento aparte que decide si un preparador puede usar o compartir su información fiscal para otros servicios o ayudas.",
+    "exampleEs": "Puede decir que no a este permiso y aun así presentar sus impuestos gratis.",
+    "aliasesEs": ["sección 7216", "consentimiento 7216"]
+  },
+  "vita-ip-pin": {
+    "plainTermEs": "código secreto de 6 dígitos del IRS contra robo de identidad",
+    "definitionEs": "Un número que el IRS asigna cada año para evitar que otra persona presente una declaración con su Seguro Social.",
+    "exampleEs": "Guarde la carta CP01A del IRS cada enero porque necesitará esos 6 dígitos para presentar.",
+    "aliasesEs": ["PIN de protección de identidad", "IP PIN"]
+  },
+  "cross-poverty-guidelines": {
+    "plainTermEs": "línea oficial de ingresos usada para muchos programas",
+    "definitionEs": "Las tablas federales anuales por tamaño de hogar que ayudan a fijar los límites de Medicaid, CHIP, SNAP y WIC.",
+    "exampleEs": "Alaska y Hawái tienen líneas más altas que los 48 estados contiguos y Washington, D.C.",
+    "aliasesEs": ["nivel federal de pobreza", "FPL"]
+  },
+  "snap-puerto-rico-nap": {
+    "plainTermEs": "ayuda de alimentos en Puerto Rico (PAN / NAP)",
+    "definitionEs": "Programa de asistencia nutricional de Puerto Rico operado por ADSEF en lugar del SNAP estatal.",
+    "exampleEs": "Las apelaciones del PAN en Puerto Rico siguen el reglamento de ADSEF, no 7 CFR Parte 273.",
+    "aliasesEs": ["PAN", "NAP Puerto Rico"]
+  },
+  "pr-pan-benefit": {
+    "plainTermEs": "dinero mensual de alimentos del PAN en Puerto Rico",
+    "definitionEs": "Beneficio mensual del Programa de Asistencia Nutricional depositado en la Tarjeta de la Familia en Puerto Rico.",
+    "exampleEs": "Revise su balance y cartas oficiales en ADSEF Digital.",
+    "aliasesEs": ["Tarjeta de la Familia", "beneficio PAN"]
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "legaleseTermsEs": [
+    {
+      "term": "mediante la presente",
+      "suggestionEn": "Say 'con esta carta', or delete it.",
+      "suggestionEs": "Diga 'con esta carta', o elimine la frase."
+    },
+    {
+      "term": "por este medio",
+      "suggestionEn": "Say 'con esta carta', or delete it.",
+      "suggestionEs": "Diga 'con esta carta', o elimine la frase."
+    },
+    {
+      "term": "de conformidad con",
+      "suggestionEn": "Say 'según'.",
+      "suggestionEs": "Diga 'según'."
+    },
+    {
+      "term": "a tenor con",
+      "suggestionEn": "Say 'según'.",
+      "suggestionEs": "Diga 'según'."
+    },
+    {
+      "term": "conforme a lo dispuesto en",
+      "suggestionEn": "Say 'según'.",
+      "suggestionEs": "Diga 'según'."
+    },
+    {
+      "term": "según lo dispuesto en",
+      "pattern": "(?<![\\p{L}\\p{N}])seg[uú]n\\s+lo\\s+dispuesto\\s+en(?![\\p{L}\\p{N}])",
+      "suggestionEn": "Say 'según'.",
+      "suggestionEs": "Diga 'según'."
+    },
+    {
+      "term": "en cumplimiento con",
+      "suggestionEn": "Say 'según'.",
+      "suggestionEs": "Diga 'según'."
+    },
+    {
+      "term": "por conducto de",
+      "suggestionEn": "Say 'por'.",
+      "suggestionEs": "Diga 'por'."
+    },
+    {
+      "term": "con el fin de",
+      "suggestionEn": "Say 'para'.",
+      "suggestionEs": "Diga 'para'."
+    },
+    {
+      "term": "con el propósito de",
+      "pattern": "(?<![\\p{L}\\p{N}])con\\s+el\\s+prop[oó]sito\\s+de(?![\\p{L}\\p{N}])",
+      "suggestionEn": "Say 'para'.",
+      "suggestionEs": "Diga 'para'."
+    },
+    {
+      "term": "a fin de",
+      "suggestionEn": "Say 'para'.",
+      "suggestionEs": "Diga 'para'."
+    },
+    {
+      "term": "hacer entrega de",
+      "suggestionEn": "Say 'entregar'.",
+      "suggestionEs": "Diga 'entregar'."
+    },
+    {
+      "term": "efectuar el pago de",
+      "suggestionEn": "Say 'pagar'.",
+      "suggestionEs": "Diga 'pagar'."
+    },
+    {
+      "term": "interponer un recurso de apelación",
+      "pattern": "(?<![\\p{L}\\p{N}])interponer\\s+un\\s+recurso\\s+de\\s+apelaci[oó]n(?![\\p{L}\\p{N}])",
+      "suggestionEn": "Say 'apelar'.",
+      "suggestionEs": "Diga 'apelar'."
+    },
+    {
+      "term": "radicar una querella de apelación",
+      "pattern": "(?<![\\p{L}\\p{N}])radicar\\s+una\\s+querella\\s+de\\s+apelaci[oó]n(?![\\p{L}\\p{N}])",
+      "suggestionEn": "Say 'presentar una apelación'.",
+      "suggestionEs": "Diga 'presentar una apelación'."
+    },
+    {
+      "term": "al amparo de",
+      "pattern": "(?<![\\p{L}\\p{N}])al\\s+amparo\\s+de(?:l)?(?![\\p{L}\\p{N}])",
+      "suggestionEn": "Say 'según' ('según la ley' or 'según el reglamento').",
+      "suggestionEs": "Diga 'según' ('según la ley' o 'según el reglamento')."
+    },
+    {
+      "term": "a partir del",
+      "suggestionEn": "Say 'desde el', as in 'desde el 1 de enero'.",
+      "suggestionEs": "Diga 'desde el', por ejemplo 'desde el 1 de enero'."
+    },
+    {
+      "term": "en lo sucesivo",
+      "suggestionEn": "Say 'de ahora en adelante', or give the start date.",
+      "suggestionEs": "Diga 'de ahora en adelante', o indique la fecha exacta."
+    },
+    {
+      "term": "de no recibir respuesta",
+      "suggestionEn": "Say 'si no responde antes del [fecha]' and state what happens next.",
+      "suggestionEs": "Diga 'si no responde antes del [fecha]' e indique qué pasará después."
+    },
+    {
+      "term": "incumplimiento",
+      "suggestionEn": "Say what did not happen, such as 'no envió los documentos' or 'no completó las horas'.",
+      "suggestionEs": "Diga qué no ocurrió, por ejemplo 'no envió los documentos' o 'no completó las horas'."
+    },
+    {
+      "term": "emisión excesiva",
+      "pattern": "(?<![\\p{L}\\p{N}])emisi[oó]n\\s+excesiva(?![\\p{L}\\p{N}])",
+      "suggestionEn": "Say 'beneficios pagados de más que debe devolver'.",
+      "suggestionEs": "Diga 'beneficios pagados de más que debe devolver'."
+    },
+    {
+      "term": "auxilio pendiente de apelación",
+      "pattern": "(?<![\\p{L}\\p{N}])auxilio\\s+pendiente\\s+de\\s+apelaci[oó]n(?![\\p{L}\\p{N}])",
+      "suggestionEn": "Say 'mantener sus beneficios mientras apela'.",
+      "suggestionEs": "Diga 'mantener sus beneficios mientras apela'."
+    },
+    {
+      "term": "parte agraviada",
+      "suggestionEn": "Say 'usted' or 'la persona que no está de acuerdo con la decisión'.",
+      "suggestionEs": "Diga 'usted' o 'la persona que no está de acuerdo con la decisión'."
+    },
+    {
+      "term": "unidad de asistencia",
+      "suggestionEn": "Say 'las personas incluidas en su caso' or 'su hogar'.",
+      "suggestionEs": "Diga 'las personas incluidas en su caso' o 'su hogar'."
+    },
+    {
+      "term": "so pena de",
+      "suggestionEn": "State plainly what happens next, such as 'si no envía la prueba, su ayuda terminará el [fecha]'.",
+      "suggestionEs": "Diga claramente qué pasará, por ejemplo 'si no envía la prueba, su ayuda terminará el [fecha]'."
+    },
+    {
+      "term": "sin perjuicio de",
+      "suggestionEn": "State directly what right remains, such as 'usted todavía puede apelar'.",
+      "suggestionEs": "Diga directamente qué derecho sigue vigente, por ejemplo 'usted todavía puede apelar'."
+    },
+    {
+      "term": "estimado beneficiario",
+      "pattern": "(?<![\\p{L}\\p{N}])estimad[oa]s?\\s+(?:beneficiari[oa]s?|solicitantes?|participantes?)(?![\\p{L}\\p{N}])",
+      "suggestionEn": "Use the resident's name, or start directly with the main message.",
+      "suggestionEs": "Use el nombre de la persona o empiece directamente con el mensaje principal."
+    }
+  ],
+  "inflectedSubstitutionsEs": [
+    {
+      "from": "mediante la presente",
+      "to": "con esta carta",
+      "grammar": "fixed_phrase"
+    },
+    {
+      "from": "por este medio",
+      "to": "con esta carta",
+      "grammar": "fixed_phrase"
+    },
+    {
+      "from": "conforme a lo dispuesto en",
+      "to": "según",
+      "grammar": "preposition"
+    },
+    {
+      "from": "según lo dispuesto en",
+      "pattern": "seg[uú]n\\s+lo\\s+dispuesto\\s+en",
+      "to": "según",
+      "grammar": "preposition"
+    },
+    {
+      "from": "de conformidad con",
+      "to": "según",
+      "grammar": "preposition"
+    },
+    {
+      "from": "a tenor con",
+      "to": "según",
+      "grammar": "preposition"
+    },
+    {
+      "from": "en cumplimiento con",
+      "to": "según",
+      "grammar": "preposition"
+    },
+    {
+      "from": "por conducto de",
+      "to": "por",
+      "grammar": "preposition"
+    },
+    {
+      "from": "con el fin de",
+      "to": "para",
+      "grammar": "preposition"
+    },
+    {
+      "from": "con el propósito de",
+      "pattern": "con\\s+el\\s+prop[oó]sito\\s+de",
+      "to": "para",
+      "grammar": "preposition"
+    },
+    {
+      "from": "a fin de",
+      "to": "para",
+      "grammar": "preposition"
+    },
+    {
+      "from": "hacer entrega de",
+      "to": "entregar",
+      "grammar": "verb_phrase"
+    },
+    {
+      "from": "efectuar el pago de",
+      "to": "pagar",
+      "grammar": "verb_phrase"
+    },
+    {
+      "from": "interponer un recurso de apelación",
+      "pattern": "interponer\\s+un\\s+recurso\\s+de\\s+apelaci[oó]n",
+      "to": "apelar",
+      "grammar": "verb_phrase"
+    },
+    {
+      "from": "radicar una querella de apelación",
+      "pattern": "radicar\\s+una\\s+querella\\s+de\\s+apelaci[oó]n",
+      "to": "presentar una apelación",
+      "grammar": "verb_phrase"
+    }
+  ]
+}
