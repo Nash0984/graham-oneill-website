@@ -27,9 +27,9 @@ test('each note has its own page, route, link preview and sitemap entry, and old
     'checks-to-write-into-a-vendor-contract',
     'test-cases-for-missing-wages-in-snap-and-medicaid',
     'international-lessons-on-benefits-ai-and-data-security',
-    'ai-oversight-and-shared-infrastructure-in-tax-filing',
+    'ai-oversight-and-review-capacity-in-tax-filing',
     'snap-cost-shifts-sampling-noise-and-asset-tests',
-    'snap-paperwork-error-rates-and-fair-hearing-rights',
+    'snap-paperwork-and-fair-hearing-rights',
   ]);
   for (const { slug, title } of NOTES) {
     const path = notePath(slug);
@@ -208,18 +208,19 @@ test('the field note on lessons from abroad is plain ASCII, links the firm\'s gu
   ]) assert.ok(prose.includes(fact), fact);
 });
 
-test('the three December 2026 Drive-inspired notes are plain ASCII and keep their sourced facts and caveats', () => {
+test('the three December 2026 Drive-inspired notes and moved sections are plain ASCII and keep their sourced facts and caveats', () => {
   const checks = [
     [
-      'ai-oversight-and-shared-infrastructure-in-tax-filing',
+      'ai-oversight-and-review-capacity-in-tax-filing',
       'aiOversightTax',
       [
         "It isn't a position of the committee or the IRS.",
-        '582 calendar days against a 120-day target',
-        '36.7% (103 of 281)',
-        '<code>ComputedCreditAmt</code>',
-        '<code>PRWORARefundableAmt</code>',
-        '<code>26 U.S.C. 6695(g)</code>',
+        'TIGTA Report 2025-308-020',
+        '(May 9, 2025)',
+        '$11.2 billion',
+        '$12.3 billion',
+        '676 days',
+        '53% between FY 2023 and FY 2024',
       ],
     ],
     [
@@ -227,6 +228,9 @@ test('the three December 2026 Drive-inspired notes are plain ASCII and keep thei
       'snapCostShifts',
       [
         '$2.602 billion',
+        'In my 5,000-draw simulation',
+        'nearly 9 in 10 simulated years',
+        'missing DC data and unreported non-fraud claims in Rhode Island',
         '170,234 claims (44.4% by count)',
         '0.46%',
         '8.16%',
@@ -235,13 +239,13 @@ test('the three December 2026 Drive-inspired notes are plain ASCII and keep thei
       ],
     ],
     [
-      'snap-paperwork-error-rates-and-fair-hearing-rights',
+      'snap-paperwork-and-fair-hearing-rights',
       'snapPaperworkRights',
       [
-        '10.62%',
-        '7 CFR 273.15',
+        '7 CFR 273.2',
+        '7 CFR 273.15(h)',
+        'orally (by phone or in person) or in writing',
         'within 90 days',
-        "doesn't prove the asset test caused the difference",
       ],
     ],
   ];
@@ -256,5 +260,17 @@ test('the three December 2026 Drive-inspired notes are plain ASCII and keep thei
       assert.ok(prose.includes(fact), `${slug} missing: ${fact}`);
     }
   }
+  const oversight = noteSource('ai-oversight-and-review-capacity-in-tax-filing');
+  assert.doesNotMatch(oversight, /582 calendar days|257,000|August 2025|<code>ComputedCreditAmt<\/code>/);
+  const paperwork = noteSource('snap-paperwork-and-fair-hearing-rights');
+  assert.doesNotMatch(paperwork, /7\.22%|10\.58%|10\.62%|10 of the 53/);
+  const etaac = noteSource('electronic-tax-administration-and-fed-state-data').replace(/\s+/g, ' ');
+  assert.ok(etaac.includes('36.7% (103 of 281)'));
+  assert.ok(etaac.includes('0 for 13'));
+  assert.ok(etaac.includes('0 for 4'));
+  const td = noteSource('filing-season-2027-and-td-10064').replace(/\s+/g, ' ');
+  assert.ok(td.includes('26 U.S.C. 6695(g)'));
+  assert.ok(td.includes('separate the computed federal credit amount'));
+  assert.doesNotMatch(td, /<code>ComputedCreditAmt<\/code>|<code>PRWORARefundableAmt<\/code>/);
 });
 

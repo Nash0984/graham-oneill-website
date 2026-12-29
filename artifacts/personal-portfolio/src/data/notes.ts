@@ -106,11 +106,11 @@ export const NOTES = [
     basedOn: { date: 'December 2026', material: 'our research on benefits, AI and security in other countries' },
   },
   {
-    slug: 'ai-oversight-and-shared-infrastructure-in-tax-filing',
-    title: 'AI Oversight and Shared Infrastructure in Tax Filing',
+    slug: 'ai-oversight-and-review-capacity-in-tax-filing',
+    title: 'AI Oversight and Review Capacity in Tax Filing',
     kind: 'Essay',
-    summary: 'Why scaling automated refund holds without staffed review queues backfires, and the shared tax-filing systems that matter more than the front-end site.',
-    basedOn: { date: 'December 2026', material: 'my review of public IRS oversight reports and 20 years of ETAAC recommendations' },
+    summary: 'Why scaling automated refund holds while IRS review queues shrink harms eligible filers, and three preconditions before expanding compliance AI.',
+    basedOn: { date: 'December 2026', material: 'my review of public IRS, GAO, TIGTA, IRSAC and ETAAC oversight reports' },
   },
   {
     slug: 'snap-cost-shifts-sampling-noise-and-asset-tests',
@@ -120,11 +120,11 @@ export const NOTES = [
     basedOn: { date: 'December 2026', material: 'my 53-jurisdiction SNAP payment error rate and verification study' },
   },
   {
-    slug: 'snap-paperwork-error-rates-and-fair-hearing-rights',
-    title: 'SNAP Paperwork, Error Rates and Fair Hearing Rights',
+    slug: 'snap-paperwork-and-fair-hearing-rights',
+    title: 'SNAP Paperwork and Fair Hearing Rights',
     kind: 'Explainer',
-    summary: 'A plain-language guide to what SNAP error rates measure, which papers an office must check, and how to ask for a fair hearing within 90 days.',
-    basedOn: { date: 'December 2026', material: 'a plain-language resident summary of my SNAP verification and error-rate study' },
+    summary: 'A plain-language guide to which papers a SNAP office must verify, what to do if you cannot get a document, and how to request a fair hearing within 90 days.',
+    basedOn: { date: 'December 2026', material: 'a plain-language resident guide to SNAP verification rules and fair hearing rights' },
   },
 ] as const satisfies readonly Note[];
 
@@ -259,6 +259,7 @@ export const SOURCES = {
   kffSnapBenefits: 'https://www.kff.org/state-health-policy-data/state-indicator/total-snap-program-benefits/',
   snapQcOverview: 'https://www.fna.usda.gov/snap/qc',
   snapStateDirectory: 'https://www.fna.usda.gov/snap/state-directory',
+  irc6695: 'https://www.govinfo.gov/link/uscode/26/6695',
 } as const;
 
 /** The CFR titles the pieces cite: SNAP rules, Medicaid rules and the federal employee selection guidelines. */

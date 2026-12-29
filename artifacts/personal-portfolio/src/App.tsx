@@ -35,9 +35,9 @@ const ChecksToWriteIntoAVendorContract = lazy(() => import('@/pages/notes/checks
 const TestCasesForMissingWages = lazy(() => import('@/pages/notes/test-cases-for-missing-wages-in-snap-and-medicaid'));
 const InternationalLessons = lazy(() => import('@/pages/notes/international-lessons-on-benefits-ai-and-data-security'));
 const ElectronicTaxAdministrationAndFedStateData = lazy(() => import('@/pages/notes/electronic-tax-administration-and-fed-state-data'));
-const AiOversightAndSharedInfrastructureInTaxFiling = lazy(() => import('@/pages/notes/ai-oversight-and-shared-infrastructure-in-tax-filing'));
+const AiOversightAndReviewCapacityInTaxFiling = lazy(() => import('@/pages/notes/ai-oversight-and-review-capacity-in-tax-filing'));
 const SnapCostShiftsSamplingNoiseAndAssetTests = lazy(() => import('@/pages/notes/snap-cost-shifts-sampling-noise-and-asset-tests'));
-const SnapPaperworkErrorRatesAndFairHearingRights = lazy(() => import('@/pages/notes/snap-paperwork-error-rates-and-fair-hearing-rights'));
+const SnapPaperworkAndFairHearingRights = lazy(() => import('@/pages/notes/snap-paperwork-and-fair-hearing-rights'));
 
 type PublicPath = keyof typeof PORTFOLIO_METADATA.pages;
 
@@ -77,9 +77,9 @@ const pages = {
   '/notes/checks-to-write-into-a-vendor-contract': ChecksToWriteIntoAVendorContract,
   '/notes/test-cases-for-missing-wages-in-snap-and-medicaid': TestCasesForMissingWages,
   '/notes/international-lessons-on-benefits-ai-and-data-security': InternationalLessons,
-  '/notes/ai-oversight-and-shared-infrastructure-in-tax-filing': AiOversightAndSharedInfrastructureInTaxFiling,
+  '/notes/ai-oversight-and-review-capacity-in-tax-filing': AiOversightAndReviewCapacityInTaxFiling,
   '/notes/snap-cost-shifts-sampling-noise-and-asset-tests': SnapCostShiftsSamplingNoiseAndAssetTests,
-  '/notes/snap-paperwork-error-rates-and-fair-hearing-rights': SnapPaperworkErrorRatesAndFairHearingRights,
+  '/notes/snap-paperwork-and-fair-hearing-rights': SnapPaperworkAndFairHearingRights,
   '/publications': Publications,
   '/resume': Resume,
   '/contact': Contact,

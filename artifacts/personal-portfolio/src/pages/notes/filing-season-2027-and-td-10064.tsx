@@ -41,7 +41,7 @@ export default function FilingSeason2027AndTd10064() {
   return (
     <NotePage
       slug="filing-season-2027-and-td-10064"
-      checkedOn="December 26, 2026"
+      checkedOn="December 28, 2026"
       lede="A rule Treasury published on December 23, 2026 will make some people's tax refunds smaller this filing season. Others may give up credits they can still get because the rule is confusing. Free tax sites and agencies can help prevent that second loss."
       sources={[
         <Cite href={SOURCES.td10064}>Treasury and IRS, T.D. 10064, 91 FR 85190-85212 (December 23, 2026)</Cite>,
@@ -53,11 +53,13 @@ export default function FilingSeason2027AndTd10064() {
         <Cite href={sourceFor('form-1040-draft-instructions').url}>{sourceFor('form-1040-draft-instructions').label}</Cite>,
         <Cite href={SOURCES.formW42027}>IRS, 2027 Form W-4, Employee's Withholding Certificate</Cite>,
         <Cite href={SOURCES.usc26Section6409}>26 U.S.C. 6409, refunds disregarded in federally funded programs</Cite>,
+        <Cite href={SOURCES.irc6695}>26 U.S.C. 6695(g), tax preparer due diligence</Cite>,
       ]}
       reading={[
         { label: 'Benefits by Immigration Status', href: '/tools/benefits-by-immigration-status' },
         APS_GUIDE.prworaReadiness,
         readingFor('missing-is-not-no'),
+        readingFor('ai-oversight-and-review-capacity-in-tax-filing'),
       ]}
     >
       <p>
@@ -114,9 +116,19 @@ export default function FilingSeason2027AndTd10064() {
       <h2 id="what-agencies-should-put-in-writing">Guidance for tax and benefits agencies</h2>
       <ul>
         <li>
-          <strong>Tax agencies:</strong> if your credit is a share of a federal credit, say which federal amount it
-          follows, the credit allowed or the amount refunded. Treasury left that question to you
-          (<Cite href={SOURCES.td10064}>91 FR 85198</Cite>).
+          <strong>Tax agencies and electronic filing schemas:</strong> if your credit is a share of a federal credit,
+          say which federal amount it follows, the credit allowed or the amount refunded. Treasury left that question to
+          you (<Cite href={SOURCES.td10064}>91 FR 85198</Cite>). To keep jurisdictions from accidentally cutting
+          credits their own laws still authorize, the IRS should separate the computed federal credit amount from the
+          restricted federal refundable payout in Modernized e-File (MeF) XML schemas rather than collapsing both into
+          one reduced line.
+        </li>
+        <li>
+          <strong>IRS cure notices and preparer safe harbor:</strong> pair every hold under the rule with an
+          error-specific plain-language notice telling the filer what to send next, and give Volunteer Income Tax
+          Assistance (VITA) and Tax Counseling for the Elderly (TCE) volunteers a good-faith attestation safe harbor
+          under <Cite href={SOURCES.irc6695}>26 U.S.C. 6695(g)</Cite> so preparers are not turned into immigration
+          reviewers.
         </li>
         <li>
           <strong>Benefits agencies:</strong> tell workers this rule changes tax refunds, not who can get SNAP, Medicaid

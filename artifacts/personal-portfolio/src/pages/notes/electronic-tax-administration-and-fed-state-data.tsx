@@ -5,7 +5,7 @@ export default function ElectronicTaxAdministrationAndFedStateData() {
   return (
     <NotePage
       slug="electronic-tax-administration-and-fed-state-data"
-      checkedOn="December 25, 2026"
+      checkedOn="December 28, 2026"
       lede="In 2007 the committee that advises the IRS on electronic filing asked for fewer rejected returns. In 2026 it asked again. Late data for state tax agencies has come up again and again too. People waiting on a refund pay for both delays."
       sources={[
         <Cite href={SOURCES.etaacPub3415}>ETAAC, Annual Report to Congress, Publication 3415 (June 2026)</Cite>,
@@ -22,6 +22,7 @@ export default function ElectronicTaxAdministrationAndFedStateData() {
       ]}
       reading={[
         readingFor('filing-season-2027-and-td-10064'),
+        readingFor('ai-oversight-and-review-capacity-in-tax-filing'),
         readingFor('missing-is-not-no'),
       ]}
     >
@@ -69,6 +70,31 @@ export default function ElectronicTaxAdministrationAndFedStateData() {
         Benefits agencies get narrower income data under a different paragraph
         (<Cite href={SOURCES.irc6103}>6103(l)(7)</Cite>).
       </p>
+
+      <h2 id="shared-systems-underneath-filing">Shared systems underneath any filing site</h2>
+      <p>
+        Debates over Direct File versus Free File focus on who operates the website a taxpayer sees. Twenty years of
+        public ETAAC reports tell a different story: by my count, only 36.7% (103 of 281) of recommendations from 2007
+        through 2026 were fully implemented (39.2% excluding 2026 items). What stalls for six to eighteen years are the
+        shared systems underneath every filing option: 0 for 13 on modern federal-state tax data APIs and 0 for 4 on
+        real-time Electronic Filing Identification Number (EFIN) and Preparer Tax Identification Number (PTIN) checks.
+      </p>
+      <p>Four shared investments help every filer regardless of which software they pick:</p>
+      <ul>
+        <li>
+          On-demand federal-state tax data APIs under <Cite href={SOURCES.irc6103}>26 U.S.C. 6103</Cite>, replacing bulk
+          batch file copies with narrow, logged queries and timely January 31 1099 delivery.
+        </li>
+        <li>
+          Taxpayer-authorized export of IRS-verified W-2, 1099 and withholding records into any filing tool, from VITA
+          sites to commercial software.
+        </li>
+        <li>Real-time EFIN and PTIN validation to stop fraudulent transmitters at intake.</li>
+        <li>
+          Shared in-person identity verification so a check completed at a partner tax agency, VITA site or Certifying
+          Acceptance Agent clears an IRS hold without forcing families into one federal queue.
+        </li>
+      </ul>
 
       <h2 id="who-pays-for-the-delay">Cost to taxpayers</h2>
       <p>

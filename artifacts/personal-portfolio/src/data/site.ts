@@ -122,9 +122,9 @@ export const META = {
       'Four lessons from Estonia, Singapore, South Korea, Canada and others for US benefits offices, after the December 2026 attack on Kansas unemployment records.',
   },
   aiOversightTax: {
-    title: note('ai-oversight-and-shared-infrastructure-in-tax-filing').title,
+    title: note('ai-oversight-and-review-capacity-in-tax-filing').title,
     description:
-      'Why scaling automated refund holds without staffed review queues backfires, and the shared tax-filing systems that matter more than the front-end site.',
+      'Why scaling automated refund holds while IRS review queues shrink harms eligible filers, and three preconditions before expanding compliance AI.',
   },
   snapCostShifts: {
     title: note('snap-cost-shifts-sampling-noise-and-asset-tests').title,
@@ -132,9 +132,9 @@ export const META = {
       'How P.L. 119-21 and H.R. 11270 shift SNAP costs to agencies, how QC sampling noise and agency errors work, and why ending BBCE can raise error rates.',
   },
   snapPaperworkRights: {
-    title: note('snap-paperwork-error-rates-and-fair-hearing-rights').title,
+    title: note('snap-paperwork-and-fair-hearing-rights').title,
     description:
-      'A plain-language guide to what SNAP error rates measure, which papers an office must check, and how to ask for a fair hearing within 90 days.',
+      'A plain-language guide to which papers a SNAP office must verify, what to do if you cannot get a document, and how to request a fair hearing within 90 days.',
   },
   resume: {
     title: 'Resume',
@@ -190,9 +190,9 @@ export const PORTFOLIO_METADATA = {
     '/notes/checks-to-write-into-a-vendor-contract': withSiteTitle(META.checksToWriteIntoAVendorContract),
     '/notes/test-cases-for-missing-wages-in-snap-and-medicaid': withSiteTitle(META.testCasesForMissingWages),
     '/notes/international-lessons-on-benefits-ai-and-data-security': withSiteTitle(META.internationalLessons),
-    '/notes/ai-oversight-and-shared-infrastructure-in-tax-filing': withSiteTitle(META.aiOversightTax),
+    '/notes/ai-oversight-and-review-capacity-in-tax-filing': withSiteTitle(META.aiOversightTax),
     '/notes/snap-cost-shifts-sampling-noise-and-asset-tests': withSiteTitle(META.snapCostShifts),
-    '/notes/snap-paperwork-error-rates-and-fair-hearing-rights': withSiteTitle(META.snapPaperworkRights),
+    '/notes/snap-paperwork-and-fair-hearing-rights': withSiteTitle(META.snapPaperworkRights),
     '/publications': withSiteTitle(META.publications),
     '/resume': withSiteTitle(META.resume),
     '/contact': withSiteTitle(META.contact),

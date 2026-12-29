@@ -34,7 +34,7 @@ export default function SnapCostShiftsSamplingNoiseAndAssetTests() {
       ]}
       reading={[
         readingFor('did-the-error-rate-move-or-did-the-ruler'),
-        readingFor('snap-paperwork-error-rates-and-fair-hearing-rights'),
+        readingFor('snap-paperwork-and-fair-hearing-rights'),
         { label: 'Benefits Quality Control System', href: '/tools#tool-qc-review' },
         APS_GUIDE.accessMetrics,
       ]}
@@ -77,10 +77,10 @@ export default function SnapCostShiftsSamplingNoiseAndAssetTests() {
       <h2 id="sampling-noise-and-tail-cases">Sampling noise and tail concentration</h2>
       <p>
         Under <Cite href={cfr7('275.11')}>7 CFR 275.11</Cite>, an agency's annual payment error rate is estimated from a
-        quality control sample with a statutory floor of 300 active reviews. In a 5,000-draw simulation using FY 2023
+        quality control sample with a statutory floor of 300 active reviews. In my 5,000-draw simulation using FY 2023
         sample sizes and error rates held constant, 29 of 53 agencies face at least a 20% annual chance of flipping
-        cost-share tiers from sampling noise alone. At least one of the 10 agencies under 6% loses its 0% tier in about
-        88% of simulated years.
+        cost-share tiers from sampling noise alone. At least one of the 10 agencies under 6% loses its 0% tier in
+        nearly 9 in 10 simulated years.
       </p>
       <p>
         Errors are also concentrated in a handful of cases and in math rather than fraud. In published quality control
@@ -94,9 +94,12 @@ export default function SnapCostShiftsSamplingNoiseAndAssetTests() {
       <p>
         The same <Cite href={SOURCES.snapSarFy23}>FY 2023 State Activity Report</Cite> tracks benefit overpayments
         recovered from families (Form FNS-209). Agencies newly established 383,178 claims totaling $543.2 million
-        (excluding missing reports). Of those, 170,234 claims (44.4% by count) totaling $99.4 million were agency-error
-        claims where the household made no mistake, and agencies recouped $66.1 million from households on agency-error
-        balances.
+        (excluding missing DC data and unreported non-fraud claims in Rhode Island). Of those, 170,234 claims (44.4%
+        by count) totaling $99.4 million were agency-error claims where the household made no mistake, and agencies
+        recouped $66.1 million from households on agency-error balances. That matters directly under the new cost
+        shifts: when States face error-rate penalties without offsetting administrative funding, aggressive recoupment
+        of agency-error claims shifts the cost of agency mistakes onto households unless verification and math checks
+        improve upfront.
       </p>
 
       <h2 id="why-ending-bbce-can-raise-error-rates">Asset tests and the proposed BBCE repeal</h2>

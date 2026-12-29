@@ -101,7 +101,7 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open the policy navigator',
     testId: 'link-tool-policy-navigator-run',
-    answers: 'Checks household eligibility across 40 programs and 61 jurisdictions, runs Z3 checks for benefit cliffs and minimal denial reasons, drafts plain-language bilingual notices, answers policy questions, finds rules and compares years.',
+    answers: 'Checks household eligibility across 40 programs and 61 jurisdictions, finds exact income cliffs and the smallest set of reasons behind a denial, drafts plain-language bilingual notices, answers policy questions, finds rules and compares years.',
     purpose: 'A dated, source-linked view makes rules easier to compare than separate, changing manuals.',
     forWhom: 'Benefits navigators, outreach groups and policy staff',
     where: OWN_SITE,
@@ -110,9 +110,9 @@ const TOOLS: Tool[] = [
         <details className="tools-tip">
           <summary>Before you open it</summary>
           <p id="tool-policy-navigator-note">
-            Its REST API and MCP server let other software and AI assistants ask the same questions, with Ed25519-signed
-            verification bundles for partner tools. Every answer comes from the stored rule text.
-            Each agency decides eligibility. The first page can take a moment to load.
+            Its REST API and MCP server let other software and AI assistants ask the same questions, with
+            cryptographically signed verification records for partner tools. Every answer comes from
+            the stored rule text. Each agency decides eligibility. The first page can take a moment to load.
           </p>
         </details>
         <ToolRowVideo video={TOOL_VIDEOS['tax-and-benefits-policy-navigator']} name="Tax and Benefits Policy Navigator" />
