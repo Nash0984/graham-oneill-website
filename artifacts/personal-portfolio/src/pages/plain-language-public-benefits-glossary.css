@@ -11,17 +11,24 @@
   outline: 3px solid var(--focus); outline-offset: 2px;
 }
 
-/* GOV.UK tabs: two tabs on a rule; the selected one opens into the panel. Stacked links on a phone. */
-.glossary-tabs > ul { display: flex; gap: .25rem; margin: 0; padding: 0; border-bottom: 1px solid var(--rule); list-style: none; }
-.glossary-tabs > ul li { margin: 0 0 -1px; }
-.glossary-tabs [role="tab"] { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.25rem; border: 1px solid transparent; border-bottom: 0; color: var(--link); font-size: 1.125rem; text-decoration: underline; text-underline-offset: .2em; }
-.glossary-tabs li.is-selected [role="tab"] { border-color: var(--rule); background: var(--bg); color: var(--text); font-weight: 700; text-decoration: none; }
+/* GOV.UK tabs: single scrollable row above 40em so 5 tabs never wrap awkwardly; stacked links on a phone. */
+.glossary-tabs > ul { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: .25rem; margin: 0; padding: 0; border-bottom: 1px solid var(--rule); list-style: none; scrollbar-width: thin; }
+.glossary-tabs > ul li { flex: 0 0 auto; margin: 0 0 -1px; }
+.glossary-tabs [role="tab"] { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1rem; border: 1px solid transparent; border-bottom: 0; color: var(--link); font-size: 1.0625rem; text-decoration: underline; text-underline-offset: .2em; white-space: nowrap; }
+.glossary-tabs li.is-selected [role="tab"] { border-color: var(--rule); background: var(--bg); color: var(--text); font-weight: 700; text-decoration: none; box-shadow: inset 0 3px 0 var(--ink); }
 @media (max-width: 40em) {
-  .glossary-tabs > ul { flex-direction: column; gap: 0; border-bottom: 0; }
-  .glossary-tabs [role="tab"] { min-height: 44px; padding: 0; border: 0; }
-  .glossary-tabs li.is-selected [role="tab"] { border: 0; }
+  .glossary-tabs > ul { flex-direction: column; overflow-x: visible; gap: 0; border-bottom: 0; }
+  .glossary-tabs [role="tab"] { min-height: 44px; padding: 0; border: 0; white-space: normal; }
+  .glossary-tabs li.is-selected [role="tab"] { border: 0; box-shadow: none; }
   .glossary-tabs li.is-selected [role="tab"]::before { content: "\2014\00a0" / ""; }
 }
+
+/* Page language toggle */
+.glossary-lang-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 1rem 0 0; font-size: 1rem; }
+.glossary-lang-label { color: var(--muted); font-weight: 700; }
+.plain-glossary.uswds-tool .glossary-lang-button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .75rem; border: 1px solid transparent; color: var(--link); font-size: 1rem; text-decoration: underline; text-underline-offset: .2em; }
+.plain-glossary.uswds-tool .glossary-lang-button[aria-pressed="true"] { border-color: var(--ink); background: var(--bg-subtle, #f7f7f7); color: var(--text); font-weight: 700; text-decoration: none; }
+.glossary-fallback-badge { display: inline-block; font-size: .875rem; font-weight: 700; color: var(--ink); }
 
 /* Controls: label over field, hint under label. */
 .glossary-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem 1.5rem; align-items: end; margin: 0 0 1rem; }
@@ -84,6 +91,7 @@
 .glossary-controls-check { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
 .glossary-compare > summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); font-size: 1rem; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
 .glossary-checker-result h2 { margin: 0 0 1rem; padding-top: .75rem; border-top: 4px solid var(--ink); font-size: 1.5rem; }
+.glossary-checker-result h3 { margin: 1.5rem 0 .5rem; font-size: 1.15rem; }
 .glossary-verdict { margin: 0 0 1rem; font-weight: 700; }
 .glossary-scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1rem; margin: 0 0 1.5rem; }
 .glossary-scores dt { color: var(--muted); font-size: 1rem; }
@@ -93,9 +101,37 @@
 .glossary-findings li { padding: 1rem 0; border-top: 1px solid var(--rule); font-size: 1rem; }
 .glossary-findings p { margin: 0 0 .25rem; }
 .glossary-severity { font-weight: 700; }
-.glossary-findings li.is-error .glossary-severity { color: var(--accent); }
-.glossary-findings li.is-pass .glossary-severity { color: var(--green); }
+.glossary-findings li.is-error .glossary-severity, .glossary-caper-list li.is-error .glossary-severity { color: var(--accent); }
+.glossary-findings li.is-pass .glossary-severity, .glossary-caper-list li.is-pass .glossary-severity { color: var(--green); }
 .glossary-finding-head q { font-weight: 700; }
+
+/* 7-element adverse-action notice checklist */
+.glossary-caper-checkbox { margin: 1rem 0 .5rem; }
+.glossary-caper-checkbox .usa-checkbox__label { min-height: 44px; display: flex; align-items: center; }
+.glossary-caper-section { margin-top: 2rem; padding-top: 1rem; border-top: 3px solid var(--ink); }
+.glossary-caper-list { margin: .5rem 0 0; padding: 0; list-style: none; }
+.glossary-caper-list li { padding: .75rem 0; border-top: 1px solid var(--rule); font-size: 1rem; }
+.glossary-caper-list p { margin: 0 0 .25rem; }
+
+/* Reverse notice decoder */
+.decode-jump-callout { padding: .75rem 1rem; margin: 0 0 1rem; border-left: 4px solid var(--accent); background: var(--bg-subtle, #f7f7f7); font-size: 1rem; }
+.decode-plain-reading { padding: .75rem 1rem; margin: 0 0 .5rem; border-left: 4px solid var(--rule); background: var(--bg-subtle, #f7f7f7); font-size: 1.0625rem; overflow-wrap: anywhere; }
+.decode-facts { margin: 0 0 1.25rem; padding-left: 1rem; border-left: 4px solid var(--rule); font-size: 1rem; }
+.decode-facts div { margin: 0 0 .6rem; }
+.decode-facts dt { font-weight: 700; }
+.decode-facts dd { margin: .15rem 0 0; overflow-wrap: anywhere; }
+.decode-inline-list { margin: .15rem 0 0; padding-left: 1.25rem; }
+.decode-inline-list li { margin: 0 0 .25rem; }
+.decode-portal { padding: .75rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 1rem 0; font-size: 1rem; }
+.decode-portal h3 { margin: 0 0 .25rem; }
+.decode-portal p { margin: 0; overflow-wrap: anywhere; }
+.decode-highlighted-text { padding: .75rem 1rem; border: 1px solid var(--rule); background: var(--bg-subtle, #f7f7f7); font-size: 1rem; line-height: 1.7; overflow-wrap: anywhere; }
+.decode-mark { padding: .1em .25em; border-radius: 2px; background: #fff3cd; color: var(--text); border-bottom: 2px solid var(--ink); }
+.decode-mark--law { background: #e7f0fb; border-bottom-color: #005ea2; }
+.decode-mark--date { background: #fbe9e7; border-bottom-color: var(--accent); }
+.decode-mark--amount, .decode-mark--phone { background: #e8f5e9; border-bottom-color: var(--green); }
+.decode-mark--portal { background: #f3e5f5; border-bottom-color: #5c2d91; }
+.decode-mark-tag { font-weight: 700; font-size: .875rem; }
 
 .cure-flags { margin-top: 1rem; border: 0; padding: 0; }
 .cure-flags legend { font-weight: 700; margin-bottom: .25rem; }
@@ -110,7 +146,9 @@
 .cure-reminder { padding: .75rem 1rem; border: 1px solid var(--rule); background: var(--bg-subtle, #f7f7f7); }
 
 @media print {
-  .glossary-tabs > ul, .glossary-controls, .glossary-actions, .glossary-copy, .glossary-jump, .cure-flags { display: none; }
+  .glossary-tabs > ul, .glossary-controls, .glossary-actions, .glossary-copy, .glossary-jump, .cure-flags, .glossary-lang-bar, .glossary-caper-checkbox { display: none; }
+  .glossary-checker { display: block; }
+  .glossary-checker-input { display: none; }
 }
 
 .plain-glossary.uswds-tool .usa-form-group.glossary-field { margin-top: 0; }

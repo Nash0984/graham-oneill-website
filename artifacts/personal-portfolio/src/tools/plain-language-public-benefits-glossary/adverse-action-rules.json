@@ -1,0 +1,93 @@
+{
+  "elements": [
+    {
+      "elementId": "proposed_action",
+      "entryId": "fh-adverse-action",
+      "detector": "pattern",
+      "labelEn": "Decision or action on benefits",
+      "labelEs": "Decisión o cambio en los beneficios",
+      "pattern": "(?<![\\p{L}\\p{N}])(?:deny|denied|denial|reduc[\\p{L}]*|cut[\\p{L}]*|lower[\\p{L}]*|end[\\p{L}]*|stop[\\p{L}]*|clos[\\p{L}]*|terminat[\\p{L}]*|discontinu[\\p{L}]*|suspend[\\p{L}]*|paus[\\p{L}]*|cancel[\\p{L}]*|sanction[\\p{L}]*|disqualif[\\p{L}]*|over-?issuance|overpayment|not\\s+eligible|ineligible|deneg[\\p{L}]*|rechaz[\\p{L}]*|reducir[\\p{L}]*|reducci[oó]n|bajar[\\p{L}]*|disminuir[\\p{L}]*|terminar[\\p{L}]*|acabar[\\p{L}]*|suspender[\\p{L}]*|suspensi[oó]n|pausar[\\p{L}]*|cerrar[\\p{L}]*|cierre|cancelar[\\p{L}]*|interrump[\\p{L}]*|detener[\\p{L}]*|descalific[\\p{L}]*|sanci[oó]n|sancion[\\p{L}]*|no\\s+es\\s+elegible)(?![\\p{L}\\p{N}])",
+      "guidanceEn": "State plainly what is happening to the benefit (for example, 'Your SNAP food benefits will end' or 'Your monthly benefit will change from $306 to $180').",
+      "guidanceEs": "Diga claramente qué pasará con la ayuda (por ejemplo, 'Sus beneficios de comida SNAP terminarán' o 'Su ayuda mensual bajará de $306 a $180').",
+      "sourceKeys": ["snapAdvanceNotice", "medicaidContent"]
+    },
+    {
+      "elementId": "specific_reason",
+      "entryId": "fh-notice-of-adverse-action",
+      "detector": "pattern",
+      "labelEn": "Specific case reason",
+      "labelEs": "Motivo específico del caso",
+      "pattern": "(?<![\\p{L}\\p{N}])(?:because|reason|due\\s+to|since\\s+(?:you|your)|unless\\s+you|did\\s+not\\s+(?:send|turn\\s+in|provide|furnish|submit|complete|attend|report|respond)|missing\\s+(?:proof|papers|documents?|verification)|income\\s+(?:is|was|went|exceed[\\p{L}]*|over|above)|counted\\s+income|missed\\s+(?:your\\s+)?(?:interview|appointment|renewal)|work\\s+(?:hours?|rule|requirement)|community\\s+engagement|no\\s+longer\\s+live|moved|household\\s+size|prior\\s+authorization|medical(?:ly)?\\s+necess[\\p{L}]*|porque|debido\\s+a|ya\\s+que|por\\s+motivo\\s+de|motivo|raz[oó]n|no\\s+(?:envi[oó]|entreg[oó]|recibimos|present[oó]|complet[oó]|asisti[oó]|inform[oó]|respondi[oó])|revalidaci[oó]n|falta(?:n)?\\s+(?:pruebas?|documentos?|comprobantes?|verificaci[oó]n)|ingresos?|horas?\\s+de\\s+trabajo|autorizaci[oó]n\\s+previa|necesidad\\s+m[eé]dica)(?![\\p{L}\\p{N}])",
+      "guidanceEn": "Give the specific case fact behind the decision (for example, 'because we did not get proof of your October job income by December 10, 2026').",
+      "guidanceEs": "Indique el hecho específico de su caso que causó la decisión (por ejemplo, 'porque no recibimos prueba de sus ingresos de octubre antes del 10 de diciembre de 2026').",
+      "sourceKeys": ["snapAdvanceNotice", "medicaidContent"]
+    },
+    {
+      "elementId": "effective_or_deadline_date",
+      "entryId": "fh-notice-of-adverse-action",
+      "detector": "date_or_pattern",
+      "labelEn": "Effective date or action deadline",
+      "labelEs": "Fecha de cambio o fecha límite",
+      "pattern": "(?<![\\p{L}\\p{N}])\\d{1,2}\\s+de\\s+(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)(?:\\s+de(?:l)?\\s+\\d{4})?(?![\\p{L}\\p{N}])",
+      "guidanceEn": "Include the exact calendar date when the change takes effect and the exact deadline date to send proof or ask for a fair hearing.",
+      "guidanceEs": "Incluya la fecha exacta en que empieza el cambio y la fecha límite exacta para enviar pruebas o pedir una audiencia.",
+      "sourceKeys": ["snapAdvanceNotice", "medicaidAdvance"]
+    },
+    {
+      "elementId": "legal_authority",
+      "entryId": "fh-notice-of-adverse-action",
+      "detector": "citation_or_pattern",
+      "labelEn": "Governing law or rule citation",
+      "labelEs": "Ley o reglamento que respalda la decisión",
+      "pattern": "(?<![\\p{L}\\p{N}])(?:\\d+\\s*Pa\\.\\s*Code|Cal\\.\\s*Welf\\.\\s*&\\s*Inst\\.\\s*Code|COMAR|N\\.J\\.A\\.C\\.|106\\s+CMR|N\\.Y\\.\\s*Comp\\.\\s*Codes|Tex\\.\\s*Admin\\.\\s*Code|\\d+\\s+V\\.I\\.C\\.|\\d+\\s+GCA|\\d+\\s+GAR|rule\\s+\\d+(?:\\.\\d+)+|section\\s+\\d+(?:\\.\\d+)+|ley\\s+(?:n[uú]m\\.?\\s*)?\\d+|reglamento\\s+(?:n[uú]m\\.?\\s*)?\\d+)(?![\\p{L}\\p{N}])",
+      "guidanceEn": "Cite the specific statute or regulation that supports the decision (for example, '7 CFR 273.2(f)' or '42 CFR 435.916').",
+      "guidanceEs": "Cite la ley o reglamento específico que apoya la decisión (por ejemplo, '7 CFR 273.2(f)' o '42 CFR 435.916').",
+      "sourceKeys": ["snapAdvanceNotice", "medicaidContent", "medicaidRenewal"]
+    },
+    {
+      "elementId": "appeal_and_fair_hearing",
+      "entryId": "fh-fair-hearing",
+      "detector": "pattern",
+      "labelEn": "Fair hearing and appeal rights",
+      "labelEs": "Derecho a apelar y pedir una audiencia",
+      "pattern": "(?<![\\p{L}\\p{N}])(?:fair\\s+hearing|administrative\\s+hearing|appeal(?:\\s+this|\\s+our|\\s+the|\\s+by|\\s+within|\\s+before|\\s+rights?|\\s+meeting)?|ask\\s+for\\s+a(?:n\\s+administrative)?\\s+hearing|request\\s+a(?:n\\s+administrative)?\\s+hearing|hearing\\s+request|apelaci[oó]n|apelar|vista\\s+(?:imparcial|administrativa)|audiencia\\s+(?:imparcial|administrativa)|Junta\\s+Adjudicativa|pedir\\s+una\\s+(?:vista|audiencia)|solicitar\\s+(?:una\\s+)?(?:vista|audiencia|reconsideraci[oó]n))(?![\\p{L}\\p{N}])",
+      "guidanceEn": "Explain how and by what date to ask for a fair hearing (an appeal meeting to check the case) by phone, mail, online, or in person, and that a friend or lawyer may help.",
+      "guidanceEs": "Explique cómo y hasta qué fecha pedir una audiencia imparcial (por teléfono, correo, en línea o en persona) y que un amigo o abogado puede ayudarle.",
+      "sourceKeys": ["snapFairHearing", "medicaidInform", "medicaidContent"]
+    },
+    {
+      "elementId": "continued_benefits_pending_appeal",
+      "entryId": "fh-continued-benefits",
+      "detector": "pattern",
+      "labelEn": "Keeping benefits during an appeal",
+      "labelEs": "Cómo mantener sus beneficios mientras apela",
+      "pattern": "(?<![\\p{L}\\p{N}])(?:continued?\\s+benefits?|aid\\s+paid\\s+pending|keep\\s+(?:your\\s+|getting\\s+)?(?:same\\s+|current\\s+)?(?:benefits?|help|coverage|health\\s+care|Plan\\s+Vital|VIMAP|services?|food\\s+help|Medicaid|SNAP|TANF|cash\\s+help)|benefits?\\s+(?:will\\s+|can\\s+|may\\s+)?(?:continue|stay\\s+the\\s+same|keep\\s+going)|while\\s+you\\s+appeal|during\\s+(?:your\\s+|an?\\s+)?appeal|beneficios\\s+continuos|servicios\\s+continuos|continuaci[oó]n\\s+de\\s+(?:beneficios|servicios)|mantener\\s+(?:su(?:s)?\\s+)?(?:mismos?\\s+|misma\\s+)?(?:beneficios|ayuda|cobertura|cubierta|servicios|cuidado|TANF|subsidio)|seguir\\s+recibiendo\\s+(?:su(?:s)?\\s+|la\\s+misma\\s+)?(?:beneficios|ayuda|cobertura|cubierta|servicios|cuidado)|mientras\\s+apela|durante\\s+(?:su\\s+|la\\s+)?apelaci[oó]n)(?![\\p{L}\\p{N}])",
+      "repaymentPattern": "(?<![\\p{L}\\p{N}])(?:pay\\s+(?:it\\s+|them\\s+)?back|paid\\s+back|repay[\\p{L}]*|over-?issuance|overpayment|owe\\s+the\\s+money|devolver|reembolsar|pagar\\s+de\\s+vuelta|pago\\s+en\\s+exceso|exceso\\s+de\\s+beneficios|beneficios\\s+pagados\\s+de\\s+m[aá]s)(?![\\p{L}\\p{N}])",
+      "repaymentNoteEn": "The notice mentions keeping benefits during an appeal, but it does not state whether the resident may have to pay back extra benefits if the hearing decision goes against them (7 CFR 273.13(a)(2); 42 CFR 431.230(b)).",
+      "repaymentNoteEs": "La carta dice que puede mantener sus beneficios mientras apela, pero no explica si tendría que devolver beneficios recibidos si pierde la audiencia (7 CFR 273.13(a)(2); 42 CFR 431.230(b)).",
+      "guidanceEn": "Tell residents how to keep their current benefits while waiting for a hearing decision by appealing before the change date, and explain when extra benefits might have to be paid back.",
+      "guidanceEs": "Indique cómo mantener sus beneficios actuales apelando antes de la fecha del cambio, y explique cuándo tendría que devolver beneficios recibidos si pierde la audiencia.",
+      "sourceKeys": ["snapAdvanceNotice", "snapFairHearing", "medicaidContinue"]
+    },
+    {
+      "elementId": "contact_and_free_assistance",
+      "entryId": "fh-reasonable-accommodation",
+      "detector": "contact_and_access",
+      "labelEn": "Contact channel and free interpreter or disability help",
+      "labelEs": "Cómo comunicarse y ayuda gratis de idioma, discapacidad o legal",
+      "contactPattern": "(?<![\\p{L}\\p{N}])(?:call|phone|contact|toll-?free|upload\\s+in|sign\\s+in\\s+to|online\\s+at|llame|tel[eé]fono|comun[ií]quese|l[ií]nea\\s+gratuita|marque\\s+3-?1-?1|311|en\\s+l[ií]nea\\s+en|ADSEF\\s+Digital|juntaadjudicativa@familia\\.pr\\.gov)(?![\\p{L}\\p{N}])|(?:\\(?\\d{3}\\)?[-.\\s]\\d{3}[-.\\s]\\d{4})",
+      "accessPattern": "(?<![\\p{L}\\p{N}])(?:interpreter|language\\s+help|free\\s+(?:language|legal|translation)|legal\\s+(?:aid|help|services|representation)|disability|accommodation|large\\s+print|sign\\s+language|TTY|711|int[eé]rprete|traducci[oó]n\\s+gratuita|ayuda\\s+en\\s+su\\s+idioma|idioma|discapacidad|acomodo(?:\\s+razonable)?|impedimento|ayuda\\s+legal|servicios\\s+legales|representaci[oó]n\\s+legal)(?![\\p{L}\\p{N}])",
+      "guidanceEn": "Include a phone number or contact option for questions plus notice of free interpreter, translation, disability accommodation, and legal-aid help.",
+      "guidanceEs": "Incluya un teléfono u otro medio para preguntar, más el aviso de intérprete, traducción, acomodo por discapacidad y ayuda legal gratis.",
+      "missingContactGuidanceEn": "The notice mentions free language, disability, or legal help, but is missing a phone number or contact option for questions or to ask for a hearing.",
+      "missingContactGuidanceEs": "La carta menciona ayuda gratis de idioma, discapacidad o legal, pero falta un teléfono u otro medio para preguntar o pedir una audiencia.",
+      "missingAccessGuidanceEn": "The notice lists a contact option, but is missing information about free interpreter, translation, disability accommodation, or free legal help.",
+      "missingAccessGuidanceEs": "La carta incluye un medio de contacto, pero no informa sobre intérprete gratis, traducción, acomodo por discapacidad o ayuda legal gratuita.",
+      "sourceKeys": ["snapAdvanceNotice", "snapBilingual", "medicaidAccess", "hhsLanguage"]
+    }
+  ],
+  "samples": {
+    "incompleteEn": "Your SNAP benefits will end on January 31, 2027 because we did not get your pay stubs. Please send them before January 20, 2027.",
+    "completeEs": "Notificación de cambio en sus beneficios de comida SNAP: según 7 CFR 273.13 y 7 CFR 273.15, sus beneficios mensuales bajarán de $312 a $180 el 1 de febrero de 2027 porque no recibimos prueba de sus ingresos de diciembre antes del 15 de enero de 2027. Si no está de acuerdo, puede pedir una audiencia imparcial llamando al 1-800-555-0199 antes del 1 de febrero de 2027. Si apela antes del 1 de febrero de 2027, puede mantener sus beneficios actuales mientras apela; si la decisión no le favorece, podría tener que devolver los beneficios pagados de más. Ofrecemos intérprete gratis, traducción gratuita, acomodo razonable por discapacidad y lista de ayuda legal gratuita. Llame al 1-800-555-0199 (TTY 711)."
+  }
+}

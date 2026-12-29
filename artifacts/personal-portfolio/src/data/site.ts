@@ -54,7 +54,7 @@ export const META = {
   plainLanguagePublicBenefitsGlossary: {
     title: 'Plain Language Benefits Glossary',
     description:
-      'Find plain words for 267 benefit and tax terms, check a notice or text message, or print a checklist for an IRS letter or a rejected e-file.',
+      'Look up 267 benefit and tax terms in English or Spanish, check notices for 7 required items, decode a letter, check a text, or get IRS letter help.',
   },
   taxRefundAssetShield: {
     title: 'Tax-Refund 12-Month Asset Shield',
