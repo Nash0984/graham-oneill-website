@@ -1,0 +1,61 @@
+/* SNAP and Medicaid Denial Cure and Hearing Calculator. */
+.hearing-tool { --step-width: 54rem; }
+.hearing-tool a:not(.button):not(.usa-button):not(.tool-bar-name) { text-decoration: underline; text-underline-offset: .2em; }
+.hearing-tool a:focus-visible,
+.hearing-tool button:focus-visible,
+.hearing-tool input:focus-visible,
+.hearing-tool select:focus-visible,
+.hearing-tool summary:focus-visible,
+.hearing-tool [tabindex="0"]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.hearing-layout { display: grid; gap: 2rem; align-items: start; }
+@media (min-width: 58em) {
+  .hearing-layout { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: 2.5rem; }
+}
+
+.hearing-field { margin-block-end: 1.2rem; }
+.hearing-error { display: block; margin-top: .3rem; color: var(--rust); font-size: .95rem; font-weight: 700; }
+.hearing-private { margin: .85rem 0 0; color: var(--muted); font-size: .95rem; }
+
+.hearing-results h2 { font-size: 1.4rem; margin: 0 0 .75rem; }
+.hearing-results h3 { font-size: 1.15rem; margin: 1.65rem 0 .5rem; }
+
+.hearing-deadline-grid { display: grid; gap: .75rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+@media (min-width: 36em) { .hearing-deadline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.hearing-card { padding: 1rem 1.15rem; border: 1px solid var(--rule); border-left: 4px solid var(--ink); background: var(--surface); }
+.hearing-card-urgent { border-left-color: var(--rust); }
+.hearing-card-program { margin: 0 0 .2rem; font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.hearing-card-title { margin: 0 0 .35rem; font-size: 1rem; font-weight: 700; }
+.hearing-card-date { margin: 0 0 .35rem; font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hearing-card-countdown { margin: 0 0 .45rem; font-size: .9rem; font-weight: 700; color: var(--ink); }
+.hearing-card-detail { margin: 0 0 .45rem; font-size: .95rem; }
+.hearing-card-sources { margin: 0; font-size: .9rem; }
+
+.hearing-ref-notes { margin: .5rem 0 1.25rem; padding-left: 1.25rem; font-size: .95rem; color: var(--muted); }
+.hearing-cure-box { padding: 1rem 1.25rem; border: 1px solid var(--rule); background: var(--surface); margin: .75rem 0 1.5rem; }
+.hearing-cure-box h4 { margin: 1rem 0 .35rem; font-size: 1rem; font-weight: 700; }
+.hearing-cure-box h4:first-child { margin-top: 0; }
+.hearing-cure-box ul, .hearing-cure-box ol { margin: .25rem 0 .5rem; padding-left: 1.25rem; }
+.hearing-cure-box li { margin-block-end: .3rem; }
+
+.hearing-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin: 1.25rem 0 0; }
+.hearing-letter { margin-top: 2rem; padding: 1.5rem; border: 1px solid var(--rule); background: var(--surface); line-height: 1.5; }
+.hearing-letter h2 { font-size: 1.3rem; margin: 0 0 .75rem; border-bottom: 2px solid var(--ink); padding-bottom: .35rem; }
+.hearing-letter-lines { margin: .75rem 0 1rem; display: grid; gap: .55rem; }
+.hearing-letter-line { border-bottom: 1px solid var(--ink); padding-bottom: .15rem; font-size: .95rem; }
+.hearing-letter p { margin: 0 0 .75rem; }
+.hearing-letter-sign { display: grid; gap: .75rem; margin-top: 1.25rem; }
+@media (min-width: 36em) { .hearing-letter-sign { grid-template-columns: 2fr 1fr; } }
+
+@media print {
+  .hearing-tool[data-print-sheet="true"] .page-head,
+  .hearing-tool[data-print-sheet="true"] .hearing-layout,
+  .hearing-tool[data-print-sheet="true"] .hearing-actions,
+  .hearing-tool[data-print-sheet="true"] .tool-about { display: none !important; }
+  .hearing-tool[data-print-sheet="true"] .hearing-letter { margin: 0; padding: 0; border: 0; background: #fff; font-size: 10.5pt; line-height: 1.4; }
+  .hearing-tool[data-print-sheet="true"] .hearing-letter h2 { font-size: 14pt; margin-bottom: 8pt; padding-bottom: 4pt; }
+  .hearing-tool[data-print-sheet="true"] .hearing-letter-lines { gap: 8pt; margin: 6pt 0 10pt; }
+  .hearing-tool[data-print-sheet="true"] .hearing-letter p { margin: 0 0 8pt; }
+  .hearing-tool[data-print-sheet="true"] .hearing-letter-sign { grid-template-columns: 2fr 1fr; margin-top: 16pt; }
+  @page { size: letter; margin: .5in; }
+}

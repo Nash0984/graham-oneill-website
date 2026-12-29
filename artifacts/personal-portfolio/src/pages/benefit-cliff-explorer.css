@@ -1,0 +1,66 @@
+/* Hourly Raise and Extra-Shift Benefit Cliff Explorer. */
+.cliff-tool { --step-width: 56rem; }
+.cliff-tool a:not(.button):not(.usa-button):not(.tool-bar-name) { text-decoration: underline; text-underline-offset: .2em; }
+.cliff-tool a:focus-visible,
+.cliff-tool button:focus-visible,
+.cliff-tool input:focus-visible,
+.cliff-tool select:focus-visible,
+.cliff-tool summary:focus-visible,
+.cliff-tool [tabindex="0"]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.cliff-presets { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1.5rem; }
+.cliff-layout { display: grid; gap: 2rem; align-items: start; }
+@media (min-width: 58em) {
+  .cliff-layout { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: 2.5rem; }
+}
+
+.cliff-form fieldset { border: 0; padding: 0; margin: 0 0 1.25rem; min-width: 0; }
+.cliff-form legend { font-size: 1.05rem; font-weight: 700; margin-bottom: .5rem; padding: 0; }
+.cliff-pair { display: grid; gap: .75rem; grid-template-columns: 1fr 1fr; }
+.cliff-field { margin-block-end: 1rem; }
+.cliff-input-dollar { display: flex; align-items: center; gap: .35rem; }
+.cliff-input-dollar > span { font-size: 1.125rem; font-weight: 700; }
+.cliff-input-dollar > input { flex: 1 1 auto; min-width: 0; }
+.cliff-error { display: block; margin-top: .3rem; color: var(--rust); font-size: .95rem; font-weight: 700; }
+.cliff-private { margin: .75rem 0 0; color: var(--muted); font-size: .95rem; }
+
+.cliff-results h2 { font-size: 1.4rem; margin: 0 0 .75rem; }
+.cliff-results h3 { font-size: 1.15rem; margin: 1.75rem 0 .5rem; }
+
+.cliff-stats { display: grid; gap: .75rem; margin: 0 0 1.25rem; padding: 0; }
+@media (min-width: 36em) { .cliff-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cliff-stat { padding: 1rem 1.15rem; border: 1px solid var(--rule); border-left: 4px solid var(--ink); background: var(--surface); }
+.cliff-stat-positive { border-left-color: var(--green); }
+.cliff-stat-warning { border-left-color: var(--rust); }
+.cliff-stat dt { font-size: .9rem; color: var(--muted); font-weight: 600; margin: 0 0 .25rem; }
+.cliff-stat dd { margin: 0; font-size: 1.55rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.cliff-stat-note { display: block; margin-top: .25rem; font-size: .9rem; color: var(--muted); font-weight: 400; }
+
+.cliff-alert { margin: 0 0 1.25rem; }
+.cliff-cutoff { padding: .85rem 1rem; border-left: 4px solid var(--ink); background: var(--surface); margin: 1rem 0 1.5rem; }
+.cliff-cutoff p { margin: 0; }
+
+.cliff-table-wrap { overflow-x: auto; max-inline-size: 100%; container-type: inline-size; margin: .75rem 0 1.5rem; }
+.cliff-table-wrap table { width: 100%; font-variant-numeric: tabular-nums; }
+@container (width < 520px) {
+  .cliff-table-wrap table, .cliff-table-wrap thead, .cliff-table-wrap tbody, .cliff-table-wrap tr, .cliff-table-wrap th, .cliff-table-wrap td { display: block; }
+  .cliff-table-wrap thead { display: none; }
+  .cliff-table-wrap tbody tr { margin-block-end: .9rem; border: 1px solid var(--rule); padding: .5rem .75rem; background: var(--surface); }
+  .cliff-table-wrap tbody th, .cliff-table-wrap tbody td { border: 0; padding: .25rem 0; }
+  .cliff-table-wrap tbody td::before { content: attr(data-label) ": "; font-weight: 700; }
+}
+
+.cliff-figure { margin: 1rem 0 1.5rem; }
+.cliff-chart { width: 100%; height: auto; display: block; border: 1px solid var(--rule); background: var(--surface); }
+.cliff-axis { stroke: var(--rule); stroke-width: 1; }
+.cliff-grid { stroke: var(--rule); stroke-dasharray: 4 4; stroke-width: 1; }
+.cliff-tick { fill: var(--muted); font-size: 12px; font-family: var(--sans); }
+.cliff-line-net { fill: none; stroke: var(--ink); stroke-width: 3; }
+.cliff-line-snap { fill: none; stroke: var(--green); stroke-width: 2; stroke-dasharray: 5 3; }
+.cliff-dot-current { fill: var(--ink); }
+.cliff-dot-proposed { fill: var(--accent); }
+.cliff-legend { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: .5rem 0 0; padding: 0; list-style: none; font-size: .9rem; }
+.cliff-legend li { display: inline-flex; align-items: center; gap: .4rem; }
+.cliff-swatch { display: inline-block; width: 14px; height: 4px; background: var(--ink); }
+.cliff-swatch-snap { background: var(--green); }
+.cliff-swatch-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }

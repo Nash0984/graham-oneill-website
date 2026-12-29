@@ -12,7 +12,7 @@ const TOOL_STEPS = [
   '/tools/medical-exemption-form-checker?step=letter',
   '/tools/medical-exemption-form-checker?step=model-form',
 ];
-const TOOLS = Object.keys(PORTFOLIO_METADATA.pages).filter((path) => /^\/tools\/(?:tax|benefits|medical|plain)/.test(path));
+const TOOLS = Object.entries(PORTFOLIO_METADATA.pages).filter(([, meta]) => meta.renderMode === 'interactive').map(([path]) => path);
 
 let site;
 test.before(async () => { site = await startSite(); });
@@ -64,7 +64,7 @@ test('the keyboard outline on each tool bar is the orange made for it, at deskto
         }
       }
     }
-    assert.equal(TOOLS.length, 4);
+    assert.equal(TOOLS.length, 7);
   } finally {
     await context.close();
   }

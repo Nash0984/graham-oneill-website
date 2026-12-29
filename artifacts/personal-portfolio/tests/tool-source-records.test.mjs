@@ -51,6 +51,9 @@ test('each tool records the day its own sources were checked', () => {
     'tax-credits-and-benefits-screening/federal-tax-rules-2026.json',
     'medical-exemption-form-checker/form-checks.json',
     'plain-language-public-benefits-glossary/text-message-sources.json',
+    'tax-refund-asset-shield/sources.json',
+    'benefit-cliff-explorer/sources.json',
+    'denial-cure-and-fair-hearing/sources.json',
   ].forEach((path) => assert.match(readJson(`${TOOLS}${path}`).checkedOn, ISO_DAY, path));
   assert.match(readJson(`${TOOLS}benefits-by-immigration-status/crosswalk.json`).asOf, ISO_DAY);
 });

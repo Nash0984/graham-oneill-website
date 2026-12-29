@@ -1,0 +1,46 @@
+{
+  "$comment": "Primary federal sources for the Tax-Refund 12-Month Asset Shield tool. Every URL returned HTTP 200 on 2026-12-28.",
+  "checkedOn": "2026-12-28",
+  "sources": {
+    "irc6409": {
+      "label": "26 U.S.C. 6409",
+      "url": "https://www.govinfo.gov/link/uscode/26/6409",
+      "detail": "refunds excluded for 12 months"
+    },
+    "ssiStatute": {
+      "label": "42 U.S.C. 1382b",
+      "url": "https://www.govinfo.gov/link/uscode/42/1382b",
+      "detail": "SSI resource exclusions"
+    },
+    "ssiPoms": {
+      "label": "SSA POMS SI 01130.676",
+      "url": "https://secure.ssa.gov/poms.nsf/lnx/0501130676",
+      "detail": "federal tax refunds excluded for 12 months"
+    },
+    "ssiCommingling": {
+      "label": "SSA POMS SI 01130.700",
+      "url": "https://secure.ssa.gov/poms.nsf/lnx/0501130700",
+      "detail": "commingled excluded and non-excluded funds"
+    },
+    "ssiCfr": {
+      "label": "20 CFR 416.1235",
+      "url": "https://www.ecfr.gov/current/title-20/section-416.1235",
+      "detail": "older 9-month rule superseded by 26 U.S.C. 6409"
+    },
+    "snapResources": {
+      "label": "7 CFR 273.8(e)(11)",
+      "url": "https://www.ecfr.gov/current/title-7/section-273.8#p-273.8(e)(11)",
+      "detail": "resources excluded by federal statute"
+    },
+    "snapBbce": {
+      "label": "7 CFR 273.2(j)(2)",
+      "url": "https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(j)(2)",
+      "detail": "broad-based categorical eligibility"
+    },
+    "medicaidMagi": {
+      "label": "42 CFR 435.603",
+      "url": "https://www.ecfr.gov/current/title-42/section-435.603",
+      "detail": "no federal asset test for MAGI groups"
+    }
+  }
+}

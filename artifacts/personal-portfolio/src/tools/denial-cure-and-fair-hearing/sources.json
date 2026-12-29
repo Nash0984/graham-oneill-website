@@ -1,0 +1,71 @@
+{
+  "$comment": "Primary federal eCFR sources for the SNAP and Medicaid Denial Cure and Hearing Calculator. Every URL returned HTTP 200 on 2026-12-28.",
+  "checkedOn": "2026-12-28",
+  "sources": {
+    "snapAdvanceNotice": {
+      "label": "7 CFR 273.13",
+      "url": "https://www.ecfr.gov/current/title-7/section-273.13",
+      "detail": "10-day SNAP advance notice and weekend roll-forward"
+    },
+    "snapFairHearing": {
+      "label": "7 CFR 273.15",
+      "url": "https://www.ecfr.gov/current/title-7/section-273.15",
+      "detail": "90-day appeal window, 60-day decision, and continuation of benefits"
+    },
+    "snapReopen": {
+      "label": "7 CFR 273.2(h)",
+      "url": "https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(h)",
+      "detail": "reopening within 60 days of application without a new application"
+    },
+    "snapVerification": {
+      "label": "7 CFR 273.2(f)",
+      "url": "https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(f)",
+      "detail": "reasonable alternative proof and collateral contacts"
+    },
+    "snapRecertification": {
+      "label": "7 CFR 273.14(e)",
+      "url": "https://www.ecfr.gov/current/title-7/section-273.14#p-273.14(e)",
+      "detail": "timely recertification and agency delay protection"
+    },
+    "medicaidAdvanceNotice": {
+      "label": "42 CFR 431.211",
+      "url": "https://www.ecfr.gov/current/title-42/section-431.211",
+      "detail": "10-day advance notice for Medicaid"
+    },
+    "medicaidHearingRequest": {
+      "label": "42 CFR 431.221",
+      "url": "https://www.ecfr.gov/current/title-42/section-431.221",
+      "detail": "up to 90 days from notice to request a Medicaid hearing"
+    },
+    "medicaidMaintain": {
+      "label": "42 CFR 431.230",
+      "url": "https://www.ecfr.gov/current/title-42/section-431.230",
+      "detail": "maintaining Medicaid services pending hearing"
+    },
+    "medicaidReinstate": {
+      "label": "42 CFR 431.231",
+      "url": "https://www.ecfr.gov/current/title-42/section-431.231",
+      "detail": "reinstating services requested within 10 days after effective date"
+    },
+    "medicaidDecision": {
+      "label": "42 CFR 431.244",
+      "url": "https://www.ecfr.gov/current/title-42/section-431.244",
+      "detail": "90-day decision clock (3 working days if expedited)"
+    },
+    "medicaidRenewal": {
+      "label": "42 CFR 435.916",
+      "url": "https://www.ecfr.gov/current/title-42/section-435.916",
+      "detail": "90-day Medicaid reconsideration window after procedural termination"
+    },
+    "medicaidVerification": {
+      "label": "42 CFR 435.952",
+      "url": "https://www.ecfr.gov/current/title-42/section-435.952",
+      "detail": "electronic checks first and self-attestation exception"
+    },
+    "medicaidResidency": {
+      "label": "42 CFR 435.956",
+      "url": "https://www.ecfr.gov/current/title-42/section-435.956",
+      "detail": "Medicaid non-financial verification and residency self-attestation"
+    }
+  }
+}
