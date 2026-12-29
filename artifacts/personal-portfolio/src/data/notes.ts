@@ -105,6 +105,27 @@ export const NOTES = [
     summary: 'Four lessons from Estonia, Singapore, South Korea, Canada and others, read against the December 2026 attack on Kansas unemployment records, with a US step for each.',
     basedOn: { date: 'December 2026', material: 'our research on benefits, AI and security in other countries' },
   },
+  {
+    slug: 'ai-oversight-and-shared-infrastructure-in-tax-filing',
+    title: 'AI Oversight and Shared Infrastructure in Tax Filing',
+    kind: 'Essay',
+    summary: 'Why scaling automated refund holds without staffed review queues backfires, and the shared tax-filing systems that matter more than the front-end site.',
+    basedOn: { date: 'December 2026', material: 'my review of public IRS oversight reports and 20 years of ETAAC recommendations' },
+  },
+  {
+    slug: 'snap-cost-shifts-sampling-noise-and-asset-tests',
+    title: 'SNAP Cost Shifts, Sampling Noise and Asset Tests',
+    kind: 'Research note',
+    summary: 'How P.L. 119-21 and H.R. 11270 shift SNAP costs to agencies, how QC sampling noise and agency errors work, and why ending BBCE can raise error rates.',
+    basedOn: { date: 'December 2026', material: 'my 53-jurisdiction SNAP payment error rate and verification study' },
+  },
+  {
+    slug: 'snap-paperwork-error-rates-and-fair-hearing-rights',
+    title: 'SNAP Paperwork, Error Rates and Fair Hearing Rights',
+    kind: 'Explainer',
+    summary: 'A plain-language guide to what SNAP error rates measure, which papers an office must check, and how to ask for a fair hearing within 90 days.',
+    basedOn: { date: 'December 2026', material: 'a plain-language resident summary of my SNAP verification and error-rate study' },
+  },
 ] as const satisfies readonly Note[];
 
 export type NoteSlug = (typeof NOTES)[number]['slug'];
@@ -220,6 +241,24 @@ export const SOURCES = {
   creditRuleBrief: 'https://immigration-analytics.com/2026/12/25/refundable-tax-credit-rule-boston-lawsuit/',
   estoniaFamilyBenefits: 'https://www.eesti.ee/en/syndmusteenused/childbirth/aggregated-offer-of-family-allowances',
   lifeSgBirth: 'https://www.life.gov.sg/services/birth-registration',
+  // Additional sources added December 28, 2026 for continuity updates and new tax/SNAP research notes.
+  servicesAustraliaSecurity: 'https://www.servicesaustralia.gov.au/keeping-peoples-information-secure',
+  ebtCardRia: 'https://downloads.regulations.gov/FNA-2026-0496-0002/content.pdf',
+  ssaUiDisconnect:
+    'https://www.pbs.org/newshour/nation/social-security-administration-cuts-off-some-computer-connections-from-states-amid-cyberattacks',
+  irsacPub5316: 'https://www.irs.gov/pub/irs-pdf/p5316.pdf',
+  gao24106126: 'https://www.gao.gov/products/gao-24-106126',
+  gao26107522: 'https://www.gao.gov/products/gao-26-107522',
+  tigta2025308020: 'https://www.tigta.gov/sites/default/files/reports/2025-08/202530802fr.pdf',
+  snapStateActivityReports: 'https://www.fna.usda.gov/pd/snap-state-activity-reports',
+  snapSarFy23: 'https://www.fna.usda.gov/sites/default/files/resource-files/snap-sar-fy23.pdf',
+  snapBbceRule:
+    'https://www.federalregister.gov/documents/2026/11/10/2026-22936/supplemental-nutrition-assistance-program-reforming-categorical-eligibility',
+  snapBbceChartNov2026: 'https://www.fna.usda.gov/sites/default/files/resource-files/snap-BBCEstatesChart-Nov2026.pdf',
+  snapFy23QcReport: 'https://www.fna.usda.gov/snap/qc/annual-reports',
+  kffSnapBenefits: 'https://www.kff.org/state-health-policy-data/state-indicator/total-snap-program-benefits/',
+  snapQcOverview: 'https://www.fna.usda.gov/snap/qc',
+  snapStateDirectory: 'https://www.fna.usda.gov/snap/state-directory',
 } as const;
 
 /** The CFR titles the pieces cite: SNAP rules, Medicaid rules and the federal employee selection guidelines. */

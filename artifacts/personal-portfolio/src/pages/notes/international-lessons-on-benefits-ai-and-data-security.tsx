@@ -1,5 +1,5 @@
 import { Link } from 'wouter';
-import { SOURCES, notePath, readingFor } from '@/data/notes';
+import { APS_GUIDE, SOURCES, notePath, readingFor } from '@/data/notes';
 import { Cite, NotePage, NoteTable } from './note-parts';
 
 /** What a person can do to protect their own records and money, where it works today, and the closest US step. */
@@ -35,7 +35,9 @@ const CONTROLS = [
     'Lock the money',
     <>
       Banks in Singapore let people lock part of their savings so nobody can move it online. Unlocking it may take a
-      trip to a branch or an ATM (<Cite href={SOURCES.moneyLock}>MoneySense</Cite>).
+      trip to a branch or an ATM (<Cite href={SOURCES.moneyLock}>MoneySense</Cite>). Services Australia's myGov adds
+      step-up checks on banking changes and staff-assisted authentication
+      (<Cite href={SOURCES.servicesAustraliaSecurity}>Services Australia</Cite>).
     </>,
     <>
       USDA has proposed that every SNAP agency let households lock and unlock their EBT card instantly
@@ -48,7 +50,7 @@ export default function InternationalLessonsOnBenefitsAiAndDataSecurity() {
   return (
     <NotePage
       slug="international-lessons-on-benefits-ai-and-data-security"
-      checkedOn="December 26, 2026"
+      checkedOn="December 28, 2026"
       lede="In December 2026 an AI agent got into Kansas unemployment records, and people waiting on weekly payments couldn't file for them for 11 days. Other countries have worked on the same weak spots. These four lessons fit work US agencies already do."
       sources={[
         <>
@@ -56,7 +58,10 @@ export default function InternationalLessonsOnBenefitsAiAndDataSecurity() {
           <Cite href={SOURCES.kansasOrder}>Executive Order 26-08</Cite> and{' '}
           <Cite href={SOURCES.kansasDec22}>Department of Labor release (December 22, 2026)</Cite>
         </>,
-        <Cite href={SOURCES.apUnemployment}>Associated Press, attacks on state unemployment systems (December 2026)</Cite>,
+        <>
+          <Cite href={SOURCES.apUnemployment}>Associated Press, attacks on state unemployment systems (December 2026)</Cite>{' '}
+          and <Cite href={SOURCES.ssaUiDisconnect}>PBS NewsHour, Social Security Administration disconnect of state unemployment connections (December 2026)</Cite>
+        </>,
         <>
           Estonia: <Cite href={SOURCES.xRoad}>X-Road architecture</Cite>, <Cite href={SOURCES.riaDataTracker}>Data Tracker</Cite>,{' '}
           <Cite href={SOURCES.riaEestiApp}>Eesti app</Cite>, <Cite href={SOURCES.emtaTsd}>monthly form TSD</Cite>,{' '}
@@ -71,12 +76,16 @@ export default function InternationalLessonsOnBenefitsAiAndDataSecurity() {
           <Cite href={SOURCES.govInsiderPair}>GovInsider on the order of its AI tools</Cite> and{' '}
           <Cite href={SOURCES.lifeSgBirth}>birth registration</Cite>
         </>,
+        <Cite href={SOURCES.servicesAustraliaSecurity}>Services Australia, Keeping people's information secure (myGov banking-change controls)</Cite>,
         <Cite href={SOURCES.oecdKorea}>OECD, Digital Government Review of Korea (October 2025)</Cite>,
         <>
           Canada: <Cite href={SOURCES.craAutomaticFiling}>automatic tax filing</Cite> and{' '}
           <Cite href={SOURCES.canadaC31}>Bill C-31 (December 16, 2026)</Cite>
         </>,
-        <Cite href={SOURCES.ebtCardProposal}>USDA, EBT card security proposed rule, 91 FR 66958, docket FNS-2025-0137 (October 23, 2026)</Cite>,
+        <>
+          USDA, EBT card security proposed rule, <Cite href={SOURCES.ebtCardProposal}>91 FR 66958, docket FNS-2025-0137 (October 23, 2026)</Cite>{' '}
+          and <Cite href={SOURCES.ebtCardRia}>Regulatory Impact Analysis, FNA-2026-0496-0002</Cite>
+        </>,
         <Cite href={SOURCES.nist80063b}>NIST, SP 800-63B-4, authentication</Cite>,
         <Cite href={SOURCES.ssa1137}>Social Security Act, sec. 1137, quarterly wage reports</Cite>,
         <Cite href={SOURCES.pl11921}>P.L. 119-21, sec. 71119, Medicaid community engagement</Cite>,
@@ -93,7 +102,7 @@ export default function InternationalLessonsOnBenefitsAiAndDataSecurity() {
         readingFor('filing-season-2027-and-td-10064'),
         readingFor('pre-release-tax-and-benefits-continuity'),
         readingFor('missing-is-not-no'),
-        { label: 'Contract requirements an agency can check, from Applied Policy Systems', href: 'https://appliedpolicysystems.com/guides' },
+        APS_GUIDE.recipientSecurity,
       ]}
     >
       <h2 id="kansas-unemployment-attack">The Kansas unemployment attack</h2>
@@ -105,7 +114,10 @@ export default function InternationalLessonsOnBenefitsAiAndDataSecurity() {
       </p>
       <p>
         Kansas wasn't alone. It says over 30 other states were targeted. The Associated Press, citing an official in one
-        of them, put the start at December 4 (<Cite href={SOURCES.apUnemployment}>AP</Cite>).
+        of them, put the start at December 4 (<Cite href={SOURCES.apUnemployment}>AP</Cite>). During the same wave of
+        attacks, the Social Security Administration also cut off some state unemployment computer connections, showing how
+        a defensive disconnect stops an attack while also blocking legitimate claims
+        (<Cite href={SOURCES.ssaUiDisconnect}>PBS NewsHour</Cite>).
       </p>
       <p>
         So far Kansas has found no sign of changed claims or fraudulent ones. The first harm was lost time. For 11 days
@@ -148,7 +160,10 @@ export default function InternationalLessonsOnBenefitsAiAndDataSecurity() {
         can ask its vendor for the same thing. The USDA proposal would also move SNAP to chip
         and tap cards. USDA's explanation gives agencies two years after a final rule, but the proposed rule text doesn't
         include that deadline. Comments closed December 22, 2026. Seven states had already issued chip cards by August 2026
-        (<Cite href={SOURCES.ebtCardProposal}>91 FR 66958</Cite>).
+        (<Cite href={SOURCES.ebtCardProposal}>91 FR 66958</Cite>). USDA's regulatory impact analysis estimates $1.551
+        billion in 10-year theft reduction (fiscal years 2028 to 2037) against $291.3 million in agency administrative
+        costs and $159.3 million in household costs (<Cite href={SOURCES.ebtCardRia}>FNA-2026-0496-0002</Cite>). An
+        agency doesn't have to wait for a final rule to block weak PINs, turn on card locks or send purchase alerts.
       </p>
       <p>
         None of these can be the only way in. People share phones, lose them and change numbers. Every control needs
