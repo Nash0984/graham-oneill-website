@@ -120,7 +120,7 @@ export default function DecodeNoticeTab({
       : 'This message shows scam warning signs. Do not open short links or share your PIN or password.')
     : hasAdverseMissing && decoded.adverseActionCheck
       ? (isEs
-        ? `Esta carta parece anunciar un cambio o cierre. Incluye ${decoded.adverseActionCheck.presentCount} de ${decoded.adverseActionCheck.totalCount} elementos federales comunes.`
+        ? `Esta carta parece anunciar un cambio o cierre. Incluye ${decoded.adverseActionCheck.presentCount} de ${decoded.adverseActionCheck.totalCount} elementos federales obligatorios.`
         : `This looks like an adverse-action notice. It appears to include ${decoded.adverseActionCheck.presentCount} of ${decoded.adverseActionCheck.totalCount} required federal notice items.`)
       : (isEs
         ? 'Se creó una guía en lenguaje claro. Confirme siempre los datos exactos en su carta impresa.'
@@ -285,7 +285,7 @@ export default function DecodeNoticeTab({
                   ? '¿Necesita calcular fechas límite para apelar o mantener beneficios? '
                   : 'Need to calculate appeal and aid-paid-pending deadlines? '}
                 <Link href="/tools/denial-cure-and-fair-hearing-calculator">
-                  {isEs ? 'Abrir la calculadora de apelaciones' : 'Open the Denial Cure and Fair Hearing Calculator'}
+                  {isEs ? 'Abrir la Calculadora de Subsanación y Audiencia Imparcial de SNAP y Medicaid' : 'Open the SNAP and Medicaid Denial Cure and Hearing Calculator'}
                 </Link>
               </p>
             )}

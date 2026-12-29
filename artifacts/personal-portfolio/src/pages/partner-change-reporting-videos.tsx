@@ -16,7 +16,7 @@ export function PartnerChangeReportingVideos() {
             src={`${ROOT}${id}.mp4`}
             poster={`${ROOT}${id}.jpg`}
             transcriptSrc={`${ROOT}${id}.txt`}
-            transcriptLabel={`Read the scene descriptions: ${title}`}
+            transcriptLabel={`Read the transcript: ${title}`}
             downloadLabel={`Download ${title}`}
             width={1920}
             height={1080}

@@ -147,7 +147,7 @@ export const CASES: CaseStudy[] = [
       `Helped draft the sign-on letter asking Congress for ${claimText('career.vita-petition')} in VITA funding, and recruited organizations to sign it.`,
       `Joined the IRS Electronic Tax Administration Advisory Committee in ${claimText('career.etac-start')}.`,
     ],
-    outcome: `The committee's 2025 and 2026 reports to Congress carry my contributions. When Prosperity Now stepped back from the network, I took it on so its history would not be lost, and still own and run it and its Free Tax Preparation Roundtable, an email list running since ${claimText('career.practitioner-network-ownership', 'listSince')}.`,
+    outcome: `The committee's 2025 and 2026 reports to Congress carry my contributions. When Prosperity Now stepped back from the network, I stepped in so its history would not be lost, and still administer the Free Tax Preparation Roundtable, an email list running since ${claimText('career.practitioner-network-ownership', 'listSince')}.`,
     source: { label: etaacSource.label, href: etaacSource.url! },
   },
   {

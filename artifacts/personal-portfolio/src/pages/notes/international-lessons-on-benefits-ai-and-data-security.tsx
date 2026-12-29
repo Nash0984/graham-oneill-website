@@ -128,7 +128,7 @@ export default function InternationalLessonsOnBenefitsAiAndDataSecurity() {
       </p>
       <p>
         Nobody should have to build a second way to file in the middle of an outage. An agency can have one tested and
-        ready. We spent part of December reading how other countries handle problems like these, and four ideas kept
+        ready. I spent part of December reading how other countries handle problems like these, and four ideas kept
         matching what breaks here.
       </p>
 
@@ -206,7 +206,7 @@ export default function InternationalLessonsOnBenefitsAiAndDataSecurity() {
       <p>
         Both depend on people knowing what to expect. That's hard to promise here this winter. Treasury's final rule,{' '}
         <Cite href={SOURCES.td10064}>T.D. 10064</Cite>, limits who can get the refunded part of four tax credits, starting
-        with 2026 returns. On December 26 the form that goes with it, <Cite href={SOURCES.schedule3aDraft}>Schedule 3-A</Cite>,
+        with 2026 returns. As of December 26, 2026, the form that goes with it, <Cite href={SOURCES.schedule3aDraft}>Schedule 3-A</Cite>,
         was still marked as a draft. Two lawsuits, in{' '}
         <Cite href={SOURCES.creditRuleBoston}>Boston</Cite> and <Cite href={SOURCES.creditRuleWashington}>Washington</Cite>,
         ask courts to block the rule, and neither docket showed a ruling on that yet. Immigration Analytics has{' '}

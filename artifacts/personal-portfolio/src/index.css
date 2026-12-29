@@ -324,7 +324,7 @@ p, li { max-width: var(--measure); }
 .footer-links a { display: inline-flex; min-height: 2.75rem; align-items: center; }
 
 
-/* The seven menu tabs need about 56rem with the site name, so the menu folds into its button below that width,
+/* The six menu tabs need about 56rem with the site name, so the menu folds into its button below that width,
    wider than the layout's 760px phone breakpoint. */
 @media (max-width: 900px) {
   .header-row { min-height: 4rem; flex-wrap: wrap; }
@@ -420,11 +420,11 @@ p, li { max-width: var(--measure); }
 }
 /* Disclosures follow the GOV.UK details pattern: a link-colored summary, and the opened text set in from a grey rule. */
 .tool-trace, .tool-about details { margin: 1.25rem 0; }
-.tool-trace summary, .tool-about summary { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--link); font-weight: 700; text-decoration: underline; text-underline-offset: .15em; cursor: pointer; list-style: none; }
+.tool-trace summary, .tool-about summary, .tool-about-trigger { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--link); font-weight: 700; text-decoration: underline; text-underline-offset: .15em; cursor: pointer; list-style: none; }
 .tool-trace summary::-webkit-details-marker, .tool-about summary::-webkit-details-marker { display: none; }
-.tool-trace summary::before, .tool-about summary::before { content: ""; flex: none; width: 0; height: 0; border-style: solid; border-width: .4rem 0 .4rem .65rem; border-color: transparent transparent transparent currentColor; }
-.tool-trace[open] > summary::before, .tool-about details[open] > summary::before { border-width: .65rem .4rem 0 .4rem; border-color: currentColor transparent transparent transparent; }
-.tool-trace summary:focus-visible, .tool-about summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.tool-trace summary::before, .tool-about summary::before, .tool-about-trigger::before { content: ""; flex: none; width: 0; height: 0; border-style: solid; border-width: .4rem 0 .4rem .65rem; border-color: transparent transparent transparent currentColor; }
+.tool-trace[open] > summary::before, .tool-about details[open] > summary::before, .tool-about-trigger[aria-expanded="true"]::before { border-width: .65rem .4rem 0 .4rem; border-color: currentColor transparent transparent transparent; }
+.tool-trace summary:focus-visible, .tool-about summary:focus-visible, .tool-about-trigger:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .tool-trace > :not(summary), .tool-about details > :not(summary) { margin-left: .3rem; padding-left: 1.1rem; border-left: 4px solid var(--rule); }
 .page-head .lede ~ p { max-width: var(--measure-narrow); margin: 1rem 0 0; }
 .screen-path { display: grid; gap: .25rem 1.5rem; margin: 0; padding: .75rem 0; list-style: none; border-top: 1px solid var(--rule); }
@@ -487,11 +487,12 @@ p, li { max-width: var(--measure); }
 .policy-note p { max-width: var(--measure-narrow); margin: .6rem 0 0; }
 .policy-note .policy-note-sources { color: var(--muted); font-size: var(--text-sm); }
 .tool-about { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
-.tool-about > summary h2 { display: inline; margin: 0; font-size: var(--text-lg); color: inherit; }
-.tool-about[open] > summary::before { border-width: .65rem .4rem 0 .4rem; border-color: currentColor transparent transparent transparent; }
+.tool-about-heading { margin: 0; font-size: var(--text-lg); color: inherit; }
+.tool-about-trigger { padding: 0; border: 0; background: none; font: inherit; text-align: left; }
+.tool-about-body { margin-top: .5rem; }
 .tool-about h3 { font-size: var(--text-lg); }
 .tool-page h1 { font-size: clamp(2rem, 4.5vw, 3rem); }
-.tool-about > p, .tool-about li { max-width: var(--measure-narrow); }
+.tool-about-body > p, .tool-about > p, .tool-about li { max-width: var(--measure-narrow); }
 .tool-about ul { padding-left: 1.2rem; }
 .tool-about li + li { margin-top: .45rem; }
 
@@ -561,12 +562,14 @@ p, li { max-width: var(--measure); }
   .button { border: 2px solid ButtonText; forced-color-adjust: auto; }
   .case-more > summary::before,
   .tool-trace summary::before,
-  .tool-about summary::before {
+  .tool-about summary::before,
+  .tool-about-trigger::before {
     border-color: transparent transparent transparent LinkText;
   }
   .case-more[open] > summary::before,
   .tool-trace[open] > summary::before,
-  .tool-about details[open] > summary::before {
+  .tool-about details[open] > summary::before,
+  .tool-about-trigger[aria-expanded="true"]::before {
     border-color: LinkText transparent transparent transparent;
   }
 }

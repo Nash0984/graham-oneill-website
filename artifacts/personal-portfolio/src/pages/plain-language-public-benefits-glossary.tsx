@@ -851,26 +851,28 @@ export default function PlainLanguagePublicBenefitsGlossary() {
   return (
     <div className="plain-glossary tool-page uswds-tool">
       <ToolBar
-        name={TOOL_NAME}
+        name={isEs ? TOOL_NAME_ES : TOOL_NAME}
+        lang={isEs ? 'es' : undefined}
         links={[
           { href: '#tool-about-title', label: isEs ? 'Cómo funciona' : 'How it works' },
           { href: '/tools', label: isEs ? 'Todas las herramientas' : 'All tools' },
         ]}
       />
       <header className="page-head glossary-head">
-        <p className="eyebrow"><Link href="/tools">Tools</Link></p>
+        <p className="eyebrow" lang={isEs ? 'es' : undefined}><Link href="/tools">{isEs ? 'Herramientas' : 'Tools'}</Link></p>
         <h1 lang={isEs ? 'es' : undefined}>{isEs ? TOOL_NAME_ES : TOOL_NAME}</h1>
         <p className="lede" lang={isEs ? 'es' : undefined}>
           {isEs
             ? `Encuentre palabras sencillas para ${TERMS.length} términos de beneficios e impuestos, revise un aviso o mensaje de texto, descifre una carta recibida o imprima una lista para responder al IRS. Todo corre en su navegador; no se guarda ni envía nada.`
             : `Find the plain words for ${TERMS.length} benefit and tax terms, check a notice for plain wording and required elements, decode a letter you received, check a text message, or print a checklist for an IRS letter or rejected e-file. Everything runs in your browser; nothing is sent or saved.`}
         </p>
-        <div className="glossary-lang-bar" role="group" aria-label={copy.langLabel}>
+        <div className="glossary-lang-bar" role="group" aria-label={copy.langLabel} lang={isEs ? 'es' : undefined}>
           <span className="glossary-lang-label">{copy.langLabel}:</span>
           <button
             type="button"
             className="usa-button usa-button--unstyled glossary-lang-button"
             aria-pressed={uiLang === 'en'}
+            lang="en"
             onClick={() => { changeUiLang('en'); }}
             data-testid="button-lang-en"
           >
@@ -916,14 +918,14 @@ export default function PlainLanguagePublicBenefitsGlossary() {
           )}
         </section>
       </div>
-      <ToolAbout>
+      <ToolAbout heading={isEs ? 'Cómo funciona esta herramienta' : 'How this tool works'} headingLang={isEs ? 'es' : undefined}>
         <ToolWalkthrough video={TOOL_VIDEOS['plain-language-public-benefits-glossary']} name={TOOL_NAME} />
         <ToolFacts
           facts={[
             { term: 'Covers', detail: `${TERMS.length} terms in ${programCount} topics, federal and ${placeCount} jurisdictions (with Spanish interface and core glossary support)` },
-            { term: 'Checked', detail: `Version ${VERSION} schema with v6.x adverse-action checklist, reverse decoder, and Spanish rules. Each source shows the day it was last checked` },
+            { term: 'Checked', detail: `Includes ${TERMS.length} terms, the 7-item adverse-action notice checklist, reverse letter decoder, and Spanish rules. Each source shows the day it was last checked` },
             { term: 'Leaves out', detail: 'Medicare, immigration law and unemployment insurance' },
-            { term: 'No internet', detail: <a href={OFFLINE_URL} download data-testid="link-offline-copy">Save the {TERMS.length} terms and the text checker as one file</a> },
+            { term: 'No internet', detail: <><a href={OFFLINE_URL} download data-testid="link-offline-copy">Save the {TERMS.length} terms and the text checker as one file</a> (excludes Spanish mode, letter decoder, and adverse-action checklist)</> },
           ]}
         />
         <h3>Why I built it</h3>

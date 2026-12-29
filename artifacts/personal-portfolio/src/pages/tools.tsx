@@ -144,7 +144,7 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open the policy navigator',
     testId: 'link-tool-policy-navigator-run',
-    answers: 'Checks household eligibility across 40 programs and 61 jurisdictions, finds exact income cliffs and the smallest set of reasons behind a denial, drafts plain-language bilingual notices, answers policy questions, finds rules and compares years.',
+    answers: 'Checks household eligibility across 40 programs and 61 jurisdictions, finds exact income cliffs and the smallest set of reasons behind a denial, drafts plain-language bilingual notices, answers policy questions from stored rules, finds rules and compares years.',
     purpose: 'A dated, source-linked view makes rules easier to compare than separate, changing manuals.',
     forWhom: 'Benefits navigators, outreach groups and policy staff',
     where: OWN_SITE,
@@ -300,9 +300,11 @@ const TOOLS: Tool[] = [
 const READING = new Map<string, Reading[]>([
   ['tool-screening', [readingFor('test-cases-for-missing-wages-in-snap-and-medicaid'), APS_GUIDE.verifyFromData]],
   ['tool-form-checker', [readingFor('missing-is-not-no'), APS_GUIDE.verifyFromData]],
-  ['tool-refund-asset-shield', [readingFor('filing-season-2027-and-td-10064')]],
+  ['tool-refund-asset-shield', [readingFor('filing-season-2027-and-td-10064'), readingFor('snap-cost-shifts-sampling-noise-and-asset-tests')]],
   ['tool-benefit-cliff-explorer', [readingFor('test-cases-for-missing-wages-in-snap-and-medicaid'), readingFor('did-the-error-rate-move-or-did-the-ruler')]],
-  ['tool-denial-cure-hearing', [readingFor('missing-is-not-no'), APS_GUIDE.verifyFromData]],
+  ['tool-immigration-status', [readingFor('filing-season-2027-and-td-10064'), APS_GUIDE.prworaReadiness]],
+  ['tool-denial-cure-hearing', [readingFor('missing-is-not-no'), readingFor('snap-paperwork-and-fair-hearing-rights'), APS_GUIDE.verifyFromData]],
+  ['tool-plain-language-glossary', [readingFor('snap-paperwork-and-fair-hearing-rights'), readingFor('electronic-tax-administration-and-fed-state-data')]],
   ['tool-policy-navigator', [readingFor('five-questions-before-an-ai-tool-touches-a-benefits-case'), APS_GUIDE.guardrails]],
   ['tool-tax-roundtable', [readingFor('filing-season-2027-and-td-10064')]],
   ['tool-vita-tax-preparation', [readingFor('filing-season-2027-and-td-10064'), APS_GUIDE.verifyFromData]],
@@ -319,8 +321,8 @@ const READING = new Map<string, Reading[]>([
 const BLUEPRINT = note('where-ai-touches-a-benefits-case');
 
 /**
- * The same walkthrough the tool's own page shows under "How this tool works", here on the tool's row so every
- * tool on Tools has its recording in view, as the Community Partner Reporting System and the Benefits Quality Control System do.
+ * The same walkthrough recording a tool's own page shows under "How this tool works", placed here on its Tools row
+ * for tools that have a single walkthrough clip.
  */
 function ToolRowVideo({ video, name }: { video: ToolVideo; name: string }) {
   const base = toolVideoBase(video);
@@ -335,7 +337,7 @@ function ToolRowVideo({ video, name }: { video: ToolVideo; name: string }) {
         src={`${base}.mp4`}
         poster={`${base}-poster.jpg`}
         transcriptSrc={`${base}.txt`}
-        transcriptLabel={`Read the scene descriptions: ${name}`}
+        transcriptLabel={`${video.narrated ? 'Read the transcript' : 'Read the scene descriptions'}: ${name}`}
         downloadLabel={`Download the walkthrough of ${name}`}
         {...words}
         preload="none"

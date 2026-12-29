@@ -328,6 +328,7 @@ export default function BenefitCliffExplorer() {
           { href: '#cliff-comparison', label: 'Comparison' },
           { href: '#cliff-ladder', label: 'Wage ladder' },
           { href: '#tool-about-title', label: 'How it works' },
+          { href: '/tools', label: 'All tools' },
         ]}
       />
 
@@ -900,6 +901,7 @@ export default function BenefitCliffExplorer() {
             { term: 'Rule dates', detail: `Tax rules for ${writtenDay(TAX_RULES_DAY)}; SNAP rules for ${writtenDay(SNAP_RULES_DAY)}` },
             { term: 'Covers', detail: 'W-2 hourly wages (with optional 1.5x overtime over 40 hrs/wk), SNAP (50 States and DC), federal EITC and Child Tax Credit, refundable state EITCs, and 7.65% employee FICA' },
             { term: 'Leaves out', detail: 'Medicaid, child care subsidies (CCDF), TANF, housing vouchers, state income tax, non-wage income and non-refundable state EITCs from cash totals' },
+            { term: 'Privacy', detail: 'Calculations run in your browser and nothing you enter is saved or sent. While online, the page loads pinned public tax and SNAP rules from the site\'s read-only rules API.' },
           ]}
         />
         <h3>Why I built it</h3>
@@ -913,7 +915,7 @@ export default function BenefitCliffExplorer() {
         <ul>
           <li>Annual gross wages multiply weekly hours (counting hours over 40 at 1.5x when checked) by 52 weeks, capped at $100,000 for the IRS Tax Table.</li>
           <li>Every tax credit, SNAP deduction, utility allowance, BBCE income limit and published state EITC runs through the pinned rule book. Non-refundable state EITCs (OH, SC, UT) are shown as upper bounds and excluded from cash totals because state income tax is not modeled.</li>
-          <li>Refundable federal credits here assume the filer (or a spouse on a joint return) answers yes to the Schedule 3-A citizenship and status question. Use <Link href="/tools/tax-credits-and-benefits-screening">Tax Help and Benefits in One Visit</Link> for the full intake with Schedule 3-A and eight-program cross-enrollment.</li>
+          <li>Refundable federal credits here assume the filer (or a spouse on a joint return) answers yes to the Schedule 3-A citizenship and status question. Use <Link href="/tools/tax-credits-and-benefits-screening">Tax Help and Benefits in One Visit</Link> for the full intake with Schedule 3-A and seven-check cross-enrollment (SNAP, Medicaid and CHIP, WIC, LIHEAP, school meals, Summer EBT and TANF).</li>
           <li>SNAP assumes $0 in countable assets and shows the month-by-month federal allotment multiplied by 12 for annual comparison.</li>
           <li>Each agency determines actual eligibility and benefit amounts.</li>
         </ul>

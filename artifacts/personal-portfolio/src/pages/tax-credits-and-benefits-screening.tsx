@@ -740,7 +740,7 @@ export default function TaxCreditsAndBenefitsScreening() {
     <div className="tool-page screener uswds-tool">
       <ToolBar
         name={TOOL_NAME}
-        links={screen === 'start' || screen === 'results' ? [{ href: '#refund-rule-status', label: 'Refund rule' }, { href: '#tool-about-title', label: 'How it works' }] : [{ href: '/tools', label: 'All tools' }]}
+        links={screen === 'start' || screen === 'results' ? [{ href: '#refund-rule-status', label: 'Refund rule' }, { href: '#tool-about-title', label: 'How it works' }, { href: '/tools', label: 'All tools' }] : [{ href: '/tools', label: 'All tools' }]}
       />
 
       <div id="screener" key={screen} className={`screener-screen${question ? ' screener-screen-intake' : ' screener-screen-wide'}${moved ? ' screener-screen-moved' : ''}`}>
@@ -995,7 +995,7 @@ const OTHER_TOOLS = [
   { id: 'tool-immigration-status', name: META.benefitsByImmigrationStatus.title, does: 'shows which of 19 federal programs a person can get from the code on their green card, I-94 or work permit.' },
   { id: 'tool-form-checker', name: META.medicalExemptionFormChecker.title, does: 'shows whether a person needs a SNAP or Medicaid medical exemption form, and whether a form asks for more than the federal rules.' },
   { id: 'tool-denial-cure-hearing', name: META.denialCureAndHearing.title, does: 'calculates SNAP and Medicaid aid-paid-pending, reopening and fair hearing deadlines and builds a printable request.' },
-  { id: 'tool-plain-language-glossary', name: META.plainLanguagePublicBenefitsGlossary.title, does: 'gives the plain words for a benefits term with the rule behind it, and checks whether a notice or text message reads plainly.' },
+  { id: 'tool-plain-language-glossary', name: META.plainLanguagePublicBenefitsGlossary.title, does: 'gives plain words and rules for 267 terms, checks notices and texts, decodes received letters, prints IRS checklists, and includes a Spanish mode.' },
   { id: 'tool-policy-navigator', name: 'Tax and Benefits Policy Navigator', does: 'quotes tax and benefit rules across 40 programs and 61 jurisdictions in their sources\' exact words.' },
   { id: 'tool-tax-roundtable', name: 'Free Tax Prep Roundtable', does: 'gives VITA and TCE volunteers IRS-cited guides, tax numbers, notice and reject checklists, desk calculators, and a grounded tax law assistant.' },
   { id: 'tool-vita-tax-preparation', name: 'VITA Tax Preparation Practice Site', does: 'walks a practice tax return across taxpayer, spouse, preparer, quality reviewer, and site coordinator roles through Form 8879 signing and Pennsylvania PA-40 drafts.' },
@@ -1036,7 +1036,7 @@ function StartScreen({ headingRef, onStart, onSample }: { headingRef: RefObject<
         <h2 className="screener-start-title">How one visit connects tax and benefits</h2>
         <ol className="usa-list screener-bring" data-testid="list-one-visit">
           <li>The intake follows Form 13614-C (the IRS intake form for free tax sites) and adds a few site questions needed for benefit checks.</li>
-          <li>An IRS-certified volunteer settles filing status and prepares the return in the tax site’s software.</li>
+          <li>An IRS-certified volunteer settles filing status and prepares the return in the tax site's software.</li>
           <li>The taxpayer chooses which benefit checks may use their tax answers (consent to use). Separately, they choose whether the site may share listed details in a referral to a named agency (consent to disclose). Saying no to either does not affect tax preparation.</li>
           <li>A second volunteer reviews the answers and forms. Results put the estimated refund and selected benefit checks side by side: what the family may qualify for, what to do next and how one program may help with another.</li>
         </ol>

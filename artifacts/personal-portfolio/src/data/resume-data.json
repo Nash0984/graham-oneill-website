@@ -5,7 +5,7 @@
     "email": "contact@grahamoneill.com",
     "linkedin": "linkedin.com/in/grahamoneill1"
   },
-  "summary": "Leader of public programs, coalitions and the teams behind them. Over {{claim:career.experience-years}}, went from the benefits phones to directing Maryland's Office of Benefits Access, leading a national free tax network, serving on the IRS's electronic tax advisory committee and writing a departmental reentry bill.",
+  "summary": "Leader of public programs, coalitions and the teams behind them. Across {{claim:career.experience-years}} in public service and benefits and tax work, went from the benefits phones to directing Maryland's Office of Benefits Access, leading a national free tax network, serving on the IRS's electronic tax advisory committee and writing a departmental reentry bill.",
   "roles": [
     {
       "company": "{{claim:career.aps-company}}",
@@ -43,7 +43,7 @@
       "dates": "{{claim:career.cwf-range}}",
       "bullets": [
         "Secured Code for America's GetYourRefund partnership {{claim:results.virtual-partnership-time}} of COVID-19 site closures and opened full virtual operations {{claim:results.virtual-launch-time}}, supporting {{claim:results.virtual-return-count}} virtual returns over {{claim:results.virtual-seasons}}.",
-        "Managed {{claim:career.grant-total}} in grant-funded programs; a partnership with Children's Hospital of Philadelphia produced {{claim:results.chop-return-count}} returns and {{claim:results.chop-refunds}} in refunds.",
+        "Secured {{claim:career.cwf-grants-secured}} in multi-year grants, including {{claim:career.grant-total}} in new coalition and program grants authored and managed; Children's Hospital of Philadelphia partnership produced {{claim:results.chop-return-count}} returns and {{claim:results.chop-refunds}} in refunds.",
         "Trained preparers to enroll clients in benefits during the tax visit and coached part-time staff into site manager jobs; started Prison Prep with the Philadelphia Department of Prisons."
       ]
     },
@@ -94,11 +94,11 @@
     "{{claim:career.nkcdc-board}}"
   ],
   "spacing": {
-    "sectionGap": 5.1999999999999975,
-    "roleGap": 1.900000000000001,
-    "bulletGap": 0.30000000000000016,
-    "lineHeight": 9.800000000000004,
-    "bodyFontSize": 8.200000000000005,
+    "sectionGap": 4.799999999999997,
+    "roleGap": 1.600000000000001,
+    "bulletGap": 0.20000000000000015,
+    "lineHeight": 9.600000000000005,
+    "bodyFontSize": 8.000000000000005,
     "headlineFontSize": 10.5
   }
 }

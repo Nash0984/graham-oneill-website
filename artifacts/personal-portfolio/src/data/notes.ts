@@ -103,7 +103,7 @@ export const NOTES = [
     title: 'International Lessons on Benefits, AI and Data Security',
     kind: 'Field note',
     summary: 'Four lessons from Estonia, Singapore, South Korea, Canada and others, read against the December 2026 attack on Kansas unemployment records, with a US step for each.',
-    basedOn: { date: 'December 2026', material: 'our research on benefits, AI and security in other countries' },
+    basedOn: { date: 'December 2026', material: 'my research on benefits, AI and security in other countries' },
   },
   {
     slug: 'ai-oversight-and-review-capacity-in-tax-filing',

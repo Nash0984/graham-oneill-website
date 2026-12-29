@@ -21,7 +21,7 @@ export default function AccessibilityStatement() {
           text. If something here doesn't work for you, <a href={`mailto:${EMAIL}`}>email me</a> and I'll work to fix it.
         </>
       }
-      updated={{ iso: '2026-12-25', words: 'December 25, 2026' }}
+      updated={{ iso: '2026-12-29', words: 'December 29, 2026' }}
       sections={SECTIONS}
       testId="nav-accessibility-index"
     >
@@ -39,7 +39,9 @@ export default function AccessibilityStatement() {
           content, and it also offers a Word file.
         </li>
         <li>
-          The site is in English. The glossary has some Spanish, and a fluent Spanish reader hasn't checked it yet.
+          Most of the site is in English. The Plain Language Benefits Glossary offers a Spanish interface, Spanish notice
+          and text checks, and Spanish translations for 63 core terms, though a fluent Spanish reader hasn't checked them
+          yet.
         </li>
       </ul>
       <p>
@@ -51,11 +53,12 @@ export default function AccessibilityStatement() {
       <ul>
         <li>
           <strong>Automated check:</strong> axe-core, a testing tool, found no errors on 12 pages at phone and desktop
-          width on November 30, 2026. The site has grown since then, and that check hasn't been repeated on every page.
+          width on November 30, 2026. The site now has 30 pages, and that check hasn't been repeated on every page.
         </li>
         <li>
-          <strong>Every update:</strong> tests use the menu, the skip link, the glossary and the form checker with a
-          keyboard before a change can go live.
+          <strong>Every update:</strong> automated tests check keyboard use across the menu, the skip link, the glossary,
+          the form checker and the newer browser tools, and check keyboard focus outlines on all 7 tool pages before a
+          change can go live.
         </li>
         <li>
           <strong>By hand:</strong> pages were read with a keyboard, at phone width and at desktop width, on December
@@ -73,8 +76,9 @@ export default function AccessibilityStatement() {
 
       <h2 id="what-the-site-needs">What the site needs</h2>
       <p>
-        The site was tested in Chrome and needs JavaScript turned on. If your device is set to reduce motion, the site
-        turns its animations off.
+        The site was tested in Chrome. The 23 reading and directory pages are built as static HTML and can be read with
+        JavaScript turned off; the 7 interactive browser tools need JavaScript turned on. If your device is set to reduce
+        motion, the site turns its animations off.
       </p>
 
       <h2 id="report-a-problem">Report a problem</h2>

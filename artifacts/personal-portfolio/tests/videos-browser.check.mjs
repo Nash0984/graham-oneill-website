@@ -271,7 +271,7 @@ test('Partner Change Reporting videos play and posters, captions and transcripts
       assert.equal(new URL(await source.getAttribute('src'), baseURL).pathname, `${expectedBase}.mp4`, `${id} uses its MP4`);
       assert.equal(await source.getAttribute('type'), 'video/mp4');
 
-      const transcriptLink = section.getByRole('link', { name: `Read the scene descriptions: ${title}` });
+      const transcriptLink = section.getByRole('link', { name: `Read the transcript: ${title}` });
       assert.equal(new URL(await transcriptLink.getAttribute('href'), baseURL).pathname, `${expectedBase}.txt`, `${id} links its transcript`);
 
       for (const extension of ['mp4', 'jpg', 'vtt', 'txt']) {
@@ -620,7 +620,7 @@ test('every individual tool page uses the shared accessible video player with de
       assert.equal(await player.getByRole('button', { name: 'Play', exact: true }).count(), 1, `${route} exposes a named play control`);
       assert.equal(await player.getByRole('slider', { name: 'video timeline' }).count(), 1, `${route} exposes a named seek control`);
       assert.equal(await player.getByRole('button', { name: 'Turn off descriptions', exact: true }).count(), TOOL_VIDEOS[file].narrated ? 0 : 1, `${route} enables scene descriptions when it has no voice`);
-      assert.equal(await figure.getByRole('link', { name: `Read the scene descriptions: ${name}` }).count(), 1, `${route} names its transcript link`);
+      assert.equal(await figure.getByRole('link', { name: TOOL_VIDEOS[file].narrated ? `Read the transcript: ${name}` : `Read the scene descriptions: ${name}` }).count(), 1, `${route} names its transcript link`);
     }
     assert.deepEqual(errors, []);
   } finally {

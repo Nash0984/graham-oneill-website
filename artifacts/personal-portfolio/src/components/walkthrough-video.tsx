@@ -15,6 +15,7 @@ export interface WalkthroughVideoProps {
   descriptionsSrc?: string;
   transcriptSrc: string;
   transcriptLabel: string;
+  transcriptLinkText?: string;
   downloadLabel: string;
   width: number;
   height: number;
@@ -57,6 +58,7 @@ export function WalkthroughVideo({
   descriptionsSrc,
   transcriptSrc,
   transcriptLabel,
+  transcriptLinkText,
   downloadLabel,
   width,
   height,
@@ -137,6 +139,8 @@ export function WalkthroughVideo({
     };
   }, [activated, preload]);
 
+  const linkText = transcriptLinkText ?? (descriptionsSrc ? 'Read the scene descriptions' : 'Read the transcript');
+
   return (
     <figure className={figureClassName} aria-label={title}>
       <video
@@ -160,7 +164,7 @@ export function WalkthroughVideo({
         <a href={src}>{downloadLabel}</a>
       </video>
       <figcaption id={captionId} className="tool-video-note">{caption}</figcaption>
-      <p><a href={transcriptSrc} aria-label={transcriptLabel}>Read the scene descriptions</a></p>
+      <p><a href={transcriptSrc} aria-label={transcriptLabel}>{linkText}</a></p>
     </figure>
   );
 }

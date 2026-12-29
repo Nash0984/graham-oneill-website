@@ -1,6 +1,7 @@
 # script-src and connect-src allow Cloudflare Web Analytics (cookie-free aggregate traffic metrics enabled on the zone).
-# connect-src also allows the rules API, from which the tax credits and benefits screening fetches the rules of the
-# release its build pinned. Those requests carry only the release and rule ids, never anything typed into a tool.
+# connect-src also allows the rules API, from which four browser tools (tax credits and benefits screening, benefits
+# by immigration status, tax-refund asset shield and benefit cliff explorer) fetch the rules of the release each build pinned.
+# Those requests carry only the release and rule ids, never anything typed into a tool.
 /*
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff

@@ -4,8 +4,8 @@
     {
       "date": "2026-12-29",
       "tool": "Plain Language Benefits Glossary",
-      "change": "Added an optional 7-item adverse-action notice checklist (adverse-action-sources.json), a client-side reverse notice decoder, 27 Spanish legalese rules, 15 Spanish plain-word swaps, and Spanish translations for 63 core terms, citing 7 CFR 272.4, 273.13 and 273.15, 42 CFR 431.206, 431.210, 431.211, 431.230, 435.905 and 435.916, and 45 CFR Part 92.",
-      "reason": "Brings key v6.x resident and notice-writer tools into the browser while keeping the v3 schema files, 58 golden test vectors, and offline HTML copy unchanged."
+      "change": "Added an optional 7-item adverse-action notice checklist, a browser-based reverse notice decoder, 27 Spanish legalese rules, 15 Spanish plain-word swaps, and Spanish translations for 63 core terms, citing 7 CFR 272.4, 273.13 and 273.15, 42 CFR 431.206, 431.210, 431.211, 431.230, 435.905 and 435.916, and 45 CFR Part 92.",
+      "reason": "Brings key resident and notice-writer features into the browser while keeping existing automated checks and the offline HTML download working as before."
     },
     {
       "date": "2026-12-28",

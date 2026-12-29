@@ -169,7 +169,7 @@ test('copy uses the owner\'s words for audiences, titles and the network', () =>
   assert.ok(!BOARDS.some(({ title }) => /Taxpayer Opportunity|Roundtable/.test(title)));
   const yei = CASES.find(({ id }) => id === 'yei');
   assert.match(yei.figure.label, /in federal refunds and \$7\.2 million in prep fees saved/);
-  assert.match(HOW_I_LEAD[2].body, /Code for America six years running/);
+  assert.match(HOW_I_LEAD[2].body, /Code for America since 2020/);
 });
 
 test('payment accuracy is one case among many and claims no error-rate result', () => {
@@ -193,7 +193,7 @@ test('Work and Publications keep each figure in the source\'s own wording', () =
   assert.doesNotMatch(JSON.stringify({ CASES, HOW_I_LEAD }), /\$36M/);
   assert.match(CASES.find(({ id }) => id === 'reentry').outcome, /^The result is an interagency partnership/);
   // One sentence ties the Code for America work together across cases.
-  assert.match(HOW_I_LEAD[2].body, /Code for America six years running, on GetYourRefund, the IRS Direct File briefing/);
+  assert.match(HOW_I_LEAD[2].body, /Code for America since 2020, on GetYourRefund, the IRS Direct File briefing/);
   const lagToLeap = PUBLICATIONS.find(({ title }) => title === 'From Lag to Leap');
   assert.match(lagToLeap.meta, /Tax Policy Strategist at Prosperity Now/);
   const board = BOARDS.find(({ title }) => /Taxpayers First/.test(title));
