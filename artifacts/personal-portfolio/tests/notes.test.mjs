@@ -27,6 +27,9 @@ test('each note has its own page, route, link preview and sitemap entry, and old
     'checks-to-write-into-a-vendor-contract',
     'test-cases-for-missing-wages-in-snap-and-medicaid',
     'international-lessons-on-benefits-ai-and-data-security',
+    'ai-oversight-and-shared-infrastructure-in-tax-filing',
+    'snap-cost-shifts-sampling-noise-and-asset-tests',
+    'snap-paperwork-error-rates-and-fair-hearing-rights',
   ]);
   for (const { slug, title } of NOTES) {
     const path = notePath(slug);
@@ -78,7 +81,7 @@ test('Publications keeps published work apart from notes, the boards are on Resu
   assert.doesNotMatch(read('../public/sitemap.xml'), /grahamoneill\.com\/(?:articles|writing)/);
   assert.match(read('../src/pages/notes/note-parts.tsx'), /<Link href="\/publications#notes">Publications<\/Link>/);
   assert.ok([...PUBLICATIONS, ...BOARDS, ...TALKS].every(({ href }) => !href?.startsWith('/')));
-  assert.deepEqual(NOTES.map(({ basedOn }) => basedOn.date), ['December 2025', 'October 2026', 'December 2025', 'May 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026']);
+  assert.deepEqual(NOTES.map(({ basedOn }) => basedOn.date), ['December 2025', 'October 2026', 'December 2025', 'May 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026']);
 });
 
 test('every piece cites primary sources over HTTPS and keeps the site rules', () => {
@@ -186,7 +189,8 @@ test('the field note on lessons from abroad is plain ASCII, links the firm\'s gu
   for (const text of [source, entry.title, entry.summary, entry.basedOn.material, META.internationalLessons.description]) {
     assert.match(text, /^[\t\n\x20-\x7E]*$/);
   }
-  assert.equal(source.match(/appliedpolicysystems\.com/g)?.length, 1);
+  assert.equal((source.match(/APS_GUIDE\.|appliedpolicysystems\.com/g) ?? []).length, 1);
+  assert.ok(source.includes('APS_GUIDE.recipientSecurity'));
   const prose = source.replace(/\s+/g, ' ');
   for (const fact of [
     'between July 1, 2018 and December 9, 2026',
@@ -196,5 +200,61 @@ test('the field note on lessons from abroad is plain ASCII, links the firm\'s gu
     'up to 6,000 people',
     "the proposed rule text doesn't include that deadline. Comments closed December 22, 2026.",
     '"without requiring, where possible, the applicable individual to submit additional information"',
+    "Services Australia's myGov",
+    'Social Security Administration also cut off',
+    '$1.551 billion in 10-year theft reduction',
+    '$291.3 million in agency administrative costs',
+    '$159.3 million in household costs',
   ]) assert.ok(prose.includes(fact), fact);
 });
+
+test('the three December 2026 Drive-inspired notes are plain ASCII and keep their sourced facts and caveats', () => {
+  const checks = [
+    [
+      'ai-oversight-and-shared-infrastructure-in-tax-filing',
+      'aiOversightTax',
+      [
+        "It isn't a position of the committee or the IRS.",
+        '582 calendar days against a 120-day target',
+        '36.7% (103 of 281)',
+        '<code>ComputedCreditAmt</code>',
+        '<code>PRWORARefundableAmt</code>',
+        '<code>26 U.S.C. 6695(g)</code>',
+      ],
+    ],
+    [
+      'snap-cost-shifts-sampling-noise-and-asset-tests',
+      'snapCostShifts',
+      [
+        '$2.602 billion',
+        '170,234 claims (44.4% by count)',
+        '0.46%',
+        '8.16%',
+        'descriptive group comparisons, not proof of cause',
+        '0.20 to 0.56 percentage points',
+      ],
+    ],
+    [
+      'snap-paperwork-error-rates-and-fair-hearing-rights',
+      'snapPaperworkRights',
+      [
+        '10.62%',
+        '7 CFR 273.15',
+        'within 90 days',
+        "doesn't prove the asset test caused the difference",
+      ],
+    ],
+  ];
+  for (const [slug, metaKey, facts] of checks) {
+    const source = noteSource(slug);
+    const entry = NOTES.find((item) => item.slug === slug);
+    for (const text of [source, entry.title, entry.summary, entry.basedOn.material, META[metaKey].description]) {
+      assert.match(text, /^[\t\n\x20-\x7E]*$/, `${slug} must be pure 7-bit ASCII`);
+    }
+    const prose = source.replace(/\s+/g, ' ');
+    for (const fact of facts) {
+      assert.ok(prose.includes(fact), `${slug} missing: ${fact}`);
+    }
+  }
+});
+
