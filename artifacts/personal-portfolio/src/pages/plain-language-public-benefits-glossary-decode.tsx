@@ -45,7 +45,7 @@ const BADGE_LABELS: Record<Language, Record<SpanBadge, string>> = {
 };
 
 const federalFirst = (place: { jurisdiction_code: string }) => (place.jurisdiction_code === 'US' ? 0 : 1);
-const PICKER_JURISDICTIONS = [...JURISDICTIONS].sort(
+const PICKER_JURISDICTIONS = JURISDICTIONS.toSorted(
   (a, b) => federalFirst(a) - federalFirst(b) || a.select_label.localeCompare(b.select_label),
 );
 

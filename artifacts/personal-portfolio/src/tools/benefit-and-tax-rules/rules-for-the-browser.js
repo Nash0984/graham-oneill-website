@@ -251,7 +251,7 @@ export function splitRuleFiles(records) {
   const prefixRoots = [...byId.keys()].filter((id) => ROOT_PREFIXES.some((prefix) => id.startsWith(prefix)) && decides(id)).sort(byCodeUnit);
   const wanted = reachedFrom([...ROOTS, ...prefixRoots], byId);
   // Only what the browser gets, and the tests the build runs, must have a plain form: a quote from a source stays in the rules repository.
-  const plainRules = [...wanted].sort(byCodeUnit).map((id) => byId.get(id)).map((rule) => toAscii({ ...forBrowser(rule), ...pick(rule, ['tests']) }));
+  const plainRules = Array.from(wanted).toSorted(byCodeUnit).map((id) => byId.get(id)).map((rule) => toAscii({ ...forBrowser(rule), ...pick(rule, ['tests']) }));
   const isMedicaidAndChip = (rule) => MEDICAID_AND_CHIP_PREFIXES.some((prefix) => rule.id.startsWith(prefix));
   const isWicAndLiheap = (rule) => WIC_AND_LIHEAP_PREFIXES.some((prefix) => rule.id.startsWith(prefix));
   const inOwnFile = (rule) => OWN_FILES.some((own) => own.prefixes.some((prefix) => rule.id.startsWith(prefix)));

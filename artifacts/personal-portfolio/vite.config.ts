@@ -2,7 +2,6 @@ import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import path from 'path';
 import react from '@vitejs/plugin-react';
-import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, type Plugin } from 'vite';
 import { publicClaimsOnly } from '../../lib/website-claims/vite-public-claims.ts';
 import { staticPageMetadata } from '../../lib/website-metadata/vite-page-metadata.ts';
@@ -10,6 +9,33 @@ import { PORTFOLIO_METADATA } from './src/data/site.ts';
 import { OFFLINE_FILE } from './src/tools/medical-exemption-form-checker/form-checker.ts';
 import { offlinePage } from './src/tools/medical-exemption-form-checker/offline-page.ts';
 import { FORM_READER_FILES, FORM_READER_FOLDER } from './src/tools/medical-exemption-form-checker/form-reader-files.ts';
+
+/** Inject preload links for the two primary non-italic WOFF2 fonts into index.html before staticPageMetadata fans it out. */
+function preloadPrimaryFonts(): Plugin {
+  const PRIMARY_FONT_PATTERNS = [
+    /source-sans-3-v\d+-latin-[^.]+\.woff2$/,
+    /source-serif-4-v\d+-latin-[^.]+\.woff2$/,
+  ];
+  return {
+    name: 'preload-primary-fonts',
+    generateBundle: {
+      order: 'post',
+      handler(_options, bundle) {
+        const entry = bundle['index.html'];
+        if (entry?.type !== 'asset' || typeof entry.source !== 'string') return;
+        const base = this.environment.config.base;
+        const fontFiles = Object.keys(bundle)
+          .filter((fileName) => !fileName.includes('italic') && PRIMARY_FONT_PATTERNS.some((pattern) => pattern.test(fileName)))
+          .sort();
+        if (fontFiles.length === 0) return;
+        const links = fontFiles
+          .map((fileName) => `    <link rel="preload" as="font" type="font/woff2" href="${base}${fileName}" crossorigin />`)
+          .join('\n');
+        entry.source = entry.source.replace(/[ \t]*<\/head>/, `${links}\n  </head>`);
+      },
+    },
+  };
+}
 
 /** Builds the form checker's offline copy, one HTML file, from the same data as its page. */
 function offlineFormChecker(): Plugin {
@@ -75,7 +101,7 @@ export default defineConfig({
   plugins: [
     publicClaimsOnly(),
     react(),
-    tailwindcss(),
+    preloadPrimaryFonts(),
     staticPageMetadata(PORTFOLIO_METADATA),
     offlineFormChecker(),
     formReaderFiles(),
@@ -100,10 +126,11 @@ export default defineConfig({
     rolldownOptions: {
       output: {
         codeSplitting: {
-          // The screening results read the shared SNAP worksheet rules and check them with qc_platform's copied rules
-          // engine. Each loads beside the results in a chunk of its own, so no chunk passes the 500 kB warning
+          // Keep heavy dependencies and rule bundles in named chunks so initial routes stay small
           // (Vite 8 chunking strategy: rolldownOptions.output.codeSplitting).
           groups: [
+            { name: 'ableplayer', test: /\/node_modules\/ableplayer\// },
+            { name: 'glossary-data', test: /\/src\/tools\/plain-language-public-benefits-glossary\/(?:schema\/|lint_engine\.js)/ },
             { name: 'snap-worksheet-rules', test: /\/src\/tools\/benefit-and-tax-rules\/snap-worksheet-rules\.json$/ },
             { name: 'qc-platform-snap-worksheet', test: /\/src\/tools\/rules-engine\// },
           ],

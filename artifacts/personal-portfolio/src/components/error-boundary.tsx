@@ -47,7 +47,7 @@ function DefaultFallback({ error, resetError }: ErrorFallbackProps) {
         </p>
         {/* Dev only: messages can carry API responses and other internals. */}
         {import.meta.env.DEV ? (
-          <pre className="mt-4 overflow-x-auto rounded bg-gray-100 p-3 text-left text-xs text-gray-800">
+          <pre className="error-detail">
             {error.message || String(error)}
           </pre>
         ) : null}

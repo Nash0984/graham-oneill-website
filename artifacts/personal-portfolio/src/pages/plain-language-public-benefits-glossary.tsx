@@ -196,7 +196,7 @@ function TermEntry({
 
 // The data lists jurisdictions by code (US-AK before US-AL), which puts Alaska before Alabama. The picker lists them by name, federal first.
 const federalFirst = (place: { jurisdiction_code: string }) => (place.jurisdiction_code === 'US' ? 0 : 1);
-const PICKER_JURISDICTIONS = [...JURISDICTIONS].sort((a, b) =>
+const PICKER_JURISDICTIONS = JURISDICTIONS.toSorted((a, b) =>
   federalFirst(a) - federalFirst(b) || a.select_label.localeCompare(b.select_label));
 
 const JurisdictionOptions = ({ uiLang }: { uiLang: Language }) => (

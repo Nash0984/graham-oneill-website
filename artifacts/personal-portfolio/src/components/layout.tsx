@@ -18,8 +18,14 @@ export function Layout({ children }: { children: ReactNode }) {
   const mainRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const first = useRef(true);
+  const initialLocation = useRef(location);
+  const [animateRoute, setAnimateRoute] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   useFragmentScroll(location);
+
+  useEffect(() => {
+    if (location !== initialLocation.current) setAnimateRoute(true);
+  }, [location]);
 
   useLayoutEffect(() => {
     const header = headerRef.current;
@@ -77,7 +83,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <a className="skip-link" href="#main" data-testid="link-skip">
         Skip to main content
       </a>
-      <header ref={headerRef} className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
+      <header ref={headerRef} className={scrolled ? 'site-header is-scrolled' : 'site-header'}>
         <div className="wrap header-row">
           <Link href="/" className="site-name" data-testid="link-home-logo">
             <span className="mark" aria-hidden="true">GO</span>
@@ -96,7 +102,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <span className="menu-bars" aria-hidden="true" data-open={open} />
             {open ? 'Close' : 'Menu'}
           </button>
-          <nav id="site-nav" className={`site-nav ${open ? 'is-open' : ''}`} aria-label="Main">
+          <nav id="site-nav" className={open ? 'site-nav is-open' : 'site-nav'} aria-label="Main">
             <ul>
               {NAV.map((item) => {
                 const cur = isCurrent(item, location);
@@ -117,7 +123,7 @@ export function Layout({ children }: { children: ReactNode }) {
         </div>
       </header>
       <main id="main" ref={mainRef} tabIndex={-1}>
-        <div className="wrap page-enter" key={location}>
+        <div className={animateRoute ? 'wrap page-enter' : 'wrap'} key={location}>
           {children}
         </div>
         <BackToTop location={location} menuOpen={open} />

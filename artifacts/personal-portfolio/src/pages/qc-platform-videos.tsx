@@ -31,6 +31,7 @@ function Recording({ id, title, first = false }: { id: string; title: string; fi
       width={1440}
       height={1024}
       preload={first ? 'metadata' : 'none'}
+      deferred
       testId={first ? 'video-qc-review' : `video-${id}`}
       captionId={`qc-video-${id}`}
       caption={(

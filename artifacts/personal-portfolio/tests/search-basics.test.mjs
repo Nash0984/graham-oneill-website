@@ -22,8 +22,11 @@ test('the page template carries valid Person structured data with no personal em
   assert.doesNotMatch(match[1], /@gmail\.com|graham@appliedpolicysystems\.com/);
 });
 
-test('every page asks browsers to keep using HTTPS for six months', () => {
-  assert.match(read('../public/_headers'), /^\/\*\n  Strict-Transport-Security: max-age=15552000$/m);
+test('every page asks browsers to keep using HTTPS for one year, sets COOP, and caches hashed assets immutably', () => {
+  const headers = read('../public/_headers');
+  assert.match(headers, /^\/\*\n  Strict-Transport-Security: max-age=31536000$/m);
+  assert.match(headers, /^  Cross-Origin-Opener-Policy: same-origin-allow-popups$/m);
+  assert.match(headers, /^\/assets\/\*\n  Cache-Control: public, max-age=31536000, immutable$/m);
 });
 
 test('the app allows only its own scripts and Cloudflare Web Analytics, never inline scripts', () => {

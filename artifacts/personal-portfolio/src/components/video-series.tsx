@@ -34,6 +34,7 @@ function Recording({ video, first, root, prefix, width, height }: Pick<VideoSeri
       width={width}
       height={height}
       preload={first ? 'metadata' : 'none'}
+      deferred
       testId={`video-${prefix}-${id}`}
       captionId={`${prefix}-video-${id}`}
       caption={(

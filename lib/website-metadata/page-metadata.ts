@@ -49,14 +49,72 @@ export function escapeHtml(value: string) {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
+const ROUTE_SCHEMA_SELECTOR = 'script[type="application/ld+json"][data-route-schema="true"]';
+
+function routeStructuredData(site: SiteMetadata, route: string | null): Record<string, unknown> | null {
+  if (route === null) return null;
+  const page = site.pages[route];
+  if (!page) return null;
+  const url = new URL(route, site.origin).href;
+  const personRef = { '@id': `${site.origin}/#person` };
+  const heading = page.title.split(' | ')[0];
+
+  if (route === '/') {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      '@id': `${site.origin}/#website`,
+      name: site.siteName ?? page.title,
+      url,
+      description: page.description,
+      author: personRef,
+    };
+  }
+  if (route.startsWith('/notes/')) {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: heading,
+      description: page.description,
+      url,
+      mainEntityOfPage: url,
+      author: personRef,
+      publisher: personRef,
+    };
+  }
+  if (page.renderMode === 'interactive') {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: heading,
+      description: page.description,
+      url,
+      applicationCategory: 'GovernmentApplication',
+      operatingSystem: 'Any',
+      isAccessibleForFree: true,
+      author: personRef,
+    };
+  }
+  return null;
+}
+
+function serializeJsonLd(data: Record<string, unknown>) {
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}
+
 export function renderPageMetadata(site: SiteMetadata, route: string | null) {
   const { title, tags } = pageMetadata(site, route);
-  return [
+  const schema = routeStructuredData(site, route);
+  const lines = [
     `<title>${escapeHtml(title)}</title>`,
     ...tags.map(([attribute, key, value]) => attribute === 'rel'
       ? `<link rel="${key}" href="${escapeHtml(value)}" />`
       : `<meta ${attribute}="${key}" content="${escapeHtml(value)}" />`),
-  ].join('\n    ');
+  ];
+  if (schema) {
+    lines.push(`<script type="application/ld+json" data-route-schema="true">${serializeJsonLd(schema)}</script>`);
+  }
+  return lines.join('\n    ');
 }
 
 export function applyPageMetadata(head: HTMLHeadElement, site: SiteMetadata, route: string | null) {
@@ -74,5 +132,17 @@ export function applyPageMetadata(head: HTMLHeadElement, site: SiteMetadata, rou
     tag.setAttribute(attribute, key);
     tag.setAttribute(isLink ? 'href' : 'content', value);
     if (!tag.parentNode) head.append(tag);
+  }
+
+  const schema = routeStructuredData(site, route);
+  const existing = head.querySelector(ROUTE_SCHEMA_SELECTOR);
+  if (schema) {
+    const script = existing ?? head.ownerDocument.createElement('script');
+    script.setAttribute('type', 'application/ld+json');
+    script.setAttribute('data-route-schema', 'true');
+    script.textContent = serializeJsonLd(schema);
+    if (!script.parentNode) head.append(script);
+  } else {
+    existing?.remove();
   }
 }

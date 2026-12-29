@@ -184,6 +184,7 @@ const withSiteTitle = ({ title, description }: { title: string; description: str
 
 export const PORTFOLIO_METADATA = {
   origin: 'https://grahamoneill.com',
+  siteName: SITE_NAME,
   imageAlt: 'Graham O\'Neill. Policy, public programs, software. Tax and public benefits.',
   pages: {
     '/': { ...META.home, title: SITE_NAME },
