@@ -46,6 +46,13 @@ test('each note has its own page, route, link preview and sitemap entry, and old
       assert.match(redirects, new RegExp(`^/${old}/${slug}/ /notes/${slug} 301$`, 'm'), `/${old}/${slug}/ redirects`);
     }
   }
+  for (const [oldSlug, newSlug] of [
+    ['ai-oversight-and-shared-infrastructure-in-tax-filing', 'ai-oversight-and-review-capacity-in-tax-filing'],
+    ['snap-paperwork-error-rates-and-fair-hearing-rights', 'snap-paperwork-and-fair-hearing-rights'],
+  ]) {
+    assert.match(redirects, new RegExp(`^/notes/${oldSlug} /notes/${newSlug} 301$`, 'm'), `/notes/${oldSlug} redirects`);
+    assert.match(redirects, new RegExp(`^/notes/${oldSlug}/ /notes/${newSlug} 301$`, 'm'), `/notes/${oldSlug}/ redirects`);
+  }
 });
 
 // Dec 5, 2026: Graham asked that each note carry the date of the work behind it.

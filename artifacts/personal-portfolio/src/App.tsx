@@ -49,6 +49,10 @@ const OLD_ADDRESSES = [
   ['/articles/', '/publications#notes'],
   ['/tools/look-up-benefits-by-immigration-status', '/tools/benefits-by-immigration-status'],
   ['/tools/look-up-benefits-by-immigration-status/', '/tools/benefits-by-immigration-status'],
+  ['/notes/ai-oversight-and-shared-infrastructure-in-tax-filing', '/notes/ai-oversight-and-review-capacity-in-tax-filing'],
+  ['/notes/ai-oversight-and-shared-infrastructure-in-tax-filing/', '/notes/ai-oversight-and-review-capacity-in-tax-filing'],
+  ['/notes/snap-paperwork-error-rates-and-fair-hearing-rights', '/notes/snap-paperwork-and-fair-hearing-rights'],
+  ['/notes/snap-paperwork-error-rates-and-fair-hearing-rights/', '/notes/snap-paperwork-and-fair-hearing-rights'],
 ] as const;
 
 /** An old /articles or /writing address for a note leads to the note's own page. */
