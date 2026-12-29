@@ -9,10 +9,10 @@ export default function SnapPaperworkAndFairHearingRights() {
       checkedOn="December 28, 2026"
       lede="A plain-language guide to which papers a SNAP office must verify, what to do if you cannot get a document, and how to ask for a fair hearing orally or in writing within 90 days."
       sources={[
-        <Cite href={SOURCES.snapQcOverview}>USDA FNS, SNAP Quality Control overview</Cite>,
+        <Cite href={SOURCES.snapQcOverview}>USDA FNA (formerly FNS), SNAP Quality Control overview</Cite>,
         <Cite href={cfr7('273.2')}>7 CFR 273.2, application processing and verification rules</Cite>,
         <Cite href={cfr7('273.15')}>7 CFR 273.15, fair hearings</Cite>,
-        <Cite href={SOURCES.snapStateDirectory}>USDA FNS, SNAP directory of local resources</Cite>,
+        <Cite href={SOURCES.snapStateDirectory}>USDA FNA, SNAP directory of local resources</Cite>,
       ]}
       reading={[
         readingFor('snap-cost-shifts-sampling-noise-and-asset-tests'),

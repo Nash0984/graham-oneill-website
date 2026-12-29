@@ -24,13 +24,13 @@ export default function SnapCostShiftsSamplingNoiseAndAssetTests() {
       lede="Two federal SNAP cost shifts now run on different clocks: a higher agency share of administrative costs started October 1, 2026, and error-rate benefit sharing starts in fiscal year 2030. Sampling noise, agency-error claims and asset-test complexity all shape what agencies actually pay."
       sources={[
         <><Cite href={SOURCES.pl11921}>P.L. 119-21, secs. 10105 and 10106</Cite> and <Cite href={SOURCES.hr11270}>H.R. 11270, secs. 4102 and 4107(b)</Cite></>,
-        <Cite href={SOURCES.snapFy2025Release}>USDA FNS, FY 2025 SNAP payment error rates</Cite>,
+        <Cite href={SOURCES.snapFy2025Release}>USDA FNA (formerly FNS), FY 2025 SNAP payment error rates</Cite>,
         <Cite href={SOURCES.kffSnapBenefits}>KFF / USDA FNS, FY 2025 total SNAP program benefits</Cite>,
-        <><Cite href={SOURCES.snapStateActivityReports}>USDA FNS, SNAP State Activity Reports</Cite> and <Cite href={SOURCES.snapSarFy23}>FY 2023 report PDF</Cite></>,
-        <Cite href={SOURCES.snapFy23QcReport}>USDA FNS, SNAP quality control annual reports (FY 2019, FY 2022, FY 2023)</Cite>,
+        <><Cite href={SOURCES.snapStateActivityReports}>USDA FNA, SNAP State Activity Reports</Cite> and <Cite href={SOURCES.snapSarFy23}>FY 2023 report PDF</Cite></>,
+        <Cite href={SOURCES.snapFy23QcReport}>USDA FNA, SNAP quality control annual reports (FY 2019, FY 2022, FY 2023)</Cite>,
         <Cite href={cfr7('275.11')}>7 CFR 275.11, SNAP quality control sampling</Cite>,
         <Cite href={SOURCES.snapBbceRule}>USDA, proposed rule on reforming SNAP categorical eligibility, 91 FR 72454 (November 10, 2026)</Cite>,
-        <Cite href={SOURCES.snapBbceChartNov2026}>USDA FNS, Broad-Based Categorical Eligibility chart (November 2026)</Cite>,
+        <Cite href={SOURCES.snapBbceChartNov2026}>USDA FNA, Broad-Based Categorical Eligibility chart (November 2026)</Cite>,
       ]}
       reading={[
         readingFor('did-the-error-rate-move-or-did-the-ruler'),
@@ -68,7 +68,7 @@ export default function SnapCostShiftsSamplingNoiseAndAssetTests() {
         rows={TIERS}
       />
       <p>
-        Applying FY 2025 error rates (<Cite href={SOURCES.snapFy2025Release}>USDA FNS</Cite>) to FY 2025 benefit
+        Applying FY 2025 error rates (<Cite href={SOURCES.snapFy2025Release}>USDA FNA</Cite>) to FY 2025 benefit
         issuance of $94.99 billion (<Cite href={SOURCES.kffSnapBenefits}>KFF / USDA FNS</Cite>) produces an illustrative
         annual benefit share of $10.99 billion across 43 of 53 agencies. The first real share in FY 2030 depends on
         FY 2027 error rates.
