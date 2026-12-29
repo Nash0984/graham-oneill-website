@@ -56,6 +56,21 @@ export const META = {
     description:
       'Find plain words for 267 benefit and tax terms, check a notice or text message, or print a checklist for an IRS letter or a rejected e-file.',
   },
+  taxRefundAssetShield: {
+    title: 'Tax-Refund 12-Month Asset Shield',
+    description:
+      'Check how 26 U.S.C. 6409 excludes a federal tax refund from SNAP, SSI, Medicaid and TANF asset limits for 12 months, and print an exclusion summary.',
+  },
+  benefitCliffExplorer: {
+    title: 'Hourly Raise and Extra-Shift Benefit Cliff Explorer',
+    description:
+      'Compare an hourly raise or extra shift against SNAP, federal tax credits and state EITC using pinned federal and jurisdiction rules right in the browser.',
+  },
+  denialCureAndHearing: {
+    title: 'SNAP and Medicaid Denial Cure and Hearing Calculator',
+    description:
+      'Calculate SNAP and Medicaid aid-paid-pending, reconsideration and 90-day fair hearing deadlines, find documents to cure a denial and print a request.',
+  },
   sourceChanges: {
     title: 'Source changes',
     description:
@@ -163,6 +178,9 @@ export const PORTFOLIO_METADATA = {
     '/tools/benefits-by-immigration-status': { ...withSiteTitle(META.benefitsByImmigrationStatus), renderMode: 'interactive' },
     '/tools/medical-exemption-form-checker': { ...withSiteTitle(META.medicalExemptionFormChecker), renderMode: 'interactive' },
     '/tools/plain-language-public-benefits-glossary': { ...withSiteTitle(META.plainLanguagePublicBenefitsGlossary), renderMode: 'interactive' },
+    '/tools/tax-refund-asset-shield': { ...withSiteTitle(META.taxRefundAssetShield), renderMode: 'interactive' },
+    '/tools/benefit-cliff-explorer': { ...withSiteTitle(META.benefitCliffExplorer), renderMode: 'interactive' },
+    '/tools/denial-cure-and-fair-hearing-calculator': { ...withSiteTitle(META.denialCureAndHearing), renderMode: 'interactive' },
     '/tools/source-changes': withSiteTitle(META.sourceChanges),
     '/tools/rules-api-guide': withSiteTitle(META.rulesApiGuide),
     '/notes/where-ai-touches-a-benefits-case': withSiteTitle(META.whereAiTouchesABenefitsCase),

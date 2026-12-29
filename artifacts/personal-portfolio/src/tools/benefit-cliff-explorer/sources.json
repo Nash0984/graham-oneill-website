@@ -1,0 +1,36 @@
+{
+  "$comment": "Primary federal sources for the Hourly Raise and Extra-Shift Benefit Cliff Explorer. Every URL returned HTTP 200 on 2026-12-28.",
+  "checkedOn": "2026-12-28",
+  "sources": {
+    "snapIncomeLimits": {
+      "label": "7 CFR 273.9(a)",
+      "url": "https://www.ecfr.gov/current/title-7/section-273.9#p-273.9(a)",
+      "detail": "SNAP gross and net income limits"
+    },
+    "snapEarnedDeduction": {
+      "label": "7 CFR 273.9(d)(2)",
+      "url": "https://www.ecfr.gov/current/title-7/section-273.9#p-273.9(d)(2)",
+      "detail": "20 percent earned income deduction"
+    },
+    "snapBbce": {
+      "label": "7 CFR 273.2(j)(2)",
+      "url": "https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(j)(2)",
+      "detail": "broad-based categorical eligibility"
+    },
+    "snapBenefitCalc": {
+      "label": "7 CFR 273.10(e)",
+      "url": "https://www.ecfr.gov/current/title-7/section-273.10#p-273.10(e)",
+      "detail": "SNAP net income and 30 percent benefit calculation"
+    },
+    "revProc202532": {
+      "label": "IRS Rev. Proc. 2025-32",
+      "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+      "detail": "tax year 2026 federal tax and EITC figures"
+    },
+    "ficaStatute": {
+      "label": "26 U.S.C. 3101",
+      "url": "https://www.govinfo.gov/link/uscode/26/3101",
+      "detail": "employee Social Security and Medicare payroll tax rate (7.65%)"
+    }
+  }
+}

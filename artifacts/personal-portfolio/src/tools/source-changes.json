@@ -2,6 +2,24 @@
   "$comment": "Each change to a source the tools on this site cite, newest first: the day it was made, the tool, what changed and why. The Source changes page lists these; add an entry with every change to a tool's sources. Shared facts match the Applied Policy Systems copy; each site lists the changes made to its own tools. A {{fact-name}} is read from shared-policy-facts/policy-facts.json.",
   "changes": [
     {
+      "date": "2026-12-28",
+      "tool": "Tax-Refund 12-Month Asset Shield",
+      "change": "Added a browser calculator and one-page printable exclusion summary citing 26 U.S.C. 6409, 42 U.S.C. 1382b, SSA POMS SI 01130.676, 20 CFR 416.1235, 7 CFR 273.8(e)(11), 7 CFR 273.2(j)(2) and 42 CFR 435.603.",
+      "reason": "Families and caseworkers need the exact 12-month exclusion window separate from regular savings balances across federally funded programs."
+    },
+    {
+      "date": "2026-12-28",
+      "tool": "Hourly Raise and Extra-Shift Benefit Cliff Explorer",
+      "change": "Added an hourly pay and shift comparison tool reusing the pinned screening rules alongside employee FICA (26 U.S.C. 3101) and Rev. Proc. 2025-32.",
+      "reason": "Reuses the existing pinned rule book so workers see net cash, SNAP phaseout and tax credit changes together."
+    },
+    {
+      "date": "2026-12-28",
+      "tool": "SNAP and Medicaid Denial Cure and Hearing Calculator",
+      "change": "Added federal deadline math, 8 procedural denial cure guides and a printable hearing request citing 7 CFR 273.2, 273.13, 273.14 and 273.15 and 42 CFR 431.211, 431.221, 431.230, 431.231, 431.244, 435.916 and 435.952.",
+      "reason": "Residents need exact federal aid-paid-pending, reopening and 90-day appeal windows alongside acceptable alternative verification."
+    },
+    {
       "date": "2026-12-26",
       "tool": "Tax Help and Benefits in One Visit",
       "change": "The page now says where the tax refund rule stands: the final rule, the form and the two lawsuits, each on its own.",

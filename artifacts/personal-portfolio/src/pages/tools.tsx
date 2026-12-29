@@ -22,6 +22,8 @@ const OWN_SITE = 'Opens on its own site.';
 type Tool = {
   id: string;
   name: string;
+  /** Which task group on /tools this row appears in. */
+  group: 'tax-income' | 'eligibility-appeals' | 'systems';
   /** A page on this site. A tool on its own address has a `linkId` and no `href`. */
   href?: string;
   /** The setting that holds the address of a tool that opens on its own site. */
@@ -48,6 +50,7 @@ const TOOLS: Tool[] = [
   {
     id: 'tool-screening',
     name: META.taxCreditsAndBenefitsScreening.title,
+    group: 'tax-income',
     href: '/tools/tax-credits-and-benefits-screening',
     action: 'Open the intake',
     testId: 'link-tool-tax-credits-run',
@@ -58,8 +61,33 @@ const TOOLS: Tool[] = [
     more: <ToolRowVideo video={TOOL_VIDEOS['tax-credits-and-benefits-screening']} name={META.taxCreditsAndBenefitsScreening.title} />,
   },
   {
+    id: 'tool-refund-asset-shield',
+    name: META.taxRefundAssetShield.title,
+    group: 'tax-income',
+    href: '/tools/tax-refund-asset-shield',
+    action: 'Check refund dates',
+    testId: 'link-tool-refund-asset-shield-run',
+    answers: 'Shows how 26 U.S.C. 6409 excludes a federal tax refund from income in the month received and from countable assets for 12 months (12 full calendar months after receipt for SSI) across SNAP, SSI, Medicaid and TANF.',
+    purpose: 'Separates a protected refund from regular savings on paper so families and caseworkers can verify the exclusion dates and keep benefits active.',
+    forWhom: 'Free tax-site teams, households receiving refunds, navigators and caseworkers',
+    where: IN_BROWSER,
+  },
+  {
+    id: 'tool-benefit-cliff-explorer',
+    name: META.benefitCliffExplorer.title,
+    group: 'tax-income',
+    href: '/tools/benefit-cliff-explorer',
+    action: 'Compare a pay change',
+    testId: 'link-tool-benefit-cliff-explorer-run',
+    answers: 'Quick hourly wage and shift check without a full tax intake. Compares a current wage and schedule against a proposed raise or extra shift using pinned SNAP, federal tax credit, state EITC and 7.65% payroll tax rules across 50 States and DC. Leaves out Medicaid and child care subsidies.',
+    purpose: 'Replaces guesswork about losing benefits with exact dollar changes, marginal retention per $100 earned and the wage where SNAP stops.',
+    forWhom: 'Workers weighing extra shifts, benefits navigators, workforce coaches and policy staff',
+    where: IN_BROWSER,
+  },
+  {
     id: 'tool-immigration-status',
     name: 'Benefits by Immigration Status',
+    group: 'eligibility-appeals',
     href: '/tools/benefits-by-immigration-status',
     action: 'Look up a card',
     testId: 'link-tool-immigration-status-run',
@@ -72,6 +100,7 @@ const TOOLS: Tool[] = [
   {
     id: 'tool-form-checker',
     name: 'Medical Exemption Form Checker',
+    group: 'eligibility-appeals',
     href: '/tools/medical-exemption-form-checker',
     action: 'Check a form',
     testId: 'link-tool-form-checker-run',
@@ -82,8 +111,21 @@ const TOOLS: Tool[] = [
     more: <ToolRowVideo video={TOOL_VIDEOS['medical-exemption-form-checker']} name="Medical Exemption Form Checker" />,
   },
   {
+    id: 'tool-denial-cure-hearing',
+    name: META.denialCureAndHearing.title,
+    group: 'eligibility-appeals',
+    href: '/tools/denial-cure-and-fair-hearing-calculator',
+    action: 'Check notice deadlines',
+    testId: 'link-tool-denial-cure-hearing-run',
+    answers: 'Calculates federal SNAP and Medicaid aid-paid-pending, reopening and 90-day fair hearing windows, lists acceptable alternative proof for 8 denial reasons and builds a printable hearing request.',
+    purpose: 'Gives residents and navigators the exact federal deadline and three immediate cure steps before benefits stop over missing paperwork.',
+    forWhom: 'Residents, legal aid, benefits navigators and community partners',
+    where: IN_BROWSER,
+  },
+  {
     id: 'tool-plain-language-glossary',
     name: 'Plain Language Benefits Glossary',
+    group: 'eligibility-appeals',
     href: '/tools/plain-language-public-benefits-glossary',
     action: 'Look up a term',
     testId: 'link-tool-plain-language-glossary-run',
@@ -97,6 +139,7 @@ const TOOLS: Tool[] = [
     id: 'tool-policy-navigator',
     formerIds: ['tool-policy-system', 'tool-policy-manual'],
     name: 'Tax and Benefits Policy Navigator',
+    group: 'systems',
     linkId: 'policyNavigator',
     external: true,
     action: 'Open the policy navigator',
@@ -121,6 +164,7 @@ const TOOLS: Tool[] = [
   {
     id: 'tool-tax-roundtable',
     name: 'Free Tax Prep Roundtable',
+    group: 'systems',
     linkId: 'taxRoundtable',
     external: true,
     action: 'Open the tax reference',
@@ -145,6 +189,7 @@ const TOOLS: Tool[] = [
   {
     id: 'tool-vita-tax-preparation',
     name: 'VITA Tax Preparation Practice Site',
+    group: 'systems',
     linkId: 'vitaTaxPreparation',
     external: true,
     action: 'Open the practice site',
@@ -171,6 +216,7 @@ const TOOLS: Tool[] = [
   {
     id: 'tool-partner-change-reporting',
     name: 'Community Partner Reporting System',
+    group: 'systems',
     linkId: 'partnerReporting',
     external: true,
     action: 'Open the partner reporting system',
@@ -196,6 +242,7 @@ const TOOLS: Tool[] = [
   {
     id: 'tool-program-cases',
     name: 'Benefits Program Case System',
+    group: 'systems',
     linkId: 'programCases',
     external: true,
     action: 'Open the case system',
@@ -221,6 +268,7 @@ const TOOLS: Tool[] = [
   {
     id: 'tool-qc-review',
     name: 'Benefits Quality Control System',
+    group: 'systems',
     linkId: 'qcPlatform',
     external: true,
     action: 'Open the quality control system',
@@ -251,6 +299,9 @@ const TOOLS: Tool[] = [
 const READING = new Map<string, Reading[]>([
   ['tool-screening', [readingFor('test-cases-for-missing-wages-in-snap-and-medicaid'), APS_GUIDE.verifyFromData]],
   ['tool-form-checker', [readingFor('missing-is-not-no'), APS_GUIDE.verifyFromData]],
+  ['tool-refund-asset-shield', [readingFor('filing-season-2027-and-td-10064')]],
+  ['tool-benefit-cliff-explorer', [readingFor('test-cases-for-missing-wages-in-snap-and-medicaid'), readingFor('did-the-error-rate-move-or-did-the-ruler')]],
+  ['tool-denial-cure-hearing', [readingFor('missing-is-not-no'), APS_GUIDE.verifyFromData]],
   ['tool-policy-navigator', [readingFor('five-questions-before-an-ai-tool-touches-a-benefits-case'), APS_GUIDE.guardrails]],
   ['tool-tax-roundtable', [readingFor('filing-season-2027-and-td-10064')]],
   ['tool-vita-tax-preparation', [readingFor('filing-season-2027-and-td-10064'), APS_GUIDE.verifyFromData]],
@@ -313,8 +364,9 @@ function ToolLink({ tool, className, testId, children }: { tool: Tool; className
 }
 
 export default function Tools() {
-  const browserTools = TOOLS.filter((tool) => !tool.external);
-  const separateTools = TOOLS.filter((tool) => tool.external);
+  const taxIncomeTools = TOOLS.filter((tool) => tool.group === 'tax-income');
+  const eligibilityAppealsTools = TOOLS.filter((tool) => tool.group === 'eligibility-appeals');
+  const separateTools = TOOLS.filter((tool) => tool.group === 'systems');
   const renderTool = (tool: Tool) => (
     <li key={tool.id} className="tools-item" data-page-section>
       <h2 id={tool.id}>{tool.formerIds?.map((formerId) => <span key={formerId} id={formerId} />)}{tool.name}</h2>
@@ -352,9 +404,13 @@ export default function Tools() {
       </header>
 
       <PageWithIndex items={INDEX} testId="nav-tools-index">
-        <p className="eyebrow tools-group-head">Try in your browser</p>
-        <ul className="tools-list" aria-label="Browser tools">
-          {browserTools.map(renderTool)}
+        <p className="eyebrow tools-group-head">Tax time and income checks (in your browser)</p>
+        <ul className="tools-list" aria-label="Tax time and income checks">
+          {taxIncomeTools.map(renderTool)}
+        </ul>
+        <p className="eyebrow tools-group-head tools-group-head-next">Eligibility, forms, notices and appeals (in your browser)</p>
+        <ul className="tools-list" aria-label="Eligibility, forms, notices and appeals">
+          {eligibilityAppealsTools.map(renderTool)}
         </ul>
         <p className="eyebrow tools-group-head tools-group-head-next">Other systems and walkthroughs</p>
         <ul className="tools-list" aria-label="Other systems and walkthroughs">

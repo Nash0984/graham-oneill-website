@@ -20,6 +20,9 @@ const BenefitsByImmigrationStatus = lazy(() => import('@/pages/benefits-by-immig
 const MedicalExemptionFormChecker = lazy(() => import('@/pages/medical-exemption-form-checker'));
 // The glossary carries its engine and 267 terms with their sources, so it also loads in its own chunk.
 const PlainLanguagePublicBenefitsGlossary = lazy(() => import('@/pages/plain-language-public-benefits-glossary'));
+const TaxRefundAssetShield = lazy(() => import('@/pages/tax-refund-asset-shield'));
+const BenefitCliffExplorer = lazy(() => import('@/pages/benefit-cliff-explorer'));
+const DenialCureAndFairHearingCalculator = lazy(() => import('@/pages/denial-cure-and-fair-hearing-calculator'));
 const SourceChanges = lazy(() => import('@/pages/source-changes'));
 const RulesApiGuide = lazy(() => import('@/pages/rules-api-guide'));
 const AccessibilityStatement = lazy(() => import('@/pages/accessibility-statement'));
@@ -62,6 +65,9 @@ const pages = {
   '/tools/benefits-by-immigration-status': BenefitsByImmigrationStatus,
   '/tools/medical-exemption-form-checker': MedicalExemptionFormChecker,
   '/tools/plain-language-public-benefits-glossary': PlainLanguagePublicBenefitsGlossary,
+  '/tools/tax-refund-asset-shield': TaxRefundAssetShield,
+  '/tools/benefit-cliff-explorer': BenefitCliffExplorer,
+  '/tools/denial-cure-and-fair-hearing-calculator': DenialCureAndFairHearingCalculator,
   '/tools/source-changes': SourceChanges,
   '/tools/rules-api-guide': RulesApiGuide,
   '/notes/where-ai-touches-a-benefits-case': WhereAiTouchesABenefitsCase,

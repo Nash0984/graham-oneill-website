@@ -990,8 +990,11 @@ export default function TaxCreditsAndBenefitsScreening() {
 
 /** The site's other tools, in the order of the Tools page, each with the one job it does. */
 const OTHER_TOOLS = [
+  { id: 'tool-refund-asset-shield', name: META.taxRefundAssetShield.title, does: 'shows the 12-month federal tax refund asset exclusion dates across SNAP, SSI, Medicaid and TANF and prints a summary.' },
+  { id: 'tool-benefit-cliff-explorer', name: META.benefitCliffExplorer.title, does: 'runs a quick hourly raise or extra-shift check against SNAP, federal credits, state EITC and payroll tax without a full tax intake.' },
   { id: 'tool-immigration-status', name: META.benefitsByImmigrationStatus.title, does: 'shows which of 19 federal programs a person can get from the code on their green card, I-94 or work permit.' },
   { id: 'tool-form-checker', name: META.medicalExemptionFormChecker.title, does: 'shows whether a person needs a SNAP or Medicaid medical exemption form, and whether a form asks for more than the federal rules.' },
+  { id: 'tool-denial-cure-hearing', name: META.denialCureAndHearing.title, does: 'calculates SNAP and Medicaid aid-paid-pending, reopening and fair hearing deadlines and builds a printable request.' },
   { id: 'tool-plain-language-glossary', name: META.plainLanguagePublicBenefitsGlossary.title, does: 'gives the plain words for a benefits term with the rule behind it, and checks whether a notice or text message reads plainly.' },
   { id: 'tool-policy-navigator', name: 'Tax and Benefits Policy Navigator', does: 'quotes tax and benefit rules across 40 programs and 61 jurisdictions in their sources\' exact words.' },
   { id: 'tool-tax-roundtable', name: 'Free Tax Prep Roundtable', does: 'gives VITA and TCE volunteers IRS-cited guides, tax numbers, notice and reject checklists, desk calculators, and a grounded tax law assistant.' },
