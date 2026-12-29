@@ -145,6 +145,7 @@ export default function TaxRefundAssetShield() {
           { href: '#shield-programs', label: 'Programs' },
           { href: '#shield-sheet', label: 'Print sheet' },
           { href: '#tool-about-title', label: 'How it works' },
+          { href: '/tools', label: 'All tools' },
         ]}
       />
 
@@ -153,8 +154,9 @@ export default function TaxRefundAssetShield() {
         <h1>{TOOL_NAME}</h1>
         <p className="lede">
           Under <SourceLink source={getSource('irc6409')} />, a federal tax refund (including the Earned Income Tax
-          Credit and Child Tax Credit) does not count as income in the month received or as an asset for 12 full
-          calendar months afterward. Enter your figures to see the exact dates and print a one-page summary.
+          Credit and Child Tax Credit) does not count as income in the month received or as an asset for 12 months
+          afterward (12 full calendar months under SSI rules). Enter your figures to see the exact dates and print a
+          one-page summary.
         </p>
       </header>
 
@@ -480,7 +482,7 @@ export default function TaxRefundAssetShield() {
             { term: 'Sources checked', detail: <><Sources sources={ALL_SOURCES} /></> },
             { term: 'Covers', detail: 'Federal 12-month exclusion under 26 U.S.C. 6409 across SNAP, SSI, Medicaid and TANF' },
             { term: 'Leaves out', detail: 'State tax refunds, non-cash vehicles, and non-MAGI Medicaid asset caps that differ by State' },
-            { term: 'Privacy', detail: 'Runs entirely in your browser. Nothing is saved or sent.' },
+            { term: 'Privacy', detail: 'Calculations run in your browser and nothing you enter is saved or sent. While online, the page loads pinned public policy rules from the site\'s read-only rules API.' },
           ]}
         />
         <h3>Why I built it</h3>

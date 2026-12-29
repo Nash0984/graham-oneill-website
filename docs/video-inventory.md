@@ -1,12 +1,12 @@
 # Video inventory
 
-Updated 2026-12-27 from the current repository. Counts and sizes come from the MP4 files in `artifacts/personal-portfolio/public/videos`. The QC Platform section reflects the eleven refreshed walkthroughs and their current manifest.
+Updated 2026-12-29 from the current repository. Counts and sizes come from the MP4 files in `artifacts/personal-portfolio/public/videos`. The QC Platform section reflects the eleven refreshed walkthroughs and their current manifest.
 
-The site has 23 videos, about 50 MiB, all MP4. The 11 QC Platform videos and the 7 narrated product videos below have sound. It has no GIFs, WebM files, iframes or embedded players. One external link goes to a video: the 2023 Prosperity Now webinar on YouTube, which is not embedded.
+The site has 24 videos, about 66 MiB, all MP4. The 11 QC Platform videos and the 7 narrated product videos below have sound; the 4 program case clips, `tax-and-benefits-policy-navigator`, and `vita-tax-preparation` are silent. It has no GIFs, WebM files, iframes or embedded players. One external link goes to a video: the 2023 Prosperity Now webinar on YouTube, which is not embedded.
 
 Every tool, QC Platform, and Partner Change Reporting video follows one person's task to an outcome. Full sign-in is shown once per series (`01-overview` for QC Platform, `01-review-a-report` for Partner Change Reporting staff sign-in, plus the one-time code handoff in `02-your-consent`); the remaining clips start already signed in. None starts on an owner page, and none uses Maryland as the example jurisdiction.
 
-## Tool walkthroughs (5)
+## Tool walkthroughs (6)
 
 Shown on each tool's own page through `ToolWalkthrough` (`src/components/tool-parts.tsx`) and on its Tools row through `ToolRowVideo` (`src/pages/tools.tsx`); the navigator, which has no page here, is on its Tools row only. Recorded here by `scripts/record-tool-videos` from the built site. The screening video is the first made the film way (2026-12-19): 1920 by 1080 at 30 frames per second, a Playwright screencast encoded once to H.264, then finished in Remotion with a camera that follows each step, a slow zoom in place of any still hold, captions and a pointer drawn from the recorder's log, and title and end cards in the site's colours and type; a check fails the video if any frame stays unchanged for more than 2 seconds outside the cards, and Better Design's video watch measures it at 50 shots, 2.6 seconds on average, with only the title card flagged as not moving (see `scripts/README.md`). The other four are still 1280 by 800, 25 frames per second, recorded with the page's own caption overlay. Each opens on a title card naming the person and the question, narrates each step as part of that person's task and ends on a card with the outcome read from the tool. A caption shows only while what it describes is in the frame, stays up long enough to read (2 seconds, or a third of a second a word plus half a second) and waits for a page that is still loading. Each video has a poster, a `.vtt` file the pages load as a scene-description track and a `.txt` file of the same descriptions.
 
@@ -17,6 +17,7 @@ Shown on each tool's own page through `ToolWalkthrough` (`src/components/tool-pa
 | `medical-exemption-form-checker` | A clinic checks a medical exemption form against the SNAP and Medicaid rules | 106 | 2557 KB |
 | `plain-language-public-benefits-glossary` | An agency writer in Pennsylvania makes a SNAP notice plainer | 86 | 1935 KB |
 | `tax-and-benefits-policy-navigator` | A benefits navigator in Philadelphia checks every program for a parent of two | 82 | 2900 KB |
+| `vita-tax-preparation` | A site coordinator walks through the VITA Tax Preparation Practice Site roles and review queue | 70 | 4595 KB |
 
 The navigator runs on its own host, which the recorder cannot reach. Its video is recorded from a local copy of `Nash0984/tax-benefits-policy-system` (`uv run policy-system serve --seed-sql-dev`), named with `NAVIGATOR_URL`; the recorder serves that copy's pages at the public address, so the video shows the real journey from the Tools page.
 
@@ -71,7 +72,7 @@ Shown together on `/tools` in the Benefits Program Case System row through `Prog
 
 ## Still to check
 
-- Checked 2026-12-27: the three older partner clips were retired in pull request 278 in favor of `partner-change-reporting/01-apply-once-for-six-programs`, and the narrated glossary walkthrough shipped in pull request 278. Only `tax-and-benefits-policy-navigator` remains un-narrated at 1280 by 800.
+- Checked 2026-12-29: the three older partner clips were retired in pull request 278 in favor of `partner-change-reporting/01-apply-once-for-six-programs`, and the narrated glossary walkthrough shipped in pull request 278. Both `tax-and-benefits-policy-navigator` and `vita-tax-preparation` remain un-narrated at 1280 by 800.
 
 - The program case clips show the app's own page names (`pa_medicaid`, a source package) and a case number, and the resident's outcome clip ends on the practice receipt. The resident sees no formal notice, because the case has no notice drafted in these clips.
 - The navigator video shows the header from tax-benefits-policy-system pull request 21 (Tax and Benefits Policy Navigator); the live navigator shows it once that pull request is merged.

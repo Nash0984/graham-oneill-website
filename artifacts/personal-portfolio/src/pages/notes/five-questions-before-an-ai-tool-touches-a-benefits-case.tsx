@@ -22,7 +22,7 @@ export default function FiveQuestionsBeforeAnAiToolTouchesABenefitsCase() {
       ]}
     >
       <p>
-        These come from {claimText('career.experience-years')} in tax filing and benefits access work: the questions
+        These come from {claimText('career.experience-years')} across public service, legal research, tax filing and benefits access work: the questions
         I ask every time someone shows me a new tool.
       </p>
 

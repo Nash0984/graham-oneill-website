@@ -30,15 +30,15 @@ export const PUBLICATIONS: Entry[] = [
     idea: 'Six ideas for easier, cheaper tax filing, some ready soon and some further off, so funders can see what to back next.',
   },
   {
-    title: 'Examining Outreach Strategies for VITA Programs',
-    href: getClaim('publication.vita-outreach-credit').sources[0].url,
-    meta: `Prosperity Now, January 2023. ${claimText('publication.vita-outreach-credit')}`,
-  },
-  {
     title: 'Alternative Tax-Refund Products: A VITA Program Opportunity?',
     href: 'https://web.archive.org/web/20230307071526/https://prosperitynow.org/resources/alternative-tax-refund-products',
     meta: 'Prosperity Now, February 2023. Author',
     idea: 'Free tax sites can offer safe ways to get a refund fast, so families don\'t turn to costly paid products.',
+  },
+  {
+    title: 'Examining Outreach Strategies for VITA Programs',
+    href: getClaim('publication.vita-outreach-credit').sources[0].url,
+    meta: `Prosperity Now, January 2023. ${claimText('publication.vita-outreach-credit')}`,
   },
   {
     title: 'VITA Programs Help Us Tackle the EITC Participation Gap',

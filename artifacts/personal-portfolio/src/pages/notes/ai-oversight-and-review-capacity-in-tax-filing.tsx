@@ -86,10 +86,10 @@ export default function AiOversightAndReviewCapacityInTaxFiling() {
       <p>
         For the 20-year ETAAC implementation record and shared federal-state filing systems underneath any website, see{' '}
         <Link href={notePath('electronic-tax-administration-and-fed-state-data')}>
-          Electronic Tax Administration and Federal-State Data
+          E-File Rejections and State Access to Federal Tax Data
         </Link>
         . For refundable-credit schema separation and volunteer due-diligence protections under T.D. 10064, see{' '}
-        <Link href={notePath('filing-season-2027-and-td-10064')}>Filing Season 2027 and T.D. 10064</Link>.
+        <Link href={notePath('filing-season-2027-and-td-10064')}>Immigration Status and Tax Credit Refunds in 2027</Link>.
       </p>
     </NotePage>
   );

@@ -394,7 +394,7 @@ export default function Results({ household: input, who, roster, jurisdiction, c
     roster, who, jurisdiction, county, wagesCents: household.wagesCents, otherIncome, tanfCosts, uses: consentToUse?.uses ?? null,
     snap: snapSummary, referralAgency: referral && agency ? agency : null, onChangeConsents,
   };
-  const months = monthsFrom(SAMPLE_FAMILY.refundMonth, LINKS.refundNotCountedMonths);
+  const months = monthsFrom(SAMPLE_FAMILY.refundMonth, LINKS.refundNotCountedMonths + 1);
   const status = FILING_STATUSES.find((entry) => entry.id === (household.filingStatus as FilingStatus));
   const owes = tax.refundCents < 0;
   // The status question is still open and decides part of the refund, so the answer is a range.
@@ -552,7 +552,9 @@ export default function Results({ household: input, who, roster, jurisdiction, c
             <Tip summary="Will the refund affect their benefits?" testId="tip-refund-benefits">
               <p>
                 No. Federal law says no federal or federally funded program can count a tax refund as income. It is not
-                counted as savings for 12 months either: from {months[0]} through {months.at(-1)}.
+                counted as savings for 12 months after it arrives (12 full calendar months under SSI rules): from {months[0]} through {months.at(-1)}. See the{' '}
+                <Link href="/tools/tax-refund-asset-shield">Tax-Refund 12-Month Asset Shield</Link> for program-specific
+                dates.
               </p>
               <p>Source: <SourceLink source={LINKS.refundNotCounted} />.</p>
             </Tip>

@@ -241,8 +241,17 @@ export function ToolFacts({ facts }: { facts: { term: string; detail: ReactNode 
  * The closing section of a tool page: how it works, what it was checked against and what it leaves out. It starts
  * closed so the tool keeps the screen, and opens when a link points at it.
  */
-export function ToolAbout({ children }: { children: ReactNode }) {
+export function ToolAbout({
+  children,
+  heading = 'How this tool works',
+  headingLang,
+}: {
+  children: ReactNode;
+  heading?: string;
+  headingLang?: string;
+}) {
   const [open, setOpen] = useState(false);
+  const panelId = useId();
   useEffect(() => {
     const openOnLink = () => { if (window.location.hash === '#tool-about-title') setOpen(true); };
     openOnLink();
@@ -250,10 +259,21 @@ export function ToolAbout({ children }: { children: ReactNode }) {
     return () => window.removeEventListener('hashchange', openOnLink);
   }, []);
   return (
-    <details className="tool-about" open={open} onToggle={(event) => { setOpen(event.currentTarget.open); }}>
-      <summary id="tool-about-title"><h2>How this tool works</h2></summary>
-      {open ? children : null}
-    </details>
+    <div className="tool-about" data-open={open ? 'true' : undefined}>
+      <h2 className="tool-about-heading" lang={headingLang}>
+        <button
+          id="tool-about-title"
+          type="button"
+          className="tool-about-trigger"
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={() => { setOpen((was) => !was); }}
+        >
+          {heading}
+        </button>
+      </h2>
+      {open ? <div id={panelId} className="tool-about-body">{children}</div> : null}
+    </div>
   );
 }
 
@@ -261,9 +281,9 @@ export function ToolAbout({ children }: { children: ReactNode }) {
  * The tool's own bar under the site header, after the GOV.UK service navigation pattern: the tool's name and
  * links to its parts. It stays in view while the visitor works down the page.
  */
-export function ToolBar({ name, links }: { name: string; links: { href: string; label: string }[] }) {
+export function ToolBar({ name, links, lang }: { name: string; links: { href: string; label: string }[]; lang?: string }) {
   return (
-    <nav className="tool-bar" aria-label={name}>
+    <nav className="tool-bar" aria-label={name} lang={lang}>
       <a className="tool-bar-name" href="#main">{name}</a>
       {/* An empty list reads to a screen reader as "list, 0 items", so a tool with no parts to link leaves it out. */}
       {links.length > 0 && (
@@ -321,7 +341,7 @@ export function ToolWalkthrough({ video, name }: { video: ToolVideo; name: strin
         src={`${base}.mp4`}
         poster={`${base}-poster.jpg`}
         transcriptSrc={`${base}.txt`}
-        transcriptLabel={`Read the scene descriptions: ${name}`}
+        transcriptLabel={`${video.narrated ? 'Read the transcript' : 'Read the scene descriptions'}: ${name}`}
         downloadLabel={`Download the walkthrough of ${name}`}
         {...words}
         preload="none"

@@ -35,8 +35,10 @@ export default function PrivacyStatement() {
         does its work on your own device. Your answers, and any form or photo you ask the form checker to read, aren't uploaded.
       </p>
       <p>
-        The first two tools download a fixed release of the rules from my <Link href="/tools/rules-api-guide">rules API</Link>. That request
-        names the release and the rules the tool needs. It includes none of your answers.
+        Four tools download a fixed release of the rules from my <Link href="/tools/rules-api-guide">rules API</Link>:{' '}
+        {META.taxCreditsAndBenefitsScreening.title}, {META.benefitsByImmigrationStatus.title},{' '}
+        {META.taxRefundAssetShield.title} and {META.benefitCliffExplorer.title}. Each request names the release and the
+        rules the tool needs. It includes none of your answers.
       </p>
       <p>
         The site's security settings also tell your browser to block its pages from sending data anywhere except this site,
@@ -44,9 +46,9 @@ export default function PrivacyStatement() {
       </p>
 
       <h2 id="what-your-browser-keeps">What your browser keeps</h2>
-      <p>These stay on your device so a tool still works after you reload the page. I can't see them. The glossary and the
-        three calculators ({META.taxRefundAssetShield.title}, {META.benefitCliffExplorer.title} and{' '}
-        {META.denialCureAndHearing.title}) keep nothing.</p>
+      <p>These stay on your device so a tool still works after you reload the page. I can't see them. The three calculators
+        ({META.taxRefundAssetShield.title}, {META.benefitCliffExplorer.title} and {META.denialCureAndHearing.title}) keep
+        nothing.</p>
       <NoteTable
         caption="Information this site stores in your browser"
         headers={['Where', 'What is kept', 'Until']}
@@ -54,6 +56,7 @@ export default function PrivacyStatement() {
           [META.taxCreditsAndBenefitsScreening.title, 'Your answers, including any names typed on the consent forms', 'You choose "Start again" or close the tab'],
           [META.medicalExemptionFormChecker.title, 'Your answers about the form', 'You close the tab'],
           [META.benefitsByImmigrationStatus.title, 'The card code, status and place you looked up, in the tab\'s history', 'You close the tab'],
+          [META.plainLanguagePublicBenefitsGlossary.title, 'The active tab, interface language and notice-check toggle, in the tab\'s history (never pasted text or search queries)', 'You close the tab'],
           ['Video player', 'Player settings, such as whether scene descriptions are on', 'You clear this site\'s data in your browser'],
         ]}
       />

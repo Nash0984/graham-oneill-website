@@ -1,7 +1,8 @@
 // Pure client-side logic for the Tax-Refund 12-Month Asset Shield tool.
 // Under 26 U.S.C. 6409, a federal tax refund (including EITC and CTC) does not count as income in the
-// month received and is excluded from countable resources for 12 full calendar months after receipt in
-// federally funded programs. SNAP limits come from the pinned shared rules via snap-income-and-asset-limits.js.
+// month received and is excluded from countable resources for 12 months after receipt (12 full calendar
+// months after the month of receipt for SSI under SSA POMS SI 01130.676; agencies checking mid-month may
+// use the 12-month receipt-date anniversary). SNAP limits come from pinned shared rules via snap-income-and-asset-limits.js.
 import { snapLimits } from '../tax-credits-and-benefits-screening/snap-income-and-asset-limits.js';
 import { SNAP_RULE_BOOK, SNAP_RULES_DAY, snapPlace } from '../tax-credits-and-benefits-screening/snap-rules.js';
 import SOURCES_FILE from './sources.json' with { type: 'json' };

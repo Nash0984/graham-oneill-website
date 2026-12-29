@@ -62,7 +62,7 @@ export default function ElectronicTaxAdministrationAndFedStateData() {
         Part of this may be about to change. Congress passed a bill that moves the deadline for e-filed Forms 1099-R and
         1099-K to January 31, starting with calendar year 2028 (<Cite href={SOURCES.hr11373Text}>H.R. 11373, sec.
         2905</Cite>). It went to the President on December 22, 2026. Congress.gov didn't show it as law when I checked on
-        December 25 (<Cite href={SOURCES.hr11373Actions}>bill status</Cite>).
+        December 25, 2026 (<Cite href={SOURCES.hr11373Actions}>bill status</Cite>).
       </p>
       <p>
         Faster tax data won't speed up a SNAP or Medicaid case by itself. The law that lets the IRS share returns with

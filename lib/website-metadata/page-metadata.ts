@@ -89,7 +89,7 @@ function routeStructuredData(site: SiteMetadata, route: string | null): Record<s
       name: heading,
       description: page.description,
       url,
-      applicationCategory: 'GovernmentApplication',
+      applicationCategory: 'UtilitiesApplication',
       operatingSystem: 'Any',
       isAccessibleForFree: true,
       author: personRef,

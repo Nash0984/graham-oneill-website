@@ -22,9 +22,7 @@ Next door, IRS Letters and E-File Rejects explains notices like CP75 and TaxSlay
 
 The Refundable Credits Check runs entirely in the browser under Treasury Decision 10064 with zero data saved.
 
-S.
-
-vehicle assembly.
+Calculators and Checks adds six front-desk tools, including Schedule 1-A deductions and a live federal NHTSA VIN lookup that confirms U.S. vehicle assembly.
 
 Handouts offers audience-filtered client sheets and checklists, while Site Operations covers IRS Publication 4299 laptop privacy steps for coordinators.
 

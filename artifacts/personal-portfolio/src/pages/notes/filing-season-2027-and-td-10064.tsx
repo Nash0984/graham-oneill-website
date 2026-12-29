@@ -57,6 +57,8 @@ export default function FilingSeason2027AndTd10064() {
       ]}
       reading={[
         { label: 'Benefits by Immigration Status', href: '/tools/benefits-by-immigration-status' },
+        { label: 'Tax-Refund 12-Month Asset Shield', href: '/tools/tax-refund-asset-shield' },
+        { label: 'Tax Help and Benefits in One Visit', href: '/tools/tax-credits-and-benefits-screening' },
         APS_GUIDE.prworaReadiness,
         readingFor('missing-is-not-no'),
         readingFor('ai-oversight-and-review-capacity-in-tax-filing'),
@@ -100,7 +102,7 @@ export default function FilingSeason2027AndTd10064() {
         rows={QUESTIONS}
       />
       <p>
-        On December 26, 2026 I could find only a <Cite href={SOURCES.schedule3aDraft}>draft of Schedule 3-A</Cite> on the
+        As of December 26, 2026, I could find only a <Cite href={SOURCES.schedule3aDraft}>draft of Schedule 3-A</Cite> on the
         IRS site, marked not for filing. Use the final form and its instructions once they're out.
       </p>
 

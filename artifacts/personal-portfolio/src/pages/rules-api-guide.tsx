@@ -132,6 +132,10 @@ export default function RulesApiGuide() {
         code never changes, so a test or an audit gets the same rules every time. The release checked for this guide was:
       </p>
       <Code>{`${RULES_API.origin}/v1/releases/${RULES_API.release}`}</Code>
+      <p>
+        <code>rules.appliedpolicysystems.com</code> and the worker address{' '}
+        <code>benefit-and-tax-rules-api.graham-oneill.workers.dev</code> serve the same rules API.
+      </p>
 
       <h2 id="limits">Limits</h2>
       <ul>
@@ -149,8 +153,8 @@ export default function RulesApiGuide() {
           marked as a pre-release.
         </li>
         <li>
-          <strong>AI assistants:</strong> an MCP server, which lets an AI assistant look up the same rules, exists in the private
-          code. It isn't open to the public.
+          <strong>AI assistants:</strong> this standalone rules API's MCP server exists in the private code and isn't open to
+          the public (separate from the Tax and Benefits Policy Navigator on its own site).
         </li>
       </ul>
 

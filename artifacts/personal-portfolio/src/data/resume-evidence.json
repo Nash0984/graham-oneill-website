@@ -26,7 +26,7 @@
     },
     {
       "path": "summary",
-      "value": "Leader of public programs, coalitions and the teams behind them. Over {{claim:career.experience-years}}, went from the benefits phones to directing Maryland's Office of Benefits Access, leading a national free tax network, serving on the IRS's electronic tax advisory committee and writing a departmental reentry bill.",
+      "value": "Leader of public programs, coalitions and the teams behind them. Across {{claim:career.experience-years}} in public service and benefits and tax work, went from the benefits phones to directing Maryland's Office of Benefits Access, leading a national free tax network, serving on the IRS's electronic tax advisory committee and writing a departmental reentry bill.",
       "status": "user_reported",
       "basis": "Owner-reported experience and work areas; no primary employment records are stored here. ETAAC service has a public IRS source; the reentry bill is owner-reported (\"I did write it\", December 20, 2026)."
     },
@@ -136,7 +136,7 @@
       "path": "roles[2].bullets[2]",
       "value": "Later {{claim:career.practitioner-network-ownership}}.",
       "status": "user_reported",
-      "basis": "The owner confirmed on 2026-11-24 that he took on the Taxpayer Opportunity Network when Prosperity Now stepped back and still owns and runs it, with its Free Tax Preparation Roundtable list."
+      "basis": "The owner confirmed on 2026-12-29 that he stepped in when Prosperity Now stepped back from the Taxpayer Opportunity Network and still administers the Free Tax Preparation Roundtable list."
     },
     {
       "path": "roles[3].company",
@@ -164,9 +164,9 @@
     },
     {
       "path": "roles[3].bullets[1]",
-      "value": "Managed {{claim:career.grant-total}} in grant-funded programs; a partnership with Children's Hospital of Philadelphia produced {{claim:results.chop-return-count}} returns and {{claim:results.chop-refunds}} in refunds.",
+      "value": "Secured {{claim:career.cwf-grants-secured}} in multi-year grants, including {{claim:career.grant-total}} in new coalition and program grants authored and managed; Children's Hospital of Philadelphia partnership produced {{claim:results.chop-return-count}} returns and {{claim:results.chop-refunds}} in refunds.",
       "status": "user_reported",
-      "basis": "The owner confirmed the $2.2 million+ grant total; NEJM Catalyst published the partnership results on March 17, 2021, and confirms 337 returns and nearly $700,000 in refunds."
+      "basis": "The owner confirmed on December 2, 2026 both the $6.2 million+ multi-year grant funding secured (2018 to 2021) and the $2.2 million+ subset of new coalition and program grants authored and managed; NEJM Catalyst published the partnership results on March 17, 2021, and confirms 337 returns and nearly $700,000 in refunds."
     },
     {
       "path": "roles[3].bullets[2]",

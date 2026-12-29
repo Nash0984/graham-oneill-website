@@ -217,14 +217,14 @@ export const CLAIMS = {
   }),
   "career.practitioner-network-ownership": ownerClaim(
     "career.practitioner-network-ownership",
-    "took on the Taxpayer Opportunity Network when Prosperity Now stepped back from it, and still owns and runs it, with its Free Tax Preparation Roundtable list",
+    "stepped in when Prosperity Now stepped back from the Taxpayer Opportunity Network and still administers the Free Tax Preparation Roundtable list",
     {
       formats: {
         network: "Taxpayer Opportunity Network",
         list: "Free Tax Preparation Roundtable list",
         listSince: "at least 2011",
       },
-      reviewedAt: "2026-11-24",
+      reviewedAt: "2026-12-29",
     },
   ),
   "career.vita-sites-growth": ownerClaim("career.vita-sites-growth", "from two to four", {
@@ -237,6 +237,10 @@ export const CLAIMS = {
   }),
   "career.grant-total": ownerClaim("career.grant-total", "$2.2 million+", {
     numericValue: 2200000,
+  }),
+  "career.cwf-grants-secured": ownerClaim("career.cwf-grants-secured", "$6.2 million+", {
+    numericValue: 6200000,
+    reviewedAt: "2026-12-29",
   }),
   "career.etac-start": publicClaim("career.etac-start", "September 2024", irsEtaacAppointmentSource, {
     status: "source_verified",

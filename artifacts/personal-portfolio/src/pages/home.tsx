@@ -20,7 +20,7 @@ export default function Home() {
             I make <em>complex public programs</em> easier to use—and easier to run.
           </h1>
           <p className="lede">
-            For {claimText('career.experience-years')} I've led public programs and the teams and partners behind them, and the campaigns that change them—from
+            Across {claimText('career.experience-years')} in public service, legal research and benefits and tax work, I've led public programs and the teams and partners behind them, and the campaigns that change them—from
             Philadelphia's EITC campaign and national VITA coalitions to directing Maryland's Office of Benefits Access.
           </p>
           <div className="actions">
@@ -89,7 +89,7 @@ export default function Home() {
       <section className="home-tools" aria-labelledby="home-tools-title">
         <div className="home-tools-head">
           <h2 id="home-tools-title">Tools</h2>
-          <p>I also build software on the rules public programs use—free to try in your browser, with sources beside every result.</p>
+          <p>I also build software on the rules public programs use—seven free browser tools and six connected systems, with sources beside every result.</p>
         </div>
         <ul className="home-tools-grid">
           <li className="home-tools-card">
@@ -106,17 +106,17 @@ export default function Home() {
           </li>
           <li className="home-tools-card">
             <h3><Link href="/tools/plain-language-public-benefits-glossary">Plain Language Benefits Glossary</Link></h3>
-            <p>Explains 267 benefit and tax terms, checks notices and texts, and prints a checklist for an IRS letter or a rejected e-file.</p>
+            <p>Explains 267 benefit and tax terms with Spanish support, checks notices and texts, decodes received letters, and prints IRS letter checklists.</p>
           </li>
         </ul>
         <div className="actions">
-          <Link className="button" href="/tools" data-testid="link-home-tools">Try all tools</Link>
+          <Link className="button" href="/tools" data-testid="link-home-tools">See all 13 tools</Link>
         </div>
       </section>
 
       <section className="cta" aria-labelledby="cta-title">
         <h2 id="cta-title">Hiring or looking for a collaborator?</h2>
-        <p>I'm open to senior program, policy and advocacy leadership roles, and I advise agencies on rules and delivery through Applied Policy Systems.</p>
+        <p>I'm looking for a full-time senior program, policy or advocacy leadership role. Alongside that search, I advise agencies on rules and delivery through Applied Policy Systems.</p>
         <div className="actions">
           <Link className="button" href="/contact" data-testid="link-cta-contact">
             Get in touch
