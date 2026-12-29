@@ -1,46 +1,65 @@
-import { lazy, Suspense, type ComponentType, type ReactNode } from 'react';
+import { createElement, lazy, Suspense, type ComponentType, type ReactNode } from 'react';
 import { Redirect, Route, Switch, useLocation, useParams, Router as WouterRouter } from 'wouter';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Layout } from '@/components/layout';
 import Home from '@/pages/home';
-import Work from '@/pages/work';
-import Publications from '@/pages/publications';
-import Tools from '@/pages/tools';
-import Resume from '@/pages/resume';
-import Contact from '@/pages/contact';
-import NotFound from '@/pages/not-found';
 import { usePageMeta } from '@/hooks/use-page-meta';
 import type { PORTFOLIO_METADATA } from '@/data/site';
 
+type PreloadablePage = ComponentType & { preload?: () => Promise<unknown> };
+
+function lazyPage(loader: () => Promise<{ default: ComponentType }>): PreloadablePage {
+  let Loaded: ComponentType | null = null;
+  let pending: Promise<{ default: ComponentType }> | null = null;
+  const load = () => {
+    pending ??= loader().then((mod) => {
+      Loaded = mod.default;
+      return mod;
+    });
+    return pending;
+  };
+  const Lazy = lazy(load);
+  const Component: PreloadablePage = () => (Loaded ? createElement(Loaded) : createElement(Lazy));
+  Component.preload = load;
+  return Component;
+}
+
+const Work = lazyPage(() => import('@/pages/work'));
+const Publications = lazyPage(() => import('@/pages/publications'));
+const Tools = lazyPage(() => import('@/pages/tools'));
+const Resume = lazyPage(() => import('@/pages/resume'));
+const Contact = lazyPage(() => import('@/pages/contact'));
+const NotFound = lazyPage(() => import('@/pages/not-found'));
+
 // The screening carries copied qc_platform code and its rule files, so it loads in its own chunk when a
 // visitor opens it, and the other pages stay small.
-const TaxCreditsAndBenefitsScreening = lazy(() => import('@/pages/tax-credits-and-benefits-screening'));
+const TaxCreditsAndBenefitsScreening = lazyPage(() => import('@/pages/tax-credits-and-benefits-screening'));
 // The status crosswalk carries its data and sample image, so it also loads in its own chunk.
-const BenefitsByImmigrationStatus = lazy(() => import('@/pages/benefits-by-immigration-status'));
-const MedicalExemptionFormChecker = lazy(() => import('@/pages/medical-exemption-form-checker'));
+const BenefitsByImmigrationStatus = lazyPage(() => import('@/pages/benefits-by-immigration-status'));
+const MedicalExemptionFormChecker = lazyPage(() => import('@/pages/medical-exemption-form-checker'));
 // The glossary carries its engine and 267 terms with their sources, so it also loads in its own chunk.
-const PlainLanguagePublicBenefitsGlossary = lazy(() => import('@/pages/plain-language-public-benefits-glossary'));
-const TaxRefundAssetShield = lazy(() => import('@/pages/tax-refund-asset-shield'));
-const BenefitCliffExplorer = lazy(() => import('@/pages/benefit-cliff-explorer'));
-const DenialCureAndFairHearingCalculator = lazy(() => import('@/pages/denial-cure-and-fair-hearing-calculator'));
-const SourceChanges = lazy(() => import('@/pages/source-changes'));
-const RulesApiGuide = lazy(() => import('@/pages/rules-api-guide'));
-const AccessibilityStatement = lazy(() => import('@/pages/accessibility-statement'));
-const PrivacyStatement = lazy(() => import('@/pages/privacy-statement'));
+const PlainLanguagePublicBenefitsGlossary = lazyPage(() => import('@/pages/plain-language-public-benefits-glossary'));
+const TaxRefundAssetShield = lazyPage(() => import('@/pages/tax-refund-asset-shield'));
+const BenefitCliffExplorer = lazyPage(() => import('@/pages/benefit-cliff-explorer'));
+const DenialCureAndFairHearingCalculator = lazyPage(() => import('@/pages/denial-cure-and-fair-hearing-calculator'));
+const SourceChanges = lazyPage(() => import('@/pages/source-changes'));
+const RulesApiGuide = lazyPage(() => import('@/pages/rules-api-guide'));
+const AccessibilityStatement = lazyPage(() => import('@/pages/accessibility-statement'));
+const PrivacyStatement = lazyPage(() => import('@/pages/privacy-statement'));
 // Each note loads in its own small chunk.
-const WhereAiTouchesABenefitsCase = lazy(() => import('@/pages/notes/where-ai-touches-a-benefits-case'));
-const FiveQuestionsBeforeAnAiTool = lazy(() => import('@/pages/notes/five-questions-before-an-ai-tool-touches-a-benefits-case'));
-const MissingIsNotNo = lazy(() => import('@/pages/notes/missing-is-not-no'));
-const DidTheErrorRateMove = lazy(() => import('@/pages/notes/did-the-error-rate-move-or-did-the-ruler'));
-const FilingSeason2027AndTd10064 = lazy(() => import('@/pages/notes/filing-season-2027-and-td-10064'));
-const PreReleaseTaxAndBenefitsContinuity = lazy(() => import('@/pages/notes/pre-release-tax-and-benefits-continuity'));
-const ChecksToWriteIntoAVendorContract = lazy(() => import('@/pages/notes/checks-to-write-into-a-vendor-contract'));
-const TestCasesForMissingWages = lazy(() => import('@/pages/notes/test-cases-for-missing-wages-in-snap-and-medicaid'));
-const InternationalLessons = lazy(() => import('@/pages/notes/international-lessons-on-benefits-ai-and-data-security'));
-const ElectronicTaxAdministrationAndFedStateData = lazy(() => import('@/pages/notes/electronic-tax-administration-and-fed-state-data'));
-const AiOversightAndReviewCapacityInTaxFiling = lazy(() => import('@/pages/notes/ai-oversight-and-review-capacity-in-tax-filing'));
-const SnapCostShiftsSamplingNoiseAndAssetTests = lazy(() => import('@/pages/notes/snap-cost-shifts-sampling-noise-and-asset-tests'));
-const SnapPaperworkAndFairHearingRights = lazy(() => import('@/pages/notes/snap-paperwork-and-fair-hearing-rights'));
+const WhereAiTouchesABenefitsCase = lazyPage(() => import('@/pages/notes/where-ai-touches-a-benefits-case'));
+const FiveQuestionsBeforeAnAiTool = lazyPage(() => import('@/pages/notes/five-questions-before-an-ai-tool-touches-a-benefits-case'));
+const MissingIsNotNo = lazyPage(() => import('@/pages/notes/missing-is-not-no'));
+const DidTheErrorRateMove = lazyPage(() => import('@/pages/notes/did-the-error-rate-move-or-did-the-ruler'));
+const FilingSeason2027AndTd10064 = lazyPage(() => import('@/pages/notes/filing-season-2027-and-td-10064'));
+const PreReleaseTaxAndBenefitsContinuity = lazyPage(() => import('@/pages/notes/pre-release-tax-and-benefits-continuity'));
+const ChecksToWriteIntoAVendorContract = lazyPage(() => import('@/pages/notes/checks-to-write-into-a-vendor-contract'));
+const TestCasesForMissingWages = lazyPage(() => import('@/pages/notes/test-cases-for-missing-wages-in-snap-and-medicaid'));
+const InternationalLessons = lazyPage(() => import('@/pages/notes/international-lessons-on-benefits-ai-and-data-security'));
+const ElectronicTaxAdministrationAndFedStateData = lazyPage(() => import('@/pages/notes/electronic-tax-administration-and-fed-state-data'));
+const AiOversightAndReviewCapacityInTaxFiling = lazyPage(() => import('@/pages/notes/ai-oversight-and-review-capacity-in-tax-filing'));
+const SnapCostShiftsSamplingNoiseAndAssetTests = lazyPage(() => import('@/pages/notes/snap-cost-shifts-sampling-noise-and-asset-tests'));
+const SnapPaperworkAndFairHearingRights = lazyPage(() => import('@/pages/notes/snap-paperwork-and-fair-hearing-rights'));
 
 type PublicPath = keyof typeof PORTFOLIO_METADATA.pages;
 
@@ -64,7 +83,7 @@ function ToNote() {
   return <Redirect to={`/notes/${slug}`} replace />;
 }
 
-const pages = {
+const pages: Record<PublicPath, PreloadablePage> = {
   '/': Home,
   '/work': Work,
   '/tools': Tools,
@@ -95,7 +114,23 @@ const pages = {
   '/contact': Contact,
   '/accessibility': AccessibilityStatement,
   '/privacy': PrivacyStatement,
-} satisfies Record<PublicPath, ComponentType>;
+};
+
+/** Resolve a route chunk before React replaces prerendered HTML, avoiding a loading flash and footer layout shift. */
+export async function preloadRoute(pathname: string): Promise<void> {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const stripped = base && pathname.startsWith(base) ? pathname.slice(base.length) : pathname;
+  const trimmed = stripped.replace(/\/+$/, '').toLowerCase() || '/';
+  const redirected = OLD_ADDRESSES.find(([from]) => from === trimmed)?.[1]?.split('#', 1)[0];
+  const noteMatch = /^\/(?:articles|writing)\/([^/]+)$/.exec(trimmed);
+  const resolved = redirected ?? (noteMatch ? `/notes/${noteMatch[1]}` : trimmed);
+  const target: PreloadablePage = Object.hasOwn(pages, resolved) ? pages[resolved as PublicPath] : NotFound;
+  try {
+    await target.preload?.();
+  } catch {
+    // ErrorBoundary handles chunk load failures when the route renders.
+  }
+}
 
 function PageMetadata({ path }: { path: PublicPath | null }) {
   usePageMeta(path);
@@ -106,7 +141,7 @@ function Router() {
   return (
     <Layout>
       <RoutedErrorBoundary>
-        <Suspense fallback={<p role="status" data-page-loading>Loading the page.</p>}>
+        <Suspense fallback={<p className="page-loading" role="status" data-page-loading>Loading the page.</p>}>
           <Switch>
             {(Object.keys(pages) as PublicPath[]).flatMap((path) => {
               const Page = pages[path];

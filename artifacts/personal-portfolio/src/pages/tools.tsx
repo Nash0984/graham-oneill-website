@@ -339,6 +339,7 @@ function ToolRowVideo({ video, name }: { video: ToolVideo; name: string }) {
         downloadLabel={`Download the walkthrough of ${name}`}
         {...words}
         preload="none"
+        deferred
         testId={`video-row-${video.file}`}
         captionId={`tools-video-${video.file}`}
         caption={(

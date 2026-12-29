@@ -2,15 +2,28 @@
 # connect-src also allows the rules API, from which the tax credits and benefits screening fetches the rules of the
 # release its build pinned. Those requests carry only the release and rule ids, never anything typed into a tool.
 /*
-  Strict-Transport-Security: max-age=15552000
+  Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://benefit-and-tax-rules-api.graham-oneill.workers.dev https://cloudflareinsights.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'
 
-/fonts/*.woff2
+/assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+/videos/*
+  Cache-Control: public, max-age=604800
+
+/graham-oneill.*
+  Cache-Control: public, max-age=86400
+
+/favicon.*
+  Cache-Control: public, max-age=604800
+
+/og-image.png
+  Cache-Control: public, max-age=86400
 
 /downloads/graham-oneill-resume.pdf
   Content-Type: application/pdf

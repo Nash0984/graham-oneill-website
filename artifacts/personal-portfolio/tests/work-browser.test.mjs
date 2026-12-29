@@ -211,6 +211,7 @@ for (const viewport of [
     const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
     try {
       await page.goto(`${baseURL}/resume`);
+      await page.getByRole('heading', { level: 1 }).waitFor();
 
       for (const file of [
         { label: 'PDF', name: 'graham-oneill-resume.pdf', signature: '%PDF' },

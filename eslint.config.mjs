@@ -2,7 +2,7 @@ import tseslint from 'typescript-eslint';
 import security from 'eslint-plugin-security';
 import { fixupPluginRules } from '@eslint/compat';
 
-// A deliberately focused, reproducible security baseline, not a substitute
+// A deliberately focused, reproducible security and code-hygiene baseline, not a substitute
 // for the external full SAST/dataflow scans or independent engineering review.
 export default [
   {
@@ -25,6 +25,13 @@ export default [
       'no-script-url': 'error',
       'no-proto': 'error',
       'no-with': 'error',
+      'no-debugger': 'error',
+      'no-var': 'error',
+      'prefer-const': 'error',
+      eqeqeq: ['error', 'smart'],
+      'no-alert': 'error',
+      'no-useless-catch': 'error',
+      'no-duplicate-imports': 'error',
       'security/detect-unsafe-regex': 'error',
       'security/detect-eval-with-expression': 'error',
       'security/detect-new-buffer': 'error',

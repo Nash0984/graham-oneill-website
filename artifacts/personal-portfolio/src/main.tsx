@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 
-import App from './App';
+import App, { preloadRoute } from './App';
 import { ErrorBoundary } from '@/components/error-boundary';
 
 import './index.css';
@@ -27,9 +27,12 @@ const app = (
   </ErrorBoundary>
 );
 
-createRoot(root, {
-  // Keeps caught errors off reportError(), which would raise the dev overlay.
-  onCaughtError: (error, errorInfo) => {
-    console.error(error, errorInfo.componentStack);
-  },
-}).render(app);
+void (async () => {
+  await preloadRoute(window.location.pathname);
+  createRoot(root, {
+    // Keeps caught errors off reportError(), which would raise the dev overlay.
+    onCaughtError: (error, errorInfo) => {
+      console.error(error, errorInfo.componentStack);
+    },
+  }).render(app);
+})();

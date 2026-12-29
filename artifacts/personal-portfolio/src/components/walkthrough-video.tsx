@@ -1,9 +1,10 @@
-import AblePlayer from 'ableplayer';
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 import { clearOldDescriptionPause } from './video-player-settings';
 
-import 'ableplayer/styles/ableplayer.css';
+interface AblePlayerInstance {
+  dispose: () => void;
+}
 
 export interface WalkthroughVideoProps {
   id: string;
@@ -18,10 +19,22 @@ export interface WalkthroughVideoProps {
   width: number;
   height: number;
   preload?: 'none' | 'metadata' | 'auto';
+  /** Wait to fetch poster, media metadata, and Able Player until every enclosing <details> is open. */
+  deferred?: boolean;
   testId: string;
   figureClassName?: string;
   captionId: string;
   caption: ReactNode;
+}
+
+function ancestorDetails(element: HTMLElement): HTMLDetailsElement[] {
+  const list: HTMLDetailsElement[] = [];
+  let node = element.parentElement;
+  while (node) {
+    if (node instanceof HTMLDetailsElement) list.push(node);
+    node = node.parentElement;
+  }
+  return list;
 }
 
 /**
@@ -48,21 +61,81 @@ export function WalkthroughVideo({
   width,
   height,
   preload = 'none',
+  deferred = false,
   testId,
   figureClassName = 'tools-recording',
   captionId,
   caption,
 }: WalkthroughVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const activatedRef = useRef(!deferred);
+  const [activated, setActivated] = useState(!deferred);
 
   useEffect(() => {
+    if (!deferred || activatedRef.current) return undefined;
     const video = videoRef.current;
-    if (!video) return;
+    if (!video) return undefined;
 
-    clearOldDescriptionPause();
-    const player = new AblePlayer(video);
-    return () => player.dispose();
-  }, []);
+    const details = ancestorDetails(video);
+    const allOpen = () => details.every((element) => element.open);
+    let observer: MutationObserver | null = null;
+    const cleanup = () => {
+      observer?.disconnect();
+      observer = null;
+      for (const element of details) element.removeEventListener('toggle', onChange);
+    };
+    const activate = () => {
+      if (activatedRef.current) return;
+      activatedRef.current = true;
+      cleanup();
+      // Apply synchronously so callers opening <details> programmatically see poster and preload before React commits.
+      if (!video.hasAttribute('poster')) video.setAttribute('poster', poster);
+      if (preload !== 'none') video.setAttribute('preload', preload);
+      setActivated(true);
+    };
+    function onChange() {
+      if (allOpen()) activate();
+    }
+
+    if (details.length === 0 || allOpen()) {
+      activate();
+      return undefined;
+    }
+
+    observer = new MutationObserver(onChange);
+    for (const element of details) {
+      observer.observe(element, { attributes: true, attributeFilter: ['open'] });
+      element.addEventListener('toggle', onChange);
+    }
+    return cleanup;
+  }, [deferred, poster, preload]);
+
+  useEffect(() => {
+    if (!activated) return undefined;
+    const video = videoRef.current;
+    if (!video) return undefined;
+
+    let cancelled = false;
+    let player: AblePlayerInstance | null = null;
+
+    void Promise.all([
+      import('ableplayer'),
+      import('ableplayer/styles/ableplayer.css'),
+    ]).then(([{ default: AblePlayer }]) => {
+      if (cancelled) return;
+      clearOldDescriptionPause();
+      if (preload === 'metadata' && video.readyState === 0) {
+        video.preload = 'metadata';
+        video.load();
+      }
+      player = new AblePlayer(video);
+    });
+
+    return () => {
+      cancelled = true;
+      player?.dispose();
+    };
+  }, [activated, preload]);
 
   return (
     <figure className={figureClassName} aria-label={title}>
@@ -70,9 +143,9 @@ export function WalkthroughVideo({
         ref={videoRef}
         id={id}
         className="tool-video"
-        preload={preload}
+        preload={activated ? preload : 'none'}
         playsInline
-        poster={poster}
+        poster={activated ? poster : undefined}
         width={width}
         height={height}
         title={title}

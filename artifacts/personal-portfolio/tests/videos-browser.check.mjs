@@ -112,6 +112,7 @@ for (const width of [390, 1280]) {
     page.on('pageerror', (error) => errors.push(error.message));
     try {
       await page.goto(`${baseURL}/tools`);
+      await page.getByRole('heading', { level: 1 }).waitFor();
       await page.locator('summary', { hasText: 'A QC director starts the week' }).click();
       const video = page.getByTestId('video-qc-review');
       const figure = video.locator('xpath=ancestor::figure');
@@ -176,6 +177,7 @@ test('Benefits Program Case System videos play and their files load on Tools, wh
   page.on('pageerror', (error) => errors.push(error.message));
   try {
     await page.goto(`${baseURL}/tools`);
+    await page.getByRole('heading', { level: 1 }).waitFor();
     const row = page.locator('#tool-program-cases').locator('xpath=ancestor::li');
     assert.equal(await row.getByTestId('link-tool-program-cases-run').count(), 0, 'the row shows its recordings and no link to an address that does not exist');
     const section = row.getByRole('region', { name: 'Benefits Program Case System video walkthroughs' });
@@ -225,6 +227,7 @@ test('Partner Change Reporting videos play and posters, captions and transcripts
   page.on('pageerror', (error) => errors.push(error.message));
   try {
     await page.goto(`${baseURL}/tools`);
+    await page.getByRole('heading', { level: 1 }).waitFor();
     const section = page.getByRole('region', { name: 'Community Partner Reporting System video walkthroughs' });
     const videos = section.locator('video.tool-video');
     assert.equal(await videos.count(), PARTNER_CHANGE_REPORTING_VIDEOS.length, 'every listed walkthrough is rendered');
@@ -366,6 +369,7 @@ test('every Partner Change Reporting video and poster fits phone and tablet scre
   const page = await browser.newPage({ viewport: viewports[0], reducedMotion: 'reduce' });
   try {
     await page.goto(`${baseURL}/tools`);
+    await page.getByRole('heading', { level: 1 }).waitFor();
     const section = page.getByRole('region', { name: 'Community Partner Reporting System video walkthroughs' });
     const videos = section.locator('video.tool-video');
     assert.equal(await videos.count(), PARTNER_CHANGE_REPORTING_VIDEOS.length, 'every listed walkthrough is rendered');
@@ -381,6 +385,7 @@ test('every Partner Change Reporting video and poster fits phone and tablet scre
         assert.equal(await video.getAttribute('playsinline'), '', `${id} can play inline at ${viewport.label} size`);
         assert.equal(await video.getAttribute('aria-label'), title, `${id} keeps its accessible title`);
         const player = video.locator('xpath=ancestor::figure').locator('.able-player');
+        await player.waitFor();
         assert.equal(await player.getByRole('button', { name: 'Play', exact: true }).count(), 1,
           `${id} keeps a named play control at ${viewport.label} size`);
         assert.equal(await player.getByRole('slider', { name: 'video timeline' }).count(), 1,
@@ -459,6 +464,7 @@ test('every Partner Change Reporting video keeps playing and usable through phon
   const page = await browser.newPage({ viewport: orientations[0], reducedMotion: 'reduce' });
   try {
     await page.goto(`${baseURL}/tools`);
+    await page.getByRole('heading', { level: 1 }).waitFor();
     const section = page.getByRole('region', { name: 'Community Partner Reporting System video walkthroughs' });
     await section.locator('details').evaluateAll((details) => details.forEach((detail) => { detail.open = true; }));
 
@@ -506,6 +512,7 @@ test('every Partner Change Reporting video keeps playing and usable through phon
           `${id} and its controls fit onscreen at ${orientation.label}: ${JSON.stringify(bounds)}`);
         assert.ok(bounds.pageWidth <= bounds.viewportWidth + 1, `the page does not scroll sideways at ${orientation.label}`);
         const player = video.locator('xpath=ancestor::figure').locator('.able-player');
+        await player.waitFor();
         assert.equal(await player.getByRole('button', { name: bounds.paused ? 'Play' : 'Pause', exact: true }).count(), 1,
           `${id} keeps an accessible playback control after rotating to ${orientation.label}`);
         assert.equal(bounds.paused, false, `${id} keeps playing after rotating to ${orientation.label}`);
@@ -541,6 +548,7 @@ for (const width of [390, 1280]) {
     page.on('pageerror', (error) => errors.push(error.message));
     try {
       await page.goto(`${baseURL}/tools`);
+      await page.getByRole('heading', { level: 1 }).waitFor();
       const allVideos = await page.locator('.tools-item video').all();
       assert.ok(allVideos.length > 0, 'walkthrough videos remain available on the Tools page');
       for (const video of allVideos) {

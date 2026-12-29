@@ -1,10 +1,9 @@
 import { Link } from 'wouter';
 import { FEATURED_CASE_IDS, HOW_I_LEAD } from '@/data/home';
 import { CASES } from '@/data/cases';
-import { Reveal } from '@/components/motion';
 import { claimText } from '@workspace/website-claims';
 
-const portrait = `${import.meta.env.BASE_URL}graham-oneill.jpg`;
+const portraitBase = `${import.meta.env.BASE_URL}graham-oneill`;
 const featured = FEATURED_CASE_IDS.map((id) => {
   const found = CASES.find((c) => c.id === id);
   if (!found) throw new Error(`Featured case ${id} is not in CASES`);
@@ -16,11 +15,11 @@ export default function Home() {
     <>
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-text">
-          <p className="eyebrow stagger">Benefits access, tax and public programs</p>
-          <h1 id="hero-title" className="stagger stagger-1">
+          <p className="eyebrow">Benefits access, tax and public programs</p>
+          <h1 id="hero-title">
             I make <em>complex public programs</em> easier to use—and easier to run.
           </h1>
-          <p className="lede stagger stagger-2">
+          <p className="lede">
             For {claimText('career.experience-years')} I've led public programs and the teams and partners behind them, and the campaigns that change them—from
             Philadelphia's EITC campaign and national VITA coalitions to directing Maryland's Office of Benefits Access.
           </p>
@@ -32,9 +31,21 @@ export default function Home() {
             <Link className="button secondary" href="/resume" data-testid="link-hero-resume">View resume</Link>
           </div>
         </div>
-        <div className="hero-portrait stagger stagger-2">
+        <div className="hero-portrait">
           <div className="portrait-frame">
-            <img src={portrait} alt={`Portrait of ${claimText('identity.founder-name')}`} width={385} height={385} data-testid="img-portrait" />
+            <picture>
+              <source srcSet={`${portraitBase}.avif`} type="image/avif" />
+              <source srcSet={`${portraitBase}.webp`} type="image/webp" />
+              <img
+                src={`${portraitBase}.jpg`}
+                alt={`Portrait of ${claimText('identity.founder-name')}`}
+                width={385}
+                height={385}
+                fetchPriority="high"
+                decoding="async"
+                data-testid="img-portrait"
+              />
+            </picture>
           </div>
           <div className="bridge" aria-hidden="true">
             <span>Families</span>
@@ -45,22 +56,22 @@ export default function Home() {
       </section>
 
       <section className="lead" aria-labelledby="lead-title">
-        <Reveal as="h2" id="lead-title">How I lead</Reveal>
+        <h2 id="lead-title">How I lead</h2>
         <ul className="lead-points">
-          {HOW_I_LEAD.map((point, i) => (
-            <Reveal as="li" key={point.title} delay={i * 70}>
+          {HOW_I_LEAD.map((point) => (
+            <li key={point.title}>
               <h3>{point.title}</h3>
               <p>{point.body}</p>
-            </Reveal>
+            </li>
           ))}
         </ul>
       </section>
 
       <section className="band" aria-labelledby="featured-title">
-        <Reveal as="h2" id="featured-title">Selected work</Reveal>
+        <h2 id="featured-title">Selected work</h2>
         <ul className="stats stats-three">
-          {featured.map((c, i) => (
-            <Reveal as="li" key={c.id} delay={i * 90} className={`stat accent-${c.accent}`} data-testid={`featured-${c.id}`}>
+          {featured.map((c) => (
+            <li key={c.id} className={`stat accent-${c.accent}`} data-testid={`featured-${c.id}`}>
               {c.figure && (
                 <p className="stat-figure">
                   <span className="num">{c.figure.num}</span>{' '}
@@ -70,14 +81,14 @@ export default function Home() {
               <h3>
                 <Link href={`/work#case-${c.id}`} data-testid={`link-featured-${c.id}`}>{c.title}</Link>
               </h3>
-            </Reveal>
+            </li>
           ))}
         </ul>
       </section>
 
       <section className="home-tools" aria-labelledby="home-tools-title">
         <div className="home-tools-head">
-          <Reveal as="h2" id="home-tools-title">Tools</Reveal>
+          <h2 id="home-tools-title">Tools</h2>
           <p>I also build software on the rules public programs use—free to try in your browser, with sources beside every result.</p>
         </div>
         <ul className="home-tools-grid">
@@ -103,7 +114,7 @@ export default function Home() {
         </div>
       </section>
 
-      <Reveal as="section" className="cta" aria-labelledby="cta-title">
+      <section className="cta" aria-labelledby="cta-title">
         <h2 id="cta-title">Hiring or looking for a collaborator?</h2>
         <p>I'm open to senior program, policy and advocacy leadership roles, and I advise agencies on rules and delivery through Applied Policy Systems.</p>
         <div className="actions">
@@ -112,7 +123,7 @@ export default function Home() {
           </Link>
           <a className="button secondary" href={`${import.meta.env.BASE_URL}downloads/graham-oneill-resume.pdf`} data-testid="link-cta-resume-pdf">Download resume (PDF)</a>
         </div>
-      </Reveal>
+      </section>
     </>
   );
 }

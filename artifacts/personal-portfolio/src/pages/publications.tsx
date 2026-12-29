@@ -1,20 +1,19 @@
 import { Link } from 'wouter';
 import { PUBLICATIONS, TALKS } from '@/data/publications';
 import { NOTES, notePath } from '@/data/notes';
-import { Reveal } from '@/components/motion';
-import { EntryList, REVEAL_STEP_MS } from '@/components/entry-list';
+import { EntryList } from '@/components/entry-list';
 import { PageWithIndex } from '@/components/on-this-page';
 
 /** The notes I wrote for this site. Each opens here and is dated by the work it grew out of. */
 function NoteList() {
   return (
     <ul className="plain-list entries">
-      {NOTES.map((item, i) => (
-        <Reveal as="li" key={item.slug} delay={i * REVEAL_STEP_MS} data-testid={`entry-note-${item.slug}`}>
+      {NOTES.map((item) => (
+        <li key={item.slug} data-testid={`entry-note-${item.slug}`}>
           <Link className="entry-title" href={notePath(item.slug)}>{item.title}</Link>
           <p className="meta">{item.kind}, {item.basedOn.date}</p>
           <p className="entry-idea">{item.summary}</p>
-        </Reveal>
+        </li>
       ))}
     </ul>
   );

@@ -23,15 +23,16 @@ export default function PrivacyStatement() {
           send me your information. I learn who you are only if you email me.
         </>
       }
-      updated={{ iso: '2026-12-25', words: 'December 25, 2026' }}
+      updated={{ iso: '2026-12-29', words: 'December 29, 2026' }}
       sections={SECTIONS}
       testId="nav-privacy-index"
     >
       <h2 id="what-you-type">What you type into a tool</h2>
       <p>
-        Four tools run on this site: {META.taxCreditsAndBenefitsScreening.title}, {META.benefitsByImmigrationStatus.title},{' '}
-        {META.medicalExemptionFormChecker.title} and {META.plainLanguagePublicBenefitsGlossary.title}. Each one does its work
-        on your own device. Your answers, and any form or photo you ask the form checker to read, aren't uploaded.
+        Seven tools run on this site: {META.taxCreditsAndBenefitsScreening.title}, {META.benefitsByImmigrationStatus.title},{' '}
+        {META.medicalExemptionFormChecker.title}, {META.plainLanguagePublicBenefitsGlossary.title},{' '}
+        {META.taxRefundAssetShield.title}, {META.benefitCliffExplorer.title} and {META.denialCureAndHearing.title}. Each one
+        does its work on your own device. Your answers, and any form or photo you ask the form checker to read, aren't uploaded.
       </p>
       <p>
         The first two tools download a fixed release of the rules from my <Link href="/tools/rules-api-guide">rules API</Link>. That request
@@ -43,8 +44,9 @@ export default function PrivacyStatement() {
       </p>
 
       <h2 id="what-your-browser-keeps">What your browser keeps</h2>
-      <p>These stay on your device so a tool still works after you reload the page. I can't see them. The glossary
-        keeps nothing.</p>
+      <p>These stay on your device so a tool still works after you reload the page. I can't see them. The glossary and the
+        three calculators ({META.taxRefundAssetShield.title}, {META.benefitCliffExplorer.title} and{' '}
+        {META.denialCureAndHearing.title}) keep nothing.</p>
       <NoteTable
         caption="Information this site stores in your browser"
         headers={['Where', 'What is kept', 'Until']}

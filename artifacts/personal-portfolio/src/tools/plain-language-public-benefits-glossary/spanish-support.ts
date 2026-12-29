@@ -47,8 +47,8 @@ const LEGALESE_ES = (SPANISH_LINT.legaleseTermsEs as LegaleseRuleEs[]).map((rule
     : new RegExp(`(?<![\\p{L}\\p{N}])${escapeRegex(rule.term)}(?![\\p{L}\\p{N}])`, 'giu'),
 }));
 
-const SWAPS_ES = [...(SPANISH_LINT.inflectedSubstitutionsEs as SwapRuleEs[])]
-  .sort((a, b) => b.from.length - a.from.length)
+const SWAPS_ES = (SPANISH_LINT.inflectedSubstitutionsEs as SwapRuleEs[])
+  .toSorted((a, b) => b.from.length - a.from.length)
   .map((rule) => ({
     rule,
     regex: new RegExp(

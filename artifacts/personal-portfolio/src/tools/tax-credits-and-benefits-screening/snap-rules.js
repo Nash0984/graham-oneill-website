@@ -183,7 +183,7 @@ function pickedRules(id, facts) {
   const { logic } = SNAP_RULE_BOOK.versionOn(id, SNAP_RULES_DAY);
   if (!logic?.cases) return [];
   const env = { facts, day: SNAP_RULES_DAY, stack: [id] };
-  const match = [...logic.cases].sort((a, b) => b.priority - a.priority).find((item) => SNAP_RULE_BOOK.evaluate(item.when, env) === true);
+  const match = logic.cases.toSorted((a, b) => b.priority - a.priority).find((item) => SNAP_RULE_BOOK.evaluate(item.when, env) === true);
   const then = match ? match.then : logic.default;
   return then && typeof then === 'object' && typeof then.ref === 'string' ? [then.ref] : [];
 }

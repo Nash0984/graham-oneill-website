@@ -21,6 +21,7 @@ export function PartnerChangeReportingVideos() {
             width={1920}
             height={1080}
             preload="metadata"
+            deferred
             testId={`video-pcr-${id}`}
             captionId={`pcr-video-${id}`}
             caption={(
