@@ -126,6 +126,16 @@ export const NOTES = [
     summary: 'A plain-language guide to which papers a SNAP office must verify, what to do if you cannot get a document, and how to request a fair hearing within 90 days.',
     basedOn: { date: 'December 2026', material: 'a plain-language resident guide to SNAP verification rules and fair hearing rights' },
   },
+  {
+    slug: 'cross-program-screening-inside-tax-privacy-rules',
+    title: 'Cross-Program Screening Inside Tax Privacy Rules',
+    kind: 'Research note',
+    summary: 'Why tax privacy walls hold, what automated matching and one-way outreach deliver inside them, and four boundary controls in software.',
+    basedOn: {
+      date: 'December 2026',
+      material: 'my review of tax privacy law, 51-jurisdiction renewal data, SNAP outreach and boundary software controls',
+    },
+  },
 ] as const satisfies readonly Note[];
 
 export type NoteSlug = (typeof NOTES)[number]['slug'];
@@ -261,6 +271,19 @@ export const SOURCES = {
   snapQcOverview: 'https://www.fna.usda.gov/snap/qc',
   snapStateDirectory: 'https://www.fna.usda.gov/snap/state-directory',
   irc6695: 'https://www.govinfo.gov/link/uscode/26/6695',
+  irc7216: 'https://www.govinfo.gov/link/uscode/26/7216',
+  irc6713: 'https://www.govinfo.gov/link/uscode/26/6713',
+  irc6107: 'https://www.govinfo.gov/link/uscode/26/6107',
+  cfr26_301_7216_1: 'https://www.ecfr.gov/current/title-26/chapter-I/subchapter-F/part-301/section-301.7216-1',
+  irsRevProc201314: 'https://www.irs.gov/pub/irs-drop/rp-13-14.pdf',
+  irsPub1075: 'https://www.irs.gov/pub/irs-pdf/p1075.pdf',
+  usc42Section602: 'https://www.govinfo.gov/link/uscode/42/602',
+  usc42Section1396a: 'https://www.govinfo.gov/link/uscode/42/1396a',
+  cfr45_205_50: 'https://www.ecfr.gov/current/title-45/section-205.50',
+  cmsUnwindingLongTermCib: 'https://www.medicaid.gov/federal-policy-guidance/downloads/cibe1411142024.pdf',
+  kffUnwindingTracker: 'https://www.kff.org/medicaid/medicaid-enrollment-tracker',
+  kffExpansionEnrollment: 'https://www.kff.org/health-reform/state-indicator/medicaid-expansion-enrollment/',
+  kffHoldHarmless31: 'https://www.kff.org/quick-insights/31-states-have-elected-to-delay-enforcing-medicaid-work-requirements-until-june-30-2027/',
 } as const;
 
 /** The CFR titles the pieces cite: SNAP rules, Medicaid rules and the federal employee selection guidelines. */

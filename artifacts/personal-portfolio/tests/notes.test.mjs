@@ -30,6 +30,7 @@ test('each note has its own page, route, link preview and sitemap entry, and old
     'ai-oversight-and-review-capacity-in-tax-filing',
     'snap-cost-shifts-sampling-noise-and-asset-tests',
     'snap-paperwork-and-fair-hearing-rights',
+    'cross-program-screening-inside-tax-privacy-rules',
   ]);
   for (const { slug, title } of NOTES) {
     const path = notePath(slug);
@@ -88,7 +89,7 @@ test('Publications keeps published work apart from notes, the boards are on Resu
   assert.doesNotMatch(read('../public/sitemap.xml'), /grahamoneill\.com\/(?:articles|writing)/);
   assert.match(read('../src/pages/notes/note-parts.tsx'), /<Link href="\/publications#notes">Publications<\/Link>/);
   assert.ok([...PUBLICATIONS, ...BOARDS, ...TALKS].every(({ href }) => !href?.startsWith('/')));
-  assert.deepEqual(NOTES.map(({ basedOn }) => basedOn.date), ['December 2025', 'October 2026', 'December 2025', 'May 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026']);
+  assert.deepEqual(NOTES.map(({ basedOn }) => basedOn.date), ['December 2025', 'October 2026', 'December 2025', 'May 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026']);
 });
 
 test('every piece cites primary sources over HTTPS and keeps the site rules', () => {
@@ -280,4 +281,36 @@ test('the three December 2026 Drive-inspired notes and moved sections are plain 
   assert.ok(td.includes('separate the computed federal credit amount'));
   assert.doesNotMatch(td, /<code>ComputedCreditAmt<\/code>|<code>PRWORARefundableAmt<\/code>/);
 });
+
+test('the cross-program screening note is plain ASCII, jurisdiction-neutral, and keeps its verified citations and caveats', () => {
+  const slug = 'cross-program-screening-inside-tax-privacy-rules';
+  const source = noteSource(slug);
+  const entry = NOTES.find((item) => item.slug === slug);
+  for (const text of [source, entry.title, entry.summary, entry.basedOn.material, META.crossProgramScreeningWall.description]) {
+    assert.match(text, /^[\t\n\x20-\x7E]*$/, `${slug} must be pure 7-bit ASCII`);
+  }
+  const prose = source.replace(/\s+/g, ' ');
+  for (const fact of [
+    '26 U.S.C. 7216',
+    '26 U.S.C. 6713',
+    '$100,000',
+    '$50,000',
+    '42 U.S.C. 602(a)(1)(A)(iv)',
+    '42 CFR 431.306',
+    '26 U.S.C. 6103',
+    'State Plan authority',
+    '43 states and the District of Columbia',
+    'descriptive, not proof of cause',
+    'no statistically significant difference',
+    'NOSUPERUSER',
+    'destroy',
+    "claimText('results.sunbucks-households')",
+    "claimText('results.sunbucks-enrolled')",
+    "claimText('results.sunbucks-benefits')",
+  ]) {
+    assert.ok(prose.includes(fact), `${slug} missing: ${fact}`);
+  }
+  assert.doesNotMatch(prose, /44 states|permanent Section 1902\(e\)\(14\)\(A\)|zero penalty|Bottom Line Up Front/i);
+});
+
 

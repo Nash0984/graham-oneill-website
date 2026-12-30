@@ -151,6 +151,11 @@ export const META = {
     description:
       'A plain-language guide to which papers a SNAP office must verify, what to do if you cannot get a document, and how to request a fair hearing within 90 days.',
   },
+  crossProgramScreeningWall: {
+    title: note('cross-program-screening-inside-tax-privacy-rules').title,
+    description:
+      'Why tax privacy rules require a wall, what automated matching and one-way SNAP outreach achieve inside it, and four software controls at the boundary.',
+  },
   resume: {
     title: 'Resume',
     description:
@@ -211,6 +216,7 @@ export const PORTFOLIO_METADATA = {
     '/notes/ai-oversight-and-review-capacity-in-tax-filing': withSiteTitle(META.aiOversightTax),
     '/notes/snap-cost-shifts-sampling-noise-and-asset-tests': withSiteTitle(META.snapCostShifts),
     '/notes/snap-paperwork-and-fair-hearing-rights': withSiteTitle(META.snapPaperworkRights),
+    '/notes/cross-program-screening-inside-tax-privacy-rules': withSiteTitle(META.crossProgramScreeningWall),
     '/publications': withSiteTitle(META.publications),
     '/resume': withSiteTitle(META.resume),
     '/contact': withSiteTitle(META.contact),
