@@ -60,7 +60,7 @@ export default function CrossProgramScreeningInsideTaxPrivacyRules() {
         <Cite href={SOURCES.kffUnwindingTracker}>KFF, Medicaid Enrollment and Unwinding Tracker (final unwinding data, September 12, 2024)</Cite>,
         <><Cite href={SOURCES.snapQcAnnualReports}>USDA FNA (formerly FNS), SNAP quality control annual reports</Cite>, <Cite href={SOURCES.snapFy2025Release}>FY 2025 payment error rates</Cite> and <Cite href={SOURCES.snapFy2025Caper}>FY 2025 CAPER report</Cite></>,
         <><Cite href={SOURCES.cmsUnwindingLongTermCib}>CMS Informational Bulletin, long-term use of unwinding-related strategies (November 14, 2024)</Cite>, <Cite href={cfr42('435.948')}>42 CFR 435.948</Cite>, <Cite href={cfr42('435.952')}>435.952</Cite>, and <Cite href={SOURCES.ssa1137}>Social Security Act section 1137</Cite></>,
-        <><Cite href={SOURCES.pl11921}>Public Law 119-21, sec. 71119</Cite>, <Cite href={SOURCES.cmsCommunityEngagement}>91 FR 33400 (June 3, 2026 interim final rule)</Cite>, and <Cite href={SOURCES.cmsHoldHarmless}>CMS SMD 26-006 (November 13, 2026)</Cite></>,
+        <><Cite href={SOURCES.pl11921}>Public Law 119-21, sec. 71119</Cite>, <Cite href={SOURCES.cmsCommunityEngagement}>91 FR 33348 (June 3, 2026 interim final rule)</Cite>, and <Cite href={SOURCES.cmsHoldHarmless}>CMS SMD 26-006 (November 13, 2026)</Cite></>,
         <><Cite href={SOURCES.kffExpansionEnrollment}>KFF, Medicaid Expansion Enrollment (June 2025)</Cite> and <Cite href={SOURCES.kffHoldHarmless31}>KFF, hold-harmless election tracker (December 2026)</Cite></>,
       ]}
       reading={[
@@ -178,7 +178,7 @@ export default function CrossProgramScreeningInsideTaxPrivacyRules() {
       <p>
         That capacity matters starting January 1, 2027. Under{' '}
         <Cite href={SOURCES.pl11921}>Public Law 119-21 section 71119</Cite> and CMS rule{' '}
-        <Cite href={SOURCES.cmsCommunityEngagement}>91 FR 33400</Cite>, 43 states and the District of Columbia face new
+        <Cite href={SOURCES.cmsCommunityEngagement}>91 FR 33348</Cite>, 43 states and the District of Columbia face new
         Medicaid work and activity rules for expansion adults who do not have an exemption. Total expansion enrollment
         was 19.8 million in June 2025 (<Cite href={SOURCES.kffExpansionEnrollment}>KFF data</Cite>). CBO estimates about
         18.5 million adults a year will need to prove work hours or an exemption. By December 11, 2026, 31 places (30
