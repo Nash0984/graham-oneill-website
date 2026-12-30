@@ -64,6 +64,8 @@ type PublicPath = keyof typeof PORTFOLIO_METADATA.pages;
 
 /** Retired addresses, and where each now leads. Dec 26, 2026: Graham asked that the immigration lookup's old address open the tool. */
 const OLD_ADDRESSES = [
+  ['/tools/tax-refund-asset-shield', '/tools/tax-credits-and-benefits-screening'],
+  ['/tools/tax-refund-asset-shield/', '/tools/tax-credits-and-benefits-screening'],
   ['/writing', '/publications'],
   ['/writing/', '/publications'],
   ['/articles', '/publications#notes'],
