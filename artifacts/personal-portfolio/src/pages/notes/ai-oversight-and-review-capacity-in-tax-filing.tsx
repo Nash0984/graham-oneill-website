@@ -12,6 +12,7 @@ export default function AiOversightAndReviewCapacityInTaxFiling() {
         <Cite href={SOURCES.irsEtaac}>IRS, Electronic Tax Administration Advisory Committee</Cite>,
         <Cite href={SOURCES.etaacPub3415}>ETAAC, Annual Report to Congress, Publication 3415 (June 2026)</Cite>,
         <Cite href={SOURCES.irsacPub5316}>IRS Advisory Council, Public Report, Publication 5316</Cite>,
+        <Cite href={SOURCES.crsIn12753}>CRS, Insight IN12753, FY2027 IRS Budget Request (November 3, 2026)</Cite>,
         <Cite href={SOURCES.gao24106126}>GAO-24-106126, IRS audit rate disparities by race</Cite>,
         <Cite href={SOURCES.gao26107522}>GAO-26-107522, IRS artificial intelligence inventory and workforce (March 2026)</Cite>,
         <Cite href={SOURCES.tigta2025308020}>TIGTA, Report 2025-308-020, EITC audit disparities (May 9, 2025)</Cite>,
@@ -36,7 +37,8 @@ export default function AiOversightAndReviewCapacityInTaxFiling() {
       </p>
       <p>
         Enacted FY 2026 IRS appropriations fell to $11.2 billion (down from $12.3 billion in FY 2025), and the FY 2027
-        budget request dropped another $1.4 billion (-12.2%) to $9.8 billion (
+        budget request dropped another $1.4 billion (about 12%) to $9.8 billion (
+        <Cite href={SOURCES.crsIn12753}>CRS IN12753</Cite>;{' '}
         <Cite href={SOURCES.irsacPub5316}>IRSAC Pub. 5316</Cite>). In the committee's June 2026 report, about 54% of
         returns flagged as possible identity theft (nearly 1.3 million returns) turned out to be legitimate, and FY 2024
         identity-theft victim resolution averaged 676 days (

@@ -246,6 +246,7 @@ export const SOURCES = {
   ebtCardRia: 'https://downloads.regulations.gov/FNA-2026-0496-0002/content.pdf',
   ssaUiDisconnect:
     'https://www.pbs.org/newshour/nation/social-security-administration-cuts-off-some-computer-connections-from-states-amid-cyberattacks',
+  crsIn12753: 'https://www.congress.gov/crs-product/IN12753',
   irsacPub5316: 'https://www.irs.gov/pub/irs-pdf/p5316.pdf',
   gao24106126: 'https://www.gao.gov/products/gao-24-106126',
   gao26107522: 'https://www.gao.gov/products/gao-26-107522',
