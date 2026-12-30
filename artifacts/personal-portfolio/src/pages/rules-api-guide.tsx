@@ -127,7 +127,7 @@ export default function RulesApiGuide() {
 
       <h2 id="releases">Keep answers from changing</h2>
       <p>
-        Rules are published in releases, on no set schedule. Each answer names its release in
+        I publish rules in releases, on no set schedule. Each answer names its release in
         the <code>Rules-Release-Commit</code> header. An address that starts with <code>/v1/releases/</code> and that release's
         code never changes, so a test or an audit gets the same rules every time. The release checked for this guide was:
       </p>
@@ -149,8 +149,8 @@ export default function RulesApiGuide() {
         </li>
         <li><strong>Size:</strong> a search returns up to 200 rules a page, and a request can hold up to 64 KB.</li>
         <li>
-          <strong>Reliability:</strong> there's no promise of uptime or support, and addresses can still change. The version is
-          marked as a pre-release.
+          <strong>Reliability:</strong> there's no promise of uptime or support, and addresses can still change. The release notes
+          mark this version as a pre-release.
         </li>
         <li>
           <strong>AI assistants:</strong> this standalone rules API's MCP server exists in the private code and isn't open to

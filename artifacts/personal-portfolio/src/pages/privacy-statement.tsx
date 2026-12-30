@@ -51,7 +51,7 @@ export default function PrivacyStatement() {
         nothing.</p>
       <NoteTable
         caption="Information this site stores in your browser"
-        headers={['Where', 'What is kept', 'Until']}
+        headers={['Where', 'What your browser keeps', 'Until']}
         rows={[
           [META.taxCreditsAndBenefitsScreening.title, 'Your answers, including any names typed on the consent forms', 'You choose "Start again" or close the tab'],
           [META.medicalExemptionFormChecker.title, 'Your answers about the form', 'You close the tab'],

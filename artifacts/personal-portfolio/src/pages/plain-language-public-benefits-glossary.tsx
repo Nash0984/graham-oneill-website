@@ -1,6 +1,7 @@
 import '@/styles/uswds-tools.scss';
 import './plain-language-public-benefits-glossary.css';
 import { Suspense, lazy, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
 import { Link } from 'wouter';
 import { SourceLink, ToolAbout, ToolBar, ToolFacts, ToolWalkthrough } from '@/components/tool-parts';
 import { TOOL_VIDEOS } from '@/data/tool-videos';
@@ -38,7 +39,7 @@ import {
 } from '@/tools/plain-language-public-benefits-glossary/spanish-support.ts';
 import { TEXT_SOURCES } from '@/tools/plain-language-public-benefits-glossary/text-message-sources.ts';
 import { ALERT_KIND, SelectField, Sources, plural, useCalmAnnouncement, type Language } from './plain-language-public-benefits-glossary-parts';
-import { groupByArea } from './glossary-areas';
+import { AREAS, groupByArea } from './glossary-areas';
 
 const DecodeNoticeTab = lazy(() => import('./plain-language-public-benefits-glossary-decode'));
 const TextMessageChecker = lazy(() => import('./plain-language-public-benefits-glossary-text-message'));
@@ -292,7 +293,11 @@ function Lookup({
     return () => { window.removeEventListener('hashchange', fromAddress); };
   }, []);
   useEffect(() => {
-    const openAll = () => { document.querySelectorAll<HTMLDetailsElement>('details.glossary-area').forEach((area) => { area.setAttribute('open', ''); }); };
+    const openAll = () => {
+      flushSync(() => {
+        setOpenAreas(new Set([...AREAS.map((area) => area.id), 'other']));
+      });
+    };
     window.addEventListener('beforeprint', openAll);
     return () => { window.removeEventListener('beforeprint', openAll); };
   }, []);
@@ -362,64 +367,75 @@ function Lookup({
             </ul>
           </nav>
         )}
-        {areas.map(({ area, groups: inArea }) => (
-          <section key={area.id} aria-labelledby={`area-${area.id}`}>
-            <details className="glossary-area" open={filtered || openAreas.has(area.id)} onToggle={(event) => { syncArea(area.id, event.currentTarget.open); }}>
-              <summary>
-                <h2 id={`area-${area.id}`} className="glossary-group-title" tabIndex={-1}>
+        {areas.map(({ area, groups: inArea }) => {
+          const areaOpen = filtered || openAreas.has(area.id);
+          const panelId = `area-panel-${area.id}`;
+          return (
+            <section key={area.id} className="glossary-area" data-open={areaOpen ? 'true' : undefined} aria-labelledby={`area-${area.id}`}>
+              <h2 id={`area-${area.id}`} className="glossary-group-title" tabIndex={-1}>
+                <button
+                  type="button"
+                  className="glossary-area-trigger"
+                  aria-expanded={areaOpen}
+                  aria-controls={panelId}
+                  onClick={() => { syncArea(area.id, !areaOpen); }}
+                >
                   {areaTitle(area.id, area.label)} ({inArea.reduce((total, group) => total + group.terms.length, 0)})
-                </h2>
-              </summary>
-              {inArea.map((group) => (
-                <section key={group.name} aria-labelledby={`program-${PROGRAMS.indexOf(group.name)}`}>
-                  <h3 id={`program-${PROGRAMS.indexOf(group.name)}`} className="glossary-program-title" tabIndex={-1}>
-                    {programLabelLocalized(group.name, programLabel(group.name), uiLang)}
-                  </h3>
-                  {group.terms.map((term) => <TermEntry key={term.id} term={term} jurisdiction={jurisdiction} asOf={asOf} uiLang={uiLang} Heading="h4" />)}
-                </section>
-              ))}
-            </details>
-          </section>
-        ))}
+                </button>
+              </h2>
+              <div id={panelId} className="glossary-area-panel" hidden={!areaOpen}>
+                {inArea.map((group) => (
+                  <section key={group.name} aria-labelledby={`program-${PROGRAMS.indexOf(group.name)}`}>
+                    <h3 id={`program-${PROGRAMS.indexOf(group.name)}`} className="glossary-program-title" tabIndex={-1}>
+                      {programLabelLocalized(group.name, programLabel(group.name), uiLang)}
+                    </h3>
+                    {group.terms.map((term) => <TermEntry key={term.id} term={term} jurisdiction={jurisdiction} asOf={asOf} uiLang={uiLang} Heading="h4" />)}
+                  </section>
+                ))}
+              </div>
+            </section>
+          );
+        })}
       </>
     );
   }
 
   return (
     <>
-      <form
-        className="glossary-controls"
-        role="search"
-        onSubmit={(event) => {
-          event.preventDefault();
-          const target = document.getElementById('glossary-results-title') ?? document.querySelector('[data-testid="text-lookup-count"]');
-          if (target instanceof HTMLElement) target.scrollIntoView({ block: 'nearest' });
-        }}
-      >
-        <div className="usa-form-group glossary-field glossary-search">
-          <label className="usa-label" htmlFor={searchId}>
-            {isEs ? 'Busque un término, su lenguaje sencillo o una cita legal' : 'Search for a word, its plain wording or a citation'}
-          </label>
-          <span className="usa-hint glossary-hint" id={`${searchId}-hint`}>
-            {isEs ? 'Por ejemplo: estampillas, audiencia o 7 CFR 273.13' : 'For example: food stamps, hearing or 7 CFR 273.13'}
-          </span>
-          <div className="glossary-search-row">
-            <input className="usa-input" id={searchId} type="search" value={query} onChange={(event) => { setQuery(event.target.value); }} aria-describedby={`${searchId}-hint`} autoComplete="off" data-testid="input-lookup-search" />
-            <button type="submit" className="usa-button glossary-search-button" data-testid="button-lookup-search">{UI_COPY[uiLang].searchLabel}</button>
-            {query.trim() !== '' && (
-              <button type="button" className="usa-button usa-button--unstyled glossary-text-button" onClick={() => { setQuery(''); }} data-testid="button-lookup-clear">
-                {UI_COPY[uiLang].clearSearch}
-              </button>
-            )}
+      <search>
+        <form
+          className="glossary-controls"
+          onSubmit={(event) => {
+            event.preventDefault();
+            const target = document.getElementById('glossary-results-title') ?? document.querySelector('[data-testid="text-lookup-count"]');
+            if (target instanceof HTMLElement) target.scrollIntoView({ block: 'nearest' });
+          }}
+        >
+          <div className="usa-form-group glossary-field glossary-search">
+            <label className="usa-label" htmlFor={searchId}>
+              {isEs ? 'Busque un término, su lenguaje sencillo o una cita legal' : 'Search for a word, its plain wording or a citation'}
+            </label>
+            <span className="usa-hint glossary-hint" id={`${searchId}-hint`}>
+              {isEs ? 'Por ejemplo: estampillas, audiencia o 7 CFR 273.13' : 'For example: food stamps, hearing or 7 CFR 273.13'}
+            </span>
+            <div className="glossary-search-row">
+              <input className="usa-input" id={searchId} type="search" enterKeyHint="search" value={query} onChange={(event) => { setQuery(event.target.value); }} aria-describedby={`${searchId}-hint`} autoComplete="off" data-testid="input-lookup-search" />
+              <button type="submit" className="usa-button glossary-search-button" data-testid="button-lookup-search">{UI_COPY[uiLang].searchLabel}</button>
+              {query.trim() !== '' && (
+                <button type="button" className="usa-button usa-button--unstyled glossary-text-button" onClick={() => { setQuery(''); }} data-testid="button-lookup-clear">
+                  {UI_COPY[uiLang].clearSearch}
+                </button>
+              )}
+            </div>
           </div>
-        </div>
-        <SelectField label={isEs ? 'Jurisdicción' : 'Jurisdiction'} value={jurisdiction} onChange={setJurisdiction} testId="select-lookup-jurisdiction"><JurisdictionOptions uiLang={uiLang} /></SelectField>
-        <SelectField label={UI_COPY[uiLang].programLabel} value={program} onChange={setProgram} testId="select-lookup-program">
-          <option value="ALL">{UI_COPY[uiLang].allPrograms}</option>
-          {PROGRAMS.map((name) => <option key={name} value={name}>{programLabelLocalized(name, programLabel(name), uiLang)}</option>)}
-        </SelectField>
-        <DateField label={isEs ? 'Valores vigentes al' : 'Rule values on'} value={asOf} onChange={setAsOf} testId="input-lookup-date" />
-      </form>
+          <SelectField label={isEs ? 'Jurisdicción' : 'Jurisdiction'} value={jurisdiction} onChange={setJurisdiction} testId="select-lookup-jurisdiction"><JurisdictionOptions uiLang={uiLang} /></SelectField>
+          <SelectField label={UI_COPY[uiLang].programLabel} value={program} onChange={setProgram} testId="select-lookup-program">
+            <option value="ALL">{UI_COPY[uiLang].allPrograms}</option>
+            {PROGRAMS.map((name) => <option key={name} value={name}>{programLabelLocalized(name, programLabel(name), uiLang)}</option>)}
+          </SelectField>
+          <DateField label={isEs ? 'Valores vigentes al' : 'Rule values on'} value={asOf} onChange={setAsOf} testId="input-lookup-date" />
+        </form>
+      </search>
       <p className="glossary-count" data-testid="text-lookup-count">
         {count}{asOf === todayIso() ? '' : (isEs ? `, valores al ${formatPlainDate(asOf)}` : `, rule values on ${formatPlainDate(asOf)}`)}
       </p>

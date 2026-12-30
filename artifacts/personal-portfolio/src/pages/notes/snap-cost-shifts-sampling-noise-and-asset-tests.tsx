@@ -68,24 +68,24 @@ export default function SnapCostShiftsSamplingNoiseAndAssetTests() {
         rows={TIERS}
       />
       <p>
-        Applying FY 2025 error rates (<Cite href={SOURCES.snapFy2025Release}>USDA FNA</Cite>) to FY 2025 benefit
-        issuance of $94.99 billion (<Cite href={SOURCES.kffSnapBenefits}>KFF / USDA FNS</Cite>) produces an illustrative
-        annual benefit share of $10.99 billion across 43 of 53 agencies. The first real share in FY 2030 depends on
-        FY 2027 error rates.
+        Applying FY 2025 error rates (<Cite href={SOURCES.snapFy2025Release}>USDA FNA</Cite>) to FY 2025 total SNAP
+        benefits paid of $94.99 billion (<Cite href={SOURCES.kffSnapBenefits}>KFF / USDA FNS</Cite>) produces an
+        illustrative annual benefit share of $10.99 billion across 43 of 53 agencies. The first real share in FY 2030
+        depends on FY 2027 error rates.
       </p>
 
       <h2 id="sampling-noise-and-tail-cases">Sampling noise and tail concentration</h2>
       <p>
-        Under <Cite href={cfr7('275.11')}>7 CFR 275.11</Cite>, an agency's annual payment error rate is estimated from a
-        quality control sample with a statutory floor of 300 active reviews. In my 5,000-draw simulation using FY 2023
-        sample sizes and error rates held constant, 29 of 53 agencies face at least a 20% annual chance of flipping
-        cost-share tiers from sampling noise alone. At least one of the 10 agencies under 6% loses its 0% tier in
-        nearly 9 in 10 simulated years.
+        Under <Cite href={cfr7('275.11')}>7 CFR 275.11</Cite>, agencies estimate their annual payment error rate from a
+        quality control sample with a floor of 300 active reviews. In my 5,000-draw simulation using FY 2023 sample
+        sizes and error rates held constant, 29 of 53 agencies face at least a 20% annual chance of flipping cost-share
+        tiers from sampling noise alone. At least one of the 10 agencies under 6% loses its 0% tier in nearly 9 in 10
+        simulated years.
       </p>
       <p>
-        Errors are also concentrated in a handful of cases and in math rather than fraud. In published quality control
-        data, the top 10 active error cases in an agency account for about a third of its active error dollars (32.2%
-        mean, 29.1% median). Across the published FY 2023 U.S. averages (
+        Errors also bunch up in a handful of cases and in math rather than fraud. In published quality control data,
+        the top 10 active error cases in an agency make up about a third of its active error dollars (32.2% mean, 29.1%
+        median). Across the published FY 2023 U.S. averages (
         <Cite href={SOURCES.snapFy23QcReport}>USDA QC annual reports</Cite>), income and deduction errors make up 72.1%
         of all error variances and 73.2% of overpayment variances.
       </p>
@@ -93,28 +93,27 @@ export default function SnapCostShiftsSamplingNoiseAndAssetTests() {
       <h2 id="agency-error-claims-paid-by-households">Agency error claims paid by households</h2>
       <p>
         The same <Cite href={SOURCES.snapSarFy23}>FY 2023 State Activity Report</Cite> tracks benefit overpayments
-        recovered from families (Form FNS-209). Agencies newly established 383,178 claims totaling $543.2 million
-        (excluding missing DC data and unreported non-fraud claims in Rhode Island). Of those, 170,234 claims (44.4%
-        by count) totaling $99.4 million were agency-error claims where the household made no mistake, and agencies
-        recouped $66.1 million from households on agency-error balances. That matters directly under the new cost
-        shifts: when States face error-rate penalties without offsetting administrative funding, aggressive recoupment
-        of agency-error claims shifts the cost of agency mistakes onto households unless verification and math checks
-        improve upfront.
+        collected from families (Form FNS-209). Agencies newly opened 383,178 claims totaling $543.2 million (excluding
+        missing DC data and unreported non-fraud claims in Rhode Island). Of those, 170,234 claims (44.4% by count)
+        totaling $99.4 million were agency errors where the household made no mistake, and agencies collected back
+        $66.1 million from households on those balances. That matters under the new cost shifts: when agencies face
+        error-rate costs without more admin funding, collecting agency-error debts pushes agency mistakes onto families
+        unless upfront checks and math improve.
       </p>
 
       <h2 id="why-ending-bbce-can-raise-error-rates">Asset tests and the proposed BBCE repeal</h2>
       <p>
-        On November 10, 2026, USDA proposed ending non-cash Broad-Based Categorical Eligibility (BBCE), with comments
-        closing December 10 (<Cite href={SOURCES.snapBbceRule}>91 FR 72454</Cite>). According to the{' '}
-        <Cite href={SOURCES.snapBbceChartNov2026}>November 2026 USDA BBCE chart</Cite>, 44 of 53 agencies operate BBCE
-        (40 without an asset limit and 4 with one), while 9 operate without it after Idaho and Indiana ended BBCE in
-        July 2026.
+        On November 10, 2026, USDA proposed ending non-cash Broad-Based Categorical Eligibility (BBCE), the rule that
+        lets agencies raise income limits and skip asset tests, with comments closing December 10 (
+        <Cite href={SOURCES.snapBbceRule}>91 FR 72454</Cite>). According to the{' '}
+        <Cite href={SOURCES.snapBbceChartNov2026}>November 2026 USDA BBCE chart</Cite>, 44 of 53 agencies use BBCE (40
+        without an asset limit and 4 with one), while 9 do not after Idaho and Indiana ended BBCE in July 2026.
       </p>
       <p>
-        USDA's regulatory impact analysis holds each agency's payment error rate fixed, so it skips the cost of
-        agencies crossing into higher benefit-share tiers when asset and vehicle rules return. Grouping post-2017
-        quality control Table 13 reports (FY 2019, FY 2022 and FY 2023) by each agency-year's asset and vehicle rules
-        shows sharp descriptive differences in countable-resource error shares:
+        USDA's cost estimate holds each agency's payment error rate fixed, so it skips the cost of agencies moving into
+        higher benefit-share tiers when asset and vehicle rules return. Grouping post-2017 quality control Table 13
+        reports (FY 2019, FY 2022 and FY 2023) by each agency-year's asset and vehicle rules shows sharp differences
+        in asset-error shares:
       </p>
       <NoteTable
         caption="Descriptive mean countable-resource overpayment error share across post-2017 QC Table 13 reports (154 agency-years; descriptive group means, not a tested causal effect)"
@@ -122,12 +121,12 @@ export default function SnapCostShiftsSamplingNoiseAndAssetTests() {
         rows={STAIRCASE}
       />
       <p>
-        These are descriptive group comparisons, not proof of cause. Translating published resource-error shares into
-        aggregate error rates implies a calibrated mechanical shift of 0.20 to 0.56 percentage points across the 44
-        current BBCE agencies (about $179.1 million to $333.7 million a year in illustrative FY 2025 benefit-share
-        exposure, with 3 to 5 agencies crossing a tier). Notably, 39 of the 40 no-asset BBCE agencies currently align
-        vehicle exclusions through non-cash BBCE rather than a standalone vehicle rule; losing that alignment without a
-        separate rule moves agencies into the group that sees the highest resource-error shares.
+        These are descriptive group comparisons, not proof of cause. Turning published asset-error shares into overall
+        error rates implies a built-in math shift of 0.20 to 0.56 percentage points across the 44 current BBCE agencies
+        (about $179.1 million to $333.7 million a year in illustrative FY 2025 benefit-share exposure, with 3 to 5
+        agencies crossing a tier). Notably, 39 of the 40 no-asset BBCE agencies currently align vehicle exclusions
+        through non-cash BBCE rather than a standalone vehicle rule; losing that link without a separate rule moves
+        agencies into the group with the highest asset-error shares.
       </p>
     </NotePage>
   );

@@ -323,15 +323,15 @@ export default function TaxRefundAssetShield() {
               Load sample refund
             </button>
           </div>
-          <p className="shield-private">Runs in your browser. Nothing you type is sent or saved.</p>
+          <p className="shield-private">Runs in your browser. Your answers stay on your device.</p>
           <p className="sr-only" role="status" aria-live="polite">{statusMessage}</p>
         </form>
 
         <section className="shield-results" id="shield-programs" aria-live="polite">
-          <h2>Exclusion window and countable balance</h2>
+          <h2>Exclusion window and counted balance</h2>
           {!evaluation ? (
             <p className="usa-alert usa-alert--warning" role="alert">
-              Fix the input errors on the left to see your 12-month exclusion dates and program checks.
+              Fix the input errors on the left to see your 12-month protection dates and program checks.
             </p>
           ) : (
             <>
@@ -344,24 +344,24 @@ export default function TaxRefundAssetShield() {
                   </dd>
                 </div>
                 <div className="shield-stat shield-stat-protected">
-                  <dt>Countable during 12-month shield</dt>
+                  <dt>Counted during 12-month protection</dt>
                   <dd data-testid="text-shield-countable">{money(evaluation.countableDuringShieldCents)}</dd>
                   <dd className="shield-stat-note">
-                    {money(evaluation.unspentRefundCents)} refund excluded under 26 U.S.C. 6409
+                    {money(evaluation.unspentRefundCents)} refund left out under 26 U.S.C. 6409
                   </dd>
                 </div>
                 <div className="shield-stat shield-stat-protected">
-                  <dt>SSI shield ends (last excluded day)</dt>
+                  <dt>SSI protection ends (last protected day)</dt>
                   <dd data-testid="text-shield-end-date">{writtenDate(evaluation.window.shieldEndIso)}</dd>
                   <dd className="shield-stat-note">
                     Counts {writtenDate(evaluation.window.firstCountableDateIso)} (POMS SI 01130.676)
                   </dd>
                 </div>
                 <div className="shield-stat">
-                  <dt>12-month receipt anniversary</dt>
+                  <dt>12 months after receipt date</dt>
                   <dd data-testid="text-shield-anniversary-date">{writtenDate(evaluation.window.anniversaryEndIso)}</dd>
                   <dd className="shield-stat-note">
-                    Conservative cutoff for mid-month SNAP/TANF checks
+                    Safer cutoff for mid-month SNAP and TANF checks
                   </dd>
                 </div>
               </dl>
@@ -403,7 +403,7 @@ export default function TaxRefundAssetShield() {
                   onClick={printSheet}
                   data-testid="button-print-exclusion-sheet"
                 >
-                  Print one-page exclusion summary
+                  Print one-page summary
                 </button>
               </div>
             </>
@@ -421,18 +421,18 @@ export default function TaxRefundAssetShield() {
           <h2 id="shield-sheet-title">Federal Tax Refund Resource Exclusion Summary</h2>
           <p>
             Prepared locally for a household in {placeName}. Under 26 U.S.C. 6409, a federal tax refund (including the
-            Earned Income Tax Credit and Child Tax Credit) does not count as income in the month received and is
-            excluded from countable resources for 12 months in federally funded public benefit programs.
+            Earned Income Tax Credit and Child Tax Credit) does not count as income in the month it arrives and stays
+            outside counted savings and assets for 12 months in federally funded benefit programs.
           </p>
           <dl className="shield-sheet-meta">
             <div><dt>Refund receipt date</dt><dd>{writtenDate(evaluation.window.receiptDateIso)}</dd></div>
-            <div><dt>12-month receipt anniversary (SNAP/TANF)</dt><dd>{writtenDate(evaluation.window.anniversaryEndIso)}</dd></div>
-            <div><dt>SSI calendar exclusion window</dt><dd>{writtenDate(evaluation.window.shieldStartIso)} to {writtenDate(evaluation.window.shieldEndIso)}</dd></div>
+            <div><dt>12 months after receipt date (SNAP/TANF)</dt><dd>{writtenDate(evaluation.window.anniversaryEndIso)}</dd></div>
+            <div><dt>SSI calendar protection window</dt><dd>{writtenDate(evaluation.window.shieldStartIso)} to {writtenDate(evaluation.window.shieldEndIso)}</dd></div>
             <div><dt>First day unspent refund counts (SSI)</dt><dd>{writtenDate(evaluation.window.firstCountableDateIso)}</dd></div>
             <div><dt>Federal tax refund received</dt><dd>{money(evaluation.refundCents)}</dd></div>
             <div><dt>Refund already spent</dt><dd>{money(evaluation.spentFromRefundCents)}</dd></div>
-            <div><dt>Unspent refund excluded</dt><dd>{money(evaluation.unspentRefundCents)}</dd></div>
-            <div><dt>Other cash / countable during shield</dt><dd>{money(evaluation.otherResourcesCents)}</dd></div>
+            <div><dt>Unspent refund left out</dt><dd>{money(evaluation.unspentRefundCents)}</dd></div>
+            <div><dt>Other cash / counted during protection</dt><dd>{money(evaluation.otherResourcesCents)}</dd></div>
           </dl>
 
           <h3>Program notes</h3>
@@ -441,7 +441,7 @@ export default function TaxRefundAssetShield() {
               <tr>
                 <th scope="col">Program</th>
                 <th scope="col">Asset rule</th>
-                <th scope="col">Status during shield</th>
+                <th scope="col">Status during protection</th>
               </tr>
             </thead>
             <tbody>
@@ -465,7 +465,7 @@ export default function TaxRefundAssetShield() {
 
           <div className="shield-blank-lines" aria-hidden="true">
             <div className="shield-blank-line">Name / Case number (write on paper only):</div>
-            <div className="shield-blank-line">Agency / Date submitted:</div>
+            <div className="shield-blank-line">Agency / Date sent:</div>
           </div>
 
           <p className="shield-sheet-foot">
@@ -480,33 +480,33 @@ export default function TaxRefundAssetShield() {
         <ToolFacts
           facts={[
             { term: 'Sources checked', detail: <><Sources sources={ALL_SOURCES} /></> },
-            { term: 'Covers', detail: 'Federal 12-month exclusion under 26 U.S.C. 6409 across SNAP, SSI, Medicaid and TANF' },
-            { term: 'Leaves out', detail: 'State tax refunds, non-cash vehicles, and non-MAGI Medicaid asset caps that differ by State' },
-            { term: 'Privacy', detail: 'Calculations run in your browser and nothing you enter is saved or sent. While online, the page loads pinned public policy rules from the site\'s read-only rules API.' },
+            { term: 'Covers', detail: 'Federal 12-month refund protection under 26 U.S.C. 6409 for SNAP, SSI, Medicaid and TANF' },
+            { term: 'Leaves out', detail: 'State tax refunds, vehicles, and asset caps for aged, blind, or disabled Medicaid that vary by State' },
+            { term: 'Privacy', detail: 'Runs in your browser. Your answers stay on your device. While online, the page loads pinned public rules from the site\'s read-only rules API.' },
           ]}
         />
         <h3>Why I built it</h3>
         <p>
           Families leaving a free tax site with a refund often worry that depositing it will cut off SNAP, SSI or
           Medicaid. Bank statements show one combined balance, so a caseworker or household can miss the federal
-          12-month exclusion unless the deposit date and statute are written down.
+          12-month rule unless they write down the deposit date and law.
         </p>
         <h3>How the dates work</h3>
         <ul>
           <li>The refund does not count as income in the calendar month it arrives.</li>
           <li>
             For SSI, it does not count as an asset for the next 12 full calendar months (SSA POMS SI 01130.676). For
-            example, a refund received on February 22, 2027 is excluded through February 29, 2028, and any unspent
-            portion begins counting on March 1, 2028. When mixed in one account, SSA presumes non-excluded funds are
+            example, a refund received on February 22, 2027 stays protected through February 29, 2028, and any unspent
+            part begins counting on March 1, 2028. When mixed in one account, SSA presumes non-excluded funds are
             spent first (SSA POMS SI 01130.700).
           </li>
           <li>
-            For SNAP, TANF and non-MAGI Medicaid, 26 U.S.C. 6409 says "for a period of 12 months from receipt." Agencies
-            that check assets mid-month may stop excluding unspent funds at the 12-month receipt anniversary (for
+            For SNAP, TANF and aged, blind, or disabled Medicaid, 26 U.S.C. 6409 says "for a period of 12 months from receipt." Agencies
+            that check assets mid-month may count unspent funds starting 12 months after the day you got the refund (for
             example, February 22, 2028).
           </li>
           <li>
-            26 U.S.C. 6409 applies to all federally funded programs and supersedes older 9-month regulatory text still
+            26 U.S.C. 6409 applies to all federally funded programs and replaces older 9-month rule text still
             printed in 20 CFR 416.1235.
           </li>
           <li>

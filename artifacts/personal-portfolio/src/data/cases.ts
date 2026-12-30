@@ -42,7 +42,7 @@ export const CASES: CaseStudy[] = [
     did: [
       'Trained Campaign for Working Families staff to file returns and enroll people in benefits in one visit, with consent steps.',
       'Built an Excel screener matching tax return data to benefit questions.',
-      'Designed a client-carried tax-to-benefits handoff within IRS section 7216 rules.',
+      'Designed a client-carried tax-to-benefits handoff under federal tax privacy law (IRS section 7216).',
       `Designed Maryland's dual tax-and-benefits navigator model and grew VITA sites ${claimText('career.vita-sites-growth')}.`,
       'Wrote the funding application and navigator training.',
     ],
@@ -116,11 +116,11 @@ export const CASES: CaseStudy[] = [
     accent: 'rust',
     kicker: 'Maryland Department of Human Services, 2025',
     title: 'Rules families can rely on: AI in eligibility work',
-    context: 'Agencies were being offered AI tools for eligibility before clear rules existed for what those tools may do.',
+    context: 'Vendors pitched AI tools for eligibility before agencies had clear rules for what those tools may do.',
     idea: 'Fixed rules do the benefit math, a tool answers only from cited policy, and a person makes every decision.',
     did: [
       'Drafted the AI Policy Accuracy Standard, which the department\'s standing policy committee approved.',
-      'Wrote three rules into it: fixed rules do the benefit math, tools answer only from cited policy, and no adverse action rests on an AI recommendation alone.',
+      'Wrote three rules into it: fixed rules do the benefit math, tools answer only from cited policy, and no cutoff or denial (adverse action) rests on an AI recommendation alone.',
     ],
     outcome:
       'The tools on this site follow the same three rules. Each result cites its rule, and a tool says it can\'t tell when no rule covers the question.',
@@ -147,7 +147,7 @@ export const CASES: CaseStudy[] = [
       `Helped draft the sign-on letter asking Congress for ${claimText('career.vita-petition')} in VITA funding, and recruited organizations to sign it.`,
       `Joined the IRS Electronic Tax Administration Advisory Committee in ${claimText('career.etac-start')}.`,
     ],
-    outcome: `The committee's 2025 and 2026 reports to Congress carry my contributions. When Prosperity Now stepped back from the network, I stepped in so its history would not be lost, and still administer the Free Tax Preparation Roundtable, an email list running since ${claimText('career.practitioner-network-ownership', 'listSince')}.`,
+    outcome: `The committee's 2025 and 2026 reports to Congress carry my contributions. When Prosperity Now stepped back from the network, I stepped in so its history stays intact, and still administer the Free Tax Preparation Roundtable, an email list running since ${claimText('career.practitioner-network-ownership', 'listSince')}.`,
     source: { label: etaacSource.label, href: etaacSource.url! },
   },
   {

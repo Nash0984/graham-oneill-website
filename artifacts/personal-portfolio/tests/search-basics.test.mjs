@@ -22,10 +22,15 @@ test('the page template carries valid Person structured data with no personal em
   assert.doesNotMatch(match[1], /@gmail\.com|graham@appliedpolicysystems\.com/);
 });
 
-test('every page asks browsers to keep using HTTPS for one year, sets COOP, and caches hashed assets immutably', () => {
+test('every page asks browsers to keep using HTTPS for one year, sets COOP and CORP, and caches hashed assets immutably', () => {
+  const html = read('../index.html');
+  assert.match(html, /<meta name="text-scale" content="scale" \/>/);
   const headers = read('../public/_headers');
   assert.match(headers, /^\/\*\n  Strict-Transport-Security: max-age=31536000$/m);
   assert.match(headers, /^  Cross-Origin-Opener-Policy: same-origin-allow-popups$/m);
+  assert.match(headers, /^  Cross-Origin-Resource-Policy: same-origin$/m);
+  assert.match(headers, /^\/graham-oneill\.\*\n  Cache-Control: public, max-age=86400\n  Cross-Origin-Resource-Policy: cross-origin$/m);
+  assert.match(headers, /^\/og-image\.png\n  Cache-Control: public, max-age=86400\n  Cross-Origin-Resource-Policy: cross-origin$/m);
   assert.match(headers, /^\/assets\/\*\n  Cache-Control: public, max-age=31536000, immutable$/m);
 });
 
@@ -35,6 +40,8 @@ test('the app allows only its own scripts and Cloudflare Web Analytics, never in
   assert.match(appHeaders, /script-src 'self' https:\/\/static\.cloudflareinsights\.com;/);
   assert.match(appHeaders, /connect-src[^;]*https:\/\/cloudflareinsights\.com/);
   const pagePolicy = appHeaders.split('\n').find((line) => line.includes("default-src 'self'"));
+  assert.match(pagePolicy, /base-uri 'none';/);
+  assert.doesNotMatch(appHeaders, /base-uri 'self'/);
   assert.doesNotMatch(appHeaders, /script-src[^;]*unsafe-inline/);
   assert.doesNotMatch(pagePolicy, /style-src[^;]*unsafe-inline/);
 });

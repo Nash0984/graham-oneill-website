@@ -337,17 +337,21 @@ test('glossary browse list starts as five closed areas that a link, an address o
   try {
     const path = `${baseURL}/tools/plain-language-public-benefits-glossary`;
     await page.goto(path, { waitUntil: 'networkidle' });
-    const areas = page.locator('details.glossary-area');
+    assert.equal(await page.locator('search form.glossary-controls').count(), 1, 'native search landmark wraps glossary controls');
+    assert.equal(await page.locator('form.glossary-controls[role="search"]').count(), 0, 'form avoids redundant role="search"');
+    const areas = page.locator('section.glossary-area');
+    const openTriggers = page.locator('.glossary-area-trigger[aria-expanded="true"]');
     await areas.first().waitFor({ state: 'attached' });
     assert.equal(await areas.count(), 5, 'five areas');
-    assert.equal(await page.locator('details.glossary-area[open]').count(), 0, 'every area starts closed');
+    assert.equal(await page.locator('section.glossary-area > h2 > button.glossary-area-trigger').count(), 5, 'each area heading contains a disclosure button');
+    assert.equal(await openTriggers.count(), 0, 'every area starts closed');
     assert.ok(await page.evaluate(() => document.documentElement.scrollHeight) < 5000, 'the browse page starts short');
     await page.getByTestId('link-program-12').click();
-    assert.equal(await page.locator('details.glossary-area[open]').count(), 1, 'the link opens only its area');
+    assert.equal(await openTriggers.count(), 1, 'the link opens only its area');
     await page.goto(`${path}#area-tax`);
-    await page.waitForFunction(() => document.getElementById('area-tax').closest('details').open);
+    await page.waitForFunction(() => document.querySelector('#area-tax > button')?.getAttribute('aria-expanded') === 'true');
     await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
-    assert.equal(await page.locator('details.glossary-area[open]').count(), 5, 'printing opens every area');
+    assert.equal(await openTriggers.count(), 5, 'printing opens every area');
     await page.goto(path, { waitUntil: 'networkidle' });
     await page.getByTestId('input-lookup-search').fill('food stamps');
     await page.getByTestId('term-snap-program').waitFor();
@@ -1836,7 +1840,7 @@ test('old Writing and Articles addresses lead to Publications and each note, and
     await page.getByRole('heading', { level: 2, name: 'Notes on this site' }).waitFor();
     assert.equal(here(), '/publications#notes');
     assert.equal(await page.locator('#site-nav a[aria-current="page"]').textContent(), 'Publications');
-    assert.equal(await page.locator('#notes ~ .pub-card-list li').count(), 14);
+    assert.equal(await page.locator('#notes ~ .pub-card-list li').count(), 15);
     await page.goto(`${baseURL}/writing`);
     await page.getByRole('heading', { level: 1, name: 'Publications' }).waitFor();
     assert.equal(here(), '/publications');

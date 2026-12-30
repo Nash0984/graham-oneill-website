@@ -234,11 +234,11 @@ export function evaluateAssetShield(input: ShieldInput): ShieldEvaluation {
       id: 'snap',
       program: `SNAP (${input.jurisdictionName})`,
       limitCents: null,
-      limitLabel: 'No asset limit under current BBCE option',
+      limitLabel: 'No asset limit under expanded SNAP rules',
       status: 'no-asset-test',
-      statusLabel: 'No asset limit under BBCE',
-      summary: `${input.jurisdictionName} does not apply an asset test under its current broad-based categorical eligibility option for households under its gross income limit. Under regular federal rules (limit ${formatDollars(snapFederalLimitCents)}), the unspent refund is excluded for 12 months from receipt.`,
-      afterShieldNote: `If tested under regular federal rules, plan using ${anniversaryText} (exact 12-month receipt anniversary) for mid-month checks, or ${calendarEndText} if the agency counts full calendar months.${noteSuffix}`,
+      statusLabel: 'No asset limit',
+      summary: `${input.jurisdictionName} skips the asset test under its expanded SNAP rules (Broad-Based Categorical Eligibility) for households under its income limit. Under regular federal rules (limit ${formatDollars(snapFederalLimitCents)}), the unspent refund stays out for 12 months after receipt.`,
+      afterShieldNote: `If tested under regular federal rules, plan using ${anniversaryText} (12 months after receipt) for mid-month checks, or ${calendarEndText} if the agency counts full calendar months.${noteSuffix}`,
       sources: [getSource('snapBbce'), getSource('snapResources'), getSource('irc6409')],
     };
   } else if (countableDuringShieldCents > snapLimitCents) {
@@ -250,7 +250,7 @@ export function evaluateAssetShield(input: ShieldInput): ShieldEvaluation {
       status: 'over-other',
       statusLabel: 'Other savings over limit',
       summary: `Your other savings (${formatDollars(countableDuringShieldCents)}) are already over the ${formatDollars(snapLimitCents)} limit even before counting the refund.`,
-      afterShieldNote: `Any remaining refund begins counting after ${anniversaryText} (or ${calendarEndText} under full-calendar-month counting).${noteSuffix}`,
+      afterShieldNote: `Any leftover refund starts counting after ${anniversaryText} (or ${calendarEndText} under full-calendar-month counting).${noteSuffix}`,
       sources: [getSource('snapResources'), getSource('irc6409')],
     };
   } else if (totalBalanceCents > snapLimitCents && unspentRefundCents > 0) {
@@ -260,9 +260,9 @@ export function evaluateAssetShield(input: ShieldInput): ShieldEvaluation {
       limitCents: snapLimitCents,
       limitLabel: `${formatDollars(snapLimitCents)} limit`,
       status: 'protected',
-      statusLabel: 'Protected by 12-month shield',
-      summary: `Your raw balance (${formatDollars(totalBalanceCents)}) looks over the ${formatDollars(snapLimitCents)} limit, but subtracting the ${formatDollars(unspentRefundCents)} excluded refund leaves ${formatDollars(countableDuringShieldCents)} countable under 26 U.S.C. 6409.`,
-      afterShieldNote: `Because 26 U.S.C. 6409 says "12 months from receipt," agencies checking mid-month may count unspent funds after ${anniversaryText}; agencies using full calendar months exclude through ${calendarEndText}.${noteSuffix}`,
+      statusLabel: 'Protected for 12 months',
+      summary: `Your raw balance (${formatDollars(totalBalanceCents)}) looks over the ${formatDollars(snapLimitCents)} limit, but leaving out the ${formatDollars(unspentRefundCents)} unspent refund leaves ${formatDollars(countableDuringShieldCents)} counted under 26 U.S.C. 6409.`,
+      afterShieldNote: `Because 26 U.S.C. 6409 says "12 months from receipt," agencies checking mid-month may count unspent funds after ${anniversaryText}; agencies using full calendar months leave them out through ${calendarEndText}.${noteSuffix}`,
       sources: [getSource('snapResources'), getSource('irc6409')],
     };
   } else {
@@ -273,8 +273,8 @@ export function evaluateAssetShield(input: ShieldInput): ShieldEvaluation {
       limitLabel: `${formatDollars(snapLimitCents)} limit`,
       status: 'under-limit',
       statusLabel: 'Under limit',
-      summary: `Both your countable balance during the shield (${formatDollars(countableDuringShieldCents)}) and your combined balance (${formatDollars(totalBalanceCents)}) are at or under the ${formatDollars(snapLimitCents)} limit.`,
-      afterShieldNote: `Plan for unspent funds to count after ${anniversaryText} (exact 12-month receipt anniversary) or starting ${countableText} under full-calendar-month counting.${noteSuffix}`,
+      summary: `Both your counted balance during protection (${formatDollars(countableDuringShieldCents)}) and your full balance (${formatDollars(totalBalanceCents)}) stay at or under the ${formatDollars(snapLimitCents)} limit.`,
+      afterShieldNote: `Plan for unspent funds to count after ${anniversaryText} (12 months after receipt) or starting ${countableText} under full-calendar-month counting.${noteSuffix}`,
       sources: [getSource('snapResources'), getSource('irc6409')],
     };
   }
@@ -291,8 +291,8 @@ export function evaluateAssetShield(input: ShieldInput): ShieldEvaluation {
       limitLabel: `${formatDollars(ssiLimitCents)} limit`,
       status: 'over-other',
       statusLabel: 'Other savings over limit',
-      summary: `Other savings (${formatDollars(countableDuringShieldCents)}) are above the ${formatDollars(ssiLimitCents)} SSI resource limit even with the refund excluded. When funds are mixed in one account, SSA presumes non-excluded funds are spent first (POMS SI 01130.700).`,
-      afterShieldNote: `Any unspent refund also counts starting ${countableText} (SSI checks resources on the 1st of each month).`,
+      summary: `Other savings (${formatDollars(countableDuringShieldCents)}) are over the ${formatDollars(ssiLimitCents)} SSI limit even without the refund. In a mixed account, SSA presumes non-excluded funds are spent first (POMS SI 01130.700).`,
+      afterShieldNote: `Any unspent refund also counts starting ${countableText} (SSI checks savings on the 1st of each month).`,
       sources: ssiSources,
     };
   } else if (totalBalanceCents > ssiLimitCents && unspentRefundCents > 0) {
@@ -302,9 +302,9 @@ export function evaluateAssetShield(input: ShieldInput): ShieldEvaluation {
       limitCents: ssiLimitCents,
       limitLabel: `${formatDollars(ssiLimitCents)} limit`,
       status: 'protected',
-      statusLabel: 'Protected by 12-month shield',
-      summary: `Your raw balance (${formatDollars(totalBalanceCents)}) looks over the ${formatDollars(ssiLimitCents)} SSI limit, but excluding the ${formatDollars(unspentRefundCents)} unspent refund leaves ${formatDollars(countableDuringShieldCents)} countable through ${calendarEndText}. In a mixed account, SSA presumes non-excluded funds are spent first (POMS SI 01130.700). 26 U.S.C. 6409 supersedes older 9-month text in 20 CFR 416.1235.`,
-      afterShieldNote: `Plan before ${countableText} (first-of-month SSI check) if unspent refund funds would push the combined balance over ${formatDollars(ssiLimitCents)}.`,
+      statusLabel: 'Protected for 12 months',
+      summary: `Your raw balance (${formatDollars(totalBalanceCents)}) looks over the ${formatDollars(ssiLimitCents)} SSI limit, but leaving out the ${formatDollars(unspentRefundCents)} unspent refund leaves ${formatDollars(countableDuringShieldCents)} counted through ${calendarEndText}. In a mixed account, SSA presumes non-excluded funds are spent first (POMS SI 01130.700). 26 U.S.C. 6409 replaces older 9-month text in 20 CFR 416.1235.`,
+      afterShieldNote: `Plan before ${countableText} (first-of-month SSI check) if unspent refund money would push your full balance over ${formatDollars(ssiLimitCents)}.`,
       sources: ssiSources,
     };
   } else {
@@ -315,42 +315,42 @@ export function evaluateAssetShield(input: ShieldInput): ShieldEvaluation {
       limitLabel: `${formatDollars(ssiLimitCents)} limit`,
       status: 'under-limit',
       statusLabel: 'Under limit',
-      summary: `Countable resources (${formatDollars(countableDuringShieldCents)}) and combined balance (${formatDollars(totalBalanceCents)}) are at or under the ${formatDollars(ssiLimitCents)} SSI limit. In a mixed account, SSA presumes non-excluded funds are spent first (POMS SI 01130.700).`,
-      afterShieldNote: `Unspent refund funds begin counting on ${countableText} (SSI checks resources on the 1st of each month).`,
+      summary: `Counted savings (${formatDollars(countableDuringShieldCents)}) and your full balance (${formatDollars(totalBalanceCents)}) stay at or under the ${formatDollars(ssiLimitCents)} SSI limit. In a mixed account, SSA presumes non-excluded funds are spent first (POMS SI 01130.700).`,
+      afterShieldNote: `Unspent refund funds begin counting on ${countableText} (SSI checks savings on the 1st of each month).`,
       sources: ssiSources,
     };
   }
 
   const medicaidMagiCheck: ProgramCheck = {
     id: 'medicaid-magi',
-    program: 'Medicaid and CHIP (MAGI groups)',
+    program: 'Medicaid and CHIP (income-only groups)',
     limitCents: null,
     limitLabel: 'No federal asset test',
     status: 'no-asset-test',
     statusLabel: 'No asset test',
-    summary: 'Most children, pregnant people, parents and expansion adults qualify under MAGI rules, which have no asset test. Under 26 U.S.C. 6409, the federal tax refund is also excluded from income in the month received.',
-    afterShieldNote: 'No asset deadline applies while enrolled in a MAGI coverage group.',
+    summary: 'Most children, pregnant people, parents, and expansion adults qualify under income-only rules (Modified Adjusted Gross Income), with no asset test. Under 26 U.S.C. 6409, the federal tax refund does not count as income in the month it arrives.',
+    afterShieldNote: 'No asset deadline applies while in an income-only Medicaid group.',
     sources: [getSource('medicaidMagi'), getSource('irc6409')],
   };
 
   const nonMagiCheck: ProgramCheck = {
     id: 'non-magi-and-tanf',
-    program: 'Non-MAGI Medicaid and TANF',
+    program: 'Aged, blind, or disabled Medicaid and TANF',
     limitCents: null,
     limitLabel: 'Limits vary by State',
     status: 'varies',
     statusLabel: 'Protected for 12 months',
-    summary: `Non-MAGI Medicaid (aged, blind or disabled) and TANF cash assistance have State-specific asset limits. Under 26 U.S.C. 6409, your federal refund is excluded from countable resources for 12 months from receipt (through ${anniversaryText} at minimum; through ${calendarEndText} if the agency uses full calendar months).`,
+    summary: `Aged, blind, or disabled Medicaid and TANF cash aid have State asset limits. Under 26 U.S.C. 6409, your federal refund stays outside counted savings and assets for 12 months after receipt (through ${anniversaryText} at minimum, or ${calendarEndText} if the agency counts full calendar months).`,
     afterShieldNote: `Check your State's limit and exact counting date before ${anniversaryText}.`,
     sources: [getSource('irc6409')],
   };
 
   const checklist = [
-    'Keep a copy of your federal return summary or IRS transcript showing the refund amount (block out SSNs before sharing if not required).',
-    'Save the bank deposit slip or account statement line showing the federal Treasury deposit date.',
-    'If the refund sits in the same account as regular savings, keep a simple log of withdrawals. For SSI, SSA presumes non-excluded funds are spent first (POMS SI 01130.700).',
-    'Remind the caseworker that 26 U.S.C. 6409 excludes federal tax refunds from income in the month received and from resources for 12 months.',
-    'Check your total balance before the 12-month receipt anniversary for SNAP, TANF or non-MAGI Medicaid, and before the 1st of the 13th month for SSI.',
+    'Keep a copy of your federal return summary or IRS transcript showing the refund amount (block out SSNs if not needed).',
+    'Save the bank deposit slip or statement line showing the federal Treasury deposit date.',
+    'If you keep the refund in the same account as regular savings, keep a simple log of withdrawals. For SSI, SSA presumes non-excluded funds are spent first (POMS SI 01130.700).',
+    'Remind the caseworker that 26 U.S.C. 6409 keeps federal tax refunds out of income in the month received and out of counted savings for 12 months.',
+    'Check your full balance before 12 months after receipt for SNAP, TANF, or aged, blind, or disabled Medicaid, and before the 1st of the 13th month for SSI.',
   ];
 
   return {

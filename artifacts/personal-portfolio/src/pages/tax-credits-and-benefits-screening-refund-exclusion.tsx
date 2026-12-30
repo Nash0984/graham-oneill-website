@@ -146,7 +146,7 @@ export default function RefundExclusionPanel({
               <dd data-testid="text-refund-exclusion-end-date">{writtenDate(evaluation.window.shieldEndIso)} (counts {writtenDate(evaluation.window.firstCountableDateIso)})</dd>
             </div>
             <div>
-              <dt>12-month receipt anniversary (SNAP/TANF)</dt>
+              <dt>12 months after deposit date (SNAP/TANF)</dt>
               <dd>{writtenDate(evaluation.window.anniversaryEndIso)}</dd>
             </div>
           </dl>

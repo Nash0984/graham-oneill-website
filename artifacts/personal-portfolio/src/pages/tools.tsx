@@ -16,7 +16,7 @@ import './tools.css';
 
 // The addresses of tools on their own sites are build settings (src/data/tool-links.ts), not code.
 
-const IN_BROWSER = 'Runs in your browser. Nothing you type is sent.';
+const IN_BROWSER = 'Runs in your browser. Your answers stay on your device.';
 const OWN_SITE = 'Opens on its own site.';
 
 type Tool = {
@@ -68,7 +68,7 @@ const TOOLS: Tool[] = [
     action: 'Compare a pay change',
     testId: 'link-tool-benefit-cliff-explorer-run',
     answers: 'SNAP and tax credits only (excludes Medicaid and child care). Quick hourly wage and shift check without a full tax intake. Compares a current wage and schedule against a proposed raise or extra shift using pinned SNAP, federal tax credit, state EITC and 7.65% payroll tax rules across 50 States and DC.',
-    purpose: 'Replaces guesswork about losing SNAP or tax credits with exact dollar changes, marginal retention per $100 earned and the wage where SNAP stops.',
+    purpose: 'Replaces guesswork about losing SNAP or tax credits with exact dollar changes, how much of each extra $100 a household keeps and the wage where SNAP stops.',
     forWhom: 'Workers weighing extra shifts, benefits navigators, workforce coaches and policy staff',
     where: IN_BROWSER,
   },
@@ -95,7 +95,7 @@ const TOOLS: Tool[] = [
     answers: 'Shows whether a SNAP or Medicaid medical exemption form is needed, and compares a PDF or photo of one with the federal rules.',
     purpose: 'Shows the federal minimum and offers a model form and short letter to cut unnecessary paperwork.',
     forWhom: 'Applicants, providers, caseworkers and agency staff',
-    where: 'Runs in your browser. Nothing you type or upload is sent.',
+    where: 'Runs in your browser. Your answers and uploads stay on your device.',
     more: <ToolRowVideo video={TOOL_VIDEOS['medical-exemption-form-checker']} name="Medical Exemption Form Checker" />,
   },
   {
@@ -105,8 +105,8 @@ const TOOLS: Tool[] = [
     href: '/tools/denial-cure-and-fair-hearing-calculator',
     action: 'Check notice deadlines',
     testId: 'link-tool-denial-cure-hearing-run',
-    answers: 'Calculates federal SNAP and Medicaid aid-paid-pending, reopening and 90-day fair hearing windows, lists acceptable alternative proof for 8 denial reasons and builds a printable hearing request.',
-    purpose: 'Gives residents and navigators the exact federal deadline and three immediate cure steps before benefits stop over missing paperwork.',
+    answers: 'Finds federal SNAP and Medicaid deadlines to keep benefits during an appeal, reopen a denied case or ask for a 90-day fair hearing. Lists other proof for 8 denial reasons and prints a hearing request.',
+    purpose: 'Gives residents and navigators the exact federal deadline and three quick steps to fix missing-paperwork denials before benefits stop.',
     forWhom: 'Residents, legal aid, benefits navigators and community partners',
     where: IN_BROWSER,
   },
@@ -142,7 +142,7 @@ const TOOLS: Tool[] = [
           <summary>Before you open it</summary>
           <p id="tool-policy-navigator-note">
             Its REST API and MCP server let other software and AI assistants ask the same questions, with
-            cryptographically signed verification records for partner tools. Every answer comes from
+            signed review records that show if anyone changed them. Every answer comes from
             the stored rule text. Each agency decides eligibility. The first page can take a moment to load.
           </p>
         </details>
@@ -158,8 +158,8 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open the tax reference',
     testId: 'link-tool-tax-roundtable-run',
-    answers: 'Guides VITA and TCE volunteers with IRS-cited how-to articles, publication corrections, effective-dated tax numbers, IRS notice and e-file reject checklists, a client-side refundable credits check, six desk calculators, printable handouts, coordinator operations, and a grounded tax law assistant.',
-    purpose: 'Keeps volunteers from hunting across separate IRS publications during a live tax-site visit, while blocking Social Security numbers, emails, and phone numbers in the browser before search or feedback is sent.',
+    answers: 'Guides VITA and TCE volunteers with IRS-cited how-to articles, publication fixes, dated tax numbers, IRS notice and e-file reject checklists, an in-browser refundable tax credit check, six desk calculators, printable handouts, coordinator tools, and a cited tax law helper.',
+    purpose: 'Keeps volunteers from hunting across separate IRS publications during a live tax-site visit, while blocking Social Security numbers, emails, and phone numbers in the browser before sending a search or feedback.',
     forWhom: 'VITA and TCE volunteers, quality reviewers, and site coordinators',
     where: OWN_SITE,
     more: (
@@ -183,7 +183,7 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open the practice site',
     testId: 'link-tool-vita-tax-preparation-run',
-    answers: 'Walks a practice return across five separate roles, from intake and Form 1040 line checks to quality review, Form 8879 signing, returning-client lookup, and Pennsylvania PA-40 drafts. Covers 2025 and 2026 rules while keeping unfinalized 2026 forms labeled as draft.',
+    answers: 'Walks a practice return across five separate roles, from intake and Form 1040 line checks to quality review, Form 8879 signing, returning-client lookup, and Pennsylvania PA-40 drafts. Covers 2025 and 2026 rules while labeling draft 2026 forms clearly.',
     purpose: 'Shows how a free tax site separates preparation, review, and taxpayer consent so no single account signs off on its own return and every tax figure links to dated authority.',
     forWhom: 'Free tax-site coordinators, preparers, quality reviewers, and public-sector digital teams',
     where: OWN_SITE,
@@ -193,7 +193,7 @@ const TOOLS: Tool[] = [
           <summary>Before you open it</summary>
           <p id="tool-vita-tax-preparation-note">
             Pick one of five practice accounts: taxpayer, spouse, preparer, quality reviewer, or site coordinator.
-            Every sample household uses a 900-70 number, and the site rejects real-looking SSNs. Nothing is sent to the
+            Every sample household uses a 900-70 number, and the site rejects real-looking SSNs. It sends nothing to the
             IRS or any tax agency. It sleeps after 5 to 10 idle minutes (reload once if the first request wakes it) and
             clears visitor edits on wake and every 6 hours awake.
           </p>
@@ -238,7 +238,7 @@ const TOOLS: Tool[] = [
     recordingOnly: true,
     testId: 'link-tool-program-cases-run',
     answers: 'A resident files the facts for one program case, a rule check runs, and a caseworker decides. The resident sees the decision and its reason.',
-    purpose: 'Keeps each program’s case apart, ties every figure to its source and leaves every decision to a person.',
+    purpose: 'Keeps each program\'s case apart, ties every figure to its source and leaves every decision to a person.',
     forWhom: 'Caseworkers, residents and community partners',
     where: 'Recorded walkthrough on this page.',
     more: (
@@ -247,7 +247,7 @@ const TOOLS: Tool[] = [
           <summary>Before you watch</summary>
           <p id="tool-program-cases-note">
             Medicaid is the example program, and each program keeps its own case. The rule check supports the review, and
-            staff make the decision.
+            staff decide.
           </p>
         </details>
         <ProgramCaseVideos />
@@ -391,7 +391,7 @@ export default function Tools() {
         <p>
           How the three multi-program systems differ: <strong>Tax Help and Benefits in One Visit</strong> is a browser-only
           VITA intake, <strong>Tax and Benefits Policy Navigator</strong> is a 40-program policy lookup with an API,
-          and <strong>Community Partner Reporting System</strong> demonstrates signed work-hour reporting between partners and agencies.
+          and <strong>Community Partner Reporting System</strong> shows signed work-hour reporting between partners and agencies.
         </p>
         <p>
           Building a tool of your own? The <Link href="/tools/rules-api-guide" data-testid="link-rules-api-guide">rules API

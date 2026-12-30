@@ -314,12 +314,12 @@ export function videoLength(totalSeconds: number) {
  */
 export function videoWords(video: ToolVideo, base: string) {
   return video.narrated
-    ? { width: 1920, height: 1080, note: 'A voice explains each step, and the captions are part of the picture. A written transcript is linked below.' }
+    ? { width: 1920, height: 1080, note: 'A voice explains each step, with captions on screen. Read the transcript below.' }
     : {
         width: 1280,
         height: 800,
         descriptionsSrc: `${base}.vtt`,
-        note: 'No sound. Scene descriptions are enabled in the player; a plain-text transcript is linked below.',
+        note: 'No sound. Turn on scene descriptions in the player, or read the plain-text transcript below.',
       };
 }
 
