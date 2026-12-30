@@ -3,26 +3,28 @@
   "version": "0.0.0",
   "license": "MIT",
   "scripts": {
-    "ci": "npm run typecheck && npm run lint && npm test && npm run build",
-    "ci:cloudflare": "npm run ci && npm run check:dependencies && bash scripts/ci/scan.sh",
+    "ci": "pnpm run typecheck && pnpm run lint && pnpm test && pnpm run build",
+    "ci:cloudflare": "pnpm run ci && pnpm run check:dependencies && bash scripts/ci/scan.sh",
     "rules:pin": "node scripts/rules-loading/pin-rules.mjs",
     "rules:immigration": "node scripts/rules-loading/copy-immigration-rules.mjs",
-    "glossary:offline": "npm run glossary:offline --workspace=@workspace/personal-portfolio",
-    "check:dependencies": "npm audit --audit-level=high",
+    "glossary:offline": "pnpm --filter @workspace/personal-portfolio run glossary:offline",
+    "check:dependencies": "pnpm audit --audit-level=high",
     "check:security": "bash scripts/ci/scan.sh --local",
-    "dev": "npm run dev --workspace=@workspace/personal-portfolio",
-    "build": "BASE_PATH=/ npm run build --workspace=@workspace/personal-portfolio",
+    "dev": "pnpm --filter @workspace/personal-portfolio run dev",
+    "build": "BASE_PATH=/ pnpm --filter @workspace/personal-portfolio run build",
     "smoke:release-link-previews": "node scripts/smoke-test-release-link-previews.mjs",
-    "lint": "npm run typecheck:libs && npm run typecheck --workspace=@workspace/personal-portfolio && npm run lint:security",
+    "lint": "pnpm run typecheck:libs && pnpm --filter @workspace/personal-portfolio run typecheck && pnpm run lint:security",
     "lint:security": "eslint artifacts/personal-portfolio/src --max-warnings=0",
-    "test": "node scripts/check-workspace-tests.mjs && node scripts/check-test-coverage.mjs && npm test --workspaces --if-present",
+    "test": "pnpm --filter @workspace/personal-portfolio exec playwright install chromium && node scripts/check-workspace-tests.mjs && node scripts/check-test-coverage.mjs && pnpm -r --workspace-concurrency=1 --if-present run test",
     "claims:check-links": "node --experimental-strip-types scripts/check-citation-links.mjs",
+    "preinstall": "sh -c 'rm -f package-lock.json yarn.lock; case \"$npm_config_user_agent\" in pnpm/*) ;; *) echo \"Use pnpm instead\" >&2; exit 1 ;; esac'",
     "typecheck:libs": "tsc --build",
-    "typecheck": "npm run typecheck:libs && npm run typecheck --workspaces --if-present"
+    "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --if-present run typecheck"
   },
   "private": true,
+  "packageManager": "pnpm@10.26.1",
   "engines": {
-    "node": ">=22"
+    "node": ">=26 <27"
   },
   "devDependencies": {
     "@eslint/compat": "^2.1.1",
@@ -32,30 +34,5 @@
     "prettier": "^3.10.3",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.77.0"
-  },
-  "workspaces": [
-    "artifacts/*",
-    "lib/*",
-    "scripts"
-  ],
-  "overrides": {
-    "@esbuild-kit/esm-loader": "npm:tsx@^4.21.0",
-    "@remotion/renderer": {
-      "ws": "^8.23.0"
-    },
-    "@remotion/studio": {
-      "semver": "^7.8.6",
-      "zod": "^4.6.6"
-    },
-    "brace-expansion@^5": "^5.0.12",
-    "dompurify@^3": "3.5.1",
-    "esbuild": "0.28.2",
-    "fast-uri@^3": "3.1.9",
-    "js-yaml": "4.3.2",
-    "postcss-selector-parser@^6": "6.1.5",
-    "proxy-addr@^2": "^2.0.8",
-    "qs": "6.16.1",
-    "source-map-js@^1": "^1.2.2",
-    "undici@^7": "7.30.1"
   }
 }

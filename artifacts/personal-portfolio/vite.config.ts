@@ -87,7 +87,7 @@ function formReaderFiles(): Plugin {
   };
 }
 
-const rawPort = process.env.PORT || '3000';
+const rawPort = process.env.PORT || '5174';
 const port = Number(rawPort);
 
 if (Number.isNaN(port) || port <= 0) {
