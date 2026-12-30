@@ -29,15 +29,15 @@ export default function PrivacyStatement() {
     >
       <h2 id="what-you-type">What you type into a tool</h2>
       <p>
-        Seven tools run on this site: {META.taxCreditsAndBenefitsScreening.title}, {META.benefitsByImmigrationStatus.title},{' '}
+        Six tools run on this site: {META.taxCreditsAndBenefitsScreening.title}, {META.benefitsByImmigrationStatus.title},{' '}
         {META.medicalExemptionFormChecker.title}, {META.plainLanguagePublicBenefitsGlossary.title},{' '}
-        {META.taxRefundAssetShield.title}, {META.benefitCliffExplorer.title} and {META.denialCureAndHearing.title}. Each one
+        {META.benefitCliffExplorer.title} and {META.denialCureAndHearing.title}. Each one
         does its work on your own device. Your answers, and any form or photo you ask the form checker to read, aren't uploaded.
       </p>
       <p>
-        Four tools download a fixed release of the rules from my <Link href="/tools/rules-api-guide">rules API</Link>:{' '}
-        {META.taxCreditsAndBenefitsScreening.title}, {META.benefitsByImmigrationStatus.title},{' '}
-        {META.taxRefundAssetShield.title} and {META.benefitCliffExplorer.title}. Each request names the release and the
+        Three tools download a fixed release of the rules from my <Link href="/tools/rules-api-guide">rules API</Link>:{' '}
+        {META.taxCreditsAndBenefitsScreening.title}, {META.benefitsByImmigrationStatus.title} and{' '}
+        {META.benefitCliffExplorer.title}. Each request names the release and the
         rules the tool needs. It includes none of your answers.
       </p>
       <p>
@@ -46,8 +46,8 @@ export default function PrivacyStatement() {
       </p>
 
       <h2 id="what-your-browser-keeps">What your browser keeps</h2>
-      <p>These stay on your device so a tool still works after you reload the page. I can't see them. The three calculators
-        ({META.taxRefundAssetShield.title}, {META.benefitCliffExplorer.title} and {META.denialCureAndHearing.title}) keep
+      <p>These stay on your device so a tool still works after you reload the page. I can't see them. The two calculators
+        ({META.benefitCliffExplorer.title} and {META.denialCureAndHearing.title}) keep
         nothing.</p>
       <NoteTable
         caption="Information this site stores in your browser"

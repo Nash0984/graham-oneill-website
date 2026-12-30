@@ -57,7 +57,7 @@ export default function FilingSeason2027AndTd10064() {
       ]}
       reading={[
         { label: 'Benefits by Immigration Status', href: '/tools/benefits-by-immigration-status' },
-        { label: 'Tax-Refund 12-Month Asset Shield', href: '/tools/tax-refund-asset-shield' },
+        { label: 'Tax Help and Benefits in One Visit (12-month refund exclusion)', href: '/tools/tax-credits-and-benefits-screening' },
         { label: 'Tax Help and Benefits in One Visit', href: '/tools/tax-credits-and-benefits-screening' },
         APS_GUIDE.prworaReadiness,
         readingFor('missing-is-not-no'),
