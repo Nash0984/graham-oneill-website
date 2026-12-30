@@ -694,20 +694,20 @@ export default function BenefitCliffExplorer() {
                 <div className={`cliff-stat ${computed.comparison.netDeltaMonthlyCents >= 0 ? 'cliff-stat-positive' : 'cliff-stat-warning'}`}>
                   <dt>Annualized net monthly change</dt>
                   <dd data-testid="text-cliff-net-monthly">{signedMoney(computed.comparison.netDeltaMonthlyCents)}/mo</dd>
-                  <span className="cliff-stat-note">
+                  <dd className="cliff-stat-note">
                     Monthly pay &amp; SNAP: {signedMoney(computed.comparison.monthlyPayAndSnapDeltaCents)}/mo; annual tax-time credits: {signedMoney(computed.comparison.creditsDeltaAnnualCents)}/yr
-                  </span>
+                  </dd>
                 </div>
                 <div className={`cliff-stat ${computed.comparison.flags.steepPhaseout ? 'cliff-stat-warning' : 'cliff-stat-positive'}`}>
                   <dt>Amount kept per $100 raise</dt>
                   <dd data-testid="text-cliff-keep-100">
                     {computed.comparison.grossDeltaAnnualCents > 0 ? `$${computed.comparison.keepPer100Dollars}` : 'N/A'}
                   </dd>
-                  <span className="cliff-stat-note">
+                  <dd className="cliff-stat-note">
                     {computed.comparison.grossDeltaAnnualCents > 0
                       ? `Effective phaseout + tax rate: ${computed.comparison.effectiveLossRatePct}%`
                       : 'Enter a higher proposed wage or hours to see marginal retention.'}
-                  </span>
+                  </dd>
                 </div>
               </dl>
 
