@@ -21,7 +21,7 @@ export default function SnapCostShiftsSamplingNoiseAndAssetTests() {
     <NotePage
       slug="snap-cost-shifts-sampling-noise-and-asset-tests"
       checkedOn="December 28, 2026"
-      lede="Two federal SNAP cost shifts now run on different clocks: a higher agency share of administrative costs started October 1, 2026, and error-rate benefit sharing starts in fiscal year 2030. Sampling noise, agency-error claims and asset-test complexity all shape what agencies actually pay."
+      lede="Two federal SNAP cost shifts now run on different clocks: a higher agency share of administrative costs started October 1, 2026, and error-rate benefit sharing starts in fiscal year 2030. Sampling noise, agency-error claims and asset-test complexity all shape what agencies pay."
       sources={[
         <><Cite href={SOURCES.pl11921}>P.L. 119-21, secs. 10105 and 10106</Cite> and <Cite href={SOURCES.hr11270}>H.R. 11270, secs. 4102 and 4107(b)</Cite></>,
         <Cite href={SOURCES.snapFy2025Release}>USDA FNA (formerly FNS), FY 2025 SNAP payment error rates</Cite>,

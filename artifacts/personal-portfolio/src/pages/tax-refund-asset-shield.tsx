@@ -489,7 +489,7 @@ export default function TaxRefundAssetShield() {
         <p>
           Families leaving a free tax site with a refund often worry that depositing it will cut off SNAP, SSI or
           Medicaid. Bank statements show one combined balance, so a caseworker or household can miss the federal
-          12-month exclusion unless the deposit date and statute are written down clearly.
+          12-month exclusion unless the deposit date and statute are written down.
         </p>
         <h3>How the dates work</h3>
         <ul>

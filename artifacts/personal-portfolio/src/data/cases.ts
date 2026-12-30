@@ -200,7 +200,7 @@ export const CASES: CaseStudy[] = [
       label: `virtual returns over ${claimText('results.virtual-seasons', 'filing')}`,
     },
     context: 'COVID-19 closed the in-person free tax sites in March 2020, in the middle of filing season.',
-    idea: 'When sites close, keep the same trusted preparers and move the service online instead of pausing it.',
+    idea: 'When sites close, keep the same preparers and move the service online instead of pausing it.',
     did: [
       `Secured Campaign for Working Families' GetYourRefund partnership ${claimText('results.virtual-partnership-time')} of site closures.`,
       `Worked with site managers to build a virtual filing workflow that was running ${claimText('results.virtual-launch-time')} of closures.`,

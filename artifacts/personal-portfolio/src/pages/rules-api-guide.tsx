@@ -140,8 +140,8 @@ export default function RulesApiGuide() {
       <h2 id="limits">Limits</h2>
       <ul>
         <li>
-          <strong>Private facts:</strong> an <code>evaluate</code> request sends its facts to the API's server. The service isn't
-          built to store them, but don't send names, case numbers or anything else that identifies a person.
+          <strong>Private facts:</strong> an <code>evaluate</code> request sends its facts to the API's server. The service
+          doesn't store them, but don't send names, case numbers or anything else that identifies a person.
         </li>
         <li>
           <strong>Web pages:</strong> only this site and the Applied Policy Systems site can call the API from a browser page.

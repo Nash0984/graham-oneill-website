@@ -408,7 +408,7 @@ export default function DenialCureAndFairHearingCalculator() {
         />
         <h3>Why I built it</h3>
         <p>
-          Many families lose SNAP or Medicaid over missing paperwork simply because the deadline to keep benefits
+          Many families lose SNAP or Medicaid over missing paperwork because the deadline to keep benefits
           running passes before they know what alternative proof the office must accept. Putting the exact federal
           clocks and a blank letter template on one screen helps residents and navigators act right away.
         </p>
