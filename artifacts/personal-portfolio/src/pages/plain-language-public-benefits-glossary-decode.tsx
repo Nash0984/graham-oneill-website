@@ -341,7 +341,10 @@ export default function DecodeNoticeTab({
                         {decoded.keyFacts.citations.map((item) => (
                           <li key={item.matched}>
                             {item.url ? (
-                              <a href={item.url} target="_blank" rel="noopener noreferrer">{item.label}</a>
+                              <a href={item.url} target="_blank" rel="noopener noreferrer">
+                                {item.label}
+                                <span className="sr-only">{isEs ? ' (se abre en una pestaña nueva)' : ' (opens in a new tab)'}</span>
+                              </a>
                             ) : (
                               <strong>{item.label}</strong>
                             )}{' '}
@@ -361,7 +364,10 @@ export default function DecodeNoticeTab({
                 </h3>
                 <p>
                   {decoded.statePortal.url ? (
-                    <a href={decoded.statePortal.url} target="_blank" rel="noopener noreferrer">{decoded.statePortal.label}</a>
+                    <a href={decoded.statePortal.url} target="_blank" rel="noopener noreferrer">
+                      {decoded.statePortal.label}
+                      <span className="sr-only">{isEs ? ' (se abre en una pestaña nueva)' : ' (opens in a new tab)'}</span>
+                    </a>
                   ) : (
                     <strong>{decoded.statePortal.label}</strong>
                   )}{' '}

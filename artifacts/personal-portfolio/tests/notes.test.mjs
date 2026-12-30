@@ -31,6 +31,7 @@ test('each note has its own page, route, link preview and sitemap entry, and old
     'snap-cost-shifts-sampling-noise-and-asset-tests',
     'snap-paperwork-and-fair-hearing-rights',
     'cross-program-screening-inside-tax-privacy-rules',
+    'screen-inside-the-wall-consent-at-the-handoff',
   ]);
   for (const { slug, title } of NOTES) {
     const path = notePath(slug);
@@ -89,7 +90,7 @@ test('Publications keeps published work apart from notes, the boards are on Resu
   assert.doesNotMatch(read('../public/sitemap.xml'), /grahamoneill\.com\/(?:articles|writing)/);
   assert.match(read('../src/pages/notes/note-parts.tsx'), /<Link href="\/publications#notes">Publications<\/Link>/);
   assert.ok([...PUBLICATIONS, ...BOARDS, ...TALKS].every(({ href }) => !href?.startsWith('/')));
-  assert.deepEqual(NOTES.map(({ basedOn }) => basedOn.date), ['December 2025', 'October 2026', 'December 2025', 'May 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026']);
+  assert.deepEqual(NOTES.map(({ basedOn }) => basedOn.date), ['December 2025', 'October 2026', 'December 2025', 'May 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026']);
 });
 
 test('every piece cites primary sources over HTTPS and keeps the site rules', () => {
@@ -312,5 +313,39 @@ test('the cross-program screening note is plain ASCII, jurisdiction-neutral, and
   }
   assert.doesNotMatch(prose, /44 states|permanent Section 1902\(e\)\(14\)\(A\)|zero penalty|Bottom Line Up Front/i);
 });
+
+test('the screen inside the wall note is plain ASCII, keeps verified citations and qualifiers, and cross-links PR 331 both ways', () => {
+  const slug = 'screen-inside-the-wall-consent-at-the-handoff';
+  const companionSlug = 'cross-program-screening-inside-tax-privacy-rules';
+  const source = noteSource(slug);
+  const companion = noteSource(companionSlug);
+  const entry = NOTES.find((item) => item.slug === slug);
+  for (const text of [source, entry.title, entry.summary, entry.basedOn.material, META.screenInsideTheWall.description]) {
+    assert.match(text, /^[\t\n\x20-\x7E]*$/, `${slug} must be pure 7-bit ASCII`);
+  }
+  const prose = source.replace(/\s+/g, ' ');
+  for (const fact of [
+    'T.D. 10056',
+    'T.D. 10064',
+    'Adoption Tax Credit',
+    'Schedule 3-A',
+    '7 CFR 272.1(c)',
+    'Publication 1075',
+    'CP09',
+    'CP27',
+    'Public Law 119-21, sec. 70204',
+    'current-month income',
+    '7 CFR 273.10(c)',
+    '42 CFR 435.603(h)',
+  ]) {
+    assert.ok(prose.includes(fact), `${slug} missing: ${fact}`);
+  }
+  assert.doesNotMatch(prose, /pre-validated offer|SOURCES\.irc530a|role="region"/i);
+  assert.ok(source.includes(`readingFor('${companionSlug}')`), 'links companion note in related reading');
+  assert.ok(source.includes(`notePath('${companionSlug}')`), 'links companion note inline');
+  assert.ok(companion.includes(`readingFor('${slug}')`), 'companion note links new note in related reading');
+  assert.ok(companion.includes(`notePath('${slug}')`), 'companion note links new note inline');
+});
+
 
 

@@ -136,6 +136,16 @@ export const NOTES = [
       material: 'my review of tax privacy law, 51-jurisdiction renewal data, SNAP outreach and boundary software controls',
     },
   },
+  {
+    slug: 'screen-inside-the-wall-consent-at-the-handoff',
+    title: 'Screen Inside the Wall, Consent at the Handoff',
+    kind: 'Policy note',
+    summary: 'How T.D. 10056 and T.D. 10064 draw the privacy boundary between screening and claiming, and three places agencies can stage pre-screened benefit offers.',
+    basedOn: {
+      date: 'December 2026',
+      material: 'my review of T.D. 10056, T.D. 10064 and cross-program privacy rules',
+    },
+  },
 ] as const satisfies readonly Note[];
 
 export type NoteSlug = (typeof NOTES)[number]['slug'];
@@ -204,7 +214,7 @@ export const SOURCES = {
   td10064:
     'https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the',
   formW42027: 'https://www.irs.gov/pub/irs-pdf/fw4.pdf',
-  irc6103: 'https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section6103&num=0&edition=prelim',
+  irc6103: 'https://www.govinfo.gov/link/uscode/26/6103',
   cfr26_301_7216_3: 'https://www.ecfr.gov/current/title-26/chapter-I/subchapter-F/part-301/section-301.7216-3',
   cmsReentrySmd: 'https://www.medicaid.gov/federal-policy-guidance/downloads/smd23003.pdf',
   cfr7_273_11: 'https://www.ecfr.gov/current/title-7/section-273.11',
@@ -284,6 +294,14 @@ export const SOURCES = {
   kffUnwindingTracker: 'https://www.kff.org/medicaid/medicaid-enrollment-tracker',
   kffExpansionEnrollment: 'https://www.kff.org/health-reform/state-indicator/medicaid-expansion-enrollment/',
   kffHoldHarmless31: 'https://www.kff.org/quick-insights/31-states-have-elected-to-delay-enforcing-medicaid-work-requirements-until-june-30-2027/',
+  // Added December 30, 2026 for Screen Inside the Wall, Consent at the Handoff (all verified HTTP 200).
+  td10056: 'https://www.federalregister.gov/documents/2026/09/30/2026-20026/trump-accounts',
+  irsForm4547: 'https://www.irs.gov/pub/irs-pdf/i4547.pdf',
+  irsEitcStats: 'https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/eitc-reports-and-statistics',
+  irsCp09: 'https://www.irs.gov/individuals/understanding-your-cp09-notice',
+  irsCp27: 'https://www.irs.gov/individuals/understanding-your-cp27-notice',
+  privacyAct552a: 'https://www.govinfo.gov/link/uscode/5/552a',
+  hipaaPrivacy: 'https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164',
 } as const;
 
 /** The CFR titles the pieces cite: SNAP rules, Medicaid rules and the federal employee selection guidelines. */

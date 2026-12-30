@@ -19,6 +19,36 @@ export function GoodPractice({ children }: { children: ReactNode }) {
   return <p className="article-rule article-rule-practice"><strong>Good practice: </strong>{children}</p>;
 }
 
+/** USWDS Summary Box pattern: scannable key takeaways at the top of a policy note. */
+export function SummaryBox({ id = 'summary-box', heading = 'Key points', items }: {
+  id?: string;
+  heading?: string;
+  items: ReactNode[];
+}) {
+  return (
+    <aside className="usa-summary-box" aria-labelledby={id}>
+      <h2 id={id} className="usa-summary-box__heading">{heading}</h2>
+      <ul className="usa-summary-box__list">
+        {items.map((item, index) => <li key={index}>{item}</li>)}
+      </ul>
+    </aside>
+  );
+}
+
+/** USWDS Process List pattern: numbered step circles connected by a vertical rail. */
+export function ProcessList({ steps }: { steps: { heading: string; body: ReactNode }[] }) {
+  return (
+    <ol className="usa-process-list">
+      {steps.map((step, index) => (
+        <li key={index} className="usa-process-list__item">
+          <h3 className="usa-process-list__heading">{step.heading}</h3>
+          <p>{step.body}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 /**
  * A table that stacks into labeled rows on a phone (the USWDS stacked table pattern), so no column scrolls
  * off screen. The first column is each row's header. The explicit roles keep the table's meaning for screen

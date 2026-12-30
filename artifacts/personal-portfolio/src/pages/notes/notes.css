@@ -3,7 +3,7 @@
 .article .page-head .eyebrow a:hover { text-decoration: underline; }
 .page-head .article-meta { max-width: none; margin-top: 1rem; font-size: var(--text-sm); }
 .article-body { max-width: none; }
-.article-body h2 { margin: 2.4rem 0 .8rem; font-size: clamp(1.4rem, 3vw, 1.75rem); }
+.article-body h2 { margin: 2.4rem 0 .8rem; font-size: clamp(1.4rem, 1.05rem + 1.4vw, 1.75rem); }
 .article-body > p, .article-body > ol, .article-body > ul { margin: 0 0 1rem; }
 .article-body ol, .article-body ul { padding-left: 1.3rem; }
 .article-body li + li { margin-top: .45rem; }
@@ -38,3 +38,19 @@
 .article-more h2 { margin: 0 0 .6rem; font-size: var(--text-lg); }
 .article-more ul { list-style: none; margin: 0; padding: 0; }
 .article-more li { display: flex; min-height: 2.75rem; align-items: center; }
+
+/* USWDS Summary Box pattern, mapped to this site's USWDS system tokens. */
+.usa-summary-box { margin: 0 0 1.8rem; padding: 1.15rem 1.35rem; background: var(--surface); border: 1px solid var(--rule); border-left: 6px solid var(--focus); border-radius: var(--radius); }
+.article-body .usa-summary-box__heading { margin: 0 0 .6rem; font-family: var(--sans); font-size: var(--text-md); font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: var(--ink); }
+.usa-summary-box__list { margin: 0; padding-left: 1.25rem; }
+.usa-summary-box__list li { line-height: 1.5; }
+.usa-summary-box__list li + li { margin-top: .45rem; }
+
+/* USWDS Process List pattern: numbered step badges with vertical connector rail. */
+.article-body .usa-process-list { counter-reset: usa-process; list-style: none; margin: 1.25rem 0 1.5rem; padding: 0; }
+.usa-process-list__item { counter-increment: usa-process; position: relative; padding: 0 0 1.35rem 3.4rem; }
+.usa-process-list__item:last-child { padding-bottom: 0; }
+.usa-process-list__item::before { content: counter(usa-process); position: absolute; left: 0; top: 0; width: 2.35rem; height: 2.35rem; border-radius: 50%; border: 3px solid var(--ink); background: var(--surface); color: var(--ink); font-family: var(--sans); font-weight: 700; font-size: var(--text-md); display: flex; align-items: center; justify-content: center; z-index: 1; }
+.usa-process-list__item:not(:last-child)::after { content: ''; position: absolute; left: calc(1.175rem - 2px); top: 2.35rem; bottom: 0; width: 4px; background: var(--rule); }
+.article-body .usa-process-list__heading { margin: 0 0 .35rem; font-family: var(--serif); font-size: 1.18rem; line-height: 1.25; color: var(--text); }
+.usa-process-list__item p { margin: 0; line-height: 1.5; }

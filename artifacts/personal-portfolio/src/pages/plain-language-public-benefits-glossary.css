@@ -47,13 +47,12 @@
 /* A term: name, program line, the plain words to say, meaning, example, rule values, sources. */
 .glossary-group-title { margin: 2.5rem 0 0; padding-bottom: .5rem; border-bottom: 3px solid var(--ink); font-size: 1.5rem; }
 .glossary-group-title:focus { outline: none; }
-/* Each area is a disclosure whose heading is its summary; the marker is drawn here because a block heading
-   inside a summary does not share a line with the browser's own marker. */
-.glossary-area > summary { display: flex; align-items: baseline; gap: .5rem; cursor: pointer; }
-.glossary-area > summary::before { content: "\25B8" / ""; flex: none; font-size: 1.25rem; }
-.glossary-area[open] > summary::before { content: "\25BE" / ""; }
-.glossary-area > summary .glossary-group-title { flex: 1; margin-top: 1.5rem; }
-.glossary-area > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+/* Each area is a section whose heading contains a disclosure button, keeping heading semantics valid for assistive tech. */
+.glossary-area .glossary-group-title { margin-top: 1.5rem; }
+.glossary-area-trigger { display: flex; width: 100%; align-items: baseline; gap: .5rem; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.glossary-area-trigger::before { content: "\25B8" / ""; flex: none; font-size: 1.25rem; }
+.glossary-area-trigger[aria-expanded="true"]::before { content: "\25BE" / ""; }
+.glossary-area-trigger:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .glossary-program-title { margin: 2rem 0 0; padding-bottom: .25rem; border-bottom: 1px solid var(--rule); font-size: 1.2rem; }
 .glossary-program-title:focus { outline: none; }
 .glossary-jump > ul { columns: 1; }
@@ -147,6 +146,7 @@
 
 @media print {
   .glossary-tabs > ul, .glossary-controls, .glossary-actions, .glossary-copy, .glossary-jump, .cure-flags, .glossary-lang-bar, .glossary-caper-checkbox { display: none; }
+  .glossary-area-panel[hidden] { display: block !important; }
   .glossary-checker { display: block; }
   .glossary-checker-input { display: none; }
 }

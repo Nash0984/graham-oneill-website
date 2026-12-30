@@ -1,5 +1,6 @@
+import { Link } from 'wouter';
 import { claimText } from '@workspace/website-claims';
-import { APS_GUIDE, SOURCES, cfr7, cfr42, readingFor } from '@/data/notes';
+import { APS_GUIDE, SOURCES, cfr7, cfr42, notePath, readingFor } from '@/data/notes';
 import { Cite, NotePage, NoteTable } from './note-parts';
 
 /** Comparison of three operating models across tax preparation and public benefits privacy boundaries. */
@@ -63,6 +64,7 @@ export default function CrossProgramScreeningInsideTaxPrivacyRules() {
         <><Cite href={SOURCES.kffExpansionEnrollment}>KFF, Medicaid Expansion Enrollment (June 2025)</Cite> and <Cite href={SOURCES.kffHoldHarmless31}>KFF, hold-harmless election tracker (December 2026)</Cite></>,
       ]}
       reading={[
+        readingFor('screen-inside-the-wall-consent-at-the-handoff'),
         readingFor('pre-release-tax-and-benefits-continuity'),
         readingFor('snap-cost-shifts-sampling-noise-and-asset-tests'),
         { label: 'Tax Help and Benefits in One Visit', href: '/tools/tax-credits-and-benefits-screening' },
@@ -71,6 +73,14 @@ export default function CrossProgramScreeningInsideTaxPrivacyRules() {
         APS_GUIDE.verifyFromData,
       ]}
     >
+      <p>
+        This research note documents the operational evidence behind screening inside tax privacy boundaries. For the
+        matching legal analysis of T.D. 10056, T.D. 10064 and pre-screened benefit offers, see{' '}
+        <Link href={notePath('screen-inside-the-wall-consent-at-the-handoff')}>
+          Screen Inside the Wall, Consent at the Handoff
+        </Link>
+        .
+      </p>
       <h2 id="why-tax-privacy-law-fails-closed">Why tax privacy law fails closed</h2>
       <p>
         When a benefits agency and a free tax site try to share a database, federal tax privacy law blocks the link by
