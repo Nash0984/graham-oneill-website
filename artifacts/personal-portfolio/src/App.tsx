@@ -41,6 +41,7 @@ const MedicalExemptionFormChecker = lazyPage(() => import('@/pages/medical-exemp
 const PlainLanguagePublicBenefitsGlossary = lazyPage(() => import('@/pages/plain-language-public-benefits-glossary'));
 const BenefitCliffExplorer = lazyPage(() => import('@/pages/benefit-cliff-explorer'));
 const DenialCureAndFairHearingCalculator = lazyPage(() => import('@/pages/denial-cure-and-fair-hearing-calculator'));
+const CrossEnrollmentPathwayPlanner = lazyPage(() => import('@/pages/cross-enrollment-pathway-planner'));
 const SourceChanges = lazyPage(() => import('@/pages/source-changes'));
 const RulesApiGuide = lazyPage(() => import('@/pages/rules-api-guide'));
 const AccessibilityStatement = lazyPage(() => import('@/pages/accessibility-statement'));
@@ -96,6 +97,7 @@ const pages: Record<PublicPath, PreloadablePage> = {
   '/tools/plain-language-public-benefits-glossary': PlainLanguagePublicBenefitsGlossary,
   '/tools/benefit-cliff-explorer': BenefitCliffExplorer,
   '/tools/denial-cure-and-fair-hearing-calculator': DenialCureAndFairHearingCalculator,
+  '/tools/cross-enrollment-pathway-planner': CrossEnrollmentPathwayPlanner,
   '/tools/source-changes': SourceChanges,
   '/tools/rules-api-guide': RulesApiGuide,
   '/notes/where-ai-touches-a-benefits-case': WhereAiTouchesABenefitsCase,

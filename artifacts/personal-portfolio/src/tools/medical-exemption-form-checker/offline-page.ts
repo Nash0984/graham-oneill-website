@@ -18,6 +18,7 @@ import {
   medicaidCitation,
   needCitation,
   ruleCitation,
+  laterRulingCitation,
   rulingCitation,
   type Check,
   type Link,
@@ -118,7 +119,8 @@ ${signerNote}
 function rulingNote(check: Check) {
   const citation = rulingCitation(check);
   if (!check.ruling || !citation) return '';
-  return `\n<p>${escape(check.ruling.text)} (${link(citation)})</p>`;
+  const later = laterRulingCitation(check);
+  return `\n<p>${escape(check.ruling.text)} (${link(citation)}${later ? `; ${link(later)}` : ''})</p>`;
 }
 
 /** The Medicaid wording of a check that serves both programs. */
@@ -222,7 +224,7 @@ export function offlinePage() {
 <body>
 <main>
 <h1>Medical Exemption Form Checker</h1>
-<p>Have a SNAP or Medicaid medical exemption form in front of you? Check it against the federal rules: ${link({ label: `${SOURCES.rule.label}(c)(2) and (l)`, url: SOURCES.rule.url })} for SNAP, and ${link({ label: SOURCES.frailRule.label, url: SOURCES.frailRule.url })} and ${link({ label: SOURCES.medicaidVerify.label, url: SOURCES.medicaidVerify.url })} for Medicaid, as changed by ${link(SOURCES.frailRuling)}. It helps the person asked for the form, the provider asked to sign it, caseworkers, and outreach and agency staff. It shows the least paperwork the federal rules require, so no one fills in more than that.</p>
+<p>Have a SNAP or Medicaid medical exemption form in front of you? Check it against the federal rules: ${link({ label: `${SOURCES.rule.label}(c)(2) and (l)`, url: SOURCES.rule.url })} for SNAP, and ${link({ label: SOURCES.frailRule.label, url: SOURCES.frailRule.url })} and ${link({ label: SOURCES.medicaidVerify.label, url: SOURCES.medicaidVerify.url })} for Medicaid, as changed by ${link(SOURCES.frailRuling)} and ${link(SOURCES.taylorRuling)}. It helps the person asked for the form, the provider asked to sign it, caseworkers, and outreach and agency staff. It shows the least paperwork the federal rules require, so no one fills in more than that.</p>
 <p class="notice">The rules were read on their official pages on ${escape(longDate(CHECKED_ON))}. These are the federal rules, the least any form can ask for. States and some counties run SNAP and Medicaid. They can ask for more. Check with the agency that gave you the form. This copy works offline and was saved from grahamoneill.com/tools/medical-exemption-form-checker.</p>
 ${start()}
 <h2 id="check">Check your form</h2>

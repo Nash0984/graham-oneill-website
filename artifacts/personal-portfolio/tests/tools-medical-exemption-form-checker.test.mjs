@@ -142,8 +142,9 @@ test('each kind of visitor gets an answer and a way in', () => {
 // Dkt. 148, Oct. 29, 2026, vacated and set aside under 5 U.S.C. 706(2) the rule's added test that the condition
 // "significantly impairs the individual's ability to comply with the community engagement requirement." Being in
 // one of the five groups is enough. CMS SMD #26-006 (Nov. 13, 2026), footnote 3, says States need not implement the
-// vacated part. The 12-month look-back and the self-attestation limits were upheld.
-test('the Medicaid line cites the court ruling, says the statute list is not complete, and keeps the 5-year recovery limit', () => {
+// vacated part. That court upheld the 12-month look-back and the self-attestation limits.
+// Taylor v. Kennedy, No. 1:26-cv-03705-GLR, Dec. 28, 2026, then vacated both, and the 5-year recovery limit.
+test('the Medicaid line cites the court ruling, says the statute list is not complete, and drops the vacated 5-year recovery limit', () => {
   const why = MODEL_FORM.why.find((row) => row.field === 'Medicaid line, optional');
   assert.equal(why.source, 'frailRuling');
   assert.match(SOURCES.frailRule.label, /42 CFR 435\.554\(c\)\(5\)/);
@@ -152,7 +153,9 @@ test('the Medicaid line cites the court ruling, says the statute list is not com
   assert.equal(SOURCES.frailRuling.url, 'https://www.govinfo.gov/app/details/USCOURTS-mad-1_26-cv-12962');
   assert.match(why.reason, /including/);
   assert.match(why.reason, /Being in one of them is enough/);
-  assert.match(MODEL_FORM.frailCategories[1], /substance use disorder.*5 or more years/);
+  assert.match(MODEL_FORM.frailCategories[1], /substance use disorder, including one in recovery/);
+  assert.doesNotMatch(JSON.stringify(MODEL_FORM), /5 or more years/);
+  assert.equal(SOURCES.taylorRuling.url, 'https://www.govinfo.gov/content/pkg/USCOURTS-mdd-1_26-cv-03705/pdf/USCOURTS-mdd-1_26-cv-03705-0.pdf');
 });
 
 test('no question, letter or result asks a provider to say the condition limits meeting the work rule', () => {
@@ -167,7 +170,7 @@ test('no question, letter or result asks a provider to say the condition limits 
 test('the frailty check shows the court order that set aside the work-rule test, with a link, in the page and the offline copy', () => {
   const frailty = CHECKS.find((check) => check.id === 'frailty');
   assert.match(frailty.ruling.text, /October 29, 2026/);
-  assert.match(frailty.ruling.text, /12-month look-back/);
+  assert.match(frailty.ruling.text, /December 28, 2026.*12-month look-back/);
   assert.deepEqual(rulingCitation(frailty), {
     label: 'Commonwealth of Massachusetts v. Oz, No. 1:26-cv-12962 (D. Mass. Oct. 29, 2026), Memorandum and Order on Cross-Motions for Summary Judgment, Doc. 147',
     url: 'https://www.govinfo.gov/app/details/USCOURTS-mad-1_26-cv-12962',
@@ -178,7 +181,8 @@ test('the frailty check shows the court order that set aside the work-rule test,
   assert.ok(offline.includes('USCOURTS-mad-1_26-cv-12962'), 'the offline copy links the order');
   // Only the ruling note prints the order's name and the look-back sentence; the intro and the why row print the link alone.
   assert.ok(offline.includes('Memorandum and Order on Cross-Motions for Summary Judgment, Doc. 147'), 'the offline copy names the order in the ruling note');
-  assert.ok(offline.includes('The court kept the rule&#39;s 12-month look-back'), 'the offline copy shows the ruling text');
+  assert.ok(offline.includes('a second court also vacated the 12-month look-back'), 'the offline copy shows the ruling text');
+  assert.ok(offline.includes('USCOURTS-mdd-1_26-cv-03705'), 'the offline copy links the later order');
   const page = readFileSync(new URL('../src/pages/medical-exemption-form-checker.tsx', import.meta.url), 'utf8');
   assert.match(page, /check\.ruling && ruling/);
 });

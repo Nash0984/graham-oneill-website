@@ -191,6 +191,7 @@ export const readingFor = (slug: NoteSlug): Reading => ({ label: note(slug).titl
 export const SOURCES = {
   fnsAutomation: 'https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-automation-revised-022425.pdf',
   ombM2521: 'https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-21-Accelerating-Federal-Use-of-AI-through-Innovation-Governance-and-Public-Trust.pdf',
+  taylorRuling: 'https://www.govinfo.gov/content/pkg/USCOURTS-mdd-1_26-cv-03705/pdf/USCOURTS-mdd-1_26-cv-03705-0.pdf',
   cmsCommunityEngagement: 'https://www.federalregister.gov/documents/2026/06/03/2026-11094/medicaid-program-community-engagement-requirement-for-certain-individuals',
   cmsHoldHarmless: 'https://www.medicaid.gov/federal-policy-guidance/downloads/smd26006.pdf',
   snapQcAnnualReports: 'https://www.fns.usda.gov/snap/qc/annual-reports',

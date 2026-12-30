@@ -1,0 +1,43 @@
+/* Cross-Enrollment Pathway and Privacy Planner. Site tokens, with USWDS controls under .uswds-tool. */
+.planner-tool a:not(.usa-button):not(.tool-bar-name) { text-decoration: underline; text-underline-offset: .2em; }
+.planner-tool a:focus-visible,
+.planner-tool button:focus-visible,
+.planner-tool input:focus-visible,
+.planner-tool select:focus-visible,
+.planner-tool textarea:focus-visible,
+.planner-tool [tabindex="0"]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.planner-tabs { display: flex; flex-wrap: wrap; gap: .25rem; margin: 1.5rem 0; border-bottom: 2px solid var(--rule); }
+.planner-tabs button { min-height: 48px; padding: .5rem 1rem; border: 0; border-bottom: 4px solid transparent; background: none; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+.planner-tabs button[aria-selected="true"] { border-bottom-color: var(--accent-strong); }
+
+.planner-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.planner-fields { display: grid; gap: 1rem; margin-block-end: 1.25rem; }
+@media (min-width: 52em) { .planner-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.planner-range { width: 100%; min-height: 44px; accent-color: var(--accent-strong); }
+.planner-hint { color: var(--muted); font-size: 1rem; }
+.planner-note { padding: .75rem 1rem; border-left: 4px solid var(--ochre); background: var(--surface); }
+
+.planner-card { padding: 1.25rem; border: 1px solid var(--rule); background: var(--surface); }
+.planner-badge { display: inline-block; padding: .15rem .6rem; border: 2px solid currentColor; border-radius: 4px; font-weight: 700; }
+.planner-badge-cleared, .planner-badge-agreement, .planner-badge-consent { color: var(--green); }
+.planner-badge-state-fields, .planner-badge-account-only, .planner-badge-review { color: var(--ochre); border-style: dashed; }
+.planner-badge-blocked { color: var(--rust); border-style: double; border-width: 4px; }
+
+.planner-stats { display: grid; gap: .75rem; margin: 0 0 1.25rem; }
+@media (min-width: 52em) { .planner-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.planner-stat { padding: 1rem; border: 1px solid var(--rule); background: var(--surface); }
+.planner-stat dt { color: var(--muted); font-weight: 600; }
+.planner-stat dd { margin: 0; }
+.planner-stat dd:not(.planner-hint) { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.planner-bars, .planner-tasks { padding: 0; list-style: none; }
+.planner-bars p { margin: .75rem 0 .25rem; }
+.planner-bar { display: block; width: 100%; height: .75rem; }
+.planner-bar-track { fill: var(--rule); }
+.planner-bar-fill { fill: var(--accent-strong); }
+.planner-table-wrap { overflow-x: auto; max-inline-size: 100%; margin: 1rem 0; }
+.planner-table-wrap table { width: 100%; min-width: 36rem; }
+.planner-progress { display: block; width: 100%; accent-color: var(--green); }
+.planner-tasks li { margin-block-end: .75rem; }
+.planner-copy { margin-top: 1rem; }

@@ -24,7 +24,7 @@ export interface Answer {
 export interface Ask { question: string; hint: string; type: 'radio' | 'checkbox'; answers: Answer[] }
 export type Program = 'snap' | 'medicaid';
 /** A court ruling that changed the rule's text, with the order it comes from. */
-export interface Ruling { text: string; source: SourceKey; detail: string }
+export interface Ruling { text: string; source: SourceKey; detail: string; later?: SourceKey }
 /** What the same part says for Medicaid, when a check serves both programs. */
 export interface MedicaidRule { paragraph: string; source: SourceKey; rule: string; plain: string }
 export interface Check {
@@ -80,6 +80,8 @@ export const rulingCitation = (check: Check): Link | null => {
   const source = SOURCES[check.ruling.source];
   return { ...source, label: `${source.label}, ${check.ruling.detail}` };
 };
+/** A second court's order on the same part of the rule, when there is one. */
+export const laterRulingCitation = (check: Check): Link | null => (check.ruling?.later ? SOURCES[check.ruling.later] : null);
 /** The Medicaid rule's link with its paragraph, for a check that serves both programs. */
 export const medicaidCitation = (check: Check): Link | null => {
   if (!check.medicaid) return null;
@@ -180,7 +182,7 @@ export function buildLetter(input: LetterInput): string[] {
   if (input.programs.includes('snap')) lines.push(LETTER.snap.replace('{name}', name));
   if (input.programs.includes('medicaid')) {
     const groups = input.groups.map((index) => MODEL_FORM.frailCategories[index]).filter(Boolean);
-    const where = groups.length > 0 ? `one of these groups: ${orList(groups.map((group) => (group.charAt(0).toLowerCase() + group.slice(1)).replace(', unless the person has been in recovery for 5 or more years', ' (not counting 5 or more years of recovery)')))}` : 'one of the five groups in the Medicaid rule';
+    const where = groups.length > 0 ? `one of these groups: ${orList(groups.map((group) => (group.charAt(0).toLowerCase() + group.slice(1))))}` : 'one of the five groups in the Medicaid rule';
     lines.push(LETTER.medicaid.replace('{name}', name).replace('{groups}', where));
   }
   if (input.duration && input.duration !== 'Not sure') lines.push(LETTER.duration.replace('{duration}', input.duration.charAt(0).toLowerCase() + input.duration.slice(1)));

@@ -1,0 +1,142 @@
+{
+  "$comment": "Sources for the Cross-Enrollment Pathway and Privacy Planner. Court, statute, rule and program pages were read on 2026-12-30.",
+  "checkedOn": "2026-12-30",
+  "sources": {
+    "irc7216": {
+      "label": "26 U.S.C. 7216",
+      "url": "https://www.govinfo.gov/link/uscode/26/7216"
+    },
+    "irc6713": {
+      "label": "26 U.S.C. 6713",
+      "url": "https://www.govinfo.gov/link/uscode/26/6713"
+    },
+    "cfr7216def": {
+      "label": "26 CFR 301.7216-1",
+      "url": "https://www.ecfr.gov/current/title-26/chapter-I/subchapter-F/part-301/section-301.7216-1"
+    },
+    "cfr7216consent": {
+      "label": "26 CFR 301.7216-3",
+      "url": "https://www.ecfr.gov/current/title-26/chapter-I/subchapter-F/part-301/section-301.7216-3"
+    },
+    "revProc": {
+      "label": "Rev. Proc. 2013-14",
+      "url": "https://www.irs.gov/pub/irs-drop/rp-13-14.pdf"
+    },
+    "pub4299": {
+      "label": "IRS Publication 4299",
+      "url": "https://www.irs.gov/pub/irs-pdf/p4299.pdf"
+    },
+    "irc6103": {
+      "label": "26 U.S.C. 6103",
+      "url": "https://www.govinfo.gov/link/uscode/26/6103"
+    },
+    "pub1075": {
+      "label": "IRS Publication 1075 (Rev. 11-2021)",
+      "url": "https://www.irs.gov/pub/irs-pdf/p1075.pdf"
+    },
+    "irc6409": {
+      "label": "26 U.S.C. 6409",
+      "url": "https://www.govinfo.gov/link/uscode/26/6409"
+    },
+    "snapDisclosure": {
+      "label": "7 CFR 272.1(c)",
+      "url": "https://www.ecfr.gov/current/title-7/section-272.1"
+    },
+    "snapIncome": {
+      "label": "7 CFR 273.10(c)",
+      "url": "https://www.ecfr.gov/current/title-7/section-273.10"
+    },
+    "tanf": {
+      "label": "42 U.S.C. 602",
+      "url": "https://www.govinfo.gov/link/uscode/42/602"
+    },
+    "cash": {
+      "label": "45 CFR 205.50",
+      "url": "https://www.ecfr.gov/current/title-45/section-205.50"
+    },
+    "medicaidVerify": {
+      "label": "42 CFR 435.948",
+      "url": "https://www.ecfr.gov/current/title-42/section-435.948"
+    },
+    "medicaidReasonable": {
+      "label": "42 CFR 435.952",
+      "url": "https://www.ecfr.gov/current/title-42/section-435.952"
+    },
+    "ssa1137": {
+      "label": "Social Security Act sec. 1137",
+      "url": "https://www.ssa.gov/OP_Home/ssact/title11/1137.htm"
+    },
+    "cib2024": {
+      "label": "CMS bulletin, November 14, 2024",
+      "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cibe1411142024.pdf"
+    },
+    "exclusions": {
+      "label": "42 CFR 435.554(c)",
+      "url": "https://www.ecfr.gov/current/title-42/section-435.554"
+    },
+    "taylor": {
+      "label": "Taylor v. Kennedy, No. 1:26-cv-03705-GLR (December 28, 2026)",
+      "url": "https://www.govinfo.gov/content/pkg/USCOURTS-mdd-1_26-cv-03705/pdf/USCOURTS-mdd-1_26-cv-03705-0.pdf"
+    },
+    "communityRule": {
+      "label": "91 FR 33348",
+      "url": "https://www.federalregister.gov/documents/2026/06/03/2026-11094/medicaid-program-community-engagement-requirement-for-certain-individuals"
+    },
+    "holdHarmless": {
+      "label": "CMS SMD 26-006",
+      "url": "https://www.medicaid.gov/Federal-Policy-Guidance/Downloads/smd26006.pdf"
+    },
+    "cp09": {
+      "label": "IRS, CP09 notice",
+      "url": "https://www.irs.gov/individuals/understanding-your-cp09-notice"
+    },
+    "cp27": {
+      "label": "IRS, CP27 notice",
+      "url": "https://www.irs.gov/individuals/understanding-your-cp27-notice"
+    },
+    "note": {
+      "label": "Cross-Program Screening Inside Tax Privacy Rules (my study)",
+      "url": "https://grahamoneill.com/notes/cross-program-screening-inside-tax-privacy-rules"
+    },
+    "acaStudy": {
+      "label": "Goldin, Lurie and McCubbin, QJE (2021)",
+      "url": "https://doi.org/10.1093/qje/qjaa029"
+    },
+    "acaSummary": {
+      "label": "Office of Evaluation Sciences, IRS letter study",
+      "url": "https://oes.gsa.gov/projects/irs-uninsured"
+    },
+    "easyEnrollment": {
+      "label": "Easy Enrollment work group report (June 2023)",
+      "url": "https://www.marylandhbe.com/wp-content/uploads/2023/07/MEEHP-Work-Group-06.27.23.pdf"
+    },
+    "trumpClaimed": {
+      "label": "Trump Accounts announcement (December 22, 2026)",
+      "url": "https://trumpaccounts.gov/news/10-million-trump-accounts-claimed"
+    },
+    "trumpDell": {
+      "label": "CBS News, gift accounts unclaimed (November 30, 2026)",
+      "url": "https://www.cbsnews.com/news/trump-accounts-unclaimed-michael-dell"
+    },
+    "snapRct": {
+      "label": "Finkelstein and Notowidigdo, NBER w24652",
+      "url": "https://www.nber.org/papers/w24652"
+    },
+    "eitcStudy": {
+      "label": "J-PAL summary of Bhargava and Manoli",
+      "url": "https://www.povertyactionlab.org/print/pdf/node/2175"
+    },
+    "farmBill": {
+      "label": "H.R. 11270, sec. 4102",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm"
+    },
+    "refundRule": {
+      "label": "T.D. 10064",
+      "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the"
+    },
+    "snapOrder": {
+      "label": "Executive Order 14445",
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/12/protecting-the-integrity-of-the-supplemental-nutrition-assistance-program/"
+    }
+  }
+}
