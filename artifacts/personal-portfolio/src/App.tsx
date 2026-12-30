@@ -39,7 +39,6 @@ const BenefitsByImmigrationStatus = lazyPage(() => import('@/pages/benefits-by-i
 const MedicalExemptionFormChecker = lazyPage(() => import('@/pages/medical-exemption-form-checker'));
 // The glossary carries its engine and 267 terms with their sources, so it also loads in its own chunk.
 const PlainLanguagePublicBenefitsGlossary = lazyPage(() => import('@/pages/plain-language-public-benefits-glossary'));
-const TaxRefundAssetShield = lazyPage(() => import('@/pages/tax-refund-asset-shield'));
 const BenefitCliffExplorer = lazyPage(() => import('@/pages/benefit-cliff-explorer'));
 const DenialCureAndFairHearingCalculator = lazyPage(() => import('@/pages/denial-cure-and-fair-hearing-calculator'));
 const SourceChanges = lazyPage(() => import('@/pages/source-changes'));
@@ -65,6 +64,8 @@ type PublicPath = keyof typeof PORTFOLIO_METADATA.pages;
 
 /** Retired addresses, and where each now leads. Dec 26, 2026: Graham asked that the immigration lookup's old address open the tool. */
 const OLD_ADDRESSES = [
+  ['/tools/tax-refund-asset-shield', '/tools/tax-credits-and-benefits-screening'],
+  ['/tools/tax-refund-asset-shield/', '/tools/tax-credits-and-benefits-screening'],
   ['/writing', '/publications'],
   ['/writing/', '/publications'],
   ['/articles', '/publications#notes'],
@@ -91,7 +92,6 @@ const pages: Record<PublicPath, PreloadablePage> = {
   '/tools/benefits-by-immigration-status': BenefitsByImmigrationStatus,
   '/tools/medical-exemption-form-checker': MedicalExemptionFormChecker,
   '/tools/plain-language-public-benefits-glossary': PlainLanguagePublicBenefitsGlossary,
-  '/tools/tax-refund-asset-shield': TaxRefundAssetShield,
   '/tools/benefit-cliff-explorer': BenefitCliffExplorer,
   '/tools/denial-cure-and-fair-hearing-calculator': DenialCureAndFairHearingCalculator,
   '/tools/source-changes': SourceChanges,

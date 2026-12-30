@@ -46,6 +46,7 @@ const CrossEnrollmentSummary = lazy(() => import('./tax-credits-and-benefits-scr
 const YearTotal = lazy(async () => ({ default: (await import('./tax-credits-and-benefits-screening-cross-enrollment')).YearTotal }));
 const FamilyPlan = lazy(async () => ({ default: (await import('./tax-credits-and-benefits-screening-cross-enrollment')).FamilyPlan }));
 const StateEitcDetail = lazy(async () => ({ default: (await import('./tax-credits-and-benefits-screening-state-eitc')).StateEitcDetail }));
+const RefundExclusionPanel = lazy(() => import('./tax-credits-and-benefits-screening-refund-exclusion'));
 
 /** The checks that load with the school meals, Summer EBT and TANF rules, with each check's heading. */
 const LATER_CHECKS = [
@@ -552,11 +553,17 @@ export default function Results({ household: input, who, roster, jurisdiction, c
             <Tip summary="Will the refund affect their benefits?" testId="tip-refund-benefits">
               <p>
                 No. Federal law says no federal or federally funded program can count a tax refund as income. It is not
-                counted as savings for 12 months after it arrives (12 full calendar months under SSI rules): from {months[0]} through {months.at(-1)}. See the{' '}
-                <Link href="/tools/tax-refund-asset-shield">Tax-Refund 12-Month Asset Shield</Link> for program-specific
-                dates.
+                counted as savings for 12 months after it arrives (12 full calendar months under SSI rules): from {months[0]} through {months.at(-1)}.
               </p>
               <p>Source: <SourceLink source={LINKS.refundNotCounted} />.</p>
+              <Suspense fallback={null}>
+                <RefundExclusionPanel
+                  defaultJurisdiction={household.jurisdiction || 'PA'}
+                  defaultRefundCents={Math.max(0, tax.refundCents)}
+                  defaultOtherResourcesCents={household.liquidResourcesCents ?? 0}
+                  defaultElderlyOrDisabled={Boolean(snap?.elderlyOrDisabled?.elderlyOrDisabled)}
+                />
+              </Suspense>
             </Tip>
           </>
         )}
