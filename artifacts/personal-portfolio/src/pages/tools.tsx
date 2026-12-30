@@ -54,8 +54,8 @@ const TOOLS: Tool[] = [
     href: '/tools/tax-credits-and-benefits-screening',
     action: 'Open the intake',
     testId: 'link-tool-tax-credits-run',
-    answers: 'Estimates a family\'s federal refund and any earned income tax credit where they live. The same answers then check SNAP, Medicaid and CHIP, WIC, LIHEAP, school meals, Summer EBT and TANF, and include the 12-month federal tax refund asset exclusion check (26 U.S.C. 6409).',
-    purpose: 'Adds up the year in dollars and prints a plan the family takes home. The taxpayer chooses which checks may use tax information and what a referral may share.',
+    answers: 'Estimates a family\'s federal refund and any earned income tax credit where they live. The same answers check SNAP, Medicaid and CHIP, WIC, LIHEAP, school meals, Summer EBT and TANF, plus the 12-month refund asset exclusion (26 U.S.C. 6409).',
+    purpose: 'Prints a take-home plan with the year in dollars. The taxpayer chooses what tax information is used and shared.',
     forWhom: 'Free tax-site teams and benefits outreach partners',
     where: IN_BROWSER,
     more: <ToolRowVideo video={TOOL_VIDEOS['tax-credits-and-benefits-screening']} name={META.taxCreditsAndBenefitsScreening.title} />,
@@ -67,8 +67,8 @@ const TOOLS: Tool[] = [
     href: '/tools/benefit-cliff-explorer',
     action: 'Compare a pay change',
     testId: 'link-tool-benefit-cliff-explorer-run',
-    answers: 'SNAP and tax credits only (excludes Medicaid and child care). Quick hourly wage and shift check without a full tax intake. Compares a current wage and schedule against a proposed raise or extra shift using pinned SNAP, federal tax credit, state EITC and 7.65% payroll tax rules across 50 States and DC.',
-    purpose: 'Replaces guesswork about losing SNAP or tax credits with exact dollar changes, how much of each extra $100 a household keeps and the wage where SNAP stops.',
+    answers: 'Compares current pay with a raise or extra shift in the 50 States and DC. Counts SNAP, federal and state tax credits and 7.65% payroll tax. Leaves out Medicaid and child care.',
+    purpose: 'Shows the dollar change, how much of each extra $100 stays and the wage where SNAP stops.',
     forWhom: 'Workers weighing extra shifts, benefits navigators, workforce coaches and policy staff',
     where: IN_BROWSER,
   },
@@ -80,7 +80,7 @@ const TOOLS: Tool[] = [
     action: 'Look up a card',
     testId: 'link-tool-immigration-status-run',
     answers: 'Checks the code on a green card, I-94 or work permit against rules for 19 federal programs after H.R. 1 (July 4, 2025) and T.D. 10064 (December 23, 2026), Treasury\'s tax credit rule. Seven jurisdictions add their own Medicaid and CHIP rules, and some add SNAP or TANF rules. In 33 more, it says which green card holders get Medicaid or CHIP with no five-year wait. New York City follows New York rules, and Philadelphia follows Pennsylvania rules. The answer starts with food, health and cash help, and a green card\'s date shows when the five-year wait ends.',
-    purpose: 'Links each program result to its source instead of treating one status as a blanket answer.',
+    purpose: 'Gives each program its own answer and source.',
     forWhom: 'Caseworkers, benefits navigators, legal aid and community partners',
     where: IN_BROWSER,
     more: <ToolRowVideo video={TOOL_VIDEOS['benefits-by-immigration-status']} name="Benefits by Immigration Status" />,
@@ -105,8 +105,8 @@ const TOOLS: Tool[] = [
     href: '/tools/denial-cure-and-fair-hearing-calculator',
     action: 'Check notice deadlines',
     testId: 'link-tool-denial-cure-hearing-run',
-    answers: 'Finds federal SNAP and Medicaid deadlines to keep benefits during an appeal, reopen a denied case or ask for a 90-day fair hearing. Lists other proof for 8 denial reasons and prints a hearing request.',
-    purpose: 'Gives residents and navigators the exact federal deadline and three quick steps to fix missing-paperwork denials before benefits stop.',
+    answers: 'Finds federal SNAP and Medicaid deadlines to keep benefits, reopen a case or ask for a hearing. Lists other proof for 8 denial reasons and prints a hearing request.',
+    purpose: 'Gives three steps to fix a missing-paperwork denial before benefits stop.',
     forWhom: 'Residents, legal aid, benefits navigators and community partners',
     where: IN_BROWSER,
   },
@@ -117,8 +117,8 @@ const TOOLS: Tool[] = [
     href: '/tools/plain-language-public-benefits-glossary',
     action: 'Look up a term',
     testId: 'link-tool-plain-language-glossary-run',
-    answers: 'Explains 267 benefit and tax terms with their source rules (with Spanish support across the interface and core terms), checks notices for plain language and 7 required federal items, decodes a received letter, checks texts, and prints IRS letter checklists.',
-    purpose: 'Helps residents and VITA volunteers respond to a letter or a rejected return, and helps agencies write clearer ones without changing the rules.',
+    answers: 'Explains 267 benefit and tax terms with source rules, with Spanish for the interface and core terms. Checks notices, texts and received letters, and prints IRS letter checklists.',
+    purpose: 'Helps people answer a letter or rejected return, and agencies write clearer notices.',
     forWhom: 'Residents, VITA volunteers, navigators and agency writers',
     where: IN_BROWSER,
     more: <ToolRowVideo video={TOOL_VIDEOS['plain-language-public-benefits-glossary']} name="Plain Language Benefits Glossary" />,
@@ -132,8 +132,8 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open the policy navigator',
     testId: 'link-tool-policy-navigator-run',
-    answers: 'Checks household eligibility across 40 programs and 61 jurisdictions, finds exact income cliffs and the smallest set of reasons behind a denial, drafts plain-language bilingual notices, answers policy questions from stored rules, finds rules and compares years.',
-    purpose: 'A dated, source-linked view makes rules easier to compare than separate, changing manuals.',
+    answers: 'Checks household eligibility across 40 programs and 61 jurisdictions. Finds income cliffs and denial reasons, drafts bilingual notices and compares rules across years.',
+    purpose: 'Puts dated, source-linked rules in one place.',
     forWhom: 'Benefits navigators, outreach groups and policy staff',
     where: OWN_SITE,
     more: (
@@ -158,8 +158,8 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open the tax reference',
     testId: 'link-tool-tax-roundtable-run',
-    answers: 'Guides VITA and TCE volunteers with IRS-cited how-to articles, publication fixes, dated tax numbers, IRS notice and e-file reject checklists, an in-browser refundable tax credit check, six desk calculators, printable handouts, coordinator tools, and a cited tax law helper.',
-    purpose: 'Keeps volunteers from hunting across separate IRS publications during a live tax-site visit, while blocking Social Security numbers, emails, and phone numbers in the browser before sending a search or feedback.',
+    answers: 'Offers VITA and TCE volunteers IRS-cited how-tos, dated tax figures, notice and e-file reject checklists, desk calculators and printable handouts.',
+    purpose: 'Saves searching IRS publications mid-visit. Blocks Social Security numbers, emails and phone numbers before a search is sent.',
     forWhom: 'VITA and TCE volunteers, quality reviewers, and site coordinators',
     where: OWN_SITE,
     more: (
@@ -183,8 +183,8 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open the practice site',
     testId: 'link-tool-vita-tax-preparation-run',
-    answers: 'Walks a practice return across five separate roles, from intake and Form 1040 line checks to quality review, Form 8879 signing, returning-client lookup, and Pennsylvania PA-40 drafts. Covers 2025 and 2026 rules while labeling draft 2026 forms clearly.',
-    purpose: 'Shows how a free tax site separates preparation, review, and taxpayer consent so no single account signs off on its own return and every tax figure links to dated authority.',
+    answers: 'Walks a practice return through five roles, from intake to quality review and Form 8879 signing. Covers 2025 and 2026 rules and drafts Pennsylvania PA-40 returns.',
+    purpose: 'Separates preparation, review and consent, so no account signs off on its own return.',
     forWhom: 'Free tax-site coordinators, preparers, quality reviewers, and public-sector digital teams',
     where: OWN_SITE,
     more: (
@@ -210,8 +210,8 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open the partner reporting system',
     testId: 'link-tool-partner-change-reporting-run',
-    answers: 'Households apply for six programs at once, including SNAP, Medicaid, WIC and heating help, and answer each question once. They also see whether SNAP can come within 7 days. Community organizations send signed reports of a person\'s SNAP or Medicaid work hours or exemption, and caseworkers review them and see each month\'s result. Staff also run volunteer tax help (VITA), from preparing a return through quality review to a preview of the federal and jurisdiction returns.',
-    purpose: 'H.R. 1 work rules ask more people to show their hours each month, and the proof often sits with a job program or food pantry. With the person\'s consent, that organization sends it directly, so no one carries papers between offices.',
+    answers: 'Households apply for six programs at once, including SNAP, Medicaid, WIC and heating help, and see whether SNAP can come within 7 days. Community organizations send signed work-hour or exemption reports for caseworker review. Staff also run volunteer tax help (VITA), from preparing a return through quality review to a preview.',
+    purpose: 'With consent, a job program or food pantry sends proof of hours under H.R. 1 work rules directly.',
     forWhom: 'Households, community organizations and agency caseworkers',
     where: OWN_SITE,
     more: (
@@ -262,8 +262,8 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open the quality control system',
     testId: 'link-tool-qc-platform-run',
-    answers: 'Takes a SNAP quality control review from the case record to supervisor clearance, with policy guidance, quality checks, reporting and audit history.',
-    purpose: 'Keeps case reviews, rules and sign-offs together so reviewers can focus on the case, not paperwork.',
+    answers: 'Takes a SNAP quality control review from case record to supervisor clearance, with audit history.',
+    purpose: 'Keeps reviews, rules and sign-offs together.',
     forWhom: 'Agency quality control reviewers, supervisors and payment accuracy teams',
     where: OWN_SITE,
     more: (
@@ -389,13 +389,8 @@ export default function Tools() {
           changes</Link> lists each change to those sources.
         </p>
         <p>
-          How the three multi-program systems differ: <strong>Tax Help and Benefits in One Visit</strong> is a browser-only
-          VITA intake, <strong>Tax and Benefits Policy Navigator</strong> is a 40-program policy lookup with an API,
-          and <strong>Community Partner Reporting System</strong> shows signed work-hour reporting between partners and agencies.
-        </p>
-        <p>
-          Building a tool of your own? The <Link href="/tools/rules-api-guide" data-testid="link-rules-api-guide">rules API
-          guide</Link> shows how software can read the same dated rules several of these tools use.
+          The <Link href="/tools/rules-api-guide" data-testid="link-rules-api-guide">rules API guide</Link> shows how to
+          read the dated rules several tools use.
         </p>
       </header>
 
