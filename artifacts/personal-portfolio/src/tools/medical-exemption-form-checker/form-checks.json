@@ -460,7 +460,7 @@
     "frailQuestion": "Only if the person also needs a Medicaid answer. Does the person have any of these?",
     "frailCategories": [
       "Blind or disabled (as defined in section 1614 of the Social Security Act)",
-      "A substance use disorder, including one in recovery",
+      "A substance use disorder",
       "A disabling mental disorder",
       "A physical, intellectual or developmental disability that significantly impairs their ability to perform 1 or more activities of daily living",
       "A serious or complex medical condition"

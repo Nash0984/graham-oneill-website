@@ -57,6 +57,7 @@ export default function PrivacyStatement() {
           [META.medicalExemptionFormChecker.title, 'Your answers about the form', 'You close the tab'],
           [META.benefitsByImmigrationStatus.title, 'The card code, status and place you looked up, in the tab\'s history', 'You close the tab'],
           [META.plainLanguagePublicBenefitsGlossary.title, 'The active tab, interface language and notice-check toggle, in the tab\'s history (never pasted text or search queries)', 'You close the tab'],
+          [META.crossEnrollmentPathwayPlanner.title, 'Which checklist items you ticked', 'You choose "Reset" or clear this site\'s data in your browser'],
           ['Video player', 'Player settings, such as whether scene descriptions are on', 'You clear this site\'s data in your browser'],
         ]}
       />

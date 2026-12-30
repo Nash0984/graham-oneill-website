@@ -153,7 +153,7 @@ test('the Medicaid line cites the court ruling, says the statute list is not com
   assert.equal(SOURCES.frailRuling.url, 'https://www.govinfo.gov/app/details/USCOURTS-mad-1_26-cv-12962');
   assert.match(why.reason, /including/);
   assert.match(why.reason, /Being in one of them is enough/);
-  assert.match(MODEL_FORM.frailCategories[1], /substance use disorder, including one in recovery/);
+  assert.match(MODEL_FORM.frailCategories[1], /^A substance use disorder$/);
   assert.doesNotMatch(JSON.stringify(MODEL_FORM), /5 or more years/);
   assert.equal(SOURCES.taylorRuling.url, 'https://www.govinfo.gov/content/pkg/USCOURTS-mdd-1_26-cv-03705/pdf/USCOURTS-mdd-1_26-cv-03705-0.pdf');
 });
@@ -299,7 +299,7 @@ test('the letter gives the statement each rule asks for and leaves out what was 
   assert.match(medicaid[1], /medically frail or otherwise has special medical needs\. The person is in one of these groups/);
   assert.match(medicaid[1], /one of these groups: a disabling mental disorder or a serious or complex medical condition\./);
   assert.ok(medicaid.includes('I expect this to last: 7 to 12 months.'));
-  assert.match(buildLetter({ ...base, programs: ['medicaid'], groups: [1, 2] })[1], /a substance use disorder \(not counting 5 or more years of recovery\) or a disabling mental disorder\./, 'the 5-year limit reads as part of the group');
+  assert.match(buildLetter({ ...base, programs: ['medicaid'], groups: [1, 2] })[1], /a substance use disorder or a disabling mental disorder\./);
   assert.ok(medicaid.includes('Condition or limits (a diagnosis is not required): Limits lifting.'));
   const both = buildLetter({ ...base, programs: ['snap', 'medicaid'], name: '  ' });
   assert.match(both[1], /______________________ is physically or mentally unfit/);
