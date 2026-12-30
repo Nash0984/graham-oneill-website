@@ -18,7 +18,7 @@ test('Pay Raise and Benefit Change Calculator updates comparison, ladder, and pr
   try {
     await page.goto(`${site.baseURL}/tools/benefit-cliff-explorer`);
     await page.getByRole('heading', { level: 1, name: 'Pay Raise and Benefit Change Calculator' }).waitFor();
-    assert.match(await page.getByTestId('text-cliff-cutoff').textContent(), /SNAP cutoff headroom/i);
+    assert.match(await page.getByTestId('text-cliff-cutoff').textContent(), /Room before SNAP ends/i);
     assert.equal(await page.getByTestId('table-cliff-ladder').locator('tbody tr').count(), 7);
 
     await page.getByTestId('button-preset-tx').click();

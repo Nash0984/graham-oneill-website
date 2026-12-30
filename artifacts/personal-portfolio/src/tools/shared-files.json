@@ -48,7 +48,7 @@
     "benefits-by-immigration-status/sample-i94.webp": "7cdf411cab5958706cba862940da6c361739a0f22b3ac6f334101df57141573d",
     "benefits-by-immigration-status/sample-work-permit.webp": "c5f78c0403956ca3a9d274ac687f8245cdec8c336930aad5f475a54586518234",
     "benefits-by-immigration-status/where-to-apply.json": "b82dd6b4a0459ff1abdd8062a846f32adc3d7a6b2b77370970fef51ae2d14336",
-    "denial-cure-and-fair-hearing/hearing-calculator.ts": "cd1a0fa12244c7a6d26a201ca6670ed43f9bcbedc911c7fb397d3c0a85c9f46e",
+    "denial-cure-and-fair-hearing/hearing-calculator.ts": "d445a3825793d259e5de6d9a86bf1c7b45828f4109a340bc41c77e45b87b16b5",
     "denial-cure-and-fair-hearing/sources.json": "b2d290ca93421b406b8c8254943d216969c6db114e0a4401354e4e278c67fed0",
     "medical-exemption-form-checker/form-checker.ts": "674f68a5c68bd373542ae7c97cc7c6fd311e6d9585e6405fd0e195bd62abcd9f",
     "medical-exemption-form-checker/form-checks.json": "e7908bae276c299a72a635d027dfef58aa5a157d5b9c93feabc8520a4d7f4d9a",
@@ -277,7 +277,7 @@
     "tax-credits-and-benefits-screening/tanf.js": "f54e2c0761726f7d14d5ca24c674a87afae397c7e89728c39459185ce5af6297",
     "tax-credits-and-benefits-screening/wic-and-liheap.d.ts": "9d42ef56c07351f0e11d4952ba366669e309a939545750a8ef40d168d74da175",
     "tax-credits-and-benefits-screening/wic-and-liheap.js": "008bf9531a263d938f325ffce229c77d2badeb534699a8f90fdeca0e80e4ef8a",
-    "tax-refund-asset-shield/asset-shield.ts": "98d1287f394739e10a49a78f4389acfc469cf82ce7133cc76bd3ee4b154f1be0",
+    "tax-refund-asset-shield/asset-shield.ts": "4cf3bd20fe29b626ea1fe33e79d2daf9162bce61409f4b18498cceb735073819",
     "tax-refund-asset-shield/sources.json": "42db3363ac6a3222de7785af12d7c86f08bdcc04d62dce60da74c0a20ac0a11c"
   }
 }

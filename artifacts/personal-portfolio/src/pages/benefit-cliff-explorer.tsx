@@ -355,7 +355,7 @@ export default function BenefitCliffExplorer() {
         <button
           type="button"
           className="usa-button usa-button--outline"
-          onClick={() => { applyPreset(PA_PRESET, 'Single parent in Pennsylvania (200% BBCE)'); }}
+          onClick={() => { applyPreset(PA_PRESET, 'Single parent in Pennsylvania (200% expanded SNAP income limit)'); }}
           data-testid="button-preset-pa"
         >
           Example: Single parent in PA
@@ -363,7 +363,7 @@ export default function BenefitCliffExplorer() {
         <button
           type="button"
           className="usa-button usa-button--outline"
-          onClick={() => { applyPreset(TX_PRESET, 'Single adult in Texas (165% BBCE gross limit, $5,000 asset test)'); }}
+          onClick={() => { applyPreset(TX_PRESET, 'Single adult in Texas (165% expanded SNAP income limit, $5,000 asset test)'); }}
           data-testid="button-preset-tx"
         >
           Example: Single adult in TX
@@ -663,7 +663,7 @@ export default function BenefitCliffExplorer() {
                 onChange={(event) => { setForm((prev) => ({ ...prev, applyOvertimeOver40: event.target.checked })); }}
                 data-testid="checkbox-cliff-overtime"
               />
-              <label className="usa-checkbox__label" htmlFor={otId}>Count hours over 40/week at 1.5x overtime (FLSA hourly rate)</label>
+              <label className="usa-checkbox__label" htmlFor={otId}>Count hours over 40 a week at 1.5x overtime pay</label>
             </div>
             <div className="usa-checkbox">
               <input
@@ -673,12 +673,12 @@ export default function BenefitCliffExplorer() {
                 checked={form.includeFica}
                 onChange={(event) => { setForm((prev) => ({ ...prev, includeFica: event.target.checked })); }}
               />
-              <label className="usa-checkbox__label" htmlFor={ficaId}>Subtract 7.65% employee payroll tax (FICA)</label>
+              <label className="usa-checkbox__label" htmlFor={ficaId}>Subtract 7.65% Social Security and Medicare tax (FICA)</label>
             </div>
           </fieldset>
 
           <button type="submit" className="usa-button">Compare pay change</button>
-          <p className="cliff-private">Runs in your browser against pinned rules. Nothing you type is sent or saved.</p>
+          <p className="cliff-private">Runs in your browser against pinned rules. Your answers stay on your device.</p>
           <p className="sr-only" role="status" aria-live="polite">{statusMessage}</p>
         </form>
 
@@ -692,7 +692,7 @@ export default function BenefitCliffExplorer() {
             <>
               <dl className="cliff-stats">
                 <div className={`cliff-stat ${computed.comparison.netDeltaMonthlyCents >= 0 ? 'cliff-stat-positive' : 'cliff-stat-warning'}`}>
-                  <dt>Annualized net monthly change</dt>
+                  <dt>Average monthly change (over the year)</dt>
                   <dd data-testid="text-cliff-net-monthly">{signedMoney(computed.comparison.netDeltaMonthlyCents)}/mo</dd>
                   <dd className="cliff-stat-note">
                     Monthly pay &amp; SNAP: {signedMoney(computed.comparison.monthlyPayAndSnapDeltaCents)}/mo; annual tax-time credits: {signedMoney(computed.comparison.creditsDeltaAnnualCents)}/yr
@@ -705,14 +705,14 @@ export default function BenefitCliffExplorer() {
                   </dd>
                   <dd className="cliff-stat-note">
                     {computed.comparison.grossDeltaAnnualCents > 0
-                      ? `Effective phaseout + tax rate: ${computed.comparison.effectiveLossRatePct}%`
-                      : 'Enter a higher proposed wage or hours to see marginal retention.'}
+                      ? `Taxes and lower SNAP take ${computed.comparison.effectiveLossRatePct}% of the raise`
+                      : 'Enter a higher proposed wage or hours to see how much you keep.'}
                   </dd>
                 </div>
               </dl>
 
               <p className="usa-hint">
-                Not modeled here: Medicaid and child care subsidies (CCDF) can end sharply at separate income limits.
+                Not included here: Medicaid and child care subsidies (CCDF) can end sharply at separate income limits.
                 Annual tax credits arrive once a year at filing, not in monthly paychecks.
               </p>
 
@@ -721,7 +721,7 @@ export default function BenefitCliffExplorer() {
                   <div className="usa-alert__body">
                     <h3 className="usa-alert__heading">Net benefit cliff</h3>
                     <p className="usa-alert__text">
-                      This pay change lowers estimated household resources by {money(Math.abs(computed.comparison.netDeltaAnnualCents))}/yr after taxes, credits and SNAP changes.
+                      This pay change lowers estimated household money by {money(Math.abs(computed.comparison.netDeltaAnnualCents))}/yr after taxes, credits, and SNAP changes.
                     </p>
                   </div>
                 </div>
@@ -742,17 +742,17 @@ export default function BenefitCliffExplorer() {
                 {computed.cutoff.currentlyEligible ? (
                   computed.cutoff.cutoffAnnualCents !== null ? (
                     <p>
-                      <strong>SNAP cutoff headroom:</strong> SNAP stops after about{' '}
+                      <strong>Room before SNAP ends:</strong> SNAP stops after about{' '}
                       <strong>{money(computed.cutoff.cutoffAnnualCents)}/yr</strong>
                       {computed.cutoff.cutoffHourlyCents !== null && ` (${money(computed.cutoff.cutoffHourlyCents)}/hr at your current hours, or +${money(computed.cutoff.hourlyHeadroomCents ?? 0)}/hr)`}
                       {computed.cutoff.cutoffWeeklyHours !== null && `; about ${computed.cutoff.cutoffWeeklyHours} hrs/wk at your current wage`}.
                     </p>
                   ) : (
-                    <p>This household stays SNAP-eligible up to the $100,000 table cap.</p>
+                    <p>This household still qualifies for SNAP up to the $100,000 table cap.</p>
                   )
                 ) : (
                   <p>
-                    At your current schedule, this household is not eligible for SNAP under {computed.comparison.current.placeName}'s pinned rule
+                    At your current schedule, this household does not qualify for SNAP under {computed.comparison.current.placeName}'s pinned rule
                     {computed.comparison.current.snapFailedTest ? ` (${computed.comparison.current.snapFailedTest} test)` : ''}.
                   </p>
                 )}
@@ -804,16 +804,16 @@ export default function BenefitCliffExplorer() {
                       <th scope="row">State EITC / yr</th>
                       <td data-label="Current">
                         {!computed.comparison.current.stateEitcPublished
-                          ? 'None / not modeled'
+                          ? 'None / not included'
                           : computed.comparison.current.stateEitcRefundable === false
-                            ? `Up to ${money(computed.comparison.current.stateEitcCents)} (non-refundable)`
+                            ? `Up to ${money(computed.comparison.current.stateEitcCents)} (cuts tax owed only)`
                             : money(computed.comparison.current.stateEitcCashCents)}
                       </td>
                       <td data-label="Proposed">
                         {!computed.comparison.proposed.stateEitcPublished
-                          ? 'None / not modeled'
+                          ? 'None / not included'
                           : computed.comparison.proposed.stateEitcRefundable === false
-                            ? `Up to ${money(computed.comparison.proposed.stateEitcCents)} (non-refundable)`
+                            ? `Up to ${money(computed.comparison.proposed.stateEitcCents)} (cuts tax owed only)`
                             : money(computed.comparison.proposed.stateEitcCashCents)}
                       </td>
                       <td data-label="Change">
@@ -832,14 +832,14 @@ export default function BenefitCliffExplorer() {
                     </tr>
                     {form.includeFica && (
                       <tr>
-                        <th scope="row">Employee FICA (7.65%)</th>
+                        <th scope="row">Payroll tax (FICA, 7.65%)</th>
                         <td data-label="Current">{minusOrZero(computed.comparison.current.ficaCents)}</td>
                         <td data-label="Proposed">{minusOrZero(computed.comparison.proposed.ficaCents)}</td>
                         <td data-label="Change">{signedMoney(computed.comparison.current.ficaCents - computed.comparison.proposed.ficaCents)}</td>
                       </tr>
                     )}
                     <tr>
-                      <th scope="row">Net resources / yr</th>
+                      <th scope="row">Net money / yr</th>
                       <td data-label="Current"><strong>{money(computed.comparison.current.netAnnualCents)}</strong></td>
                       <td data-label="Proposed"><strong>{money(computed.comparison.proposed.netAnnualCents)}</strong></td>
                       <td data-label="Change"><strong>{signedMoney(computed.comparison.netDeltaAnnualCents)}</strong></td>
@@ -899,25 +899,24 @@ export default function BenefitCliffExplorer() {
           facts={[
             { term: 'Sources checked', detail: <><Sources sources={ALL_SOURCES} /></> },
             { term: 'Rule dates', detail: `Tax rules for ${writtenDay(TAX_RULES_DAY)}; SNAP rules for ${writtenDay(SNAP_RULES_DAY)}` },
-            { term: 'Covers', detail: 'W-2 hourly wages (with optional 1.5x overtime over 40 hrs/wk), SNAP (50 States and DC), federal EITC and Child Tax Credit, refundable state EITCs, and 7.65% employee FICA' },
-            { term: 'Leaves out', detail: 'Medicaid, child care subsidies (CCDF), TANF, housing vouchers, state income tax, non-wage income and non-refundable state EITCs from cash totals' },
-            { term: 'Privacy', detail: 'Calculations run in your browser and nothing you enter is saved or sent. While online, the page loads pinned public tax and SNAP rules from the site\'s read-only rules API.' },
+            { term: 'Covers', detail: 'W-2 hourly wages (with optional 1.5x overtime over 40 hrs/wk), SNAP (50 States and DC), federal Earned Income Tax Credit (EITC) and Child Tax Credit (CTC), refundable State EITCs, and 7.65% employee payroll tax (FICA)' },
+            { term: 'Leaves out', detail: 'Medicaid, child care subsidies (CCDF), TANF, housing vouchers, State income tax, non-wage income, and State EITCs that only cut tax owed' },
+            { term: 'Privacy', detail: 'Math runs in your browser and your answers stay on your device. While online, the page loads pinned public tax and SNAP rules from the site\'s read-only rules API.' },
           ]}
         />
         <h3>Why I built it</h3>
         <p>
-          Workers offered an extra shift or a small raise often hear general warnings about "losing benefits" without
-          seeing actual numbers. This quick comparison runs the same pinned federal and State rules as my screening tool
-          so a worker or navigator can check SNAP phaseouts and annual tax credit changes side by side without filling
-          out a full tax intake.
+          Workers offered an extra shift or a small raise often hear warnings about "losing benefits" without
+          seeing real numbers. This quick comparison runs the same pinned federal and State rules as my screening tool
+          so a worker or navigator can check SNAP drops and yearly tax credit changes side by side without a full tax intake.
         </p>
         <h3>How the numbers work</h3>
         <ul>
           <li>Annual gross wages multiply weekly hours (counting hours over 40 at 1.5x when checked) by 52 weeks, capped at $100,000 for the IRS Tax Table.</li>
-          <li>Every tax credit, SNAP deduction, utility allowance, BBCE income limit and published state EITC runs through the pinned rule book. Non-refundable state EITCs (OH, SC, UT) are shown as upper bounds and excluded from cash totals because state income tax is not modeled.</li>
-          <li>Refundable federal credits here assume the filer (or a spouse on a joint return) answers yes to the Schedule 3-A citizenship and status question. Use <Link href="/tools/tax-credits-and-benefits-screening">Tax Help and Benefits in One Visit</Link> for the full intake with Schedule 3-A and seven-check cross-enrollment (SNAP, Medicaid and CHIP, WIC, LIHEAP, school meals, Summer EBT and TANF).</li>
-          <li>SNAP assumes $0 in countable assets and shows the month-by-month federal allotment multiplied by 12 for annual comparison.</li>
-          <li>Each agency determines actual eligibility and benefit amounts.</li>
+          <li>Every tax credit, SNAP deduction, utility allowance, expanded SNAP income limit (Broad-Based Categorical Eligibility), and published State EITC runs through the pinned rule book. State EITCs that only cut tax owed (OH, SC, UT) show upper limits and stay out of cash totals because this tool leaves out State income tax.</li>
+          <li>Refundable federal credits here assume the filer (or a spouse on a joint return) answers yes to the Schedule 3-A citizenship and status question. Use <Link href="/tools/tax-credits-and-benefits-screening">Tax Help and Benefits in One Visit</Link> for the full intake with Schedule 3-A and seven-program checks (SNAP, Medicaid and CHIP, WIC, LIHEAP, school meals, Summer EBT, and TANF).</li>
+          <li>SNAP assumes $0 in countable assets and shows the monthly federal benefit times 12 for a yearly comparison.</li>
+          <li>Each agency decides who qualifies and the exact benefit amount.</li>
         </ul>
       </ToolAbout>
     </div>

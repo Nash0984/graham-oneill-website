@@ -35,7 +35,7 @@ test('calculateDeadlines produces correct SNAP and Medicaid dates for each actio
   assert.match(reduction.items.find((i) => i.id === 'medicaid-maintain')?.detail ?? '', /42 CFR 431\.230\(b\)/);
   assert.equal(reduction.items.find((i) => i.id === 'medicaid-reinstate')?.dateIso, '2027-01-12');
   assert.equal(reduction.items.find((i) => i.id === 'medicaid-fair-hearing')?.dateIso, addDaysIso('2026-12-23', 90));
-  assert.ok(reduction.referenceNotes.some((note) => /7 CFR 273\.15\(h\)/.test(note) && /orally/i.test(note)));
+  assert.ok(reduction.referenceNotes.some((note) => /7 CFR 273\.15\(h\)/.test(note) && /out loud/i.test(note)));
 
   // Later effective date keeps SNAP continuation anchored to the 10-day advance notice floor.
   const laterEffective = calculateDeadlines({

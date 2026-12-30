@@ -14,7 +14,7 @@ export default function FiveQuestionsBeforeAnAiToolTouchesABenefitsCase() {
       ]}
       sources={[
         <Cite href={SOURCES.fnsAutomation}>FNS, Use of Advanced Automation in SNAP (revised February 24, 2025)</Cite>,
-        <Cite href={cfr42('435.952')}>42 CFR 435.952, use of information and requests for documentation</Cite>,
+        <Cite href={cfr42('435.952')}>42 CFR 435.952, use of information and asking for papers</Cite>,
         <Cite href={cfr7('273.2')}>7 CFR 273.2, SNAP application processing</Cite>,
         <Cite href={cfr29('1607.4')}>29 CFR 1607.4, adverse impact</Cite>,
         <Cite href={cfr7('272.4')}>7 CFR 272.4, program administration and personnel</Cite>,
@@ -43,8 +43,8 @@ export default function FiveQuestionsBeforeAnAiToolTouchesABenefitsCase() {
 
       <h2 id="question-3-does-it-ask-people-for-things-the-agency-already-knows">3. No repeat requests for proof</h2>
       <p>
-        <strong>Does it ask people for things the agency already knows?</strong> Paperwork is where eligible people fall off. The rules say to check the data first. Medicaid says a person
-        must not be asked for documentation the agency can get electronically
+        <strong>Does it ask people for things the agency already knows?</strong> Paperwork is where eligible people fall off. The rules say to check the data first. Medicaid says an agency
+        must not ask a person for papers it can get electronically
         (<Cite href={cfr42('435.952', '(c)')}>42 CFR 435.952(c)</Cite>). SNAP says the agency must help the household
         get proof (<Cite href={cfr7('273.2', '(f)(5)(i)')}>7 CFR 273.2(f)(5)(i)</Cite>). A tool that adds requests
         adds closures.

@@ -23,7 +23,7 @@ export const META = {
   home: {
     title: 'Home',
     description:
-      'I lead public programs, coalitions and delivery teams on benefits access, tax credits, renewals, payment accuracy and AI policy, turning rules into practice.',
+      'I lead public programs, coalitions and teams on benefits, tax credits, renewals, payment accuracy and AI rules, turning law into daily practice.',
   },
   work: {
     title: 'Selected work',
@@ -59,17 +59,17 @@ export const META = {
   taxRefundAssetShield: {
     title: 'Tax-Refund 12-Month Asset Shield',
     description:
-      'Check how 26 U.S.C. 6409 excludes a federal tax refund from SNAP, SSI, Medicaid and TANF asset limits for 12 months, and print an exclusion summary.',
+      'See how federal law (26 U.S.C. 6409) protects a tax refund from SNAP, SSI, Medicaid and TANF asset limits for 12 months, and print a summary.',
   },
   benefitCliffExplorer: {
     title: 'Pay Raise and Benefit Change Calculator',
     description:
-      'SNAP and tax credits only (excludes Medicaid and child care): compare an hourly raise or extra shift against SNAP, federal tax credits and state EITC.',
+      'SNAP and tax credits only (leaves out Medicaid and child care): see how a pay raise or extra shift changes SNAP and federal and state tax credits.',
   },
   denialCureAndHearing: {
     title: 'SNAP and Medicaid Denial and Hearing Deadlines',
     description:
-      'Calculate SNAP and Medicaid aid-paid-pending, reopening and 90-day fair hearing deadlines, find alternative proof for common denials and print a request.',
+      'Find SNAP and Medicaid deadlines to keep benefits during an appeal, reopen a denied case, gather alternate proof and print a hearing request.',
   },
   sourceChanges: {
     title: 'Source changes',
@@ -94,12 +94,12 @@ export const META = {
   fiveQuestionsBeforeAnAiTool: {
     title: note('five-questions-before-an-ai-tool-touches-a-benefits-case').title,
     description:
-      'Five criteria I use to judge any AI tool before it goes near an eligibility decision, each tied to the rule behind it.',
+      'Five tests I use for any AI tool before it touches a benefit case, each tied to the rule behind it.',
   },
   missingIsNotNo: {
     title: note('missing-is-not-no').title,
     description:
-      'Why a missing record says nothing about whether someone qualifies for Medicaid or SNAP, and the design rule I build eligibility systems to.',
+      'Why a blank record does not mean someone fails Medicaid or SNAP rules, and the rule I use to build benefit systems.',
   },
   didTheErrorRateMove: {
     title: note('did-the-error-rate-move-or-did-the-ruler').title,
@@ -134,32 +134,32 @@ export const META = {
   internationalLessons: {
     title: note('international-lessons-on-benefits-ai-and-data-security').title,
     description:
-      'Four lessons from Estonia, Singapore, South Korea, Canada and others for US benefits offices, after the December 2026 attack on Kansas unemployment records.',
+      'Four lessons from Estonia, Singapore, South Korea and Canada after the December 2026 Kansas attack, with one step for US benefits offices.',
   },
   aiOversightTax: {
     title: note('ai-oversight-and-review-capacity-in-tax-filing').title,
     description:
-      'Why scaling automated refund holds while IRS review queues shrink harms eligible filers, and three preconditions before expanding compliance AI.',
+      'Why scaling automated IRS refund holds while review staff shrink hurts eligible filers, and three checks to build before expanding audit AI.',
   },
   snapCostShifts: {
     title: note('snap-cost-shifts-sampling-noise-and-asset-tests').title,
     description:
-      'How P.L. 119-21 and H.R. 11270 shift SNAP costs to agencies, how QC sampling noise and agency errors work, and why ending BBCE can raise error rates.',
+      'How P.L. 119-21 and H.R. 11270 shift SNAP costs to agencies, how sample error swings work, and why adding back asset tests can raise error rates.',
   },
   snapPaperworkRights: {
     title: note('snap-paperwork-and-fair-hearing-rights').title,
     description:
-      'A plain-language guide to which papers a SNAP office must verify, what to do if you cannot get a document, and how to request a fair hearing within 90 days.',
+      'A plain-language guide to what papers a SNAP office must check, what to do if you cannot get a paper, and how to ask for a fair hearing in 90 days.',
   },
   crossProgramScreeningWall: {
     title: note('cross-program-screening-inside-tax-privacy-rules').title,
     description:
-      'Why tax privacy rules require a wall, what automated matching and one-way SNAP outreach achieve inside it, and four software controls at the boundary.',
+      'Why tax privacy rules require a wall, what automatic matching and one-way SNAP texts do inside it, and four software rules at the boundary.',
   },
   screenInsideTheWall: {
     title: note('screen-inside-the-wall-consent-at-the-handoff').title,
     description:
-      'How T.D. 10056 and T.D. 10064 frame tax and benefits privacy walls, and three ways agencies can stage pre-screened offers with consent at claim.',
+      'How T.D. 10056 and T.D. 10064 draw the privacy line between screening and applying, and three places agencies can offer pre-screened benefits.',
   },
   resume: {
     title: 'Resume',
@@ -174,7 +174,7 @@ export const META = {
   accessibility: {
     title: 'Accessibility statement',
     description:
-      'How accessible this site is, what I know does not work yet, how it was tested and how to tell me about a problem.',
+      'How accessible this site is, what does not work yet, how I tested it and how to tell me about a problem.',
   },
   privacy: {
     title: 'Privacy statement',

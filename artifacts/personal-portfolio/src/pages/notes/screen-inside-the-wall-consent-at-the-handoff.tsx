@@ -10,8 +10,8 @@ const AUTHORITY_ROWS = [
       <Cite href={SOURCES.td10056}>T.D. 10056 (91 FR 61705)</Cite>;{' '}
       <Cite href={SOURCES.irc6103}>26 U.S.C. 6103(h)(1), (n)</Cite>
     </>,
-    'Treasury can use IRS records to open a locked auto account inside a master trust without prior parental consent because Congress put the Secretary election inside tax administration.',
-    'When a parent claims the account, verifies identity, gives 6103 disclosure consent, and accepts trustee terms to move funds into a claimed account.',
+    'Treasury can use IRS records to open a locked auto account inside a master trust without parent consent first. Congress put that step inside tax law.',
+    'When a parent claims the account, proves identity, signs 6103 consent, and accepts trustee terms to move the funds.',
   ],
   [
     'Federal EITC (CP09 and CP27)',
@@ -21,16 +21,16 @@ const AUTHORITY_ROWS = [
       <Cite href={SOURCES.irsCp27}>IRS CP27</Cite>;{' '}
       <Cite href={SOURCES.td10064}>T.D. 10064 (91 FR 85190)</Cite>
     </>,
-    'The IRS already screens processed returns for missed EITC inside tax administration and mails paper worksheets (Forms 15111 and 15112).',
-    'When the taxpayer confirms eligibility, signs any required Schedule 3-A attestation under penalty of perjury, and confirms direct deposit.',
+    'The IRS already checks processed returns for missed Earned Income Tax Credit (EITC). It mails paper worksheets (Forms 15111 and 15112).',
+    'When the filer confirms eligibility, signs Schedule 3-A under penalty of perjury if needed, and confirms direct deposit.',
   ],
   [
     'SNAP case records',
     <>
       <Cite href={cfr7('272.1', '(c)')}>7 CFR 272.1(c)</Cite>
     </>,
-    'Federal rules explicitly allow using and disclosing SNAP records for administering other federal assistance programs and federally assisted state means-tested programs.',
-    'Before opening a live case in a sister program (Medicaid, WIC, or LIHEAP), via a one-step claim prompt on a pre-screened benefit offer.',
+    'Federal rules let agencies use and share SNAP records to run other federal aid programs and state need-based programs with federal funding.',
+    'Before opening a live case in Medicaid, WIC, or LIHEAP, through a one-step claim prompt on a pre-screened offer.',
   ],
   [
     'Medicaid case records',
@@ -38,8 +38,8 @@ const AUTHORITY_ROWS = [
       <Cite href={cfr42('431.302')}>42 CFR 431.302</Cite>;{' '}
       <Cite href={SOURCES.hipaaPrivacy}>45 CFR Part 164</Cite>
     </>,
-    'Use is generally limited to purposes directly connected with Medicaid administration unless a specific exception (such as WIC adjunctive eligibility) applies.',
-    'Upfront on the Medicaid application or renewal before using Medicaid records to screen for SNAP or LIHEAP.',
+    'Agencies can usually use these records only to run Medicaid. Narrow exceptions apply, such as automatic WIC income approval.',
+    'Up front on the Medicaid form or renewal, before checking Medicaid records for SNAP or LIHEAP.',
   ],
   [
     'State income tax returns',
@@ -47,8 +47,8 @@ const AUTHORITY_ROWS = [
       <Cite href={SOURCES.irc6103}>26 U.S.C. 6103(d)</Cite>;{' '}
       <Cite href={SOURCES.irsPub1075}>IRS Publication 1075</Cite>
     </>,
-    'IRS-sourced Federal Tax Information (FTI) cannot be used for non-tax benefits screening. Taxpayer-supplied state return data can be screened only where state law authorizes that use.',
-    'At the handoff from the state revenue agency to the human services agency, as in state Easy Enrollment laws.',
+    'Agencies cannot use IRS Federal Tax Information (FTI) to screen for benefits. They can screen state return data only if state law allows it.',
+    'At the handoff from the state tax office to the benefits office, like in state Easy Enrollment laws.',
   ],
 ];
 
@@ -56,20 +56,20 @@ const BUILD_ROWS = [
   [
     'Federal EITC inside the IRS',
     'IRS Individual Online Account (all inside 26 U.S.C. 6103)',
-    'Replace one-shot paper CP09 and CP27 worksheets with a pre-calculated credit estimate, digital Schedule 3-A attestation where required, and direct deposit confirmation. Pilot pre-filled prompts for W-2 childless nonfilers (ages 25 to 64, up to $664 for tax year 2026).',
-    'Zero new statute required for filer notices; keeps taxpayer data inside 6103 rather than routing families into commercial terms.',
+    'Replace paper CP09 and CP27 sheets with an online credit estimate, digital Schedule 3-A form when needed, and direct deposit check. Pilot prompts for W-2 workers without children (ages 25 to 64, up to $664 for tax year 2026).',
+    'Needs no new law for filer notices. Keeps tax data inside 6103 instead of sending families to commercial sites.',
   ],
   [
-    'State human services starting from SNAP',
-    '7 CFR 272.1(c) cross-program use authority',
-    'Screen active SNAP households internally for Medicaid, WIC, and LIHEAP, stage a pre-screened benefit offer with zero reporting burden, and send a one-step claim prompt instead of a blank application.',
-    'Avoids overpayment risk, change-reporting duties, and marketplace subsidy conflicts until the household confirms current-month facts and claims coverage.',
+    'State benefits offices starting from SNAP',
+    '7 CFR 272.1(c) cross-program use rule',
+    'Screen active SNAP households inside the office for Medicaid, WIC, and LIHEAP. Hold a pre-screened offer with no reporting duty, and send a one-step claim prompt instead of a blank form.',
+    'Avoids overpayment risk, change-reporting duties, and marketplace credit conflicts until the family confirms current-month facts and claims aid.',
   ],
   [
-    'State revenue with Easy Enrollment laws',
-    'State statutory use authority on taxpayer-supplied state return data (never IRS FTI)',
-    'Run the eligibility screen inside the revenue agency wall, then prompt likely eligible filers to consent and transmit verified income and household fields to the benefits agency.',
-    'Mirrors the Treasury master-trust boundary: data never leaves the tax agency until the household clicks consent.',
+    'State tax offices with Easy Enrollment laws',
+    'State law on filer-supplied state return data (never IRS FTI)',
+    'Screen inside the tax office wall. Ask likely eligible filers to say yes and send checked income and household facts to the benefits office.',
+    'Matches the Treasury master-trust line: data stays inside the tax office until the family clicks yes.',
   ],
 ];
 
@@ -78,7 +78,7 @@ export default function ScreenInsideTheWallConsentAtTheHandoff() {
     <NotePage
       slug="screen-inside-the-wall-consent-at-the-handoff"
       checkedOn="December 30, 2026"
-      lede="In three months, Treasury auto-created over 60 million Trump Accounts without prior parental consent (T.D. 10056) and classified the refunded portions of four tax credits as Federal public benefits with new paperwork (T.D. 10064). Agencies cannot copy literal auto-enrollment across SNAP or Medicaid by regulation, but they already have legal authority to use the stronger half of that pattern: screen inside the wall you control, stage a pre-screened benefit offer, and put consent at the handoff."
+      lede="In three months, Treasury opened over 60 million Trump Accounts without parent consent first (T.D. 10056). It also treated the refunded part of four tax credits as federal public benefits with new paperwork (T.D. 10064). Benefits offices cannot copy automatic enrollment for SNAP or Medicaid by rule alone. Still, they can use the stronger half of that idea: screen inside the wall you control, hold a pre-screened offer, and ask for consent at the handoff."
       sources={[
         <Cite href={SOURCES.td10056}>Treasury and IRS, T.D. 10056, Trump Accounts temporary regulations, 91 FR 61705-61727 (September 30, 2026)</Cite>,
         <Cite href={SOURCES.pl11921}>Public Law 119-21, sec. 70204 (26 U.S.C. 530A, Trump accounts)</Cite>,
@@ -108,89 +108,89 @@ export default function ScreenInsideTheWallConsentAtTheHandoff() {
       <SummaryBox
         heading="Key points"
         items={[
-          'T.D. 10056 (October 1, 2026) auto-created over 60 million Trump Accounts inside a Treasury master trust under Public Law 119-21, sec. 70204 (26 U.S.C. 530A) and IRC 6103, pushing consent to the claim step.',
-          'T.D. 10064 (December 23, 2026) classifies the refunded portions of EITC, ACTC, AOTC, and the Adoption Tax Credit as Federal public benefits under PRWORA without adding cross-agency data-sharing authority.',
-          'Agencies do not need new federal legislation to stage pre-screened benefit offers where statutory use authority already exists: IRS EITC notices (IRC 6103), SNAP outward to sister programs (7 CFR 272.1(c)), and state Easy Enrollment on state return data.',
+          'T.D. 10056 (October 1, 2026) opened over 60 million Trump Accounts inside a Treasury master trust under Public Law 119-21, sec. 70204 (26 U.S.C. 530A) and IRC 6103. Parents give consent when they claim the account.',
+          'T.D. 10064 (December 23, 2026) treats the refunded part of four credits as federal public benefits under the 1996 federal welfare law (PRWORA): Earned Income Tax Credit, Additional Child Tax Credit, American Opportunity Tax Credit, and Adoption Tax Credit. It adds no new data-sharing rules.',
+          'Agencies do not need new federal laws to offer pre-screened benefits where use rules exist: IRS EITC notices (IRC 6103), SNAP checks for sister programs (7 CFR 272.1(c)), and state Easy Enrollment on state tax data.',
         ]}
       />
       <p>
-        This note explains the legal boundary behind staging pre-screened benefit offers. For the operational evidence
-        on tax privacy walls, automated renewal matching, one-way outreach, and boundary software controls, see{' '}
+        This note explains the legal line behind pre-screened benefit offers. For field evidence on tax privacy walls,
+        automatic renewals, one-way texts, and software controls, read{' '}
         <Link href={notePath('cross-program-screening-inside-tax-privacy-rules')}>
           Cross-Program Screening Inside Tax Privacy Rules
         </Link>
         .
       </p>
+
       <h2 id="two-rules">Two Treasury rules in three months</h2>
       <p>
-        On October 1, 2026, Treasury announced it had auto-created more than 60 million Trump Accounts for eligible
-        children without getting parental consent first. Under{' '}
-        <Cite href={SOURCES.pl11921}>Public Law 119-21, sec. 70204 (26 U.S.C. 530A(b)(2)(C)(i))</Cite> and temporary
-        regulations in <Cite href={SOURCES.td10056}>T.D. 10056 (91 FR 61705)</Cite>, those auto accounts stay locked
-        inside a centrally managed master trust administered through Treasury&apos;s financial agent. Because Congress
-        put the Secretary&apos;s election inside Title 26, opening the auto account stayed inside tax administration
-        under <Cite href={SOURCES.irc6103}>26 U.S.C. 6103(h)(1) and (n)</Cite>. Consent does not happen at creation; it
-        happens when a parent claims the account, verifies identity, and moves it into a claimed account under a
-        private trustee (<Cite href={SOURCES.irsForm4547}>Form 4547 instructions</Cite>).
+        On October 1, 2026, Treasury said it opened more than 60 million Trump Accounts for eligible kids without
+        parent consent first. Under{' '}
+        <Cite href={SOURCES.pl11921}>Public Law 119-21, sec. 70204 (26 U.S.C. 530A(b)(2)(C)(i))</Cite> and{' '}
+        <Cite href={SOURCES.td10056}>T.D. 10056 (91 FR 61705)</Cite>, those auto accounts stay locked inside a Treasury
+        master trust run by Treasury&apos;s financial agent. Because Congress put that choice inside Title 26, opening
+        the account stayed inside tax work under <Cite href={SOURCES.irc6103}>26 U.S.C. 6103(h)(1) and (n)</Cite>.
+        Consent comes later, when a parent claims the account, proves identity, and moves it to a private trustee (
+        <Cite href={SOURCES.irsForm4547}>Form 4547 instructions</Cite>).
       </p>
       <p>
-        Less than three months later, on December 23, 2026, Treasury published final regulations in{' '}
-        <Cite href={SOURCES.td10064}>T.D. 10064 (91 FR 85190)</Cite>, effective February 22, 2027. That rule
-        classifies the refunded portions of four credits (EITC, ACTC, AOTC, and the refundable Adoption Tax Credit) as
-        Federal public benefits under PRWORA. Starting with tax year 2026 returns, taxpayers must declare eligibility
-        under penalty of perjury on Schedule 3-A to claim the refunded portion.
+        Under three months later, on December 23, 2026, Treasury published final rules in{' '}
+        <Cite href={SOURCES.td10064}>T.D. 10064 (91 FR 85190)</Cite>, starting February 22, 2027. That rule treats the
+        refunded part of four tax credits as federal public benefits under the 1996 federal welfare law (PRWORA):
+        Earned Income Tax Credit (EITC), Additional Child Tax Credit (ACTC), American Opportunity Tax Credit (AOTC),
+        and the refundable Adoption Tax Credit. Starting with 2026 returns, filers must confirm eligibility under
+        penalty of perjury on Schedule 3-A to get the refunded part.
       </p>
       <p>
-        Calling refundable tax credits public benefits added a compliance step without opening any new data-sharing
-        doors. Regulations cannot rewrite a closed statutory list like 26 U.S.C. 6103. Still, comparing both rules
-        shows where public agencies already have room to act without waiting on Congress.
+        Calling refundable credits public benefits added a filing step without opening any new data-sharing doors. A
+        rule cannot rewrite a closed law like 26 U.S.C. 6103. Still, comparing both rules shows where agencies already
+        have room to act without waiting for Congress.
       </p>
 
-      <h2 id="use-and-disclosure">Why use rules, not just disclosure rules, set the boundary</h2>
+      <h2 id="use-and-disclosure">Why use rules, not just sharing rules, set the line</h2>
       <p>
-        Public debate usually focuses on whether one agency can disclose data to another. In practice, federal and
-        state privacy laws restrict internal use just as tightly as external disclosure. Treasury could auto-enroll
-        children into Trump Accounts because Congress wrote explicit statutory use authority into the tax code, and
-        Treasury backed it with a Privacy Act System of Records Notice under{' '}
+        Most debate asks whether one agency can share data with another. In practice, privacy laws limit internal use
+        just as tightly as sharing outside. Treasury opened Trump Accounts automatically because Congress wrote clear
+        use authority into the tax code. Treasury also posted a Privacy Act System of Records Notice under{' '}
         <Cite href={SOURCES.privacyAct552a}>5 U.S.C. 552a</Cite>.
       </p>
       <NoteTable
-        caption="Use, disclosure and consent boundaries across tax and benefits records"
-        headers={['Program or record source', 'Governing law', 'What internal use is allowed', 'Where consent enters']}
+        caption="Use, sharing, and consent lines across tax and benefits records"
+        headers={['Program or record source', 'Governing law', 'Allowed internal use', 'Where consent enters']}
         rows={AUTHORITY_ROWS}
       />
 
-      <h2 id="why-not-auto-enroll">Why benefits agencies cannot copy literal auto-enrollment</h2>
+      <h2 id="why-not-auto-enroll">Why benefits offices cannot copy automatic enrollment</h2>
       <p>
-        Even if an agency wanted to auto-enroll households into SNAP or Medicaid tomorrow, three legal and practical
-        constraints block a straight copy of T.D. 10056.
+        Even if an office wanted to enroll families in SNAP or Medicaid automatically tomorrow, three legal and
+        practical limits block a straight copy of T.D. 10056.
       </p>
       <Rule>
         Under <Cite href={SOURCES.irc6103}>26 U.S.C. 6103(l)(7)</Cite>, the IRS may share narrow unearned-income data
-        with state benefits agencies only to verify existing applicants and recipients, not to screen non-applicants.
-        Under <Cite href={cfr7('273.2')}>7 CFR 273.2</Cite>, SNAP still requires a signed application, and federal
-        cross-agency benefit matching triggers Computer Matching Agreement rules under{' '}
+        with state benefits offices only to check people who already applied or get aid. It cannot screen people who
+        have not applied. Under <Cite href={cfr7('273.2')}>7 CFR 273.2</Cite>, SNAP still requires a signed application.
+        Federal cross-agency benefit matches also trigger Computer Matching Agreement rules under{' '}
         <Cite href={SOURCES.privacyAct552a}>5 U.S.C. 552a(o)</Cite>.
       </Rule>
       <p>
-        There is also a household-risk difference. An unclaimed Trump Account sitting in a Treasury master trust
-        creates zero obligations for a parent. Enrolling someone in SNAP or Medicaid without their knowledge triggers
-        change-reporting duties, 6-month renewals, potential SNAP overpayment recoupment, Medicaid estate recovery in
-        certain long-term care cases, or marketplace subsidy conflicts.
+        Family risk matters too. An unclaimed Trump Account in Treasury&apos;s master trust creates zero duties for a
+        parent. Enrolling someone in SNAP or Medicaid without asking starts change-reporting duties, 6-month renewals,
+        possible SNAP repayment bills, Medicaid estate recovery in some long-term care cases, or marketplace subsidy
+        conflicts.
       </p>
 
-      <h2 id="three-places-to-build">Three places agencies can build pre-screened benefit offers today</h2>
+      <h2 id="three-places-to-build">Three places agencies can build pre-screened offers today</h2>
       <p>
-        Swap an auto-enrolled case for a pre-screened benefit offer and the legal picture changes. An agency that
-        already has statutory use authority runs the eligibility math inside its own wall, holds the staged offer with
-        zero downside risk to the household, and asks for consent at the exact moment the household claims it.
+        Swap an automatic case for a pre-screened benefit offer and the legal picture shifts. An agency with clear use
+        authority runs the math inside its own wall. It holds the offer with zero risk to the family, then asks for
+        consent at the moment the family claims it.
       </p>
       <p>
-        A pre-screened offer is not a final eligibility determination. Prior-year tax returns measure annual income
-        for a tax filing unit, while SNAP (<Cite href={cfr7('273.10', '(c)')}>7 CFR 273.10(c)</Cite>) and MAGI Medicaid
-        (<Cite href={cfr42('435.603', '(h)')}>42 CFR 435.603(h)</Cite>) evaluate current-month income and
-        program-specific household rules. Claiming a staged offer still requires current-month confirmation, a signed
-        application or attestation (including Schedule 3-A where required), and any required verification.
+        A pre-screened offer is not a final eligibility decision. Last year&apos;s tax return counts yearly income for
+        a tax household. SNAP (<Cite href={cfr7('273.10', '(c)')}>7 CFR 273.10(c)</Cite>) and Medicaid&apos;s income
+        rules (Modified Adjusted Gross Income, <Cite href={cfr42('435.603', '(h)')}>42 CFR 435.603(h)</Cite>) count
+        current-month income and their own household rules. Claiming an offer still needs a current-month check, a
+        signed form (including Schedule 3-A when needed), and any required proof.
       </p>
       <ProcessList
         steps={[
@@ -199,29 +199,29 @@ export default function ScreenInsideTheWallConsentAtTheHandoff() {
             body: (
               <>
                 Move paper <Cite href={SOURCES.irsCp09}>CP09</Cite> and <Cite href={SOURCES.irsCp27}>CP27</Cite>{' '}
-                worksheets online with a pre-calculated credit estimate, digital Schedule 3-A attestation where required,
-                and direct deposit confirmation, all inside 26 U.S.C. 6103. Pilot pre-filled prompts for W-2 childless
-                nonfilers (ages 25 to 64, up to $664 for tax year 2026).
+                worksheets online with a credit estimate, digital Schedule 3-A form when needed, and direct deposit
+                check. Keep all of it inside 26 U.S.C. 6103. Pilot prompts for W-2 workers without kids (ages 25 to 64,
+                up to $664 for tax year 2026).
               </>
             ),
           },
           {
-            heading: 'State human services agencies starting from SNAP',
+            heading: 'State benefits offices starting from SNAP',
             body: (
               <>
-                Use <Cite href={cfr7('272.1', '(c)')}>7 CFR 272.1(c)</Cite> to screen active SNAP households for
-                Medicaid, WIC, and LIHEAP inside the agency wall, stage a pre-screened benefit offer with zero
-                reporting burden, and send a one-step claim prompt instead of a blank application.
+                Use <Cite href={cfr7('272.1', '(c)')}>7 CFR 272.1(c)</Cite> to check active SNAP households for
+                Medicaid, WIC, and LIHEAP inside the office wall. Hold a pre-screened offer with no reporting duty.
+                Then send a one-step claim prompt instead of a blank form.
               </>
             ),
           },
           {
-            heading: 'State revenue agencies with Easy Enrollment laws',
+            heading: 'State tax offices with Easy Enrollment laws',
             body: (
               <>
-                Where state law authorizes it using taxpayer-supplied state return data (never IRS-sourced FTI under{' '}
-                <Cite href={SOURCES.irsPub1075}>IRS Publication 1075</Cite>), run the screen inside Revenue and place
-                plain-language consent at the handoff to the human services agency.
+                Where state law allows screening filer-supplied state return data (never IRS FTI under{' '}
+                <Cite href={SOURCES.irsPub1075}>IRS Publication 1075</Cite>), run the check inside the tax office. Put
+                plain-language consent at the handoff to the benefits office.
               </>
             ),
           },
@@ -229,27 +229,25 @@ export default function ScreenInsideTheWallConsentAtTheHandoff() {
       />
       <NoteTable
         caption="Where agencies already hold authority to run pre-screened benefit offers"
-        headers={['Channel', 'Existing legal authority', 'Operational build', 'Why it holds up']}
+        headers={['Channel', 'Existing legal rule', 'What to build', 'Why it holds up']}
         rows={BUILD_ROWS}
       />
       <p>
-        On federal EITC, the gap is large enough to justify starting immediately. The IRS estimates that about 1 in 5
-        eligible workers miss the credit (<Cite href={SOURCES.irsEitcStats}>IRS EITC statistics</Cite>). Today, when
-        the IRS flags a filer who left EITC off a processed return, it mails a paper{' '}
-        <Cite href={SOURCES.irsCp09}>CP09</Cite> or <Cite href={SOURCES.irsCp27}>CP27</Cite> worksheet with no dollar
-        estimate and sends no follow-up before the 3-year refund clock expires. Moving that workflow into the IRS
-        Individual Online Account keeps all taxpayer data inside 26 U.S.C. 6103 while collecting the digital
-        Schedule 3-A attestation and direct deposit details in one pass.
+        For federal EITC, the gap justifies starting now. The IRS estimates about 1 in 5 eligible workers miss the
+        credit (<Cite href={SOURCES.irsEitcStats}>IRS EITC statistics</Cite>). Today, when the IRS spots a filer who
+        left EITC off a return, it mails a paper <Cite href={SOURCES.irsCp09}>CP09</Cite> or{' '}
+        <Cite href={SOURCES.irsCp27}>CP27</Cite> sheet with no dollar estimate. It sends no follow-up before the
+        3-year refund window closes. Moving that flow into the IRS Individual Online Account keeps tax data inside 26
+        U.S.C. 6103 while collecting Schedule 3-A and direct deposit details in one step.
       </p>
 
       <h2 id="design-standard">The design rule to hold</h2>
       <GoodPractice>
-        Start every cross-enrollment or proactive-claim build with four checks: confirm statutory use authority
-        before touching a record (never repurpose IRS-sourced FTI for non-tax screening); hold pre-screened benefit
-        offers with zero live reporting or clawback risk before claim, and verify current-month income and household
-        facts when claimed; place plain-language consent at the exact exit boundary; and keep taxpayer and benefit
-        records inside statutory privacy walls instead of routing public benefits through commercial arbitration and
-        tracking terms.
+        Start every cross-enrollment build with four checks. First, confirm legal use authority before reading a
+        record (never use IRS FTI to screen for non-tax benefits). Second, hold pre-screened offers with zero reporting
+        or repayment risk before claim, and check current-month income and household facts when claimed. Third, put
+        plain-language consent right at the handoff. Fourth, keep tax and benefit records inside statutory privacy
+        walls instead of sending families through commercial tracking or arbitration terms.
       </GoodPractice>
     </NotePage>
   );

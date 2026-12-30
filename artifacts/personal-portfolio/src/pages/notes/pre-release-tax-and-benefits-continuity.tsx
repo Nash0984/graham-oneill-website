@@ -10,7 +10,7 @@ const CLOCKS = [
       (<Cite href={SOURCES.cmsReentrySmd}>SMD 23-003, pp. 13-14</Cite>).
     </>,
     <>
-      At release. Since January 1, 2026, an agency can't end Medicaid just because someone is incarcerated. It can
+      At release. Since January 1, 2026, an agency can't end Medicaid just because someone goes to jail or prison. It can
       suspend it (<Cite href={SOURCES.cmsIncarcerationBulletin}>CMS bulletin, December 2025</Cite>).
     </>,
   ],

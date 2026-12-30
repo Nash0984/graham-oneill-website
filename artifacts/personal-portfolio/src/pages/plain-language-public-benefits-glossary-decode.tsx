@@ -121,7 +121,7 @@ export default function DecodeNoticeTab({
     : hasAdverseMissing && decoded.adverseActionCheck
       ? (isEs
         ? `Esta carta parece anunciar un cambio o cierre. Incluye ${decoded.adverseActionCheck.presentCount} de ${decoded.adverseActionCheck.totalCount} elementos federales obligatorios.`
-        : `This looks like an adverse-action notice. It appears to include ${decoded.adverseActionCheck.presentCount} of ${decoded.adverseActionCheck.totalCount} required federal notice items.`)
+        : `This looks like a benefit change or cutoff letter. It appears to include ${decoded.adverseActionCheck.presentCount} of ${decoded.adverseActionCheck.totalCount} required federal notice items.`)
       : (isEs
         ? 'Se creó una guía en lenguaje claro. Confirme siempre los datos exactos en su carta impresa.'
         : 'Plain-language guide ready. Always confirm exact dates and amounts on your printed letter.');
@@ -175,8 +175,8 @@ export default function DecodeNoticeTab({
           </label>
           <span className="usa-hint glossary-hint" id={`${textId}-hint`}>
             {isEs
-              ? 'No pegue su nombre, dirección ni número de Seguro Social. Todo corre en su navegador y no se envía ni guarda nada. O pruebe un ejemplo:'
-              : 'Remove your name, address, and Social Security number before pasting. Everything runs in your browser and nothing is sent or saved. Or load a practice letter:'}
+              ? 'No pegue su nombre, dirección ni número de Seguro Social. Todo corre en su navegador y su texto se queda en su dispositivo. O pruebe un ejemplo:'
+              : 'Remove your name, address, and Social Security number before pasting. Everything runs in your browser and your text stays on your device. Or load a practice letter:'}
           </span>
           <span className="glossary-sample-row">
             {(Object.keys(DECODER_SAMPLES) as (keyof typeof DECODER_SAMPLES)[]).map((key) => {
@@ -283,9 +283,9 @@ export default function DecodeNoticeTab({
               <p className="decode-jump-callout">
                 {isEs
                   ? '¿Necesita calcular fechas límite para apelar o mantener beneficios? '
-                  : 'Need to calculate appeal and aid-paid-pending deadlines? '}
+                  : 'Need to calculate deadlines to appeal and keep benefits during an appeal? '}
                 <Link href="/tools/denial-cure-and-fair-hearing-calculator">
-                  {isEs ? 'Abrir la Calculadora de Subsanación y Audiencia Imparcial de SNAP y Medicaid' : 'Open SNAP and Medicaid Denial and Hearing Deadlines'}
+                  {isEs ? 'Abrir Fechas límite para denegaciones y audiencias de SNAP y Medicaid' : 'Open SNAP and Medicaid Denial and Hearing Deadlines'}
                 </Link>
               </p>
             )}
@@ -298,7 +298,7 @@ export default function DecodeNoticeTab({
               {decoded.preservedAllFacts
                 ? (isEs
                   ? 'Todas las fechas, montos y citas del texto original se conservaron.'
-                  : 'All dates, dollar amounts, and legal citations from the original text were kept intact.')
+                  : 'All dates, dollar amounts, and legal citations from the original text stayed intact.')
                 : (isEs
                   ? 'Revise el texto original: una fecha, cifra o cita puede verse distinta.'
                   : 'Check the original text: a date, number, or citation may read differently.')}
@@ -401,7 +401,7 @@ export default function DecodeNoticeTab({
                 <summary>
                   {isEs
                     ? `Ver revisión de los 7 elementos (${decoded.adverseActionCheck.presentCount}/${decoded.adverseActionCheck.totalCount})`
-                    : `View 7-item adverse-action notice check (${decoded.adverseActionCheck.presentCount}/${decoded.adverseActionCheck.totalCount})`}
+                    : `View 7-item benefit change or cutoff letter check (${decoded.adverseActionCheck.presentCount}/${decoded.adverseActionCheck.totalCount})`}
                 </summary>
                 <ul className="glossary-caper-list">
                   {decoded.adverseActionCheck.elements.map((elem) => (

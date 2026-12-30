@@ -93,18 +93,18 @@ export const DENIAL_REASONS: DenialReason[] = [
   {
     id: 'missing-income',
     label: 'Missing pay stubs or proof of income',
-    summary: 'The office says it could not verify earned or unearned income in time.',
+    summary: 'The office says it could not check your pay or other income in time.',
     programs: ['snap', 'medicaid'],
     acceptableProofs: [
-      'Recent pay stubs covering the requested 30 days (screenshots of payroll apps work too).',
-      'A signed employer statement or letter showing hours, rate of pay and pay schedule.',
-      'Bank deposit records or tax/self-employment logs if pay stubs do not exist.',
+      'Recent pay stubs covering the past 30 days (screenshots of payroll apps work too).',
+      'A signed note from your boss showing hours, pay rate, and pay schedule.',
+      'Bank deposit records or tax and self-employment logs if pay stubs do not exist.',
     ],
-    agencyDuty: 'The office must use available electronic records first and accept reasonable alternative proof or a collateral contact when standard pay stubs cannot be obtained (7 CFR 273.2(f); 42 CFR 435.952).',
+    agencyDuty: 'The office must check electronic records first. If you cannot get pay stubs, it must take other reasonable proof or contact someone who knows your pay (7 CFR 273.2(f); 42 CFR 435.952).',
     threeSteps: [
-      'Gather two of the items above (or write down your employer phone number for a collateral contact).',
-      'Submit them with a short cover note listing your case number and keep a dated receipt or confirmation screenshot.',
-      'If the notice deadline is near, request a fair hearing on time so you protect continuation of benefits.',
+      'Gather two of the items above, or write down your boss\'s phone number so the office can check.',
+      'Send them with a short note listing your case number. Keep a dated receipt or screenshot.',
+      'If your notice deadline is close, ask for a fair hearing on time to keep your benefits.',
     ],
     sourceKeys: ['snapVerification', 'medicaidVerification'],
   },
@@ -114,105 +114,105 @@ export const DENIAL_REASONS: DenialReason[] = [
     summary: 'The office says it could not confirm where you live.',
     programs: ['snap', 'medicaid'],
     acceptableProofs: [
-      'A lease, rent receipt, mortgage statement or recent utility bill.',
-      'Mail addressed to you at that address, such as a government letter or school record.',
-      'A written statement from a landlord, shelter, host or neighbor (no fixed address still qualifies).',
+      'A lease, rent receipt, mortgage bill, or recent utility bill.',
+      'Mail with your name and address, like a government letter or school record.',
+      'A signed note from a landlord, shelter, host, or neighbor (you do not need a fixed address).',
     ],
-    agencyDuty: 'Under 7 CFR 273.2(f)(1)(vi), SNAP offices cannot demand one specific document type and cannot impose a minimum time living in the State. People experiencing homelessness do not need a permanent address. In Medicaid, agencies must accept self-attestation of residency unless information is not reasonably compatible with other records (42 CFR 435.956(c)).',
+    agencyDuty: 'Under 7 CFR 273.2(f)(1)(vi), SNAP offices cannot demand one exact paper or require a set time living in the State. People without a fixed address still qualify. In Medicaid, the office must take your word on where you live unless records disagree (42 CFR 435.956(c)).',
     threeSteps: [
-      'Send any single record above, or a brief signed note from someone who knows where you stay.',
-      'If you have no fixed address, write "unhoused / staying at [location]" and ask the office to use a mailing address or general delivery.',
-      'Save the submission receipt and ask the worker to mark residency resolved before closing the case.',
+      'Send one paper above, or a short signed note from someone who knows where you stay.',
+      'If you have no fixed address, write "unhoused / staying at [location]" and give a mailing address or general delivery.',
+      'Save your receipt and ask the worker to mark your address checked before closing the case.',
     ],
     sourceKeys: ['snapVerification', 'medicaidResidency'],
   },
   {
     id: 'missing-identity',
     label: 'Missing proof of identity',
-    summary: 'The office says it could not confirm who submitted the application.',
+    summary: 'The office says it could not confirm who applied.',
     programs: ['snap', 'medicaid'],
     acceptableProofs: [
-      'A driver license, State ID, passport, school ID, work badge or military ID.',
-      'Birth certificate, voter registration card or payroll stub paired with a collateral contact.',
-      'A written confirmation from someone who knows you (such as a shelter director, employer or clinic staff).',
+      'A driver license, State ID, passport, school ID, work badge, or military ID.',
+      'A birth certificate, voter card, or pay stub plus a contact who knows you.',
+      'A signed note from someone who knows you, such as a shelter director, boss, or clinic worker.',
     ],
-    agencyDuty: 'The SNAP office must accept any document that reasonably establishes identity and cannot reject you solely for lacking a government photo ID (7 CFR 273.2(f)(1)(vii)). In Medicaid, the agency must check electronic sources first and accept alternative proof or self-attestation when standard ID is unavailable (42 CFR 435.952; 42 CFR 435.956).',
+    agencyDuty: 'The SNAP office must take any paper that reasonably shows who you are. It cannot deny you just because you lack a government photo ID (7 CFR 273.2(f)(1)(vii)). Medicaid must check electronic records first and accept other proof or your statement when standard ID is missing (42 CFR 435.952; 42 CFR 435.956).',
     threeSteps: [
-      'Copy or photograph any document from the list above.',
-      'If you lack an ID, give the office the name and phone number of a person who can confirm who you are.',
-      'Submit the proof with a note asking the office to assist if a replacement document is needed.',
+      'Copy or take a photo of any paper from the list above.',
+      'If you have no ID, give the name and phone number of someone who can confirm who you are.',
+      'Send the proof with a note asking the office to help if you need a replacement paper.',
     ],
     sourceKeys: ['snapVerification', 'medicaidVerification', 'medicaidResidency'],
   },
   {
     id: 'missed-interview',
     label: 'Missed SNAP interview',
-    summary: 'The case was denied because the office says a required interview did not happen.',
+    summary: 'The office denied your case because it says you missed an interview.',
     programs: ['snap'],
     acceptableProofs: [
-      'Phone call logs or portal screenshots showing you tried to call or logged in.',
-      'Your written request to reschedule the missed interview right away.',
-      'Any missing pay or shelter documents ready to turn in at the same time.',
+      'Phone call logs or portal screenshots showing you tried to call or log in.',
+      'A short written request to set up a new interview right away.',
+      'Any missing pay or rent papers ready to send at the same time.',
     ],
-    agencyDuty: 'For an initial SNAP denial, if you complete the missed interview and turn in needed items within 60 days of your application date, the office must reopen the case without requiring a new application (7 CFR 273.2(h)(2)).',
+    agencyDuty: 'For a new SNAP denial, if you finish the missed interview and turn in needed items within 60 days of your application date, the office must reopen your case with no new application (7 CFR 273.2(h)(2)).',
     threeSteps: [
-      'Call or submit a portal message asking to reschedule the missed interview and cite the notice date.',
-      'If you had trouble reaching the phone line, upload a screenshot or note of your call attempt times.',
-      'Confirm the office keeps your original application date if you finish within 60 days of applying.',
+      'Call or send a portal message to set up a new interview and name the notice date.',
+      'If you could not get through by phone, send a screenshot or log of your call tries.',
+      'Ask the office to keep your first application date if you finish within 60 days of applying.',
     ],
     sourceKeys: ['snapReopen', 'snapRecertification'],
   },
   {
     id: 'missing-renewal',
     label: 'Missing renewal form or packet',
-    summary: 'Benefits stopped at annual renewal or redetermination for a missing form or attachment.',
+    summary: 'Benefits stopped at renewal because a form or attachment was missing.',
     programs: ['snap', 'medicaid'],
     acceptableProofs: [
-      'The completed renewal form (signed) or online renewal confirmation.',
-      'Any requested change proof (updated income, rent or household members).',
-      'Date-stamped proof if you already turned the form in before the deadline.',
+      'The signed renewal form or your online renewal receipt.',
+      'Any proof asked for changes (new pay, rent, or household members).',
+      'Date-stamped proof if you already sent the form before the due date.',
     ],
-    agencyDuty: 'For MAGI Medicaid (most adults, parents, pregnant people and children), if you return a renewal form within 90 days after termination, the agency must reconsider eligibility without requiring a new application (42 CFR 435.916(a)(3)(iii)). For non-MAGI Medicaid, States may offer this option (42 CFR 435.916(b)). In SNAP, timely recertification delayed by agency fault must keep processing with a full month allotment (7 CFR 273.14(e)).',
+    agencyDuty: 'For Modified Adjusted Gross Income (MAGI) Medicaid (most adults, parents, pregnant people, and children), if you send a renewal form within 90 days after benefits end, the office must review your case with no new application (42 CFR 435.916(a)(3)(iii)). For non-MAGI Medicaid, States may offer this too (42 CFR 435.916(b)). In SNAP, if the office delays your on-time renewal, it must finish it and pay a full month benefit (7 CFR 273.14(e)).',
     threeSteps: [
-      'Turn in the signed renewal form right away, even if you are past the printed due date.',
-      'Attach proof for any changes you listed and keep a dated copy or upload receipt.',
-      'Ask the agency to note the receipt date for 90-day MAGI Medicaid reconsideration or SNAP agency-delay review.',
+      'Send the signed renewal form right away, even past the printed due date.',
+      'Attach proof for any changes you list and keep a dated copy or upload receipt.',
+      'Ask the office to record the date for 90-day MAGI Medicaid reopening or SNAP agency-delay review.',
     ],
     sourceKeys: ['medicaidRenewal', 'snapRecertification'],
   },
   {
     id: 'missing-shelter-or-care',
     label: 'Missing rent, utility or child care proof',
-    summary: 'The office asked for expense papers and either lowered benefits or denied the case.',
+    summary: 'The office asked for expense papers and lowered or denied your benefits.',
     programs: ['snap'],
     acceptableProofs: [
-      'A lease, mortgage bill, landlord note or recent utility bill in any household member name.',
-      'A child care receipt, invoice or signed statement from the caregiver.',
-      'Medical bills, pharmacy printouts or insurance premiums (if 60+ or disabled).',
+      'A lease, mortgage bill, landlord note, or recent utility bill in a household member\'s name.',
+      'A child care receipt, bill, or signed note from the caregiver.',
+      'Medical bills, pharmacy printouts, or insurance bills (if age 60+ or disabled).',
     ],
-    agencyDuty: 'In SNAP, failing to verify an optional deduction (such as rent, utilities, child care or medical costs) means the office calculates benefits without that deduction; it is not a reason to deny the whole SNAP case for missing expense proof.',
+    agencyDuty: 'In SNAP, missing proof of an optional expense (rent, utilities, child care, or medical costs) only leaves out that deduction. It is not a reason to deny your whole SNAP case.',
     threeSteps: [
-      'Check whether the whole case was denied or only the deduction was left off.',
-      'Submit proof of each expense you pay and ask the office to recalculate your allotment.',
-      'If the case was denied solely for missing shelter or utility proof, ask for a fair hearing right away.',
+      'Check if the office denied your whole case or only left off the expense deduction.',
+      'Send proof for each cost you pay and ask the office to refigure your monthly SNAP benefit.',
+      'If the office denied your whole case just for missing rent or utility proof, ask for a fair hearing right away.',
     ],
     sourceKeys: ['snapVerification', 'snapFairHearing'],
   },
   {
     id: 'work-rule-exemption',
     label: 'Work-rule or medical exemption rejected',
-    summary: 'A SNAP or Medicaid work-rule exemption form was turned down or marked incomplete.',
+    summary: 'The office rejected a SNAP or Medicaid medical exemption form or called it incomplete.',
     programs: ['snap', 'medicaid'],
     acceptableProofs: [
-      'A signed provider letter or medical exemption form (ask which signers the rule accepts).',
-      'Proof of existing disability benefits, pregnancy, caregiving or school/work hours.',
-      'A written request telling the agency to check records it already has first.',
+      'A signed provider note or medical exemption form (check which signers the rule accepts).',
+      'Proof of disability benefits, pregnancy, caregiving, or school and work hours.',
+      'A short note asking the office to check records it already has first.',
     ],
-    agencyDuty: 'Federal SNAP and Medicaid rules list minimum acceptable signers and exempt groups. An agency form may not add stricter requirements beyond its rule without proper authority.',
+    agencyDuty: 'Federal SNAP and Medicaid rules set the minimum signers and exempt groups. An agency form cannot add stricter limits beyond its rule without proper authority.',
     threeSteps: [
-      'Use the Medical Exemption Form Checker to compare your form against the federal minimum.',
-      'Collect a short signed statement from an accepted signer or point to agency records already on file.',
-      'Request a fair hearing before the deadline on your notice if benefits are scheduled to stop.',
+      'Use the Medical Exemption Form Checker to compare your form with the federal minimum.',
+      'Get a short signed note from an accepted signer or point to records already on file.',
+      'Ask for a fair hearing before the notice deadline if your benefits will stop.',
     ],
     sourceKeys: ['snapVerification', 'medicaidVerification', 'snapFairHearing'],
     formCheckerLink: true,
@@ -220,18 +220,18 @@ export const DENIAL_REASONS: DenialReason[] = [
   {
     id: 'other-or-math-error',
     label: 'Other reason or benefit math error',
-    summary: 'You disagree with the agency decision, income math, household size or another finding.',
+    summary: 'You disagree with the decision, income math, household size, or another item.',
     programs: ['snap', 'medicaid'],
     acceptableProofs: [
-      'A copy of the notice showing the income, expenses and household members the office used.',
-      'Pay stubs, bills or household notes that correct any wrong figure on the notice.',
-      'A short written explanation listing which line looks wrong and why.',
+      'A copy of the notice showing the income, costs, and household members the office used.',
+      'Pay stubs, bills, or household notes that correct any wrong number.',
+      'A short note listing which line looks wrong and why.',
     ],
-    agencyDuty: 'You can ask for a fair hearing on any agency action or loss of benefits within 90 days in SNAP (or at any time during a certification period to dispute your current benefit amount) and within the State window up to 90 days in Medicaid.',
+    agencyDuty: 'You can ask for a fair hearing on any action or loss of benefits within 90 days in SNAP, or any time in your benefit period if you think your monthly amount is wrong. In Medicaid, check your State\'s deadline (up to 90 days).',
     threeSteps: [
-      'Compare every number on the notice against your pay stubs, rent bill and household members.',
-      'Write down each difference clearly in a one-page note and attach matching proof.',
-      'File a fair hearing request before the deadline and keep a dated receipt.',
+      'Check every number on the notice against your pay stubs, rent bill, and household list.',
+      'Write down each mistake on one page and attach matching proof.',
+      'Ask for a fair hearing before the deadline and keep a dated receipt.',
     ],
     sourceKeys: ['snapFairHearing', 'medicaidHearingRequest'],
   },
@@ -298,19 +298,19 @@ export function calculateDeadlines(input: DeadlineInput): DeadlineResult {
       const snapAdvanceFloor = rollWeekendToMonday(addDaysIso(input.noticeDateIso, 10));
       const days = daysFromToday(snapAdvanceFloor.dateIso);
       const laterEffectiveNote = hasCustomEffective && effectiveDateIso > snapAdvanceFloor.dateIso
-        ? ` Even though your notice lists an effective date of ${writtenDate(effectiveDateIso)}, 7 CFR 273.15(k)(1) ties SNAP continuation to the advance notice period (often 10 days from mailing). Check the exact appeal date printed on your notice.`
+        ? ` Even though your notice lists a start date of ${writtenDate(effectiveDateIso)}, 7 CFR 273.15(k)(1) ties SNAP continuation to the advance notice period (often 10 days from mailing). Check the exact appeal date printed on your notice.`
         : '';
       const rolledNote = snapAdvanceFloor.rolledFromIso
-        ? ` Rolled forward from weekend date ${writtenDate(snapAdvanceFloor.rolledFromIso)} under 7 CFR 273.13(a)(1).`
+        ? ` Moved forward from weekend date ${writtenDate(snapAdvanceFloor.rolledFromIso)} under 7 CFR 273.13(a)(1).`
         : '';
       items.push({
         id: 'snap-aid-paid-pending',
         program: 'SNAP',
-        title: 'Keep SNAP while waiting (aid paid pending)',
+        title: 'Keep SNAP during your appeal',
         dateIso: snapAdvanceFloor.dateIso,
         daysLeft: days,
         urgent: days !== null ? days <= 10 : true,
-        detail: `Ask for a fair hearing on or before this date to keep your current SNAP amount until the hearing decision, as long as your certification period has not expired. If the agency wins, you may have to repay benefits received while waiting (7 CFR 273.15(k)(1)).${rolledNote}${laterEffectiveNote}`,
+        detail: `Ask for a fair hearing on or before this date to keep your current SNAP amount until the hearing decision, as long as your benefit period has not run out. If the agency wins, you may have to repay extra benefits you got while waiting (7 CFR 273.15(k)(1)).${rolledNote}${laterEffectiveNote}`,
         sourceKeys: ['snapAdvanceNotice', 'snapFairHearing'],
       });
     }
@@ -328,7 +328,7 @@ export function calculateDeadlines(input: DeadlineInput): DeadlineResult {
           dateIso: reopenIso,
           daysLeft: days,
           urgent: days !== null ? days <= 14 : false,
-          detail: `If you turn in missing items (or finish a missed interview) by this date (60 days after your application date, ${writtenDate(baseApp)}), the office must reopen your case without requiring a new application. Check whether your State holds pending applications for only 30 days after requesting proof.`,
+          detail: `If you turn in missing items (or finish a missed interview) by this date (60 days after your application date, ${writtenDate(baseApp)}), the office must reopen your case with no new application. Check whether your State holds pending applications for only 30 days after asking for proof.`,
           sourceKeys: ['snapReopen'],
         });
       } else {
@@ -339,7 +339,7 @@ export function calculateDeadlines(input: DeadlineInput): DeadlineResult {
           dateIso: null,
           daysLeft: null,
           urgent: false,
-          detail: 'Enter your SNAP application date above to calculate this deadline. Under 7 CFR 273.2(h), the 60-day reopen window runs from the date you applied, not the date on the denial notice.',
+          detail: 'Enter your SNAP application date above to find this deadline. Under 7 CFR 273.2(h), the 60-day reopen window starts on your application date, not the date on the denial letter.',
           sourceKeys: ['snapReopen'],
         });
       }
@@ -354,7 +354,7 @@ export function calculateDeadlines(input: DeadlineInput): DeadlineResult {
       dateIso: snapHearingIso,
       daysLeft: snapHearingDays,
       urgent: snapHearingDays !== null ? snapHearingDays <= 14 : false,
-      detail: 'Federal rules give you 90 days from the action or loss of benefits to ask for a fair hearing. You may also request a hearing at any time during a certification period to dispute your current benefit amount.',
+      detail: 'Federal rules give you 90 days from the action or loss of benefits to ask for a fair hearing. You can also ask for a hearing at any time during a benefit period to question your current amount.',
       sourceKeys: ['snapFairHearing'],
     });
   }
@@ -370,7 +370,7 @@ export function calculateDeadlines(input: DeadlineInput): DeadlineResult {
         dateIso: maintainIso,
         daysLeft: maintainDays,
         urgent: maintainDays !== null ? maintainDays <= 10 : true,
-        detail: 'Request a fair hearing before the effective date of action so the agency maintains coverage until a hearing decision is issued (exceptions apply under 42 CFR 431.230). If the agency wins, it may recover the cost of services received during the hearing period (42 CFR 431.230(b)).',
+        detail: 'Ask for a fair hearing before the start date on your notice so the agency keeps your coverage until it decides the hearing (exceptions apply under 42 CFR 431.230). If the agency wins, it may recover the cost of care you got during the wait (42 CFR 431.230(b)).',
         sourceKeys: ['medicaidAdvanceNotice', 'medicaidMaintain'],
       });
 
@@ -379,11 +379,11 @@ export function calculateDeadlines(input: DeadlineInput): DeadlineResult {
       items.push({
         id: 'medicaid-reinstate',
         program: 'Medicaid',
-        title: 'Optional 10-day post-action reinstatement request',
+        title: 'Optional 10-day request to restart coverage',
         dateIso: reinstateIso,
         daysLeft: reinstateDays,
         urgent: reinstateDays !== null ? reinstateDays <= 10 : false,
-        detail: 'Under 42 CFR 431.231, the agency may reinstate coverage pending the hearing if you ask within 10 days after the effective date of action.',
+        detail: 'Under 42 CFR 431.231, the agency may restart coverage while you wait for the hearing if you ask within 10 days after the start date on your notice.',
         sourceKeys: ['medicaidReinstate'],
       });
     }
@@ -398,7 +398,7 @@ export function calculateDeadlines(input: DeadlineInput): DeadlineResult {
         dateIso: reconIso,
         daysLeft: reconDays,
         urgent: reconDays !== null ? reconDays <= 14 : false,
-        detail: 'For MAGI Medicaid, if you submit the missing renewal form or proof within 90 days after termination (longer in some States), the agency must reconsider your eligibility without requiring a new application (optional for non-MAGI Medicaid under 42 CFR 435.916(b)).',
+        detail: 'For Modified Adjusted Gross Income (MAGI) Medicaid, if you send the missing renewal form or proof within 90 days after benefits end (longer in some States), the agency must recheck if you qualify with no new application (optional for non-MAGI Medicaid under 42 CFR 435.916(b)).',
         sourceKeys: ['medicaidRenewal'],
       });
     }
@@ -412,18 +412,18 @@ export function calculateDeadlines(input: DeadlineInput): DeadlineResult {
       dateIso: medicaidHearingIso,
       daysLeft: medicaidHearingDays,
       urgent: medicaidHearingDays !== null ? medicaidHearingDays <= 14 : false,
-      detail: 'Federal rules allow up to 90 days from the date the notice is mailed. Important: some States set a shorter window (such as 30 or 60 days), so always follow the exact deadline printed on your notice.',
+      detail: 'Federal rules allow up to 90 days from the date the agency mailed the notice. Some States set a shorter window (such as 30 or 60 days), so follow the exact deadline printed on your notice.',
       sourceKeys: ['medicaidHearingRequest'],
     });
   }
 
   const referenceNotes: string[] = [];
   if (includeSnap) {
-    referenceNotes.push('You can request a SNAP fair hearing orally (by phone or in person) or in writing; you do not have to wait to mail a letter to protect a deadline (7 CFR 273.15(h)).');
-    referenceNotes.push('SNAP agencies must hold the hearing, issue a decision and notify you within 60 days of receiving your request; any benefit increase must reach your EBT account within 10 days of the decision (7 CFR 273.15(c)(1)).');
+    referenceNotes.push('You can ask for a SNAP fair hearing out loud (by phone or in person) or in writing. You do not need to wait to mail a letter to meet a deadline (7 CFR 273.15(h)).');
+    referenceNotes.push('SNAP agencies must hold the hearing, decide, and tell you within 60 days after you ask. Any benefit increase must hit your EBT account within 10 days of the decision (7 CFR 273.15(c)(1)).');
   }
   if (includeMedicaid) {
-    referenceNotes.push('Medicaid agencies must ordinarily take final administrative action within 90 days of receiving a fair hearing request, or within 3 working days for expedited health needs (42 CFR 431.244(f)).');
+    referenceNotes.push('Medicaid agencies must usually give a final decision within 90 days after you ask for a fair hearing, or within 3 working days for urgent health needs (42 CFR 431.244(f)).');
   }
 
   return {
@@ -453,23 +453,23 @@ export function buildHearingRequestLines(input: HearingLetterInput): {
   const reason = DENIAL_REASONS.find((item) => item.id === input.reasonId) ?? DENIAL_REASONS[0];
   const actionLabel =
     input.actionType === 'application-denial'
-      ? 'denial of my application'
+      ? 'decision to deny my application'
       : input.actionType === 'renewal-termination'
-        ? 'termination at renewal'
-        : 'proposed reduction or termination of benefits';
+        ? 'cutoff at renewal'
+        : 'plan to cut or end my benefits';
 
   const paragraphs = [
-    `I am requesting a fair hearing regarding the ${actionLabel} for ${programName} described in the notice dated ${writtenDate(input.noticeDateIso)}${input.actionType !== 'application-denial' ? ` (effective date listed: ${writtenDate(input.effectiveDateIso)})` : ''}.`,
-    `Reason for this request: ${reason.label}. I am submitting or requesting review of the relevant documents and asking the agency to explain the exact rule and figures used in its decision.`,
+    `I am asking for a fair hearing about the ${actionLabel} for ${programName} from the notice dated ${writtenDate(input.noticeDateIso)}${input.actionType !== 'application-denial' ? ` (start date listed: ${writtenDate(input.effectiveDateIso)})` : ''}.`,
+    `Reason for this request: ${reason.label}. I am sending or asking you to review the needed papers. Please explain the exact rule and numbers you used in your decision.`,
   ];
 
   if (input.requestContinuation && canRequestContinuation(input.program, input.actionType)) {
     if (input.program === 'both' && input.actionType === 'renewal-termination') {
       paragraphs.push(
-        'Continuation of Medicaid coverage: Because I am making this request before the effective date, please keep my Medicaid coverage active until a fair hearing decision is issued (42 CFR 431.230).',
+        'Keep Medicaid active: Because I am asking before the start date, please keep my Medicaid coverage active until you decide the fair hearing (42 CFR 431.230).',
       );
       paragraphs.push(
-        'SNAP recertification: If my timely SNAP recertification was delayed by agency fault, please continue processing it and issue a full month allotment once eligible (7 CFR 273.14(e)).',
+        'SNAP renewal: If the agency delayed my on-time SNAP renewal, please finish it and pay a full month of benefits once eligible (7 CFR 273.14(e)).',
       );
     } else {
       const cites = input.program === 'snap'
@@ -478,18 +478,18 @@ export function buildHearingRequestLines(input: HearingLetterInput): {
           ? '42 CFR 431.230'
           : '7 CFR 273.15(k)(1) and 42 CFR 431.230';
       paragraphs.push(
-        `Continuation of benefits: Because I am making this request on time, please continue my ${programName} benefits at the current level until a fair hearing decision is issued (${cites}).`,
+        `Keep benefits active: Because I am asking on time, please keep my ${programName} benefits at the current level until you decide the fair hearing (${cites}).`,
       );
     }
   } else if (input.program === 'snap' && input.actionType === 'renewal-termination') {
     paragraphs.push(
-      'SNAP recertification: If my timely SNAP recertification was delayed by agency fault, please continue processing it and issue a full month allotment once eligible (7 CFR 273.14(e)).',
+      'SNAP renewal: If the agency delayed my on-time SNAP renewal, please finish it and pay a full month of benefits once eligible (7 CFR 273.14(e)).',
     );
   }
 
   paragraphs.push(
-    'Please send me written confirmation that you received this hearing request, the scheduled date and time, and a free copy of the case file and documents the agency plans to use at the hearing.',
-    'Please note any language interpretation, disability accommodation or phone hearing option below before submitting this request.',
+    'Please send me written proof that you got this request, the hearing date and time, and a free copy of the case file and papers you plan to use at the hearing.',
+    'Please note any language interpretation, disability help, or phone hearing option below before you send this request.',
   );
 
   const subject = `Request for Fair Hearing - ${programName}`;
@@ -503,7 +503,7 @@ export function buildHearingRequestLines(input: HearingLetterInput): {
     '',
     ...paragraphs,
     '',
-    'Interpretation or accommodation needed: ________________________',
+    'Interpretation or disability help needed: ______________________',
     '',
     'Signature: _________________________   Date: ___________________',
   ].join('\n');

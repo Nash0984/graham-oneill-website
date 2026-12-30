@@ -36,7 +36,7 @@ function Recording({ id, title, first = false }: { id: string; title: string; fi
       captionId={`qc-video-${id}`}
       caption={(
         <>
-          <strong>{title}.</strong> A voice explains each step, and the captions are part of the picture. A written transcript is linked below.
+          <strong>{title}.</strong> A voice explains each step, with captions on screen. Read the transcript below.
         </>
       )}
     />

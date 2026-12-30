@@ -5,7 +5,7 @@ import { EMAIL } from '@/data/site';
 const SECTIONS = [
   { id: 'standard', label: 'The standard' },
   { id: 'known-problems', label: 'Known problems' },
-  { id: 'how-it-was-tested', label: 'How it was tested' },
+  { id: 'how-it-was-tested', label: 'How I tested the site' },
   { id: 'what-the-site-needs', label: 'What the site needs' },
   { id: 'report-a-problem', label: 'Report a problem' },
 ] as const;
@@ -21,7 +21,7 @@ export default function AccessibilityStatement() {
           text. If something here doesn't work for you, <a href={`mailto:${EMAIL}`}>email me</a> and I'll work to fix it.
         </>
       }
-      updated={{ iso: '2026-12-29', words: 'December 29, 2026' }}
+      updated={{ iso: '2026-12-30', words: 'December 30, 2026' }}
       sections={SECTIONS}
       testId="nav-accessibility-index"
     >
@@ -49,19 +49,19 @@ export default function AccessibilityStatement() {
         checks didn't cover.
       </p>
 
-      <h2 id="how-it-was-tested">How it was tested</h2>
+      <h2 id="how-it-was-tested">How I tested the site</h2>
       <ul>
         <li>
           <strong>Automated check:</strong> axe-core, a testing tool, found no errors on 12 pages at phone and desktop
-          width on November 30, 2026. The site now has 30 pages, and that check hasn't been repeated on every page.
+          width on November 30, 2026. The site now has 31 pages, and I haven't run that check on every page yet.
         </li>
         <li>
           <strong>Every update:</strong> automated tests check keyboard use across the menu, the skip link, the glossary,
-          the form checker and the newer browser tools, and check keyboard focus outlines on all 7 tool pages before a
-          change can go live.
+          the form checker and the newer browser tools, and check keyboard focus outlines on all 6 interactive tool pages
+          before a change can go live.
         </li>
         <li>
-          <strong>By hand:</strong> pages were read with a keyboard, at phone width and at desktop width, on December
+          <strong>By hand:</strong> I read pages with a keyboard, at phone width and at desktop width, on December
           25, 2026.
         </li>
         <li>
@@ -70,14 +70,14 @@ export default function AccessibilityStatement() {
           words as text you can read.
         </li>
         <li>
-          <strong>Not tested:</strong> the site hasn't been tested with a screen reader or in Safari yet.
+          <strong>Not tested:</strong> I haven't tested the site with a screen reader or in Safari yet.
         </li>
       </ul>
 
       <h2 id="what-the-site-needs">What the site needs</h2>
       <p>
-        The site was tested in Chrome. The 23 reading and directory pages are built as static HTML and can be read with
-        JavaScript turned off; the 7 interactive browser tools need JavaScript turned on. If your device is set to reduce
+        I tested the site in Chrome. The 25 reading and directory pages ship as static HTML and work with
+        JavaScript turned off; the 6 interactive browser tools need JavaScript turned on. If your device is set to reduce
         motion, the site turns its animations off.
       </p>
 

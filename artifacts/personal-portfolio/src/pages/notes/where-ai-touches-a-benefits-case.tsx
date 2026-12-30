@@ -21,8 +21,8 @@ const STAGES = [
     'Runs wage, benefit and immigration matches',
     'Reads pay stubs and matches documents to required items',
     <>
-      Data first. A person is asked only for what data can't confirm, and a data match that counts as unverified
-      is checked before any denial or cut (<Cite href={cfr7('273.2', '(f)(5)(i)')}>7 CFR 273.2(f)(5)(i)</Cite> and{' '}
+      Data first. Ask a person only for what data can't confirm, and check any unverified data match before denying
+      or cutting aid (<Cite href={cfr7('273.2', '(f)(5)(i)')}>7 CFR 273.2(f)(5)(i)</Cite> and{' '}
       <Cite href={cfr7('273.2', '(f)(9)(iv)')}>(f)(9)(iv)</Cite>, <Cite href={cfr42('435.952', '(c)')}>42 CFR 435.952(c)</Cite>).
     </>,
   ],
@@ -68,7 +68,7 @@ const STAGES = [
     'Keeps the case history',
     'Assembles the record and the steps behind the decision',
     <>
-      Benefits continue while a timely hearing is pending. Every step the tool took is logged so it can be shown
+      Benefits continue while a timely hearing is pending. Log every step the tool took so the agency can show it
       at the hearing (<Cite href={cfr7('273.15', '(k)(1)')}>7 CFR 273.15(k)(1)</Cite>,{' '}
       <Cite href={cfr42('431.230', '(a)')}>42 CFR 431.230(a)</Cite>,{' '}
       <Cite href={SOURCES.fnsAutomation}>FNS automation guidance</Cite>).
@@ -81,8 +81,8 @@ const STAGES = [
     'Draws the review sample',
     'Flags cases likely to hold an error',
     <>
-      A reviewer accepts or rejects each flag and writes the reason. Flag rates are compared across groups. Extra
-      proof can be required only for the whole caseload, never for flagged households
+      A reviewer accepts or rejects each flag and writes the reason. Compare flag rates across groups. Agencies can
+      require extra proof only for the whole caseload, never for flagged households
       (<Cite href={cfr7('273.2', '(f)(3)')}>7 CFR 273.2(f)(3)</Cite>, <Cite href={cfr29('1607.4', '(D)')}>29 CFR 1607.4(D)</Cite>).
     </>,
   ],
@@ -109,7 +109,7 @@ export default function WhereAiTouchesABenefitsCase() {
         <Cite href={cfr7('273.14')}>7 CFR 273.14, recertification</Cite>,
         <Cite href={cfr7('273.15')}>7 CFR 273.15, fair hearings</Cite>,
         <Cite href={cfr42('435.916')}>42 CFR 435.916, Medicaid renewals</Cite>,
-        <Cite href={cfr42('435.952')}>42 CFR 435.952, use of information and requests for documentation</Cite>,
+        <Cite href={cfr42('435.952')}>42 CFR 435.952, use of information and asking for papers</Cite>,
         <><Cite href={cfr42('431.211')}>42 CFR 431.211</Cite> and <Cite href={cfr42('431.230')}>431.230</Cite>, Medicaid notice and hearings</>,
         <Cite href={cfr29('1607.4')}>29 CFR 1607.4, adverse impact</Cite>,
         <Cite href={SOURCES.fnsAutomation}>FNS, Use of Advanced Automation in SNAP (revised February 24, 2025)</Cite>,

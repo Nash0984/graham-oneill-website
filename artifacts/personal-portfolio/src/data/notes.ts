@@ -38,7 +38,7 @@ export const NOTES = [
     slug: 'five-questions-before-an-ai-tool-touches-a-benefits-case',
     title: 'Evaluation Criteria for AI Tools in Eligibility Work',
     kind: 'Essay',
-    summary: 'Five criteria I use to judge any AI tool before it goes near an eligibility decision.',
+    summary: 'Five tests I use for any AI tool before it touches a benefit case.',
     // The questions come from the five requirements in my October 2026 city AI standard, collected in Drive on
     // November 5, 2026 ("Government AI standards master document").
     basedOn: { date: 'October 2026', material: 'my notes on what a city AI standard should require' },
@@ -47,7 +47,7 @@ export const NOTES = [
     slug: 'missing-is-not-no',
     title: 'Treatment of Missing Data in Medicaid and SNAP Eligibility',
     kind: 'Explainer',
-    summary: 'Why a missing record says nothing about whether someone qualifies, and the design rule I build to.',
+    summary: 'Why a blank record does not mean someone fails Medicaid or SNAP rules, and the rule I use to build benefit systems.',
     // The design rule (no adverse action on a tool's say alone; no answer without a source) is from the AI Policy
     // Accuracy Standard, December 2025. The CMS rule it discusses came out June 3, 2026.
     basedOn: { date: 'December 2025', material: 'the AI Policy Accuracy Standard I drafted' },
@@ -102,35 +102,35 @@ export const NOTES = [
     slug: 'international-lessons-on-benefits-ai-and-data-security',
     title: 'International Lessons on Benefits, AI and Data Security',
     kind: 'Field note',
-    summary: 'Four lessons from Estonia, Singapore, South Korea, Canada and others, read against the December 2026 attack on Kansas unemployment records, with a US step for each.',
+    summary: 'Four lessons from Estonia, Singapore, South Korea and Canada after the December 2026 Kansas attack, with one step for US benefits offices.',
     basedOn: { date: 'December 2026', material: 'my research on benefits, AI and security in other countries' },
   },
   {
     slug: 'ai-oversight-and-review-capacity-in-tax-filing',
     title: 'AI Oversight and Review Capacity in Tax Filing',
     kind: 'Essay',
-    summary: 'Why scaling automated refund holds while IRS review queues shrink harms eligible filers, and three preconditions before expanding compliance AI.',
+    summary: 'Why scaling automated IRS refund holds while review staff shrink hurts eligible filers, and three checks to build before expanding audit AI.',
     basedOn: { date: 'December 2026', material: 'my review of public IRS, GAO, TIGTA, IRSAC and ETAAC oversight reports' },
   },
   {
     slug: 'snap-cost-shifts-sampling-noise-and-asset-tests',
     title: 'SNAP Cost Shifts, Sampling Noise and Asset Tests',
     kind: 'Research note',
-    summary: 'How P.L. 119-21 and H.R. 11270 shift SNAP costs to agencies, how QC sampling noise and agency errors work, and why ending BBCE can raise error rates.',
+    summary: 'How P.L. 119-21 and H.R. 11270 shift SNAP costs to agencies, how sample error swings work, and why adding back asset tests can raise error rates.',
     basedOn: { date: 'December 2026', material: 'my 53-jurisdiction SNAP payment error rate and verification study' },
   },
   {
     slug: 'snap-paperwork-and-fair-hearing-rights',
     title: 'SNAP Paperwork and Fair Hearing Rights',
     kind: 'Explainer',
-    summary: 'A plain-language guide to which papers a SNAP office must verify, what to do if you cannot get a document, and how to request a fair hearing within 90 days.',
+    summary: 'A plain-language guide to what papers a SNAP office must check, what to do if you cannot get a paper, and how to ask for a fair hearing in 90 days.',
     basedOn: { date: 'December 2026', material: 'a plain-language resident guide to SNAP verification rules and fair hearing rights' },
   },
   {
     slug: 'cross-program-screening-inside-tax-privacy-rules',
     title: 'Cross-Program Screening Inside Tax Privacy Rules',
     kind: 'Research note',
-    summary: 'Why tax privacy walls hold, what automated matching and one-way outreach deliver inside them, and four boundary controls in software.',
+    summary: 'Why tax privacy rules require a wall, what automatic matching and one-way SNAP texts do inside it, and four software rules at the boundary.',
     basedOn: {
       date: 'December 2026',
       material: 'my review of tax privacy law, 51-jurisdiction renewal data, SNAP outreach and boundary software controls',
@@ -140,7 +140,7 @@ export const NOTES = [
     slug: 'screen-inside-the-wall-consent-at-the-handoff',
     title: 'Screen Inside the Wall, Consent at the Handoff',
     kind: 'Policy note',
-    summary: 'How T.D. 10056 and T.D. 10064 draw the privacy boundary between screening and claiming, and three places agencies can stage pre-screened benefit offers.',
+    summary: 'How T.D. 10056 and T.D. 10064 draw the privacy line between screening and applying, and three places agencies can offer pre-screened benefits.',
     basedOn: {
       date: 'December 2026',
       material: 'my review of T.D. 10056, T.D. 10064 and cross-program privacy rules',

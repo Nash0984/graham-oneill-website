@@ -39,7 +39,7 @@ function Recording({ video, first, root, prefix, width, height }: Pick<VideoSeri
       captionId={`${prefix}-video-${id}`}
       caption={(
         <>
-          <strong>{title}.</strong> The video has no sound. Scene descriptions are enabled in the player; a plain-text transcript is linked below.
+          <strong>{title}.</strong> No sound. Turn on scene descriptions in the player, or read the plain-text transcript below.
         </>
       )}
     />
