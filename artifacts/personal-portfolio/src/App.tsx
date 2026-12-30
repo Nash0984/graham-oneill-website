@@ -60,6 +60,7 @@ const ElectronicTaxAdministrationAndFedStateData = lazyPage(() => import('@/page
 const AiOversightAndReviewCapacityInTaxFiling = lazyPage(() => import('@/pages/notes/ai-oversight-and-review-capacity-in-tax-filing'));
 const SnapCostShiftsSamplingNoiseAndAssetTests = lazyPage(() => import('@/pages/notes/snap-cost-shifts-sampling-noise-and-asset-tests'));
 const SnapPaperworkAndFairHearingRights = lazyPage(() => import('@/pages/notes/snap-paperwork-and-fair-hearing-rights'));
+const CrossProgramScreeningInsideTaxPrivacyRules = lazyPage(() => import('@/pages/notes/cross-program-screening-inside-tax-privacy-rules'));
 
 type PublicPath = keyof typeof PORTFOLIO_METADATA.pages;
 
@@ -109,6 +110,7 @@ const pages: Record<PublicPath, PreloadablePage> = {
   '/notes/ai-oversight-and-review-capacity-in-tax-filing': AiOversightAndReviewCapacityInTaxFiling,
   '/notes/snap-cost-shifts-sampling-noise-and-asset-tests': SnapCostShiftsSamplingNoiseAndAssetTests,
   '/notes/snap-paperwork-and-fair-hearing-rights': SnapPaperworkAndFairHearingRights,
+  '/notes/cross-program-screening-inside-tax-privacy-rules': CrossProgramScreeningInsideTaxPrivacyRules,
   '/publications': Publications,
   '/resume': Resume,
   '/contact': Contact,
