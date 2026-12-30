@@ -339,30 +339,30 @@ export default function TaxRefundAssetShield() {
                 <div className="shield-stat">
                   <dt>Raw bank and cash balance</dt>
                   <dd data-testid="text-shield-raw-balance">{money(evaluation.totalBalanceCents)}</dd>
-                  <span className="shield-stat-note">
+                  <dd className="shield-stat-note">
                     {money(evaluation.otherResourcesCents)} other + {money(evaluation.unspentRefundCents)} unspent refund
-                  </span>
+                  </dd>
                 </div>
                 <div className="shield-stat shield-stat-protected">
                   <dt>Countable during 12-month shield</dt>
                   <dd data-testid="text-shield-countable">{money(evaluation.countableDuringShieldCents)}</dd>
-                  <span className="shield-stat-note">
+                  <dd className="shield-stat-note">
                     {money(evaluation.unspentRefundCents)} refund excluded under 26 U.S.C. 6409
-                  </span>
+                  </dd>
                 </div>
                 <div className="shield-stat shield-stat-protected">
                   <dt>SSI shield ends (last excluded day)</dt>
                   <dd data-testid="text-shield-end-date">{writtenDate(evaluation.window.shieldEndIso)}</dd>
-                  <span className="shield-stat-note">
+                  <dd className="shield-stat-note">
                     Counts {writtenDate(evaluation.window.firstCountableDateIso)} (POMS SI 01130.676)
-                  </span>
+                  </dd>
                 </div>
                 <div className="shield-stat">
                   <dt>12-month receipt anniversary</dt>
                   <dd data-testid="text-shield-anniversary-date">{writtenDate(evaluation.window.anniversaryEndIso)}</dd>
-                  <span className="shield-stat-note">
+                  <dd className="shield-stat-note">
                     Conservative cutoff for mid-month SNAP/TANF checks
-                  </span>
+                  </dd>
                 </div>
               </dl>
 
