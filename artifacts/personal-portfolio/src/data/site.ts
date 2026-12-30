@@ -62,14 +62,14 @@ export const META = {
       'Check how 26 U.S.C. 6409 excludes a federal tax refund from SNAP, SSI, Medicaid and TANF asset limits for 12 months, and print an exclusion summary.',
   },
   benefitCliffExplorer: {
-    title: 'Hourly Raise and Extra-Shift Benefit Cliff Explorer',
+    title: 'Pay Raise and Benefit Change Calculator',
     description:
-      'Compare an hourly raise or extra shift against SNAP, federal tax credits and state EITC using pinned federal and jurisdiction rules right in the browser.',
+      'SNAP and tax credits only (excludes Medicaid and child care): compare an hourly raise or extra shift against SNAP, federal tax credits and state EITC.',
   },
   denialCureAndHearing: {
-    title: 'SNAP and Medicaid Denial Cure and Hearing Calculator',
+    title: 'SNAP and Medicaid Denial and Hearing Deadlines',
     description:
-      'Calculate SNAP and Medicaid aid-paid-pending, reconsideration and 90-day fair hearing deadlines, find documents to cure a denial and print a request.',
+      'Calculate SNAP and Medicaid aid-paid-pending, reopening and 90-day fair hearing deadlines, find alternative proof for common denials and print a request.',
   },
   sourceChanges: {
     title: 'Source changes',
@@ -199,7 +199,6 @@ export const PORTFOLIO_METADATA = {
     '/tools/benefits-by-immigration-status': { ...withSiteTitle(META.benefitsByImmigrationStatus), renderMode: 'interactive' },
     '/tools/medical-exemption-form-checker': { ...withSiteTitle(META.medicalExemptionFormChecker), renderMode: 'interactive' },
     '/tools/plain-language-public-benefits-glossary': { ...withSiteTitle(META.plainLanguagePublicBenefitsGlossary), renderMode: 'interactive' },
-    '/tools/tax-refund-asset-shield': { ...withSiteTitle(META.taxRefundAssetShield), renderMode: 'interactive' },
     '/tools/benefit-cliff-explorer': { ...withSiteTitle(META.benefitCliffExplorer), renderMode: 'interactive' },
     '/tools/denial-cure-and-fair-hearing-calculator': { ...withSiteTitle(META.denialCureAndHearing), renderMode: 'interactive' },
     '/tools/source-changes': withSiteTitle(META.sourceChanges),

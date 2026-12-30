@@ -54,23 +54,11 @@ const TOOLS: Tool[] = [
     href: '/tools/tax-credits-and-benefits-screening',
     action: 'Open the intake',
     testId: 'link-tool-tax-credits-run',
-    answers: 'Estimates a family\'s federal refund and any earned income tax credit where they live. The same answers then check SNAP, Medicaid and CHIP, WIC, LIHEAP, school meals, Summer EBT and TANF.',
+    answers: 'Estimates a family\'s federal refund and any earned income tax credit where they live. The same answers then check SNAP, Medicaid and CHIP, WIC, LIHEAP, school meals, Summer EBT and TANF, and include the 12-month federal tax refund asset exclusion check (26 U.S.C. 6409).',
     purpose: 'Adds up the year in dollars and prints a plan the family takes home. The taxpayer chooses which checks may use tax information and what a referral may share.',
     forWhom: 'Free tax-site teams and benefits outreach partners',
     where: IN_BROWSER,
     more: <ToolRowVideo video={TOOL_VIDEOS['tax-credits-and-benefits-screening']} name={META.taxCreditsAndBenefitsScreening.title} />,
-  },
-  {
-    id: 'tool-refund-asset-shield',
-    name: META.taxRefundAssetShield.title,
-    group: 'tax-income',
-    href: '/tools/tax-refund-asset-shield',
-    action: 'Check refund dates',
-    testId: 'link-tool-refund-asset-shield-run',
-    answers: 'Shows how 26 U.S.C. 6409 excludes a federal tax refund from income in the month received and from countable assets for 12 months (12 full calendar months after receipt for SSI) across SNAP, SSI, Medicaid and TANF.',
-    purpose: 'Separates a protected refund from regular savings on paper so families and caseworkers can verify the exclusion dates and keep benefits active.',
-    forWhom: 'Free tax-site teams, households receiving refunds, navigators and caseworkers',
-    where: IN_BROWSER,
   },
   {
     id: 'tool-benefit-cliff-explorer',
@@ -79,8 +67,8 @@ const TOOLS: Tool[] = [
     href: '/tools/benefit-cliff-explorer',
     action: 'Compare a pay change',
     testId: 'link-tool-benefit-cliff-explorer-run',
-    answers: 'Quick hourly wage and shift check without a full tax intake. Compares a current wage and schedule against a proposed raise or extra shift using pinned SNAP, federal tax credit, state EITC and 7.65% payroll tax rules across 50 States and DC. Leaves out Medicaid and child care subsidies.',
-    purpose: 'Replaces guesswork about losing benefits with exact dollar changes, marginal retention per $100 earned and the wage where SNAP stops.',
+    answers: 'SNAP and tax credits only (excludes Medicaid and child care). Quick hourly wage and shift check without a full tax intake. Compares a current wage and schedule against a proposed raise or extra shift using pinned SNAP, federal tax credit, state EITC and 7.65% payroll tax rules across 50 States and DC.',
+    purpose: 'Replaces guesswork about losing SNAP or tax credits with exact dollar changes, marginal retention per $100 earned and the wage where SNAP stops.',
     forWhom: 'Workers weighing extra shifts, benefits navigators, workforce coaches and policy staff',
     where: IN_BROWSER,
   },
@@ -300,7 +288,6 @@ const TOOLS: Tool[] = [
 const READING = new Map<string, Reading[]>([
   ['tool-screening', [readingFor('test-cases-for-missing-wages-in-snap-and-medicaid'), APS_GUIDE.verifyFromData]],
   ['tool-form-checker', [readingFor('missing-is-not-no'), APS_GUIDE.verifyFromData]],
-  ['tool-refund-asset-shield', [readingFor('filing-season-2027-and-td-10064'), readingFor('snap-cost-shifts-sampling-noise-and-asset-tests')]],
   ['tool-benefit-cliff-explorer', [readingFor('test-cases-for-missing-wages-in-snap-and-medicaid'), readingFor('did-the-error-rate-move-or-did-the-ruler')]],
   ['tool-immigration-status', [readingFor('filing-season-2027-and-td-10064'), APS_GUIDE.prworaReadiness]],
   ['tool-denial-cure-hearing', [readingFor('missing-is-not-no'), readingFor('snap-paperwork-and-fair-hearing-rights'), APS_GUIDE.verifyFromData]],
@@ -402,6 +389,11 @@ export default function Tools() {
           changes</Link> lists each change to those sources.
         </p>
         <p>
+          How the three multi-program systems differ: <strong>Tax Help and Benefits in One Visit</strong> is a browser-only
+          VITA intake, <strong>Tax and Benefits Policy Navigator</strong> is a 40-program policy lookup with an API,
+          and <strong>Community Partner Reporting System</strong> demonstrates signed work-hour reporting between partners and agencies.
+        </p>
+        <p>
           Building a tool of your own? The <Link href="/tools/rules-api-guide" data-testid="link-rules-api-guide">rules API
           guide</Link> shows how software can read the same dated rules several of these tools use.
         </p>
@@ -416,8 +408,8 @@ export default function Tools() {
         <ul className="tools-list" aria-label="Eligibility, forms, notices and appeals">
           {eligibilityAppealsTools.map(renderTool)}
         </ul>
-        <p className="eyebrow tools-group-head tools-group-head-next">Other systems and walkthroughs</p>
-        <ul className="tools-list" aria-label="Other systems and walkthroughs">
+        <p className="eyebrow tools-group-head tools-group-head-next">Reference systems and walkthroughs (not for real cases)</p>
+        <ul className="tools-list" aria-label="Reference systems and walkthroughs">
           {separateTools.map(renderTool)}
         </ul>
         <p className="tools-blueprint">

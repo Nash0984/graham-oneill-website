@@ -285,7 +285,7 @@ export default function DecodeNoticeTab({
                   ? '¿Necesita calcular fechas límite para apelar o mantener beneficios? '
                   : 'Need to calculate appeal and aid-paid-pending deadlines? '}
                 <Link href="/tools/denial-cure-and-fair-hearing-calculator">
-                  {isEs ? 'Abrir la Calculadora de Subsanación y Audiencia Imparcial de SNAP y Medicaid' : 'Open the SNAP and Medicaid Denial Cure and Hearing Calculator'}
+                  {isEs ? 'Abrir la Calculadora de Subsanación y Audiencia Imparcial de SNAP y Medicaid' : 'Open SNAP and Medicaid Denial and Hearing Deadlines'}
                 </Link>
               </p>
             )}

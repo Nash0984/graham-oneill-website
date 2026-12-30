@@ -18,7 +18,7 @@ export default function SnapPaperworkAndFairHearingRights() {
         readingFor('snap-cost-shifts-sampling-noise-and-asset-tests'),
         readingFor('did-the-error-rate-move-or-did-the-ruler'),
         { label: 'Medical Exemption Form Checker', href: '/tools/medical-exemption-form-checker' },
-        { label: 'SNAP and Medicaid Denial Cure and Hearing Calculator', href: '/tools/denial-cure-and-fair-hearing-calculator' },
+        { label: 'SNAP and Medicaid Denial and Hearing Deadlines', href: '/tools/denial-cure-and-fair-hearing-calculator' },
         { label: 'Plain Language Benefits Glossary', href: '/tools/plain-language-public-benefits-glossary' },
       ]}
     >
