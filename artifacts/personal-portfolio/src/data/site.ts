@@ -33,7 +33,7 @@ export const META = {
   tools: {
     title: 'Tools',
     description:
-      'Tools I built to help people navigate public programs and help staff apply rules, check forms and review cases.',
+      'Browser tools and connected systems for checking benefit and tax rules, forms, notices and cases.',
   },
   taxCreditsAndBenefitsScreening: {
     // The page, Tools row and walkthrough share this display name; the route stays unchanged.

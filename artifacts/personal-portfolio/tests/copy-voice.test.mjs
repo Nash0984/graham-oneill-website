@@ -238,7 +238,7 @@ test('Tools lists the Tax and Benefits Policy Navigator at its public address an
   assert.match(tools, /REST API and MCP server let other software and\s+AI assistants ask the same questions/);
   // Dec 25, 2026: its home page says no outside AI model is set up and answers come from the stored rule text.
   assert.match(tools, /Every answer comes from\s+the stored rule text/);
-  assert.match(META.tools.description, /help people navigate public programs/);
+  assert.match(META.tools.description, /benefit and tax rules, forms, notices and cases/);
 });
 
 test('Tools lists partner change reporting at its public address and names no JAWN', () => {

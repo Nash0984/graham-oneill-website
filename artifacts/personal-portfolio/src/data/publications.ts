@@ -133,7 +133,7 @@ export const TALKS: Entry[] = [
     title: 'The Morning Call, July 13, 2020',
     href: 'https://www.mcall.com/2020/07/13/with-tax-day-approaching-new-website-helps-people-tap-billions-in-credits-that-often-go-unclaimed/',
     meta: 'Quoted on the GetYourRefund partnership: "Code for America came in big for us."',
-    idea: 'A trusted online partner let free tax sites keep serving families through the pandemic.',
+    idea: 'An online partner let free tax sites keep serving families through the pandemic.',
   },
   {
     title: 'Senator Vincent Hughes, March 28, 2020',
