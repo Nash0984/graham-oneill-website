@@ -23,15 +23,16 @@ export default function PrivacyStatement() {
           send me your information. I learn who you are only if you email me.
         </>
       }
-      updated={{ iso: '2026-12-29', words: 'December 29, 2026' }}
+      updated={{ iso: '2026-12-31', words: 'December 31, 2026' }}
       sections={SECTIONS}
       testId="nav-privacy-index"
     >
       <h2 id="what-you-type">What you type into a tool</h2>
       <p>
-        Six tools run on this site: {META.taxCreditsAndBenefitsScreening.title}, {META.benefitsByImmigrationStatus.title},{' '}
+        Seven tools run on this site: {META.taxCreditsAndBenefitsScreening.title}, {META.benefitsByImmigrationStatus.title},{' '}
         {META.medicalExemptionFormChecker.title}, {META.plainLanguagePublicBenefitsGlossary.title},{' '}
-        {META.benefitCliffExplorer.title} and {META.denialCureAndHearing.title}. Each one
+        {META.benefitCliffExplorer.title}, {META.denialCureAndHearing.title} and{' '}
+        {META.crossEnrollmentPathwayPlanner.title}. Each one
         does its work on your own device. Your answers, and any form or photo you ask the form checker to read, aren't uploaded.
       </p>
       <p>
