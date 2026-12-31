@@ -53,17 +53,17 @@ export const CASES: CaseStudy[] = [
     id: 'sunbucks',
     accent: 'rust',
     kicker: `Maryland Department of Human Services, ${claimText('results.sunbucks-campaign-period', 'year')}`,
-    title: 'From a SUN Bucks text to SNAP enrollment',
+    title: 'From a Summer EBT text to SNAP enrollment',
     figure: {
       num: claimText('results.sunbucks-enrolled'),
       label: `households enrolled in SNAP after a text campaign in all ${claimText('results.sunbucks-jurisdictions')} Maryland jurisdictions`,
     },
     context:
-      'Families getting SUN Bucks, the Summer EBT grocery benefit for children, were often eligible for SNAP but not enrolled.',
+      'Families getting Summer Electronic Benefits Transfer (Summer EBT), a grocery benefit for children, were often eligible for SNAP but not enrolled.',
     idea: 'Reach families already getting one benefit, from a clean list, so a text turns into a SNAP application.',
     did: [
       'Monitored the text-campaign contract with mRelief.',
-      'Moved the launch from May to September, after SUN Bucks benefits went out.',
+      'Moved the launch from May to September, after Summer EBT benefits went out.',
       `Cleaned the list from ${claimText('results.sunbucks-list-before')} contacts to ${claimText('results.sunbucks-list-after')} unique phone numbers, removing duplicates and households already on SNAP.`,
     ],
     outcome: `Maryland DHS and mRelief report that the ${claimText('results.sunbucks-campaign-period')} campaign delivered more than ${claimText('results.sunbucks-households')} texts and that the ${claimText('results.sunbucks-enrolled')} SNAP enrollments brought in ${claimText('results.sunbucks-benefits')} in estimated federal food assistance.`,
