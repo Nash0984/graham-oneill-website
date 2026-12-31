@@ -21,7 +21,7 @@ export const TOOL_LINK_SETTINGS: Record<ToolLinkId, string> = {
 /** Used when a setting is not set. */
 export const DEFAULT_TOOL_LINKS: ToolLinks = {
   policyNavigator: 'https://navigator.appliedpolicysystems.com',
-  taxRoundtable: 'https://tax-roundtable.cloud.run',
+  taxRoundtable: 'https://free-tax-prep-navigator.cloud.run',
   vitaTaxPreparation: 'https://vita.appliedpolicysystems.com',
   qcPlatform: 'https://qc.appliedpolicysystems.com',
   // The Apply page is the part a visitor can use with no sign-in; the site's front page is for staff.
