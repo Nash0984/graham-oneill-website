@@ -425,7 +425,7 @@
       "usc_title": null,
       "usc_section": null,
       "policy_fact_source": "work-rule-records",
-      "staff_qc_operational_note": "For the Medicaid work rule, the agency must use reliable information available to it before it asks the person: electronic sources, other agencies' records, the case record, payroll data, and claims and encounters from the past 12 months. For renewals, see 42 CFR 435.916.",
+      "staff_qc_operational_note": "For the Medicaid work rule, the agency must use reliable information available to it before it asks the person: electronic sources, other agencies' records, the case record, payroll data, and claims and encounters. For medical frailty, a court vacated the 12-month limit on claims on December 28, 2026. For renewals, see 42 CFR 435.916.",
       "last_verified_date": "2026-12-26"
     },
     {

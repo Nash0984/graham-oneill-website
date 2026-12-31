@@ -3,6 +3,12 @@
   "changes": [
     {
       "date": "2026-12-31",
+      "tool": "Plain Language Benefits Glossary",
+      "change": "The Medicaid work rule notes now say Taylor v. Kennedy vacated the 12-month claims limit for medical frailty, and that the government appealed Massachusetts v. Oz on December 22, 2026.",
+      "reason": "The earlier notes said the limit stood and that no appeal had been filed."
+    },
+    {
+      "date": "2026-12-31",
       "tool": "Inside the Wall: Cross-Enrollment Pathway and Privacy Planner",
       "change": "Corrected the IRS Publication 1075 citation for taxpayer-supplied papers to the definition of Federal Tax Information, named the age group in the SNAP help trial and added a caution on large simulator changes.",
       "reason": "Section 1.4 covers state tax agency limits, and the trial enrolled people 60 and older."

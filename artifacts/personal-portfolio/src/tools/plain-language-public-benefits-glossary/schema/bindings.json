@@ -2787,8 +2787,8 @@
     "usc_section": null,
     "citation_label": "Commonwealth of Massachusetts v. Oz, No. 1:26-cv-12962 (D. Mass. Oct. 29, 2026)",
     "authority_url": "https://www.courtlistener.com/docket/73546826/commonwealth-of-massachusetts-v-oz/",
-    "staff_qc_operational_note": "Twenty-six jurisdictions sued on June 29, 2026. On October 29, 2026 (Docs. 147 and 148), the court vacated, under 5 U.S.C. 706(2), the text of 42 CFR 435.554(c)(5)(i) that counted a person as medically frail only if the condition significantly impairs the ability to meet the requirement. That paragraph of the order names no jurisdictions. The order also barred CMS from applying that text to the jurisdictions that sued, and from \"penalizing Plaintiff States for any errors or delays in implementing the IFR for a period of six months following the date of this order.\" The look-back and self-attestation limits and the January 1, 2027 start date stand. As of December 1, 2026, the docket shows no appeal. Check CMS guidance for how this applies where you work.",
-    "last_verified_date": "2026-12-01"
+    "staff_qc_operational_note": "Twenty-six jurisdictions sued on June 29, 2026. On October 29, 2026 (Docs. 147 and 148), the court vacated, under 5 U.S.C. 706(2), the text of 42 CFR 435.554(c)(5)(i) that counted a person as medically frail only if the condition significantly impairs the ability to meet the requirement. That paragraph of the order names no jurisdictions. The order also barred CMS from applying that text to the jurisdictions that sued, and from \"penalizing Plaintiff States for any errors or delays in implementing the IFR for a period of six months following the date of this order.\" That court kept the look-back and self-attestation limits. On December 28, 2026, Taylor v. Kennedy, No. 1:26-cv-03705-GLR, vacated both and the 5-year recovery cutoff. The government appealed the October 29 ruling on December 22 and did not ask to pause it. The January 1, 2027 start date stands. Check CMS guidance for how this applies where you work.",
+    "last_verified_date": "2026-12-31"
   },
   {
     "binding_id": "bind-med-renewal-six-month",
