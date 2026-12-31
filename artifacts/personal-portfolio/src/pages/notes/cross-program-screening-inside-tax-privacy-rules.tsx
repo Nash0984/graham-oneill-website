@@ -26,7 +26,7 @@ const MODELS = [
 const CONTROLS = [
   [
     'Locked consent gate',
-    'Uses an Ed25519-signed token with a short expiry. It records the filer ID, tax year, receiving agency, and separate flags for consent to use and consent to disclose. The tax site issues it after Form 8879 with Rev. Proc. 2013-14 notices. Missing, revoked, or expired tokens return HTTP 403 Forbidden.',
+    'Uses an Ed25519-signed token with a set expiry date (one year by default). It records the filer ID, tax year, receiving agency, and separate flags for consent to use and consent to disclose. The tax site issues it after Form 8879 with Rev. Proc. 2013-14 notices. Agency submissions that carry Federal Tax Information return HTTP 403 Forbidden if the token is missing or expired.',
   ],
   [
     'Separate database, role, and keys',
