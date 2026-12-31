@@ -166,6 +166,11 @@ export const META = {
     description:
       'How T.D. 10056 and T.D. 10064 draw the privacy line between screening and applying, and three places agencies can offer pre-screened benefits.',
   },
+  whenABenefitsSystemGoesDown: {
+    title: note('when-a-benefits-system-goes-down').title,
+    description:
+      'What December 2026 unemployment outages, USDA SNAP EBT rulemaking, and international systems show about keeping claims, logins, and funds safe.',
+  },
   resume: {
     title: 'Resume',
     description:
@@ -229,6 +234,7 @@ export const PORTFOLIO_METADATA = {
     '/notes/snap-paperwork-and-fair-hearing-rights': withSiteTitle(META.snapPaperworkRights),
     '/notes/cross-program-screening-inside-tax-privacy-rules': withSiteTitle(META.crossProgramScreeningWall),
     '/notes/screen-inside-the-wall-consent-at-the-handoff': withSiteTitle(META.screenInsideTheWall),
+    '/notes/when-a-benefits-system-goes-down': withSiteTitle(META.whenABenefitsSystemGoesDown),
     '/publications': withSiteTitle(META.publications),
     '/resume': withSiteTitle(META.resume),
     '/contact': withSiteTitle(META.contact),

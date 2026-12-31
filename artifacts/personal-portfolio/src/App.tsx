@@ -62,6 +62,7 @@ const SnapCostShiftsSamplingNoiseAndAssetTests = lazyPage(() => import('@/pages/
 const SnapPaperworkAndFairHearingRights = lazyPage(() => import('@/pages/notes/snap-paperwork-and-fair-hearing-rights'));
 const CrossProgramScreeningInsideTaxPrivacyRules = lazyPage(() => import('@/pages/notes/cross-program-screening-inside-tax-privacy-rules'));
 const ScreenInsideTheWallConsentAtTheHandoff = lazyPage(() => import('@/pages/notes/screen-inside-the-wall-consent-at-the-handoff'));
+const WhenABenefitsSystemGoesDown = lazyPage(() => import('@/pages/notes/when-a-benefits-system-goes-down'));
 
 type PublicPath = keyof typeof PORTFOLIO_METADATA.pages;
 
@@ -117,6 +118,7 @@ const pages: Record<PublicPath, PreloadablePage> = {
   '/notes/snap-paperwork-and-fair-hearing-rights': SnapPaperworkAndFairHearingRights,
   '/notes/cross-program-screening-inside-tax-privacy-rules': CrossProgramScreeningInsideTaxPrivacyRules,
   '/notes/screen-inside-the-wall-consent-at-the-handoff': ScreenInsideTheWallConsentAtTheHandoff,
+  '/notes/when-a-benefits-system-goes-down': WhenABenefitsSystemGoesDown,
   '/publications': Publications,
   '/resume': Resume,
   '/contact': Contact,
