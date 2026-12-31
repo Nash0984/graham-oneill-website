@@ -146,6 +146,13 @@ export const NOTES = [
       material: 'my review of T.D. 10056, T.D. 10064 and cross-program privacy rules',
     },
   },
+  {
+    slug: 'when-a-benefits-system-goes-down',
+    title: 'When a Benefits System Goes Down',
+    kind: 'Essay',
+    summary: 'What December 2026 unemployment outages and international systems show about keeping claims, logins, and funds safe.',
+    basedOn: { date: 'December 2026', material: 'my review of December 2026 UI outages, USDA rulemaking, and international benefits systems' },
+  },
 ] as const satisfies readonly Note[];
 
 export type NoteSlug = (typeof NOTES)[number]['slug'];

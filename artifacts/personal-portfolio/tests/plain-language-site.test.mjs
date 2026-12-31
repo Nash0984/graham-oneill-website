@@ -168,9 +168,9 @@ test('video walkthrough captions pass resident plain-language checks', () => {
   }
 });
 
-test('all 15 notes have zero hard plain-language findings and stay within readability targets', () => {
+test('all 16 notes have zero hard plain-language findings and stay within readability targets', () => {
   const noteFiles = NOTES.map((n) => `${n.slug}.tsx`).sort();
-  assert.equal(noteFiles.length, 15, 'expected 15 notes in NOTES');
+  assert.equal(noteFiles.length, 16, 'expected 16 notes in NOTES');
 
   const targets = {
     'snap-paperwork-and-fair-hearing-rights.tsx': { maxFk: 6.5, maxAvgWords: 18 },

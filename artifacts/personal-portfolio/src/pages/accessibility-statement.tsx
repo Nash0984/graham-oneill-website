@@ -21,7 +21,7 @@ export default function AccessibilityStatement() {
           text. If something here doesn't work for you, <a href={`mailto:${EMAIL}`}>email me</a> and I'll work to fix it.
         </>
       }
-      updated={{ iso: '2026-12-30', words: 'December 30, 2026' }}
+      updated={{ iso: '2026-12-31', words: 'December 31, 2026' }}
       sections={SECTIONS}
       testId="nav-accessibility-index"
     >
@@ -53,7 +53,7 @@ export default function AccessibilityStatement() {
       <ul>
         <li>
           <strong>Automated check:</strong> axe-core, a testing tool, found no errors on 12 pages at phone and desktop
-          width on November 30, 2026. The site now has 32 pages, and I haven't run that check on every page yet.
+          width on November 30, 2026. The site now has 33 pages, and I haven't run that check on every page yet.
         </li>
         <li>
           <strong>Every update:</strong> automated tests check keyboard use across the menu, the skip link, the glossary,
@@ -76,7 +76,7 @@ export default function AccessibilityStatement() {
 
       <h2 id="what-the-site-needs">What the site needs</h2>
       <p>
-        I tested the site in Chrome. The 25 reading and directory pages ship as static HTML and work with
+        I tested the site in Chrome. The 26 reading and directory pages ship as static HTML and work with
         JavaScript turned off; the 7 interactive browser tools need JavaScript turned on. If your device is set to reduce
         motion, the site turns its animations off.
       </p>
