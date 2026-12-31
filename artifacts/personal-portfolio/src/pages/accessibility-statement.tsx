@@ -53,11 +53,11 @@ export default function AccessibilityStatement() {
       <ul>
         <li>
           <strong>Automated check:</strong> axe-core, a testing tool, found no errors on 12 pages at phone and desktop
-          width on November 30, 2026. The site now has 33 pages, and I haven't run that check on every page yet.
+          width on November 30, 2026. The site now has 37 pages, and I haven't run that check on every page yet.
         </li>
         <li>
           <strong>Every update:</strong> automated tests check keyboard use across the menu, the skip link, the glossary,
-          the form checker and the newer browser tools, and check keyboard focus outlines on all 7 interactive tool pages
+          the form checker and the newer browser tools, and check keyboard focus outlines on all 8 interactive tool pages
           before a change can go live.
         </li>
         <li>
@@ -76,8 +76,8 @@ export default function AccessibilityStatement() {
 
       <h2 id="what-the-site-needs">What the site needs</h2>
       <p>
-        I tested the site in Chrome. The 26 reading and directory pages ship as static HTML and work with
-        JavaScript turned off; the 7 interactive browser tools need JavaScript turned on. If your device is set to reduce
+        I tested the site in Chrome. The 29 reading and directory pages ship as static HTML and work with
+        JavaScript turned off; the 8 interactive browser tools need JavaScript turned on. If your device is set to reduce
         motion, the site turns its animations off.
       </p>
 

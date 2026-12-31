@@ -76,6 +76,11 @@ export const META = {
     description:
       'Check tax privacy rules for cross-enrollment, model Medicaid ex parte renewal gains, compare conversion rates and track 2027 deadlines.',
   },
+  medicaidTimeline: {
+    title: '2027 Medicaid Rule Timeline Checker',
+    description:
+      'See when 2027 Medicaid community engagement checks start, when coverage can end, how renewals change and how far back coverage reaches.',
+  },
   sourceChanges: {
     title: 'Source changes',
     description:
@@ -171,6 +176,21 @@ export const META = {
     description:
       'What December 2026 unemployment outages, USDA SNAP EBT rulemaking, and international systems show about keeping claims, logins, and funds safe.',
   },
+  taxChangesAtIntake: {
+    title: note('2026-tax-changes-at-benefit-intake').title,
+    description:
+      'What new 2026 W-2 codes, the $2,000 Form 1099-NEC threshold and Trump Accounts mean at a benefits or tax intake desk.',
+  },
+  medicaidToAcaChurn: {
+    title: note('medicaid-to-aca-churn-and-2027-ptc-rules').title,
+    description:
+      'How Medicaid work rules, the 400 percent limit and immigrant premium tax credit cuts meet in 2027, with a January window.',
+  },
+  tasActLowIncome: {
+    title: note('taxpayer-assistance-and-service-act-for-low-income-filers').title,
+    description:
+      'What the December 2026 Taxpayer Assistance and Service Act changes for low-income filers, VITA sites and clinics, and when.',
+  },
   resume: {
     title: 'Resume',
     description:
@@ -217,6 +237,7 @@ export const PORTFOLIO_METADATA = {
     '/tools/benefit-cliff-explorer': { ...withSiteTitle(META.benefitCliffExplorer), renderMode: 'interactive' },
     '/tools/denial-cure-and-fair-hearing-calculator': { ...withSiteTitle(META.denialCureAndHearing), renderMode: 'interactive' },
     '/tools/cross-enrollment-pathway-planner': { ...withSiteTitle(META.crossEnrollmentPathwayPlanner), renderMode: 'interactive' },
+    '/tools/medicaid-timeline': { ...withSiteTitle(META.medicaidTimeline), renderMode: 'interactive' },
     '/tools/source-changes': withSiteTitle(META.sourceChanges),
     '/tools/rules-api-guide': withSiteTitle(META.rulesApiGuide),
     '/notes/where-ai-touches-a-benefits-case': withSiteTitle(META.whereAiTouchesABenefitsCase),
@@ -235,6 +256,9 @@ export const PORTFOLIO_METADATA = {
     '/notes/cross-program-screening-inside-tax-privacy-rules': withSiteTitle(META.crossProgramScreeningWall),
     '/notes/screen-inside-the-wall-consent-at-the-handoff': withSiteTitle(META.screenInsideTheWall),
     '/notes/when-a-benefits-system-goes-down': withSiteTitle(META.whenABenefitsSystemGoesDown),
+    '/notes/2026-tax-changes-at-benefit-intake': withSiteTitle(META.taxChangesAtIntake),
+    '/notes/medicaid-to-aca-churn-and-2027-ptc-rules': withSiteTitle(META.medicaidToAcaChurn),
+    '/notes/taxpayer-assistance-and-service-act-for-low-income-filers': withSiteTitle(META.tasActLowIncome),
     '/publications': withSiteTitle(META.publications),
     '/resume': withSiteTitle(META.resume),
     '/contact': withSiteTitle(META.contact),

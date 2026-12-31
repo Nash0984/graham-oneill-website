@@ -168,9 +168,9 @@ test('video walkthrough captions pass resident plain-language checks', () => {
   }
 });
 
-test('all 16 notes have zero hard plain-language findings and stay within readability targets', () => {
+test('all 19 notes have zero hard plain-language findings and stay within readability targets', () => {
   const noteFiles = NOTES.map((n) => `${n.slug}.tsx`).sort();
-  assert.equal(noteFiles.length, 16, 'expected 16 notes in NOTES');
+  assert.equal(noteFiles.length, 19, 'expected 19 notes in NOTES');
 
   const targets = {
     'snap-paperwork-and-fair-hearing-rights.tsx': { maxFk: 6.5, maxAvgWords: 18 },
@@ -178,6 +178,9 @@ test('all 16 notes have zero hard plain-language findings and stay within readab
     'snap-cost-shifts-sampling-noise-and-asset-tests.tsx': { maxFk: 8.0, maxAvgWords: 18 },
     'cross-program-screening-inside-tax-privacy-rules.tsx': { maxFk: 8.0, maxAvgWords: 18 },
     'screen-inside-the-wall-consent-at-the-handoff.tsx': { maxFk: 8.0, maxAvgWords: 18 },
+    '2026-tax-changes-at-benefit-intake.tsx': { maxFk: 9.0, maxAvgWords: 18 },
+    'medicaid-to-aca-churn-and-2027-ptc-rules.tsx': { maxFk: 9.0, maxAvgWords: 18 },
+    'taxpayer-assistance-and-service-act-for-low-income-filers.tsx': { maxFk: 9.0, maxAvgWords: 18 },
   };
 
   const problems = [];
@@ -215,6 +218,7 @@ test('core pages, tools hub, cases, and Wave 2/3 tool modules have zero hard pla
     'src/pages/rules-api-guide.tsx',
     'src/pages/tools.tsx',
     'src/pages/benefit-cliff-explorer.tsx',
+    'src/pages/medicaid-timeline.tsx',
     'src/pages/denial-cure-and-fair-hearing-calculator.tsx',
     'src/pages/tax-refund-asset-shield.tsx',
   ];
@@ -230,6 +234,7 @@ test('core pages, tools hub, cases, and Wave 2/3 tool modules have zero hard pla
   const stringFiles = [
     'src/tools/denial-cure-and-fair-hearing/hearing-calculator.ts',
     'src/tools/tax-refund-asset-shield/asset-shield.ts',
+    'src/tools/medicaid-timeline/timeline.ts',
     'src/pages/tools.tsx',
   ];
 
