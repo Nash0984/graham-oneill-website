@@ -300,6 +300,7 @@ export const SOURCES = {
   td10056: 'https://www.federalregister.gov/documents/2026/09/30/2026-20026/trump-accounts',
   irsForm4547: 'https://www.irs.gov/pub/irs-pdf/i4547.pdf',
   irsEitcParticipation: 'https://www.irs.gov/tax-professionals/eitc-central/eitc-participation-rate-by-state',
+  irsRefundDeadline: 'https://www.irs.gov/filing/time-you-can-claim-a-credit-or-refund',
   irsEitcStats: 'https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/eitc-reports-and-statistics',
   irsCp09: 'https://www.irs.gov/individuals/understanding-your-cp09-notice',
   irsCp27: 'https://www.irs.gov/individuals/understanding-your-cp27-notice',
