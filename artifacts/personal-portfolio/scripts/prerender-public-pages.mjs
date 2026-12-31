@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { parse, parseFragment, serialize } from 'parse5';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
 import { escapeHtml } from '../../../lib/website-metadata/page-metadata.ts';
@@ -22,35 +23,28 @@ function outputFile(outDir, route) {
   return path.resolve(outDir, route === '/' ? 'index.html' : `${route.slice(1)}.html`);
 }
 
-function replaceRootMarkup(html, markup, renderMode) {
-  const rootStart = html.indexOf('<div id="root"');
-  if (rootStart < 0 || html.indexOf('<div id="root"', rootStart + 1) >= 0) {
+export function replaceRootMarkup(html, markup, renderMode) {
+  const document = parse(html);
+  const roots = [];
+  const visit = (node) => {
+    if (node.tagName === 'div' && node.attrs?.some((attribute) => attribute.name === 'id' && attribute.value === 'root')) {
+      roots.push(node);
+    }
+    node.childNodes?.forEach(visit);
+  };
+  visit(document);
+  if (roots.length !== 1) {
     throw new Error('Expected exactly one app root in the generated HTML.');
   }
 
-  const openingEnd = html.indexOf('>', rootStart);
-  if (openingEnd < 0) throw new Error('The generated app root has no closing angle bracket.');
-
-  const openingTag = html.slice(rootStart, openingEnd + 1);
-  const divTags = /<\/?div\b[^>]*>/gi;
-  divTags.lastIndex = openingEnd + 1;
-  let depth = 1;
-  let rootEnd = -1;
-  let match;
-
-  while ((match = divTags.exec(html))) {
-    if (match[0].startsWith('</')) depth -= 1;
-    else if (!match[0].endsWith('/>')) depth += 1;
-    if (depth === 0) {
-      rootEnd = divTags.lastIndex;
-      break;
-    }
-  }
-  if (rootEnd < 0) throw new Error('The generated app root is not closed.');
-
-  const cleanOpeningTag = openingTag.replace(/\sdata-prerendered="[^"]*"/, '');
-  const markedOpeningTag = cleanOpeningTag.replace(/>$/, ` data-prerendered="${renderMode}">`);
-  return `${html.slice(0, rootStart)}${markedOpeningTag}${markup}${html.slice(rootEnd)}`;
+  const root = roots[0];
+  const fragment = parseFragment(markup);
+  root.childNodes = fragment.childNodes;
+  root.childNodes.forEach((child) => { child.parentNode = root; });
+  const marker = root.attrs.find((attribute) => attribute.name === 'data-prerendered');
+  if (marker) marker.value = renderMode;
+  else root.attrs.push({ name: 'data-prerendered', value: renderMode });
+  return serialize(document);
 }
 
 function interactiveShell(page, base) {
