@@ -88,6 +88,7 @@ export default function ScreenInsideTheWallConsentAtTheHandoff() {
         <Cite href={SOURCES.irsPub1075}>IRS, Publication 1075, Tax Information Security Guidelines for Federal, State and Local Agencies</Cite>,
         <Cite href={SOURCES.irsEitcStats}>IRS, EITC reports and statistics (TY 2024 totals)</Cite>,
         <Cite href={SOURCES.irsEitcParticipation}>IRS, EITC participation rate by state (TY 2023 participation rate)</Cite>,
+        <Cite href={SOURCES.irsRefundDeadline}>IRS, time you can claim a credit or refund</Cite>,
         <Cite href={SOURCES.irsCp09}>IRS, Understanding your CP09 notice (Form 15111)</Cite>,
         <Cite href={SOURCES.irsCp27}>IRS, Understanding your CP27 notice (Form 15112)</Cite>,
         <Cite href={SOURCES.privacyAct552a}>5 U.S.C. 552a, Privacy Act of 1974 and Computer Matching provisions</Cite>,
@@ -241,8 +242,9 @@ export default function ScreenInsideTheWallConsentAtTheHandoff() {
         may have missed the EITC, it mails a post-filing <Cite href={SOURCES.irsCp09}>CP09</Cite> notice (Form 15111) or{' '}
         <Cite href={SOURCES.irsCp27}>CP27</Cite> notice (Form 15112). The notice gives no personalized refund estimate and
         at most cites the legal maximum credit. The filer still has to send a separate response, by mail or, where the
-        notice offers it, as CP09 does, through the IRS Document Upload Tool at IRS.gov/dutreply. The IRS sends no follow-up before the
-        3-year refund window closes. Moving that flow into the IRS Individual Online Account keeps tax data inside 26
+        notice offers it, as CP09 does, through the IRS Document Upload Tool at IRS.gov/dutreply. A refund claim generally must be filed within 3 years
+        of filing the return or 2 years of paying the tax, whichever is later (
+        <Cite href={SOURCES.irsRefundDeadline}>IRS refund claim deadlines</Cite>). Moving that flow into the IRS Individual Online Account keeps tax data inside 26
         U.S.C. 6103 while collecting Schedule 3-A and direct deposit details in one step.
       </p>
 
