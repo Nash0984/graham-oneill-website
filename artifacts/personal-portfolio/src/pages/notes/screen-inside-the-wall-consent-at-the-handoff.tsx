@@ -86,7 +86,8 @@ export default function ScreenInsideTheWallConsentAtTheHandoff() {
         <Cite href={SOURCES.td10064}>Treasury and IRS, T.D. 10064, 91 FR 85190-85212 (December 23, 2026)</Cite>,
         <Cite href={SOURCES.irc6103}>26 U.S.C. 6103, confidentiality and disclosure of returns and return information</Cite>,
         <Cite href={SOURCES.irsPub1075}>IRS, Publication 1075, Tax Information Security Guidelines for Federal, State and Local Agencies</Cite>,
-        <Cite href={SOURCES.irsEitcStats}>IRS, EITC reports and statistics (TY 2022 participation rate and TY 2024 totals)</Cite>,
+        <Cite href={SOURCES.irsEitcStats}>IRS, EITC reports and statistics (TY 2024 totals)</Cite>,
+        <Cite href={SOURCES.irsEitcParticipation}>IRS, EITC participation rate by state (TY 2023 participation rate)</Cite>,
         <Cite href={SOURCES.irsCp09}>IRS, Understanding your CP09 notice (Form 15111)</Cite>,
         <Cite href={SOURCES.irsCp27}>IRS, Understanding your CP27 notice (Form 15112)</Cite>,
         <Cite href={SOURCES.privacyAct552a}>5 U.S.C. 552a, Privacy Act of 1974 and Computer Matching provisions</Cite>,
@@ -103,6 +104,7 @@ export default function ScreenInsideTheWallConsentAtTheHandoff() {
         readingFor('electronic-tax-administration-and-fed-state-data'),
         { label: 'Tax Help and Benefits in One Visit', href: '/tools/tax-credits-and-benefits-screening' },
         { label: 'Benefits by Immigration Status', href: '/tools/benefits-by-immigration-status' },
+        { label: 'Inside the Wall: Cross-Enrollment Pathway and Privacy Planner', href: '/tools/cross-enrollment-pathway-planner' },
       ]}
     >
       <SummaryBox
@@ -233,10 +235,13 @@ export default function ScreenInsideTheWallConsentAtTheHandoff() {
         rows={BUILD_ROWS}
       />
       <p>
-        For federal EITC, the gap justifies starting now. The IRS estimates about 1 in 5 eligible workers miss the
-        credit (<Cite href={SOURCES.irsEitcStats}>IRS EITC statistics</Cite>). Today, when the IRS spots a filer who
-        left EITC off a return, it mails a paper <Cite href={SOURCES.irsCp09}>CP09</Cite> or{' '}
-        <Cite href={SOURCES.irsCp27}>CP27</Cite> sheet with no dollar estimate. It sends no follow-up before the
+        For federal EITC, the gap justifies starting now. The IRS national estimate for tax year 2023 is that
+        79.7% of eligible workers got the credit, so about 1 in 5 missed it (
+        <Cite href={SOURCES.irsEitcParticipation}>IRS EITC participation rates</Cite>). Today, when the IRS spots a filer who
+        may have missed the EITC, it mails a post-filing <Cite href={SOURCES.irsCp09}>CP09</Cite> notice (Form 15111) or{' '}
+        <Cite href={SOURCES.irsCp27}>CP27</Cite> notice (Form 15112). The notice gives no personalized refund estimate and
+        at most cites the legal maximum credit. The filer still has to send a separate response, by mail or, where the
+        notice offers it, as CP09 does, through the IRS Document Upload Tool at IRS.gov/dutreply. The IRS sends no follow-up before the
         3-year refund window closes. Moving that flow into the IRS Individual Online Account keeps tax data inside 26
         U.S.C. 6103 while collecting Schedule 3-A and direct deposit details in one step.
       </p>

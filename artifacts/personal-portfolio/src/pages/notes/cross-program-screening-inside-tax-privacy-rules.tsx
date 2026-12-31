@@ -196,7 +196,7 @@ export default function CrossProgramScreeningInsideTaxPrivacyRules() {
 
       <h2 id="one-way-outreach-from-sun-bucks-to-snap">One-way outreach from Summer EBT to SNAP</h2>
       <p>
-        One-way texts work in real agency operations, even when schedules slip. A text campaign reached families on
+        One-way texts work in real agency operations, even when schedules slip. We ran a text campaign that reached families on
         Summer Electronic Benefits Transfer (Summer EBT, summer food aid for school-age kids) who did not get SNAP yet. Each text offered a short check and
         help to apply.
       </p>
