@@ -2,6 +2,9 @@ import { useId, useState } from 'react';
 import { RANGES, simulate } from '@/tools/cross-enrollment-pathway-planner/simulator.ts';
 import { Bar, Cite } from './cross-enrollment-pathway-planner-parts';
 
+/** A judgment call for this planner, not a limit taken from the study. */
+const LARGE_CHANGE_POINTS = 20;
+
 const count = (value: number) => Math.abs(value).toLocaleString('en-US');
 const points = (value: number) => `${value > 0 ? '+' : ''}${value.toFixed(2)} points`;
 
@@ -71,6 +74,12 @@ export function ExParteSimulator() {
       )}
 
       <h3>Observational Estimate</h3>
+      {Math.abs(result.gainPoints) > LARGE_CHANGE_POINTS && (
+        <p className="planner-note" data-testid="text-planner-large-change">
+          A change of more than {LARGE_CHANGE_POINTS} points stretches a straight-line fit. Read these figures as
+          illustrations, not forecasts.
+        </p>
+      )}
       <dl className="planner-stats" aria-live="polite">
         {cards.map((card) => (
           <div key={card.id} className="planner-stat">

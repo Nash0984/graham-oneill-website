@@ -1,3 +1,4 @@
+- [Verification and stress testing](verification-and-stress-testing.md) — check Drive and primary sources, and stress test every change.
 - [Personal software showcase](portfolio-showcase.md) — demonstrate verified user benefit, tool capability and policy traceability, not production status; exclude portfolio and APS versions.
 - [JAWN portfolio evidence](jawn-portfolio-evidence.md) — user confirms authorship and wants VITA, tax, cross-enrollment and predictive work represented without unsupported claims.
 - [Policy-to-software opportunities](policy-systems-opportunities.md) — connect research findings to service ideas, product messaging, portfolio evidence and potential ecosystem collaborators.

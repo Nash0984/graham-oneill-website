@@ -38,7 +38,7 @@ export const BENCHMARKS: Benchmark[] = [
   },
   {
     id: 'snap-help', tier: 'assisted', name: 'SNAP application help trial', value: 18, shown: '18% with help',
-    detail: '18% enrolled with information and help, 11% with information only, 6% with neither.',
+    detail: 'People 60 and older: 18% enrolled with information and help, 11% with information only, 6% with neither.',
     sources: ['snapRct'],
   },
   {

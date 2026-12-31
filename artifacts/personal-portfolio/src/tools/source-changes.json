@@ -2,6 +2,12 @@
   "$comment": "Each change to a source the tools on this site cite, newest first: the day it was made, the tool, what changed and why. The Source changes page lists these; add an entry with every change to a tool's sources. Shared facts match the Applied Policy Systems copy; each site lists the changes made to its own tools. A {{fact-name}} is read from shared-policy-facts/policy-facts.json.",
   "changes": [
     {
+      "date": "2026-12-31",
+      "tool": "Inside the Wall: Cross-Enrollment Pathway and Privacy Planner",
+      "change": "Corrected the IRS Publication 1075 citation for taxpayer-supplied papers to the definition of Federal Tax Information, named the age group in the SNAP help trial and added a caution on large simulator changes.",
+      "reason": "Section 1.4 covers state tax agency limits, and the trial enrolled people 60 and older."
+    },
+    {
       "date": "2026-12-30",
       "tool": "Medical Exemption Form Checker",
       "change": "Added Taylor v. Kennedy, No. 1:26-cv-03705-GLR (December 28, 2026). The checker no longer states a 12-month claims look-back, a 5-year substance use recovery cutoff or a limit on signed statements for medical frailty.",
