@@ -153,6 +153,27 @@ export const NOTES = [
     summary: 'What December 2026 unemployment outages and international systems show about keeping claims, logins, and funds safe.',
     basedOn: { date: 'December 2026', material: 'my review of December 2026 UI outages, USDA rulemaking, and international benefits systems' },
   },
+  {
+    slug: '2026-tax-changes-at-benefit-intake',
+    title: 'What New 2026 Tax Forms Change at Benefit and VITA Intake',
+    kind: 'Policy note',
+    summary: 'What new 2026 W-2 codes, the $2,000 Form 1099-NEC threshold and Trump Accounts mean at a benefits or tax intake desk.',
+    basedOn: { date: 'December 2026', material: 'my review of the 2026 tax form instructions and benefit income rules' },
+  },
+  {
+    slug: 'medicaid-to-aca-churn-and-2027-ptc-rules',
+    title: 'Medicaid Churn, Immigrant PTC Cuts and the 2027 ACA Cliff',
+    kind: 'Policy note',
+    summary: 'How three 2027 health coverage changes meet, and the January window some noncitizens have to restore premium help.',
+    basedOn: { date: 'December 2026', material: 'my review of Public Law 119-21 and CMS Marketplace guidance' },
+  },
+  {
+    slug: 'taxpayer-assistance-and-service-act-for-low-income-filers',
+    title: 'Taxpayer Assistance and Service Act for Low-Income Filers',
+    kind: 'Explainer',
+    summary: 'What the December 2026 tax law changes for VITA sites, Low Income Taxpayer Clinics and low-income filers, and when.',
+    basedOn: { date: 'December 2026', material: 'my reading of the enacted text of H.R. 11373' },
+  },
 ] as const satisfies readonly Note[];
 
 export type NoteSlug = (typeof NOTES)[number]['slug'];
@@ -202,6 +223,19 @@ export const SOURCES = {
   cboCommunityEngagement: 'https://www.cbo.gov/system/files/2025-06/Wyden-Pallone-Neal_Letter_6-4-25.pdf',
   cmsCommunityEngagement: 'https://www.federalregister.gov/documents/2026/06/03/2026-11094/medicaid-program-community-engagement-requirement-for-certain-individuals',
   cmsHoldHarmless: 'https://www.medicaid.gov/federal-policy-guidance/downloads/smd26006.pdf',
+  // Added December 31, 2026 for the 2027 readiness pages.
+  cmsSixMonthRenewals: 'https://www.medicaid.gov/federal-policy-guidance/downloads/smd26001.pdf',
+  bpcWorkRequirements: 'https://bipartisanpolicy.org/explainer/early-results-from-state-medicaid-work-requirements-and-lessons-for-verifying-eligibility',
+  kffWorkTracker: 'https://www.kff.org/medicaid/medicaid-work-requirements-tracker-overview',
+  irsW2Instructions: 'https://www.irs.gov/instructions/iw2w3',
+  irs1099NecInstructions: 'https://www.irs.gov/instructions/i1099mec',
+  ssaTrumpAccounts: 'https://secure.ssa.gov/poms.nsf/lnx/0501120250',
+  irsPtcQuestions: 'https://www.irs.gov/affordable-care-act/individuals-and-families/questions-and-answers-on-the-premium-tax-credit',
+  cmsAptcGuidance: 'https://www.cms.gov/files/document/guidance-noncitizen-eligibility-aptc-csr-plan-year-2027.pdf',
+  cmsNoncitizenSep: 'https://www.cms.gov/files/document/special-enrollment-period-certain-lawfully-present-noncitizens.pdf',
+  healthCareGovImmigration: 'https://www.healthcare.gov/immigrants/immigration-status',
+  hhsPoverty2026: 'https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines',
+  irsPaymentPlans: 'https://www.irs.gov/payments/payment-plans-installment-agreements',
   snapQcAnnualReports: 'https://www.fns.usda.gov/snap/qc/annual-reports',
   snapErrorTolerance: 'https://www.fns.usda.gov/snap/qc/ett',
   snapCostOfLiving: 'https://www.fns.usda.gov/snap/allotment/cola',

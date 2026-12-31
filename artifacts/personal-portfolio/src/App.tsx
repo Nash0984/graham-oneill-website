@@ -41,6 +41,7 @@ const MedicalExemptionFormChecker = lazyPage(() => import('@/pages/medical-exemp
 const PlainLanguagePublicBenefitsGlossary = lazyPage(() => import('@/pages/plain-language-public-benefits-glossary'));
 const BenefitCliffExplorer = lazyPage(() => import('@/pages/benefit-cliff-explorer'));
 const DenialCureAndFairHearingCalculator = lazyPage(() => import('@/pages/denial-cure-and-fair-hearing-calculator'));
+const MedicaidTimeline = lazyPage(() => import('@/pages/medicaid-timeline'));
 const CrossEnrollmentPathwayPlanner = lazyPage(() => import('@/pages/cross-enrollment-pathway-planner'));
 const SourceChanges = lazyPage(() => import('@/pages/source-changes'));
 const RulesApiGuide = lazyPage(() => import('@/pages/rules-api-guide'));
@@ -63,6 +64,9 @@ const SnapPaperworkAndFairHearingRights = lazyPage(() => import('@/pages/notes/s
 const CrossProgramScreeningInsideTaxPrivacyRules = lazyPage(() => import('@/pages/notes/cross-program-screening-inside-tax-privacy-rules'));
 const ScreenInsideTheWallConsentAtTheHandoff = lazyPage(() => import('@/pages/notes/screen-inside-the-wall-consent-at-the-handoff'));
 const WhenABenefitsSystemGoesDown = lazyPage(() => import('@/pages/notes/when-a-benefits-system-goes-down'));
+const TaxChangesAtBenefitIntake = lazyPage(() => import('@/pages/notes/2026-tax-changes-at-benefit-intake'));
+const MedicaidToAcaChurn = lazyPage(() => import('@/pages/notes/medicaid-to-aca-churn-and-2027-ptc-rules'));
+const TaxpayerAssistanceAndServiceAct = lazyPage(() => import('@/pages/notes/taxpayer-assistance-and-service-act-for-low-income-filers'));
 
 type PublicPath = keyof typeof PORTFOLIO_METADATA.pages;
 
@@ -119,6 +123,10 @@ const pages: Record<PublicPath, PreloadablePage> = {
   '/notes/cross-program-screening-inside-tax-privacy-rules': CrossProgramScreeningInsideTaxPrivacyRules,
   '/notes/screen-inside-the-wall-consent-at-the-handoff': ScreenInsideTheWallConsentAtTheHandoff,
   '/notes/when-a-benefits-system-goes-down': WhenABenefitsSystemGoesDown,
+  '/notes/2026-tax-changes-at-benefit-intake': TaxChangesAtBenefitIntake,
+  '/notes/medicaid-to-aca-churn-and-2027-ptc-rules': MedicaidToAcaChurn,
+  '/notes/taxpayer-assistance-and-service-act-for-low-income-filers': TaxpayerAssistanceAndServiceAct,
+  '/tools/medicaid-timeline': MedicaidTimeline,
   '/publications': Publications,
   '/resume': Resume,
   '/contact': Contact,

@@ -89,7 +89,7 @@ export default function Home() {
       <section className="home-tools" aria-labelledby="home-tools-title">
         <div className="home-tools-head">
           <h2 id="home-tools-title">Tools</h2>
-          <p>I also build software on the rules public programs use—seven free browser tools and six connected systems, with sources beside every result.</p>
+          <p>I also build software on the rules public programs use—eight free browser tools and six connected systems, with sources beside every result.</p>
         </div>
         <ul className="home-tools-grid">
           <li className="home-tools-card">
@@ -110,7 +110,7 @@ export default function Home() {
           </li>
         </ul>
         <div className="actions">
-          <Link className="button" href="/tools" data-testid="link-home-tools">See all 13 tools</Link>
+          <Link className="button" href="/tools" data-testid="link-home-tools">See all 14 tools</Link>
         </div>
       </section>
 

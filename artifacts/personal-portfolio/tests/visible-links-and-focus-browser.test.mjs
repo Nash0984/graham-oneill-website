@@ -64,7 +64,7 @@ test('the keyboard outline on each tool bar is the orange made for it, at deskto
         }
       }
     }
-    assert.equal(TOOLS.length, 7);
+    assert.equal(TOOLS.length, 8);
   } finally {
     await context.close();
   }

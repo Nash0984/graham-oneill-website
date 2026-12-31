@@ -29,10 +29,10 @@ export default function PrivacyStatement() {
     >
       <h2 id="what-you-type">What you type into a tool</h2>
       <p>
-        Seven tools run on this site: {META.taxCreditsAndBenefitsScreening.title}, {META.benefitsByImmigrationStatus.title},{' '}
+        Eight tools run on this site: {META.taxCreditsAndBenefitsScreening.title}, {META.benefitsByImmigrationStatus.title},{' '}
         {META.medicalExemptionFormChecker.title}, {META.plainLanguagePublicBenefitsGlossary.title},{' '}
-        {META.benefitCliffExplorer.title}, {META.denialCureAndHearing.title} and{' '}
-        {META.crossEnrollmentPathwayPlanner.title}. Each one
+        {META.benefitCliffExplorer.title}, {META.denialCureAndHearing.title},{' '}
+        {META.crossEnrollmentPathwayPlanner.title} and {META.medicaidTimeline.title}. Each one
         does its work on your own device. Your answers, and any form or photo you ask the form checker to read, aren't uploaded.
       </p>
       <p>

@@ -1,0 +1,13 @@
+/* 2027 Medicaid Rule Timeline Checker. */
+.mrt-tool a:not(.button):not(.usa-button):not(.tool-bar-name) { text-decoration: underline; text-underline-offset: .2em; }
+.mrt-tool a:focus-visible,
+.mrt-tool button:focus-visible,
+.mrt-tool select:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.mrt-layout { display: grid; gap: 2rem; align-items: start; }
+@media (min-width: 58em) { .mrt-layout { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: 2.5rem; } }
+.mrt-field { margin-block-end: 1.2rem; }
+.mrt-results h2, .mrt-note h2 { font-size: 1.4rem; margin: 0 0 .75rem; }
+.mrt-card { padding: 1rem 1.15rem; margin-block-end: .75rem; border: 1px solid var(--rule); border-left: 4px solid var(--ink); background: var(--surface); }
+.mrt-card h3 { margin: 0 0 .35rem; font-size: 1rem; }
+.mrt-card p { margin: 0; }
+.mrt-note { margin-block: 2rem; }
