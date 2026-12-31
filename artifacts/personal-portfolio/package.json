@@ -30,6 +30,7 @@
     "@workspace/website-claims": "workspace:*",
     "culori": "^4.0.2",
     "lucide-react": "catalog:",
+    "parse5": "8.1.1",
     "pdfjs-dist": "^6.5.438",
     "playwright": "^1.66.1",
     "react": "catalog:",
