@@ -234,7 +234,7 @@ export const SOURCES = {
   etaac2021: 'https://www.irs.gov/pub/irs-prior/p3415--2021.pdf',
   etaac2023: 'https://www.irs.gov/pub/irs-prior/p3415--2023.pdf',
   hr11373Text: 'https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm',
-  hr11373Actions: 'https://www.congress.gov/bill/119th-congress/house-bill/11373/all-actions',
+  ntaTasAct: 'https://www.taxpayeradvocate.irs.gov/news/nta-blog/new-chapter-taxpayers-tas-act-is-now-law/',
   // International Lessons on Benefits, AI and Data Security, each read on December 26, 2026. Three are not official
   // pages: AP for the day the attacks began, GovInsider for the order of Singapore's tools, and the lawsuit brief
   // Graham asked to link beside the two dockets.

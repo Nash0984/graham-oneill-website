@@ -16,8 +16,8 @@ export default function ElectronicTaxAdministrationAndFedStateData() {
         <Cite href={SOURCES.irsEtaac}>IRS, Electronic Tax Administration Advisory Committee</Cite>,
         <Cite href={SOURCES.irc6103}>26 U.S.C. 6103, confidentiality and disclosure of returns</Cite>,
         <>
-          <Cite href={SOURCES.hr11373Text}>H.R. 11373, sec. 2905</Cite> and its{' '}
-          <Cite href={SOURCES.hr11373Actions}>status in Congress</Cite>
+          <Cite href={SOURCES.hr11373Text}>H.R. 11373, sec. 2905</Cite> and the{' '}
+          <Cite href={SOURCES.ntaTasAct}>National Taxpayer Advocate post on its signing</Cite>
         </>,
       ]}
       reading={[
@@ -59,10 +59,10 @@ export default function ElectronicTaxAdministrationAndFedStateData() {
         2026 (<Cite href={SOURCES.etaac2023}>2023 report, pp. 25-26</Cite>, <Cite href={SOURCES.etaacPub3415}>2026 report, pp. 7-9</Cite>).
       </p>
       <p>
-        Part of this may be about to change. Congress passed a bill that moves the deadline for e-filed Forms 1099-R and
+        Part of this is about to change. A new law moves the deadline for e-filed Forms 1099-R and
         1099-K to January 31, starting with calendar year 2028 (<Cite href={SOURCES.hr11373Text}>H.R. 11373, sec.
-        2905</Cite>). It went to the President on December 22, 2026. Congress.gov didn't show it as law when I checked on
-        December 25, 2026 (<Cite href={SOURCES.hr11373Actions}>bill status</Cite>).
+        2905</Cite>). The President signed it on December 28, 2026
+        (<Cite href={SOURCES.ntaTasAct}>National Taxpayer Advocate</Cite>).
       </p>
       <p>
         Faster tax data won't speed up a SNAP or Medicaid case by itself. The law that lets the IRS share returns with

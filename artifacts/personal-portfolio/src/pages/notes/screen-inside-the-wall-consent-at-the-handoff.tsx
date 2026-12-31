@@ -108,6 +108,12 @@ export default function ScreenInsideTheWallConsentAtTheHandoff() {
         { label: 'Inside the Wall: Cross-Enrollment Pathway and Privacy Planner', href: '/tools/cross-enrollment-pathway-planner' },
       ]}
     >
+      <p>
+        I serve on the IRS Electronic Tax Administration Advisory Committee
+        (<Cite href={SOURCES.irsEtaac}>ETAAC</Cite>). This note is written in a personal capacity. It is not a position of the
+        committee or the IRS.
+      </p>
+
       <SummaryBox
         heading="Key points"
         items={[
