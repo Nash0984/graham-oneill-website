@@ -71,6 +71,11 @@ export const META = {
     description:
       'Find SNAP and Medicaid deadlines to keep benefits during an appeal, reopen a denied case, gather alternate proof and print a hearing request.',
   },
+  crossEnrollmentPathwayPlanner: {
+    title: 'Cross-Enrollment Pathway and Privacy Planner',
+    description:
+      'Check tax privacy rules for cross-enrollment, model Medicaid ex parte renewal gains, compare conversion rates and track 2027 deadlines.',
+  },
   sourceChanges: {
     title: 'Source changes',
     description:
@@ -206,6 +211,7 @@ export const PORTFOLIO_METADATA = {
     '/tools/plain-language-public-benefits-glossary': { ...withSiteTitle(META.plainLanguagePublicBenefitsGlossary), renderMode: 'interactive' },
     '/tools/benefit-cliff-explorer': { ...withSiteTitle(META.benefitCliffExplorer), renderMode: 'interactive' },
     '/tools/denial-cure-and-fair-hearing-calculator': { ...withSiteTitle(META.denialCureAndHearing), renderMode: 'interactive' },
+    '/tools/cross-enrollment-pathway-planner': { ...withSiteTitle(META.crossEnrollmentPathwayPlanner), renderMode: 'interactive' },
     '/tools/source-changes': withSiteTitle(META.sourceChanges),
     '/tools/rules-api-guide': withSiteTitle(META.rulesApiGuide),
     '/notes/where-ai-touches-a-benefits-case': withSiteTitle(META.whereAiTouchesABenefitsCase),

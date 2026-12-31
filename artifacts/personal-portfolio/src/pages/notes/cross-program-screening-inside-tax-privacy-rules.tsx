@@ -61,12 +61,14 @@ export default function CrossProgramScreeningInsideTaxPrivacyRules() {
         <><Cite href={SOURCES.snapQcAnnualReports}>USDA FNA (formerly FNS), SNAP quality control annual reports</Cite>, <Cite href={SOURCES.snapFy2025Release}>FY 2025 payment error rates</Cite> and <Cite href={SOURCES.snapFy2025Caper}>FY 2025 CAPER report</Cite></>,
         <><Cite href={SOURCES.cmsUnwindingLongTermCib}>CMS Informational Bulletin, long-term use of unwinding-related strategies (November 14, 2024)</Cite>, <Cite href={cfr42('435.948')}>42 CFR 435.948</Cite>, <Cite href={cfr42('435.952')}>435.952</Cite>, and <Cite href={SOURCES.ssa1137}>Social Security Act section 1137</Cite></>,
         <><Cite href={SOURCES.pl11921}>Public Law 119-21, sec. 71119</Cite>, <Cite href={SOURCES.cmsCommunityEngagement}>91 FR 33348 (June 3, 2026 interim final rule)</Cite>, and <Cite href={SOURCES.cmsHoldHarmless}>CMS SMD 26-006 (November 13, 2026)</Cite></>,
+        <Cite href={SOURCES.taylorRuling}>Taylor v. Kennedy, No. 1:26-cv-03705-GLR (December 28, 2026)</Cite>,
         <><Cite href={SOURCES.kffExpansionEnrollment}>KFF, Medicaid Expansion Enrollment (June 2025)</Cite> and <Cite href={SOURCES.kffHoldHarmless31}>KFF, hold-harmless election tracker (December 2026)</Cite></>,
       ]}
       reading={[
         readingFor('screen-inside-the-wall-consent-at-the-handoff'),
         readingFor('pre-release-tax-and-benefits-continuity'),
         readingFor('snap-cost-shifts-sampling-noise-and-asset-tests'),
+        { label: 'Inside the Wall: Cross-Enrollment Pathway and Privacy Planner', href: '/tools/cross-enrollment-pathway-planner' },
         { label: 'Tax Help and Benefits in One Visit', href: '/tools/tax-credits-and-benefits-screening' },
         { label: 'Work: tax and benefits at one table', href: '/work#case-tax-and-benefits' },
         { label: 'Work: from a SUN Bucks text to SNAP enrollment', href: '/work#case-sunbucks' },
@@ -186,6 +188,8 @@ export default function CrossProgramScreeningInsideTaxPrivacyRules() {
         <Cite href={SOURCES.kffHoldHarmless31}>KFF tracker</Cite>) through June 30, 2027. Those offices still check
         the rules starting January 1, 2027, but they can hold off denials and cutoffs for work rules on applications
         and renewals started through June 30, 2027. That gives them six months to build strong wage and SNAP matches.
+        On December 28, 2026, a federal court in <Cite href={SOURCES.taylorRuling}>Taylor v. Kennedy</Cite> vacated four
+        limits on who counts as medically frail, including the 12-month lookback for claims.
       </p>
 
       <h2 id="one-way-outreach-from-sun-bucks-to-snap">One-way outreach from SUN Bucks to SNAP</h2>
@@ -199,7 +203,7 @@ export default function CrossProgramScreeningInsideTaxPrivacyRules() {
         households left {claimText('results.sunbucks-list-after')} phone numbers. Launch moved from May to the start
         of the school year, after summer benefits went out. More than {claimText('results.sunbucks-households')} texts
         went through. That was about two-thirds of the vendor&apos;s 260,000-household goal. More than{' '}
-        {claimText('results.sunbucks-enrolled')} households joined SNAP across every local area in the state. The
+        {claimText('results.sunbucks-enrolled').replace('+', '')} households joined SNAP across every local area in the state. The
         impact report estimated {claimText('results.sunbucks-benefits')} in federal food aid, though it did not name a
         time period.
       </p>

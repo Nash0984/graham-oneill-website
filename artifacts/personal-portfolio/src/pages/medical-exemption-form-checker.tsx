@@ -27,6 +27,7 @@ import {
   needCitation,
   needMatches,
   ruleCitation,
+  laterRulingCitation,
   rulingCitation,
   type Check,
   type Finding,
@@ -186,6 +187,7 @@ function RuleTip({ check }: { check: Check }) {
   if (!check.rule) return null;
   const medicaid = medicaidCitation(check);
   const ruling = rulingCitation(check);
+  const later = laterRulingCitation(check);
   return (
     <details className="checker-tip">
       <summary>What the rule says<span className="sr-only"> about {check.name.toLowerCase()}</span></summary>
@@ -198,6 +200,7 @@ function RuleTip({ check }: { check: Check }) {
           <>
             <p>{check.ruling.text}</p>
             <p className="checker-cite"><SourceLink source={ruling} /></p>
+            {later ? <p className="checker-cite"><SourceLink source={later} /></p> : null}
           </>
         ) : null}
         {check.medicaid && medicaid ? (
@@ -780,8 +783,10 @@ export default function MedicalExemptionFormChecker() {
             <li>
               For Medicaid, a form that asks whether the person is in one of the five groups follows the rule. A form that
               also asks whether the condition limits meeting the work rule asks for more. A federal court set that test
-              aside on October 29, 2026 (<SourceLink source={{ ...SOURCES.frailRuling, label: `${SOURCES.frailRuling.label}, Doc. 147` }} />). The rule says a State keeps a list
-              of conditions and a way to ask when one is missing.
+              aside on October 29, 2026 (<SourceLink source={{ ...SOURCES.frailRuling, label: `${SOURCES.frailRuling.label}, Doc. 147` }} />). On December 28,
+              2026, a second court also vacated the 12-month claims look-back, the 5-year substance use recovery cutoff and
+              the limit on signed statements (<SourceLink source={SOURCES.taylorRuling} />). The rule says a State keeps a
+              list of conditions and a way to ask when one is missing.
             </li>
             <li>The rules were read on their official pages on {longDate(CHECKED_ON)}. They are the federal rules, the least any form can ask for. States and some counties run SNAP and Medicaid. They can ask for more. Check with the agency that gave you the form.</li>
             <li>
