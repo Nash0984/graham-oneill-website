@@ -17,7 +17,7 @@ const MODELS = [
   ],
   [
     'Client-carried handoff',
-    'The tax site keeps tax work inside its privacy wall and gives finished papers to the filer. The filer chooses what to hand to a benefits office. Under IRS Pub. 1075 sec. 1.4, filer-supplied papers are not Federal Tax Information (FTI).',
+    'The tax site keeps tax work inside its privacy wall and gives finished papers to the filer. The filer chooses what to hand to a benefits office. Papers the filer supplies are not Federal Tax Information (FTI), which IRS Pub. 1075 defines as what comes from the IRS or an authorized secondary source.',
     'Works with clear walls',
   ],
 ];

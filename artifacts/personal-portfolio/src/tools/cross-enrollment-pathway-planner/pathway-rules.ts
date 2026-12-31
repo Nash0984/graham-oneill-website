@@ -73,11 +73,11 @@ export const WARM_HANDOFF: Assessment = {
     { text: 'Written consent comes first (301.7216-3).', source: 'cfr7216consent' },
     { text: 'Separate Consent to Use and Consent to Disclose forms.', source: 'revProc' },
     { text: 'Privacy rules for free tax sites.', source: 'pub4299' },
-    { text: 'Papers the taxpayer supplies are not Federal Tax Information (sec. 1.4).', source: 'pub1075' },
+    { text: 'Federal Tax Information is what comes from the IRS or an authorized secondary source, not papers the taxpayer hands over (FTI definition).', source: 'pub1075' },
     { text: 'SNAP budgets current monthly income (273.10(c)(2)(i)).', source: 'snapIncome' },
   ],
   traps: ['Last year\'s adjusted gross income does not show this month\'s SNAP income.', 'Tax preparation can never depend on signing a consent.'],
-  benchmark: 'Live help raised SNAP enrollment to 18%, against 11% with information only and 6% with neither.',
+  benchmark: 'In a trial with people 60 and older, live help raised SNAP enrollment to 18%, against 11% with information only and 6% with neither.',
   controls: ['Get each consent on its own form before any use or disclosure.', 'Keep tax and benefits staff roles and desks separate.'],
 };
 
