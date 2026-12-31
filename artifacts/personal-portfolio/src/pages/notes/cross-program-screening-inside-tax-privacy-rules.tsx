@@ -72,7 +72,7 @@ export default function CrossProgramScreeningInsideTaxPrivacyRules() {
         { label: 'Inside the Wall: Cross-Enrollment Pathway and Privacy Planner', href: '/tools/cross-enrollment-pathway-planner' },
         { label: 'Tax Help and Benefits in One Visit', href: '/tools/tax-credits-and-benefits-screening' },
         { label: 'Work: tax and benefits at one table', href: '/work#case-tax-and-benefits' },
-        { label: 'Work: from a SUN Bucks text to SNAP enrollment', href: '/work#case-sunbucks' },
+        { label: 'Work: from a Summer EBT text to SNAP enrollment', href: '/work#case-sunbucks' },
         APS_GUIDE.verifyFromData,
       ]}
     >
@@ -194,10 +194,10 @@ export default function CrossProgramScreeningInsideTaxPrivacyRules() {
         limits on who counts as medically frail, including the 12-month lookback for claims.
       </p>
 
-      <h2 id="one-way-outreach-from-sun-bucks-to-snap">One-way outreach from SUN Bucks to SNAP</h2>
+      <h2 id="one-way-outreach-from-sun-bucks-to-snap">One-way outreach from Summer EBT to SNAP</h2>
       <p>
         One-way texts work in real agency operations, even when schedules slip. A text campaign reached families on
-        SUN Bucks (summer food aid for school-age kids) who did not get SNAP yet. Each text offered a short check and
+        Summer Electronic Benefits Transfer (Summer EBT, summer food aid for school-age kids) who did not get SNAP yet. Each text offered a short check and
         help to apply.
       </p>
       <p>
