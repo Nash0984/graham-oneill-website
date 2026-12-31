@@ -73,6 +73,8 @@ const OLD_ADDRESSES = [
   ['/writing/', '/publications'],
   ['/articles', '/publications#notes'],
   ['/articles/', '/publications#notes'],
+  ['/notes', '/publications#notes'],
+  ['/notes/', '/publications#notes'],
   ['/tools/look-up-benefits-by-immigration-status', '/tools/benefits-by-immigration-status'],
   ['/tools/look-up-benefits-by-immigration-status/', '/tools/benefits-by-immigration-status'],
   ['/notes/ai-oversight-and-shared-infrastructure-in-tax-filing', '/notes/ai-oversight-and-review-capacity-in-tax-filing'],

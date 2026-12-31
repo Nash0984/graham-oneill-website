@@ -207,7 +207,7 @@ export const SOURCES = {
   snapFy2025Caper: 'https://www.fna.usda.gov/sites/default/files/resource-files/snap-qcfy25-caper.pdf',
   snapFy2013Rates: 'https://fns-prod.azureedge.us/sites/default/files/resource-files/2013-rates.pdf',
   snapFy2003Rates: 'https://www.fns.usda.gov/sites/default/files/resource-files/2003-rates.pdf',
-  usc7Section2025: 'https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title7-section2025&num=0&edition=prelim',
+  usc7Section2025: 'https://www.govinfo.gov/link/uscode/7/2025',
   pl11921: 'https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm',
   snapIntegrityOrder:
     'https://www.whitehouse.gov/presidential-actions/2026/12/protecting-the-integrity-of-the-supplemental-nutrition-assistance-program/',

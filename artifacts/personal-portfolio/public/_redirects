@@ -13,6 +13,8 @@
 /writing /publications 301
 /writing/ /publications 301
 /articles /publications#notes 301
+/notes /publications#notes 301
+/notes/ /publications#notes 301
 /articles/ /publications#notes 301
 /writing/where-ai-touches-a-benefits-case /notes/where-ai-touches-a-benefits-case 301
 /writing/where-ai-touches-a-benefits-case/ /notes/where-ai-touches-a-benefits-case 301
