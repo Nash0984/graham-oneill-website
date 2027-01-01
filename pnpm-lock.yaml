@@ -124,6 +124,9 @@ importers:
       '@workspace/website-claims':
         specifier: workspace:*
         version: link:../../lib/website-claims
+      axe-core:
+        specifier: ^4.14.1
+        version: 4.14.1
       culori:
         specifier: ^4.0.2
         version: 4.0.2
@@ -1201,6 +1204,10 @@ packages:
 
   ast-types@0.16.1:
     resolution: {integrity: sha512-6t10qk83GOG8p0vKmaCr8eiilZwO171AvbROMtvvNiwrTly62t+7XkA8RdIIVbpMhCASAsxgAzdRSwh6nw/5Dg==}
+    engines: {node: '>=4'}
+
+  axe-core@4.14.1:
+    resolution: {integrity: sha512-FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ==}
     engines: {node: '>=4'}
 
   balanced-match@4.0.4:
@@ -3207,6 +3214,8 @@ snapshots:
   ast-types@0.16.1:
     dependencies:
       tslib: 2.9.1
+
+  axe-core@4.14.1: {}
 
   balanced-match@4.0.4: {}
 
