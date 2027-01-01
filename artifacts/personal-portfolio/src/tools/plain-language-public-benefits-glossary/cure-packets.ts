@@ -70,7 +70,7 @@ export const CURE_SCENARIOS: readonly CureScenario[] = [
         label: 'T.D. 10064, 91 FR 85190-85212 (Dec. 23, 2026)',
         url: 'https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the',
       },
-      { label: '8 U.S.C. 1641 (qualified aliens)', url: 'https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title8-section1641&num=0&edition=prelim' },
+      { label: '8 U.S.C. 1641 (qualified aliens)', url: 'https://uscode.house.gov/us/usc/t8/s1641' },
     ],
   },
   {
@@ -107,7 +107,7 @@ export const CURE_SCENARIOS: readonly CureScenario[] = [
     sources: [
       { label: 'IRS: Understanding Notice CP75', url: 'https://www.irs.gov/individuals/understanding-your-cp75-notice' },
       { label: 'IRS Document Upload Tool', url: 'https://www.irs.gov/dut' },
-      { label: 'IRS Form 886-H-EIC', url: 'https://www.irs.gov/pub/irs-pdf/f886heic.pdf' },
+      { label: 'IRS: Form 886-H-EIC Toolkit', url: 'https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/form-886-h-eic-toolkit' },
     ],
   },
   {
@@ -168,7 +168,7 @@ export const CURE_SCENARIOS: readonly CureScenario[] = [
     reminderEn: 'IRS Notice CP11 or CP12: You have 60 days from the date on the notice to tell the IRS you disagree. Call us if you want help.',
     reminderEs: 'Aviso CP11 o CP12 del IRS: Tiene 60 días desde la fecha del aviso para decirle al IRS que no está de acuerdo. Llámenos si quiere ayuda.',
     sources: [
-      { label: '26 U.S.C. 6213(b)(2) (60 days to disagree)', url: 'https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section6213&num=0&edition=prelim' },
+      { label: '26 U.S.C. 6213(b)(2) (60 days to disagree)', url: 'https://uscode.house.gov/us/usc/t26/s6213' },
       { label: 'IRS: Understanding Notice CP12', url: 'https://www.irs.gov/individuals/understanding-your-cp12-notice' },
     ],
   },
@@ -230,7 +230,7 @@ export const CURE_SCENARIOS: readonly CureScenario[] = [
     reminderEn: 'Your e-filed return was rejected (IND-181-01). Bring your IRS Notice CP01A, or get your 6-digit IP PIN from your IRS Online Account, so we can send it again.',
     reminderEs: 'Su declaración electrónica fue rechazada (IND-181-01). Traiga su aviso CP01A del IRS, o busque su IP PIN de 6 dígitos en su cuenta en línea del IRS, para enviarla otra vez.',
     sources: [
-      { label: 'IRS: Retrieve Your IP PIN', url: 'https://www.irs.gov/identity-theft-fraud-scams/retrieve-your-identity-protection-pin-ip-pin' },
+      { label: 'IRS: Retrieve Your IP PIN', url: 'https://www.irs.gov/identity-theft-fraud-scams/didnt-receive-or-lost-your-identity-protection-pin-ip-pin' },
       { label: 'IRS: Get an IP PIN', url: 'https://www.irs.gov/identity-theft-fraud-scams/get-an-identity-protection-pin' },
     ],
   },
@@ -293,7 +293,7 @@ export const CURE_SCENARIOS: readonly CureScenario[] = [
     reminderEs: 'Su declaración electrónica fue rechazada por el SSN de un menor. Traiga la tarjeta de Seguro Social del menor y un registro de la escuela o del médico que muestre que vivió con usted.',
     sources: [
       { label: 'IRS: Qualifying Child Rules (Pub. 596)', url: 'https://www.irs.gov/publications/p596' },
-      { label: 'IRS: When to file a paper tax return, with or without an IP PIN', url: 'https://www.irs.gov/newsroom/when-to-file-a-paper-tax-return-with-or-without-an-ip-pin' },
+      { label: 'IRS: Identity Theft Dependents', url: 'https://www.irs.gov/identity-theft-fraud-scams/identity-theft-dependents' },
     ],
   },
 ];
