@@ -23,7 +23,7 @@ type Tool = {
   id: string;
   name: string;
   /** Which task group on /tools this row appears in. */
-  group: 'tax-income' | 'eligibility-appeals' | 'systems';
+  group: 'notices' | 'qualify' | 'offices' | 'systems';
   /** A page on this site. A tool on its own address has a `linkId` and no `href`. */
   href?: string;
   /** The setting that holds the address of a tool that opens on its own site. */
@@ -48,47 +48,33 @@ type Tool = {
 /** Every tool, one row each in the same order of parts: name, what it answers, why it helps, who it is for, where it runs and the action. */
 const TOOLS: Tool[] = [
   {
-    id: 'tool-screening',
-    name: META.taxCreditsAndBenefitsScreening.title,
-    group: 'tax-income',
-    href: '/tools/tax-credits-and-benefits-screening',
-    action: 'Open the intake',
-    testId: 'link-tool-tax-credits-run',
-    answers: 'Estimates a family\'s federal refund and any earned income tax credit where they live. The same answers check SNAP, Medicaid and CHIP, WIC, LIHEAP, school meals, Summer EBT and TANF, plus the 12-month refund asset exclusion (26 U.S.C. 6409).',
-    purpose: 'Prints a take-home plan with the year in dollars. The taxpayer chooses what tax information is used and shared.',
-    forWhom: 'Free tax-site teams and benefits outreach partners',
-    where: IN_BROWSER,
-    more: <ToolRowVideo video={TOOL_VIDEOS['tax-credits-and-benefits-screening']} name={META.taxCreditsAndBenefitsScreening.title} />,
-  },
-  {
-    id: 'tool-benefit-cliff-explorer',
-    name: META.benefitCliffExplorer.title,
-    group: 'tax-income',
-    href: '/tools/benefit-cliff-explorer',
-    action: 'Compare a pay change',
-    testId: 'link-tool-benefit-cliff-explorer-run',
-    answers: 'Compares current pay with a raise or extra shift in the 50 States and DC. Counts SNAP, federal and state tax credits and 7.65% payroll tax. Leaves out Medicaid and child care.',
-    purpose: 'Shows the dollar change, how much of each extra $100 stays and the wage where SNAP stops.',
-    forWhom: 'Workers weighing extra shifts, benefits navigators, workforce coaches and policy staff',
+    id: 'tool-denial-cure-hearing',
+    name: META.denialCureAndHearing.title,
+    group: 'notices',
+    href: '/tools/denial-cure-and-fair-hearing-calculator',
+    action: 'Check notice deadlines',
+    testId: 'link-tool-denial-cure-hearing-run',
+    answers: 'Finds federal SNAP and Medicaid deadlines to keep benefits, reopen a case or ask for a hearing. Lists other proof for 8 denial reasons and prints a hearing request.',
+    purpose: 'Gives three steps to fix a missing-paperwork denial before benefits stop.',
+    forWhom: 'Residents, legal aid, benefits navigators and community partners',
     where: IN_BROWSER,
   },
   {
-    id: 'tool-immigration-status',
-    name: 'Benefits by Immigration Status',
-    group: 'eligibility-appeals',
-    href: '/tools/benefits-by-immigration-status',
-    action: 'Look up a card',
-    testId: 'link-tool-immigration-status-run',
-    answers: 'Checks the code on a green card, I-94 or work permit against rules for 19 federal programs after H.R. 1 (July 4, 2025) and T.D. 10064 (December 23, 2026), Treasury\'s tax credit rule. Seven jurisdictions add their own Medicaid and CHIP rules, and some add SNAP or TANF rules. In 33 more, it says which green card holders get Medicaid or CHIP with no five-year wait. New York City follows New York rules, and Philadelphia follows Pennsylvania rules. The answer starts with food, health and cash help, and a green card\'s date shows when the five-year wait ends.',
-    purpose: 'Gives each program its own answer and source.',
-    forWhom: 'Caseworkers, benefits navigators, legal aid and community partners',
+    id: 'tool-medicaid-timeline',
+    name: '2027 Medicaid Rule Timeline Checker',
+    group: 'notices',
+    href: '/tools/medicaid-timeline',
+    action: 'Check 2027 dates',
+    testId: 'link-tool-medicaid-timeline-run',
+    answers: 'Shows when 2027 Medicaid community engagement checks start, when coverage can end, which renewal begins the 6-month schedule and how far back new coverage reaches.',
+    purpose: 'Puts the four dates that drive a case on one screen.',
+    forWhom: 'Benefits navigators, caseworkers, legal aid and community partners',
     where: IN_BROWSER,
-    more: <ToolRowVideo video={TOOL_VIDEOS['benefits-by-immigration-status']} name="Benefits by Immigration Status" />,
   },
   {
     id: 'tool-form-checker',
     name: 'Medical Exemption Form Checker',
-    group: 'eligibility-appeals',
+    group: 'notices',
     href: '/tools/medical-exemption-form-checker',
     action: 'Check a form',
     testId: 'link-tool-form-checker-run',
@@ -99,21 +85,9 @@ const TOOLS: Tool[] = [
     more: <ToolRowVideo video={TOOL_VIDEOS['medical-exemption-form-checker']} name="Medical Exemption Form Checker" />,
   },
   {
-    id: 'tool-denial-cure-hearing',
-    name: META.denialCureAndHearing.title,
-    group: 'eligibility-appeals',
-    href: '/tools/denial-cure-and-fair-hearing-calculator',
-    action: 'Check notice deadlines',
-    testId: 'link-tool-denial-cure-hearing-run',
-    answers: 'Finds federal SNAP and Medicaid deadlines to keep benefits, reopen a case or ask for a hearing. Lists other proof for 8 denial reasons and prints a hearing request.',
-    purpose: 'Gives three steps to fix a missing-paperwork denial before benefits stop.',
-    forWhom: 'Residents, legal aid, benefits navigators and community partners',
-    where: IN_BROWSER,
-  },
-  {
     id: 'tool-plain-language-glossary',
     name: 'Plain Language Benefits Glossary',
-    group: 'eligibility-appeals',
+    group: 'notices',
     href: '/tools/plain-language-public-benefits-glossary',
     action: 'Look up a term',
     testId: 'link-tool-plain-language-glossary-run',
@@ -124,21 +98,47 @@ const TOOLS: Tool[] = [
     more: <ToolRowVideo video={TOOL_VIDEOS['plain-language-public-benefits-glossary']} name="Plain Language Benefits Glossary" />,
   },
   {
-    id: 'tool-medicaid-timeline',
-    name: '2027 Medicaid Rule Timeline Checker',
-    group: 'eligibility-appeals',
-    href: '/tools/medicaid-timeline',
-    action: 'Check 2027 dates',
-    testId: 'link-tool-medicaid-timeline-run',
-    answers: 'Shows when 2027 Medicaid community engagement checks start, when coverage can end, which renewal begins the 6-month schedule and how far back new coverage reaches.',
-    purpose: 'Puts the four dates that drive a case on one screen.',
-    forWhom: 'Benefits navigators, caseworkers, legal aid and community partners',
+    id: 'tool-screening',
+    name: META.taxCreditsAndBenefitsScreening.title,
+    group: 'qualify',
+    href: '/tools/tax-credits-and-benefits-screening',
+    action: 'Open the intake',
+    testId: 'link-tool-tax-credits-run',
+    answers: 'Estimates a family\'s federal refund and any earned income tax credit where they live. The same answers check SNAP, Medicaid and CHIP, WIC, LIHEAP, school meals, Summer EBT and TANF, plus the 12-month refund asset exclusion (26 U.S.C. 6409).',
+    purpose: 'Prints a take-home plan with the year in dollars. The taxpayer chooses what tax information is used and shared.',
+    forWhom: 'Free tax-site teams and benefits outreach partners',
+    where: IN_BROWSER,
+    more: <ToolRowVideo video={TOOL_VIDEOS['tax-credits-and-benefits-screening']} name={META.taxCreditsAndBenefitsScreening.title} />,
+  },
+  {
+    id: 'tool-immigration-status',
+    name: 'Benefits by Immigration Status',
+    group: 'qualify',
+    href: '/tools/benefits-by-immigration-status',
+    action: 'Look up a card',
+    testId: 'link-tool-immigration-status-run',
+    answers: 'Checks the code on a green card, I-94 or work permit against rules for 19 federal programs after H.R. 1 (July 4, 2025) and T.D. 10064 (December 23, 2026), Treasury\'s tax credit rule. Seven jurisdictions add their own Medicaid and CHIP rules, and some add SNAP or TANF rules. In 33 more, it says which green card holders get Medicaid or CHIP with no five-year wait. New York City follows New York rules, and Philadelphia follows Pennsylvania rules. The answer starts with food, health and cash help, and a green card\'s date shows when the five-year wait ends.',
+    purpose: 'Gives each program its own answer and source.',
+    forWhom: 'Caseworkers, benefits navigators, legal aid and community partners',
+    where: IN_BROWSER,
+    more: <ToolRowVideo video={TOOL_VIDEOS['benefits-by-immigration-status']} name="Benefits by Immigration Status" />,
+  },
+  {
+    id: 'tool-benefit-cliff-explorer',
+    name: META.benefitCliffExplorer.title,
+    group: 'qualify',
+    href: '/tools/benefit-cliff-explorer',
+    action: 'Compare a pay change',
+    testId: 'link-tool-benefit-cliff-explorer-run',
+    answers: 'Compares current pay with a raise or extra shift in the 50 States and DC. Counts SNAP, federal and state tax credits and 7.65% payroll tax. Leaves out Medicaid and child care.',
+    purpose: 'Shows the dollar change, how much of each extra $100 stays and the wage where SNAP stops.',
+    forWhom: 'Workers weighing extra shifts, benefits navigators, workforce coaches and policy staff',
     where: IN_BROWSER,
   },
   {
     id: 'tool-pathway-planner',
     name: 'Inside the Wall: Cross-Enrollment Pathway and Privacy Planner',
-    group: 'eligibility-appeals',
+    group: 'offices',
     href: '/tools/cross-enrollment-pathway-planner',
     action: 'Plan a pathway',
     testId: 'link-tool-pathway-planner-run',
@@ -381,8 +381,9 @@ function ToolLink({ tool, className, testId, children }: { tool: Tool; className
 }
 
 export default function Tools() {
-  const taxIncomeTools = TOOLS.filter((tool) => tool.group === 'tax-income');
-  const eligibilityAppealsTools = TOOLS.filter((tool) => tool.group === 'eligibility-appeals');
+  const noticeTools = TOOLS.filter((tool) => tool.group === 'notices');
+  const qualifyTools = TOOLS.filter((tool) => tool.group === 'qualify');
+  const officeTools = TOOLS.filter((tool) => tool.group === 'offices');
   const separateTools = TOOLS.filter((tool) => tool.group === 'systems');
   const renderTool = (tool: Tool) => (
     <li key={tool.id} className="tools-item" data-page-section>
@@ -421,13 +422,17 @@ export default function Tools() {
       </header>
 
       <PageWithIndex items={INDEX} testId="nav-tools-index">
-        <p className="eyebrow tools-group-head">Tax time and income checks (in your browser)</p>
-        <ul className="tools-list" aria-label="Tax time and income checks">
-          {taxIncomeTools.map(renderTool)}
+        <p className="eyebrow tools-group-head">Notices and deadlines (in your browser)</p>
+        <ul className="tools-list" aria-label="Notices and deadlines">
+          {noticeTools.map(renderTool)}
         </ul>
-        <p className="eyebrow tools-group-head tools-group-head-next">Eligibility, forms, notices and appeals (in your browser)</p>
-        <ul className="tools-list" aria-label="Eligibility, forms, notices and appeals">
-          {eligibilityAppealsTools.map(renderTool)}
+        <p className="eyebrow tools-group-head tools-group-head-next">What someone qualifies for (in your browser)</p>
+        <ul className="tools-list" aria-label="What someone qualifies for">
+          {qualifyTools.map(renderTool)}
+        </ul>
+        <p className="eyebrow tools-group-head tools-group-head-next">Planning for offices (in your browser)</p>
+        <ul className="tools-list" aria-label="Planning for offices">
+          {officeTools.map(renderTool)}
         </ul>
         <p className="eyebrow tools-group-head tools-group-head-next">Reference systems and walkthroughs (not for real cases)</p>
         <ul className="tools-list" aria-label="Reference systems and walkthroughs">
