@@ -34,6 +34,7 @@ export const TOOL_VIDEOS = {
     shows:
       'An agency writer in Pennsylvania checks a notice that ends a family\'s SNAP. It reads at grade 18.4 in one 39-word sentence. Each hard phrase comes with plain words and a source, and one click swaps six of them. After the writer edits the notice, it reads at grade 3.5 with no warnings left.',
   },
+  // Off the site since January 1, 2027: the rebuilt navigator gives different totals. Its files stay, and it comes back once it is filmed again and the owner approves it.
   'tax-and-benefits-policy-navigator': {
     file: 'tax-and-benefits-policy-navigator',
     seconds: 82,
@@ -47,6 +48,7 @@ export const TOOL_VIDEOS = {
     shows:
       'A VITA volunteer uses home-page search and quick jump to open training steps, plain guides and printable sheets. The site checks IRS publication fixes and blocks personal details in the browser. It shows dated tax numbers, IRS notices, e-file rejects and a refundable credit check under T.D. 10064. Volunteers also open desk calculators, a VIN plant lookup, handouts, site tools and a cited tax law helper.',
   },
+  // Off the site since January 1, 2027: the practice site no longer opens with a choice of five roles. Its files stay, and it comes back once it is filmed again and the owner approves it.
   'vita-tax-preparation': {
     file: 'vita-tax-preparation',
     seconds: 70,

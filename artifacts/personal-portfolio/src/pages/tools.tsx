@@ -161,17 +161,14 @@ const TOOLS: Tool[] = [
     forWhom: 'Benefits navigators, outreach groups and policy staff',
     where: OWN_SITE,
     more: (
-      <>
-        <details className="tools-tip">
-          <summary>Before you open it</summary>
-          <p id="tool-policy-navigator-note">
-            Its REST API and MCP server let other software and AI assistants ask the same questions, with
-            signed review records that show if anyone changed them. Every answer comes from
-            the stored rule text. Each agency decides eligibility. The first page can take a moment to load.
-          </p>
-        </details>
-        <ToolRowVideo video={TOOL_VIDEOS['tax-and-benefits-policy-navigator']} name="Tax and Benefits Policy Navigator" />
-      </>
+      <details className="tools-tip">
+        <summary>Before you open it</summary>
+        <p id="tool-policy-navigator-note">
+          Its REST API and MCP server let other software and AI assistants ask the same questions, with
+          signed review records that show if anyone changed them. Every answer comes from
+          the stored rule text. Each agency decides eligibility. The first page can take a moment to load.
+        </p>
+      </details>
     ),
   },
   {
@@ -212,18 +209,15 @@ const TOOLS: Tool[] = [
     forWhom: 'Free tax-site coordinators, preparers, quality reviewers, and public-sector digital teams',
     where: OWN_SITE,
     more: (
-      <>
-        <details className="tools-tip">
-          <summary>Before you open it</summary>
-          <p id="tool-vita-tax-preparation-note">
-            Pick one of five practice accounts: taxpayer, spouse, preparer, quality reviewer, or site coordinator.
-            Every sample household uses a 900-70 number, and the site rejects real-looking SSNs. It sends nothing to the
-            IRS or any tax agency. It sleeps after 5 to 10 idle minutes (reload once if the first request wakes it) and
-            clears visitor edits on wake and every 6 hours awake.
-          </p>
-        </details>
-        <ToolRowVideo video={TOOL_VIDEOS['vita-tax-preparation']} name="VITA Tax Preparation Practice Site" />
-      </>
+      <details className="tools-tip">
+        <summary>Before you open it</summary>
+        <p id="tool-vita-tax-preparation-note">
+          Pick one of five practice accounts: taxpayer, spouse, preparer, quality reviewer, or site coordinator.
+          Every sample household uses a 900-70 number, and the site rejects real-looking SSNs. It sends nothing to the
+          IRS or any tax agency. It sleeps after 5 to 10 idle minutes (reload once if the first request wakes it) and
+          clears visitor edits on wake and every 6 hours awake.
+        </p>
+      </details>
     ),
   },
   {
