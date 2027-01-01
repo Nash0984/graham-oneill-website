@@ -37,6 +37,14 @@ test('early renewal months warn that the renewal may have started in 2026', () =
   assert.doesNotMatch(timeline({ ...base, renewalMonth: 4 }).checksStart, /2026/);
 });
 
+test('no page or tool says the Medicaid work rule is still to come', () => {
+  const pages = ['pages/medical-exemption-form-checker.tsx', 'pages/tax-credits-and-benefits-screening-coverage.tsx', 'pages/notes/checks-to-write-into-a-vendor-contract.tsx', 'tools/medicaid-timeline/timeline.ts', 'tools/medical-exemption-form-checker/form-checks.json', 'tools/plain-language-public-benefits-glossary/schema/bindings.json', 'tools/plain-language-public-benefits-glossary/schema/parameters.json'];
+  for (const page of pages) {
+    const text = readFileSync(new URL(`../src/${page}`, import.meta.url), 'utf8').replace(/\s+/gu, ' ');
+    assert.doesNotMatch(text, /starts by January 1, 2027|Agencies start by January|must start no later than|Checks can start before|work requirement takes effect/u, page);
+  }
+});
+
 test('every end-of-coverage answer for an expansion adult names the notice and the 30 days', () => {
   for (const person of ['applicant', 'enrollee']) {
     for (const mode of ['january', 'hold-harmless', 'early']) {

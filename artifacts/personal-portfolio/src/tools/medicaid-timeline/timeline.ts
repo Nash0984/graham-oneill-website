@@ -33,7 +33,7 @@ const AFTER_NOTICE = 'If there is no satisfactory showing, the agency acts no la
 
 function checksStart({ person, mode, renewalMonth }: Choices): string {
   if (mode === 'early') {
-    return 'Checks can start before January 1, 2027, on the date the agency set. Ask the agency for that date.';
+    return 'Checks started before January 1, 2027, on the date the agency set. Ask the agency for that date.';
   }
   if (person === 'applicant') {
     return 'January 1, 2027. An application filed on or after that day must show 1 to 3 months of community engagement right before the application month. The agency picks the number.';

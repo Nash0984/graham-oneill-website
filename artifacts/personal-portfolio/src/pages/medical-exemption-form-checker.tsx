@@ -794,8 +794,8 @@ export default function MedicalExemptionFormChecker() {
               working are still on the list. Homeless people, veterans and former foster youth are not (<SourceLink source={SOURCES.timeLimit} />).
             </li>
             <li>
-              Medicaid's work rule starts by January 1, 2027, or sooner if the State chooses. CMS can give a State more
-              time, up to December 31, 2028, if the State shows a good faith effort to start it
+              Medicaid's work rule started January 1, 2027, or earlier in States that chose to start sooner. CMS can give a State
+              more time, up to December 31, 2028, if the State shows a good faith effort to start it
               (<SourceLink source={{ ...SOURCES.goodFaith, label: `${SOURCES.goodFaith.label}(c)` }} />). With CMS's approval, a State can also hold off on denying or ending
               Medicaid under the rule for applications and renewals that start through June 30, 2027. It still has to
               check who meets the rule (<SourceLink source={SOURCES.holdHarmless} />). People who are medically frail are left out of

@@ -263,7 +263,7 @@ export default function ChecksToWriteIntoAVendorContract() {
         rows={[
           ['October 1, every year', <>SNAP income limits, allotments and deductions change (<Cite href={SOURCES.snapCostOfLiving}>FNS adjustments</Cite>).</>],
           ['October 1, 2026 to September 30, 2027', <>Fiscal year 2027. A jurisdiction's SNAP payment error rate for this year sets its share of benefit costs in fiscal year 2030 (<Cite href={SOURCES.hr11270}>H.R. 11270, sec. 4102</Cite>).</>],
-          ['January 1, 2027', <>The Medicaid work requirement takes effect (<Cite href={cfr42('435.559', '(a)')}>42 CFR 435.559(a)</Cite>), unless CMS grants a jurisdiction more time, through December 31, 2028 at the latest (<Cite href={cfr42('435.560', '(c)')}>42 CFR 435.560(c)</Cite>).</>],
+          ['January 1, 2027', <>The Medicaid work requirement took effect (<Cite href={cfr42('435.559', '(a)')}>42 CFR 435.559(a)</Cite>). CMS can give a jurisdiction more time, through December 31, 2028 at the latest (<Cite href={cfr42('435.560', '(c)')}>42 CFR 435.560(c)</Cite>).</>],
           ['June 30, 2027', <>With CMS approval, an agency can hold off on denials and closures under the work requirement for applications received and renewals started through this day. It still has to check who meets the requirement (<Cite href={SOURCES.cmsHoldHarmless}>CMS SMD #26-006</Cite>).</>],
           ['October 2029', <>The SNAP cost share begins (<Cite href={SOURCES.hr11270}>H.R. 11270, sec. 4102</Cite>).</>],
         ]}
