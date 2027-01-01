@@ -41,19 +41,19 @@ Shown together on `/tools` through `QcPlatformVideos` (`src/pages/qc-platform-vi
 
 Each has `.jpg` (poster), `.vtt` and `.txt` files. The page links the `.txt`. `videos.json` lists the clips for the browser test.
 
-## Narrated product videos (7), December 26 to 27, 2026
+## Narrated product videos (7), December 26, 2026 to January 1, 2027
 
-These seven follow one shared standard: 1920 by 1080 at 30 frames per second, spoken narration, captions burned into a dark band under the page, a zoom on each figure, an opening that names the problem and a closing card with the result. The first six are built from close-up pictures of the live sites taken on December 25 and 26, 2026 with Kokoro (`af_heart` at -16 LUFS); the Roundtable walkthrough was added in pull request 298. The player gets no text track, because the words are already in the picture.
+These seven follow one shared standard: 1920 by 1080 at 30 frames per second, spoken narration, captions burned into a dark band under the page, a zoom on each figure, an opening that names the problem and a closing card with the result. They are built from close-up pictures of the live sites, most taken on December 25 and 26, 2026, with Kokoro (`af_heart` at -16 LUFS); the community partner and Free Tax Prep Navigator walkthroughs were filmed the same way on January 1, 2027. The player gets no text track, because the words are already in the picture.
 
 | File | Shown on | Seconds | Filmed from |
 | --- | --- | --- | --- |
 | `medical-exemption-form-checker` | its tool page and Tools | 42 | grahamoneill.com before and after pull request 275; the changed heading was filmed again |
 | `plain-language-public-benefits-glossary` | its tool page and Tools | 44 | grahamoneill.com after pull request 275 |
-| `partner-change-reporting/01-apply-once-for-six-programs` | Tools | 58 | verify.appliedpolicysystems.com on December 26, 2026, with the question about household bills |
+| `partner-change-reporting/01-apply-once-for-six-programs` | Tools | 59 | verify.appliedpolicysystems.com on January 1, 2027, after its one-question-per-page redesign |
 | `benefit-and-tax-rules-catalog` | Rules API guide | 42 | rules.appliedpolicysystems.com, catalog dated 2026-12-26 |
 | `tax-credits-and-benefits-screening` | its tool page and Tools | 62 | grahamoneill.com after pull request 285 |
 | `benefits-by-immigration-status` | its tool page and Tools | 62 | grahamoneill.com after pull request 290 |
-| `free-tax-prep-roundtable` | Tools | 121 | tax-roundtable.cloud.run on December 26, 2026 (added in pull request 298) |
+| `free-tax-prep-navigator` | Tools | 56 | free-tax-prep-navigator.cloud.run on January 1, 2027; it replaced the 121-second Roundtable walkthrough, made before the site's new name |
 
 The recording scripts in `scripts/record-tool-videos` make the older silent versions of the form checker, glossary, screening and immigration videos. Do not run them for these four tools. Their rows in the first table describe those older versions.
 

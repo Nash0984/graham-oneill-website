@@ -173,7 +173,7 @@ const TOOLS: Tool[] = [
   },
   {
     id: 'tool-tax-roundtable',
-    name: 'Free Tax Prep Roundtable',
+    name: 'Free Tax Prep Navigator',
     group: 'systems',
     linkId: 'taxRoundtable',
     external: true,
@@ -192,7 +192,7 @@ const TOOLS: Tool[] = [
             book appointments. Never enter a client&apos;s name, Social Security number, or other personal details.
           </p>
         </details>
-        <ToolRowVideo video={TOOL_VIDEOS['free-tax-prep-roundtable']} name="Free Tax Prep Roundtable" />
+        <ToolRowVideo video={TOOL_VIDEOS['free-tax-prep-navigator']} name="Free Tax Prep Navigator" />
       </>
     ),
   },
