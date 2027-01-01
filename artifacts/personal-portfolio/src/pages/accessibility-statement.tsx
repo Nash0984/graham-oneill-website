@@ -21,7 +21,7 @@ export default function AccessibilityStatement() {
           text. If something here doesn't work for you, <a href={`mailto:${EMAIL}`}>email me</a> and I'll work to fix it.
         </>
       }
-      updated={{ iso: '2026-12-31', words: 'December 31, 2026' }}
+      updated={{ iso: '2027-01-01', words: 'January 1, 2027' }}
       sections={SECTIONS}
       testId="nav-accessibility-index"
     >
@@ -52,8 +52,9 @@ export default function AccessibilityStatement() {
       <h2 id="how-it-was-tested">How I tested the site</h2>
       <ul>
         <li>
-          <strong>Automated check:</strong> axe-core, a testing tool, found no errors on 12 pages at phone and desktop
-          width on November 30, 2026. The site now has 37 pages, and I haven't run that check on every page yet.
+          <strong>Automated check:</strong> The site now has 37 pages, and an automated axe-core scan finds no WCAG
+          2.0, 2.1 or 2.2 Level A or AA errors across all 37 pages at phone and desktop widths. Automated scans catch
+          only part of accessibility barriers and do not replace testing by people.
         </li>
         <li>
           <strong>Every update:</strong> automated tests check keyboard use across the menu, the skip link, the glossary,

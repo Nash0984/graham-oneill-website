@@ -43,24 +43,24 @@ export default function SnapCostShiftsSamplingNoiseAndAssetTests() {
       <h2 id="two-cost-shifts-on-different-clocks">Two cost shifts on different clocks</h2>
       <p>
         Public Law 119-21 (enacted July 4, 2025) and H.R. 11270 (signed December 23, 2026) shift SNAP costs onto the 53
-        administering agencies in two separate ways, so the two figures belong on separate lines rather than added into
+        administering agencies in two separate ways. Keep the two figures on separate lines instead of adding them into
         one total:
       </p>
       <ul>
         <li>
           Administrative match cut (<Cite href={SOURCES.pl11921}>sec. 10106</Cite>, 7 U.S.C. 2025(a)): starting FY 2027
-          (October 1, 2026), the federal share of regular SNAP administrative costs drops from 50% to 25%. On audited
-          FY 2023 <Cite href={SOURCES.snapSarFy23}>USDA State Activity Report</Cite> spending, that shifts $2.602 billion
-          a year onto agencies. <Cite href={SOURCES.hr11270}>H.R. 11270 sec. 4107(b)</Cite> preserves a temporary
-          5-year 50% federal match for chip EBT card upgrades, leaving over 98% of the shift in front-line certification
-          and eligibility IT unshielded.
+          (October 1, 2026), the federal share of regular SNAP admin costs drops from 50% to 25%. On audited FY 2023{' '}
+          <Cite href={SOURCES.snapSarFy23}>USDA State Activity Report</Cite> spending, that shifts $2.602 billion a year
+          onto agencies. <Cite href={SOURCES.hr11270}>H.R. 11270 sec. 4107(b)</Cite> keeps a temporary 5-year 50%
+          federal match for chip EBT card upgrades. Over 98% of the shift in front-line certification and IT stays
+          unshielded.
         </li>
         <li>
           Error-rate benefit share (<Cite href={SOURCES.pl11921}>sec. 10105</Cite>, as amended by{' '}
           <Cite href={SOURCES.hr11270}>H.R. 11270 sec. 4102</Cite>): starting FY 2030 (October 2029), agencies with a
-          payment error rate of 6.0% or higher pay 5%, 10% or 15% of SNAP benefit dollars using their rate from three
-          years earlier. That makes FY 2027 (which began October 1, 2026) the first measurement year agencies can still
-          change.
+          payment error rate of 6.0% or higher pay 5%, 10% or 15% of SNAP benefit dollars. Each agency's share uses its
+          error rate from three years earlier. That makes FY 2027 (which began October 1, 2026) the first year agencies
+          can still change.
         </li>
       </ul>
       <NoteTable
@@ -69,52 +69,48 @@ export default function SnapCostShiftsSamplingNoiseAndAssetTests() {
         rows={TIERS}
       />
       <p>
-        Applying FY 2025 error rates (<Cite href={SOURCES.snapFy2025Release}>USDA FNA</Cite>) to FY 2025 total SNAP
-        benefits paid of $94.99 billion (<Cite href={SOURCES.kffSnapBenefits}>KFF / USDA FNS</Cite>) produces an
-        illustrative annual benefit share of $10.99 billion across 43 of 53 agencies. The first real share in FY 2030
-        depends on FY 2027 error rates.
+        In FY 2025, total SNAP benefits reached $94.99 billion (<Cite href={SOURCES.kffSnapBenefits}>KFF / USDA FNS</Cite>).
+        Applying FY 2025 error rates (<Cite href={SOURCES.snapFy2025Release}>USDA FNA</Cite>) produces an illustrative
+        annual benefit share of $10.99 billion across 43 of 53 agencies. The first real share in FY 2030 depends on FY
+        2027 error rates.
       </p>
 
       <h2 id="sampling-noise-and-tail-cases">Sampling noise and tail concentration</h2>
       <p>
         Under <Cite href={cfr7('275.11')}>7 CFR 275.11</Cite>, agencies estimate their annual payment error rate from a
-        quality control sample with a floor of 300 active reviews. In my 5,000-draw simulation using FY 2023 sample
-        sizes and error rates held constant, 29 of 53 agencies face at least a 20% annual chance of flipping cost-share
-        tiers from sampling noise alone. At least one of the 10 agencies under 6% loses its 0% tier in nearly 9 in 10
-        simulated years.
+        quality control sample of at least 300 active reviews. In my 5,000-draw simulation using FY 2023 sample sizes
+        and error rates held constant, 29 of 53 agencies face at least a 20% yearly chance of flipping tiers from sample
+        noise alone. At least one of the 10 agencies under 6% loses its 0% tier in nearly 9 in 10 simulated years.
       </p>
       <p>
         Errors also bunch up in a handful of cases and in math rather than fraud. In published quality control data,
         the top 10 active error cases in an agency make up about a third of its active error dollars (32.2% mean, 29.1%
-        median). Across the published FY 2023 U.S. averages (
-        <Cite href={SOURCES.snapFy23QcReport}>USDA QC annual reports</Cite>), income and deduction errors make up 72.1%
-        of all error variances and 73.2% of overpayment variances.
+        median). In published FY 2023 U.S. averages (<Cite href={SOURCES.snapFy23QcReport}>USDA QC annual reports</Cite>),
+        income and deduction errors make up 72.1% of all error variances and 73.2% of overpayment variances.
       </p>
 
       <h2 id="agency-error-claims-paid-by-households">Agency error claims paid by households</h2>
       <p>
         The same <Cite href={SOURCES.snapSarFy23}>FY 2023 State Activity Report</Cite> tracks benefit overpayments
-        collected from families (Form FNS-209). Agencies newly opened 383,178 claims totaling $543.2 million (excluding
+        collected from families (Form FNS-209). Agencies opened 383,178 new claims totaling $543.2 million (excluding
         missing DC data and unreported non-fraud claims in Rhode Island). Of those, 170,234 claims (44.4% by count)
-        totaling $99.4 million were agency errors where the household made no mistake, and agencies collected back
-        $66.1 million from households on those balances. That matters under the new cost shifts: when agencies face
-        error-rate costs without more admin funding, collecting agency-error debts pushes agency mistakes onto families
-        unless upfront checks and math improve.
+        totaling $99.4 million were agency errors where the household made no mistake. Agencies collected back $66.1
+        million from households on those balances. Under the new cost shifts, collecting agency-error debts pushes
+        agency mistakes onto families unless upfront checks and math improve.
       </p>
 
       <h2 id="why-ending-bbce-can-raise-error-rates">Asset tests and the proposed BBCE repeal</h2>
       <p>
         On November 10, 2026, USDA proposed ending non-cash Broad-Based Categorical Eligibility (BBCE), the rule that
-        lets agencies raise income limits and skip asset tests, with comments closing December 10 (
-        <Cite href={SOURCES.snapBbceRule}>91 FR 72454</Cite>). According to the{' '}
+        lets agencies raise income limits and skip asset tests (<Cite href={SOURCES.snapBbceRule}>91 FR 72454</Cite>).
+        Comments closed December 10. According to the{' '}
         <Cite href={SOURCES.snapBbceChartNov2026}>November 2026 USDA BBCE chart</Cite>, 44 of 53 agencies use BBCE (40
-        without an asset limit and 4 with one), while 9 do not after Idaho and Indiana ended BBCE in July 2026.
+        with no asset limit and 4 with one). The other 9 do not, after Idaho and Indiana ended BBCE in July 2026.
       </p>
       <p>
-        USDA's cost estimate holds each agency's payment error rate fixed, so it skips the cost of agencies moving into
+        USDA's cost estimate holds each agency's payment error rate fixed. It skips the cost of agencies moving into
         higher benefit-share tiers when asset and vehicle rules return. Grouping post-2017 quality control Table 13
-        reports (FY 2019, FY 2022 and FY 2023) by each agency-year's asset and vehicle rules shows sharp differences
-        in asset-error shares:
+        reports (FY 2019, FY 2022 and FY 2023) by each agency-year's asset and vehicle rules shows sharp differences:
       </p>
       <NoteTable
         caption="Descriptive mean countable-resource overpayment error share across post-2017 QC Table 13 reports (154 agency-years; descriptive group means, not a tested causal effect)"
@@ -123,26 +119,25 @@ export default function SnapCostShiftsSamplingNoiseAndAssetTests() {
       />
       <p>
         These are descriptive group comparisons, not proof of cause. Turning published asset-error shares into overall
-        error rates implies a built-in math shift of 0.20 to 0.56 percentage points across the 44 current BBCE agencies
-        (about $179.1 million to $333.7 million a year in illustrative FY 2025 benefit-share exposure, with 3 to 5
-        agencies crossing a tier). Notably, 39 of the 40 no-asset BBCE agencies currently align vehicle exclusions
-        through non-cash BBCE rather than a standalone vehicle rule; losing that link without a separate rule moves
-        agencies into the group with the highest asset-error shares.
+        error rates implies a math shift of 0.20 to 0.56 percentage points across the 44 BBCE agencies. On FY 2025
+        numbers, that adds about $179.1 million to $333.7 million a year in benefit-share risk, with 3 to 5 agencies
+        crossing a tier. Also, 39 of the 40 no-asset BBCE agencies align car exclusions through non-cash BBCE instead
+        of a standalone vehicle rule. Losing that link without a separate rule puts agencies in the group with the
+        highest asset-error shares.
       </p>
 
       <h2 id="december-2026-verification-order">What the December 23, 2026 SNAP executive order sets in motion</h2>
       <p>
         Alongside H.R. 11270, the White House issued an{' '}
-        <Cite href={SOURCES.snapIntegrityOrder}>executive order on December 23, 2026</Cite> directing two rounds of
-        federal rulemaking. Within 90 days (by March 23, 2027), USDA and the Office of Personnel Management are directed
-        to propose rules limiting applicant self-attestation, defining state negligence recovery, expanding quality
-        control samples and requiring annual exams for eligibility staff. Within 180 days (by June 21, 2027), USDA is
-        directed to propose state-plan rules for checking immigration status through the Systematic Alien Verification
-        for Entitlements (SAVE) system.
+        <Cite href={SOURCES.snapIntegrityOrder}>executive order on December 23, 2026</Cite> calling for two rounds of
+        federal rulemaking. Within 90 days (by March 23, 2027), USDA and the Office of Personnel Management must
+        propose rules on four fronts: limiting applicant self-attestation, defining state negligence recovery, expanding
+        quality control samples and requiring annual staff exams. Within 180 days (by June 21, 2027), USDA must propose
+        state-plan rules for checking immigration status through Systematic Alien Verification for Entitlements (SAVE).
       </p>
       <p>
-        None of those directives change SNAP eligibility or verification rules today. They require notice-and-comment
-        rulemaking before agencies have to change intake or quality control procedures.
+        None of those steps change SNAP rules today. Federal agencies must finish notice-and-comment rulemaking before
+        state offices have to change intake or quality control steps.
       </p>
     </NotePage>
   );

@@ -220,7 +220,7 @@ test('core pages, tools hub, cases, and Wave 2/3 tool modules have zero hard pla
     'src/pages/benefit-cliff-explorer.tsx',
     'src/pages/medicaid-timeline.tsx',
     'src/pages/denial-cure-and-fair-hearing-calculator.tsx',
-    'src/pages/tax-refund-asset-shield.tsx',
+    'src/pages/tax-credits-and-benefits-screening-refund-exclusion.tsx',
   ];
 
   for (const rel of jsxPages) {

@@ -234,7 +234,7 @@
       "id": "agency-checks-documents",
       "heading": "SNAP and Medicaid: the agency checks documents",
       "paragraphs": [
-        "A navigator can use the code on a card to find the rules for that status. The agency makes the decision.",
+        "A navigator can use the code on a card to find the rules for that status. The agency decides.",
         "SNAP asks for a document for each person applying who is not a citizen, and checks it through SAVE, the federal status system. Medicaid checks through a federal data service first, and asks for papers if that does not settle it."
       ],
       "sources": ["snap-status-check", "medicaid-status-check"]

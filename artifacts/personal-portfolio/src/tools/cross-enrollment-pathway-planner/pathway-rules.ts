@@ -40,7 +40,7 @@ export const EX_PARTE: Assessment = {
     { text: 'The agency acts on information it already holds when it is reasonably compatible (435.952).', source: 'medicaidReasonable' },
     { text: 'Income and eligibility verification system.', source: 'ssa1137' },
     { text: 'SNAP gross income can keep verifying Medicaid income under State Plan authority.', source: 'cib2024' },
-    { text: 'SNAP and TANF work-rule compliance can exclude a person from the Medicaid requirement (435.554(c)(6) and (7)).', source: 'exclusions' },
+    { text: 'Meeting SNAP or TANF work rules can exclude a person from the Medicaid requirement (435.554(c)(6) and (7)).', source: 'exclusions' },
     { text: 'Vacated four limits on the medically frail exclusion, including the 12-month claims lookback.', source: 'taylor' },
   ],
   traps: [

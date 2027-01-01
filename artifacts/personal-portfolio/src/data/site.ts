@@ -56,11 +56,6 @@ export const META = {
     description:
       'Look up 267 benefit and tax terms in English or Spanish, check notices for 7 required items, decode a letter, check a text, or get IRS letter help.',
   },
-  taxRefundAssetShield: {
-    title: 'Tax-Refund 12-Month Asset Shield',
-    description:
-      'See how federal law (26 U.S.C. 6409) protects a tax refund from SNAP, SSI, Medicaid and TANF asset limits for 12 months, and print a summary.',
-  },
   benefitCliffExplorer: {
     title: 'Pay Raise and Benefit Change Calculator',
     description:
@@ -74,12 +69,12 @@ export const META = {
   crossEnrollmentPathwayPlanner: {
     title: 'Inside the Wall: Cross-Enrollment Pathway and Privacy Planner',
     description:
-      'Check tax privacy rules for cross-enrollment, model Medicaid ex parte renewal gains, compare conversion rates and track 2027 deadlines.',
+      'Check tax privacy rules for cross-enrollment, model automatic Medicaid renewal gains, compare conversion rates and track 2027 deadlines.',
   },
   medicaidTimeline: {
     title: '2027 Medicaid Rule Timeline Checker',
     description:
-      'See when 2027 Medicaid community engagement checks start, when coverage can end, how renewals change and how far back coverage reaches.',
+      'See when 2027 Medicaid work rules start, when coverage can end, how renewals change and how far back coverage reaches.',
   },
   sourceChanges: {
     title: 'Source changes',
@@ -184,7 +179,7 @@ export const META = {
   medicaidToAcaChurn: {
     title: note('medicaid-to-aca-churn-and-2027-ptc-rules').title,
     description:
-      'How Medicaid work rules, the 400 percent limit and immigrant premium tax credit cuts meet in 2027, with a January window.',
+      'How Medicaid work rules, the 400 percent limit and cuts to marketplace health tax credits meet in 2027, with a January window.',
   },
   tasActLowIncome: {
     title: note('taxpayer-assistance-and-service-act-for-low-income-filers').title,

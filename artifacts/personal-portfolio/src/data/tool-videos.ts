@@ -53,7 +53,7 @@ export const TOOL_VIDEOS = {
     file: 'vita-tax-preparation',
     seconds: 70,
     shows:
-      'A site coordinator opens the practice site from the Tools page and checks the five roles. The tour opens Pat Practice-Single with a 900-70 practice SSN and Pennsylvania wages. Reviewers check the queue, where preparers cannot approve their own returns and IRS sending stays off. It ends with returning-client lookup, dated rules, draft 2026 forms and the coordinator view.',
+      'A site coordinator opens the practice site from the Tools page and checks the five roles. The tour opens Pat Practice-Single with a 900-70 practice Social Security number and Pennsylvania wages. Reviewers check the queue, where preparers cannot approve their own returns and IRS sending stays off. It ends with returning-client lookup, dated rules, draft 2026 forms and the coordinator view.',
   },
 } satisfies Record<string, ToolVideo>;
 

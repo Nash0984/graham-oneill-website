@@ -40,8 +40,8 @@ export default function CrossEnrollmentPathwayPlanner() {
         <p className="eyebrow"><Link href="/tools">Tools</Link></p>
         <h1>{TOOL_NAME}</h1>
         <p className="lede">
-          Check federal tax privacy boundaries across cross-enrollment channels, model Medicaid ex parte renewal gains,
-          compare empirical conversion tiers, and track 2027 operational deadlines.
+          Check federal tax privacy rules for cross-enrollment, model automatic (ex parte) Medicaid renewal gains,
+          compare real-world enrollment rates and track 2027 deadlines.
         </p>
         <p>Runs in your browser. Nothing you choose is sent. It is a planning aid, not legal advice.</p>
       </header>

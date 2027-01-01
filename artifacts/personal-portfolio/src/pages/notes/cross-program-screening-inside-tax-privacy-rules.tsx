@@ -174,9 +174,10 @@ export default function CrossProgramScreeningInsideTaxPrivacyRules() {
         prove zero effect, but it shows no sign of higher SNAP error rates.
       </p>
       <p>
-        Checking papers by hand strains both programs at once. In FY 2024, state SNAP paperwork error rates (CAPER)
-        rose alongside Medicaid paperwork cutoffs (r = +0.304, p = 0.0298; FDR q = 0.0629). That fits a simple fact:
-        when shared workers fall behind on paper, both programs drop eligible families.
+        Checking papers by hand strains both programs at once. In FY 2024, state SNAP Case and Procedural Error Rates
+        (CAPER, which track paperwork denials and closures) rose alongside Medicaid paperwork cutoffs (r = +0.304,
+        p = 0.0298; FDR q = 0.0629). That fits a simple fact: when shared workers fall behind on paper, both programs
+        drop eligible families.
       </p>
       <p>
         That capacity matters starting January 1, 2027. Under{' '}

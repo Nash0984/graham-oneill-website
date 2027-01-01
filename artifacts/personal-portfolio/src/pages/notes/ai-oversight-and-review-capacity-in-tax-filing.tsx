@@ -43,9 +43,9 @@ export default function AiOversightAndReviewCapacityInTaxFiling() {
         <Cite href={SOURCES.crsIn12753}>CRS IN12753</Cite>;{' '}
         <Cite href={SOURCES.irsacPub5316}>IRSAC Pub. 5316</Cite>). In the committee's June 2026 report, about 54% of
         returns flagged for identity theft (nearly 1.3 million returns) were legitimate. In FY 2024, identity-theft
-        victims waited an average of 676 days to get their cases resolved (
-        <Cite href={SOURCES.etaacPub3415}>2026 report, p. 43</Cite>), and a September 2026 audit found IRS identity-theft
-        victim assistance cases still averaged 582 days (nearly 20 months) to resolve across FY 2023 through FY 2025 (
+        victims waited an average of 676 days to resolve their cases (
+        <Cite href={SOURCES.etaacPub3415}>2026 report, p. 43</Cite>). A September 2026 audit found IRS identity-theft
+        victim assistance cases still averaged 582 days (nearly 20 months) across FY 2023 through FY 2025 (
         <Cite href={SOURCES.tigta2026100050}>TIGTA Report 2026-100-050</Cite>).
       </p>
       <p>
@@ -65,9 +65,9 @@ export default function AiOversightAndReviewCapacityInTaxFiling() {
       </p>
       <ul>
         <li>
-          Build fixed rule checks before filing: fund live checks of each e-file office's IRS ID number (EFIN) and
-          each preparer's ID number (PTIN). Add clear e-file reject messages and earlier January 31 wage-form matching
-          before asking scoring models to guess at bad data.
+          Build fixed rule checks before filing: fund live checks of each e-file office's Electronic Filing
+          Identification Number (EFIN) and each preparer's Preparer Tax Identification Number (PTIN). Add clear e-file
+          reject messages and earlier January 31 wage-form matching before asking scoring models to guess at bad data.
         </li>
         <li>
           Test false flags and unfair gaps before launch: track how often a model flags eligible filers and publish

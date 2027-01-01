@@ -10,8 +10,8 @@ const CHANGE_ROWS = [
   ['Supervisory sign-off on credit bans; $100,000 Tax Court refund suits; 12-month refund-claim clock (secs. 2112, 2310, 2603)', 'After December 28, 2027'],
   ['Website and mobile return, refund and hold tracker (sec. 2103)', 'By January 1, 2028 (individuals)'],
   ['Pre-acceptance preparer cure and felony for willful preparer number violations (sec. 2502)', 'June 28, 2028 (18 months after signing)'],
-  ['Real-time EFIN checks and mandatory e-file pre-submission block (sec. 2502)', 'By December 28, 2028'],
-  ['Online Account archive, notice upload and mandatory pre-launch focus groups (sec. 2105)', 'By January 1, 2029'],
+  ['Real-time EFIN checks and required e-file pre-submission block (sec. 2502)', 'By December 28, 2028'],
+  ['Online Account archive, notice upload and required pre-launch focus groups (sec. 2105)', 'By January 1, 2029'],
 ];
 
 export default function TaxpayerAssistanceAndServiceAct() {
@@ -56,29 +56,29 @@ export default function TaxpayerAssistanceAndServiceAct() {
 
       <h2 id="tracker">A tracker that says why, plus Online Account tools</h2>
       <p>
-        Under section 2103, the IRS has to build a website and mobile application that shows where a return stands. When
-        processing stops, it has to show the reason. If the IRS asked for information, it has to show what it needs, how
-        to send it and the date it is due. Because the bill was signed before the end of 2026, the deadline for
-        individuals is January 1, 2028.
+        Under section 2103, the IRS has to build a website and mobile app that show where a return stands. When
+        processing stops, the tool has to show why. If the IRS needs information, it has to show what it needs, how to
+        send it and the due date. Because the bill was signed before the end of 2026, the deadline for individuals is
+        January 1, 2028.
       </p>
       <p>
-        Section 2105 builds on that by January 1, 2029: the IRS Online Account must add a document archive, notice
-        uploads and multi-account access for paid preparers, and the IRS must run pre-launch focus groups before rolling
-        it out. Section 2603 also sets a 12-month clock for refund claims after December 28, 2027.
+        Section 2105 adds more tools to the IRS Online Account by January 1, 2029. The account must include a document
+        archive, notice uploads and multi-account access for paid preparers. The IRS must also run focus groups before
+        launch. Separately, section 2603 sets a 12-month clock for refund claims after December 28, 2027.
       </p>
 
       <h2 id="payment-plans">Payment plans, hardship and EITC offsets</h2>
       <p>
-        After December 28, 2027, section 2107 eliminates the setup fee for an installment agreement when adjusted gross
-        income is at or below 250 percent of the poverty level, whatever the payment method. Under the 2026 guidelines
-        for the 48 contiguous states and DC, that is $39,900 for one person and $54,100 for two people.
+        After December 28, 2027, section 2107 drops the setup fee for a payment plan when adjusted gross income is at
+        or below 250 percent of poverty. That applies to any payment method. Under the 2026 guidelines for the 48
+        contiguous states and DC, 250 percent of poverty is $39,900 for one person and $54,100 for two people.
       </p>
       <p>
-        Section 2108 requires the IRS to identify people likely to be in economic hardship who owe tax. When one asks
-        for a payment plan, it has to describe other options: a partial payment agreement, an offer in compromise, and
-        currently not collectible (CNC) status, which pauses collection. Section 2106 adds a key protection for people
-        already in CNC status after December 28, 2027: the IRS will stop offsetting their Earned Income Tax Credit
-        (EITC) against federal tax debt.
+        Section 2108 tells the IRS to spot people likely facing hardship who owe tax. When one asks for a payment plan,
+        the IRS has to explain three other options: a partial payment agreement, an offer in compromise, and currently
+        not collectible (CNC) status, which pauses collection. After December 28, 2027, section 2106 adds a key rule
+        for people already in CNC status. The IRS will stop taking their Earned Income Tax Credit (EITC) to pay federal
+        tax debt.
       </p>
       <GoodPractice>
         Do not wait for the start date. Ask about hardship now and screen for those three options before a client signs a
@@ -92,33 +92,33 @@ export default function TaxpayerAssistanceAndServiceAct() {
       <ul>
         <li>
           <strong>Small cases and refund suits:</strong> Section 2312 raises the simpler small case limit from $50,000
-          to $100,000 for cases begun after December 28, 2026, so clinics can use it now. Section 2310 adds Tax Court
-          jurisdiction over refund suits up to $100,000 after December 28, 2027.
+          to $100,000 for cases begun after December 28, 2026, so clinics can use it now. After December 28, 2027,
+          section 2310 lets Tax Court hear refund suits up to $100,000 too.
         </li>
         <li>
-          <strong>Refundable-credit bans:</strong> Section 2305(b) gives Tax Court immediate jurisdiction to review
-          multi-year credit bans, and section 2112 requires individualized written supervisory sign-off before the IRS
-          imposes a ban after December 28, 2027.
+          <strong>Refundable-credit bans:</strong> Section 2305(b) lets Tax Court review multi-year credit bans right
+          away. After December 28, 2027, section 2112 also requires written sign-off from a supervisor for each person
+          before the IRS imposes a ban.
         </li>
         <li>
-          <strong>Clinic funding:</strong> Starting in calendar year 2027, section 2110 repeals the per-clinic LITC
-          grant cap and sets the matching-funds floor at 25 percent.
+          <strong>Clinic funding:</strong> Starting in calendar year 2027, section 2110 ends the per-clinic LITC grant
+          cap and sets the matching-funds floor at 25 percent.
         </li>
       </ul>
 
       <h2 id="preparer-numbers">Preparer numbers, due diligence and e-file checks</h2>
       <p>
-        Section 2504 lets the IRS deny, suspend or revoke a Preparer Tax Identification Number (PTIN) and sets
-        suitability and continuing-education standards (up to 18 hours a year) starting June 26, 2027 for preparers who
-        aren&apos;t certified public accountants, attorneys or enrolled agents. Section 2503 raises the paid-preparer
-        due-diligence base penalty to $1,000 and adds a 100 percent penalty for refund misappropriation.
+        Starting June 26, 2027, section 2504 lets the IRS deny, suspend or revoke a Preparer Tax Identification Number
+        (PTIN). It also sets suitability and yearly training rules (up to 18 hours a year) for preparers who aren&apos;t
+        certified public accountants, attorneys or enrolled agents. Section 2503 raises the paid-preparer due-diligence
+        base penalty to $1,000 and adds a 100 percent penalty for stealing a client&apos;s refund.
       </p>
       <p>
-        Under section 2502, a new felony applies to returns filed after June 28, 2028 when a preparer, with intent to
-        evade the rules, willfully leaves off a valid number or uses one that isn&apos;t valid for them, including
-        another person&apos;s (up to 3 years in prison, a fine of up to $50,000, or both). By December 28, 2028, the IRS
-        must also run a real-time Electronic Filing Identification Number (EFIN) validation system with mandatory e-file
-        software pre-submission blocks.
+        Under section 2502, a new felony applies to returns filed after June 28, 2028 when a preparer tries to evade the
+        rules. It covers willfully leaving off a valid number or using one that belongs to someone else, with up to 3
+        years in prison, a fine of up to $50,000, or both. By December 28, 2028, the IRS must also run a live
+        Electronic Filing Identification Number (EFIN) check system. E-file software will have to block bad filings
+        before submission.
       </p>
     </NotePage>
   );

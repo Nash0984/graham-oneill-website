@@ -1442,7 +1442,7 @@ function HowSure({ status }: { status?: Status }) {
       <p>Federal answers come from each law, rule or court order, as of {AS_OF}. Each source shows the day it was read. {PLACES_NOTE}</p>
       {status && <p>Papers that show this status: {status.documents}.</p>}
       <p>
-        The agency makes the decision after it checks status in SAVE. Where an answer depends on the person or the place, or the law is not
+        The agency decides after it checks status in SAVE (the federal immigration status system). Where an answer depends on the person or the place, or the law is not
         settled, ask the agency or a legal aid office about this person.
       </p>
       <p>

@@ -20,8 +20,7 @@ export default function Home() {
             I make <em>complex public programs</em> easier to use—and easier to run.
           </h1>
           <p className="lede">
-            Across {claimText('career.experience-years')} in public service, legal research and benefits and tax work, I've led public programs and the teams and partners behind them, and the campaigns that change them—from
-            Philadelphia's EITC campaign and national VITA coalitions to directing Maryland's Office of Benefits Access.
+            Across {claimText('career.experience-years')} in public service, legal research and benefits and tax work, I've led public programs and the teams and partners behind them. That includes Philadelphia's Earned Income Tax Credit campaign, national Volunteer Income Tax Assistance coalitions and directing Maryland's Office of Benefits Access.
           </p>
           <div className="actions">
             <Link className="button" href="/work" data-testid="link-hero-work">
@@ -106,7 +105,7 @@ export default function Home() {
           </li>
           <li className="home-tools-card">
             <h3><Link href="/tools/plain-language-public-benefits-glossary">Plain Language Benefits Glossary</Link></h3>
-            <p>Explains 267 benefit and tax terms with Spanish support, checks notices and texts, decodes received letters, and prints IRS letter checklists.</p>
+            <p>Explains 267 benefit and tax terms in English or Spanish, checks notices and texts, decodes letters and builds IRS letter checklists.</p>
           </li>
         </ul>
         <div className="actions">
@@ -116,7 +115,7 @@ export default function Home() {
 
       <section className="cta" aria-labelledby="cta-title">
         <h2 id="cta-title">Hiring or looking for a collaborator?</h2>
-        <p>I'm looking for a full-time senior program, policy or advocacy leadership role. Alongside that search, I advise agencies on rules and delivery through Applied Policy Systems.</p>
+        <p>I'm looking for a full-time senior leadership role across public programs, policy, advocacy or civic-technology delivery. Alongside that search, I advise agencies on rules and operations through Applied Policy Systems.</p>
         <div className="actions">
           <Link className="button" href="/contact" data-testid="link-cta-contact">
             Get in touch

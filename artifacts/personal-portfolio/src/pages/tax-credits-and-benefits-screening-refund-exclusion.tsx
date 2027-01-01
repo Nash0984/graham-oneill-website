@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useState } from 'react';
 import { Sources, money, readDollars } from '@/components/tool-parts';
 import { JURISDICTIONS } from '@/tools/tax-credits-and-benefits-screening/jurisdictions.js';
 import {
@@ -28,6 +28,13 @@ export default function RefundExclusionPanel({
   const [spentText, setSpentText] = useState('0');
   const [otherText, setOtherText] = useState(String(Math.round(Math.max(0, defaultOtherResourcesCents) / 100)));
   const [ssiCouple, setSsiCouple] = useState(false);
+  const [copied, setCopied] = useState<'idle' | 'copied' | 'failed'>('idle');
+
+  useEffect(() => {
+    if (copied === 'idle') return undefined;
+    const timer = window.setTimeout(() => { setCopied('idle'); }, 2200);
+    return () => { window.clearTimeout(timer); };
+  }, [copied]);
 
   const dateId = useId();
   const refundId = useId();
@@ -170,6 +177,29 @@ export default function RefundExclusionPanel({
               ))}
             </tbody>
           </table>
+          <p className="margin-top-2 no-print">
+            <button
+              type="button"
+              className="usa-button usa-button--outline"
+              data-testid="button-copy-refund-exclusion"
+              onClick={() => {
+                const lines = [
+                  `12-month tax refund asset exclusion (26 U.S.C. 6409) - ${place.name}`,
+                  `Deposit date: ${writtenDate(receiptDate)}`,
+                  `Refund: ${money(refundCents ?? 0)} | Unspent excluded: ${money(evaluation.unspentRefundCents)} | Countable savings: ${money(evaluation.countableDuringShieldCents)}`,
+                  `SSI exclusion ends (last excluded day): ${writtenDate(evaluation.window.shieldEndIso)} (counts ${writtenDate(evaluation.window.firstCountableDateIso)})`,
+                  `12 months after deposit date (SNAP/TANF): ${writtenDate(evaluation.window.anniversaryEndIso)}`,
+                  ...evaluation.programs.map((item) => `- ${item.program}: ${item.statusLabel} (${item.limitLabel})`),
+                ];
+                navigator.clipboard.writeText(lines.join('\n')).then(
+                  () => { setCopied('copied'); },
+                  () => { setCopied('failed'); },
+                );
+              }}
+            >
+              {copied === 'copied' ? 'Copied summary' : copied === 'failed' ? 'Copy failed' : 'Copy exclusion summary'}
+            </button>
+          </p>
         </>
       )}
     </div>

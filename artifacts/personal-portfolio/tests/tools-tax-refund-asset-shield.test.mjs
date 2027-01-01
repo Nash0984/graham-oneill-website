@@ -112,8 +112,7 @@ test('Asset Shield sources and files use official HTTPS URLs and pure 7-bit ASCI
   for (const rel of [
     '../src/tools/tax-refund-asset-shield/asset-shield.ts',
     '../src/tools/tax-refund-asset-shield/sources.json',
-    '../src/pages/tax-refund-asset-shield.tsx',
-    '../src/pages/tax-refund-asset-shield.css',
+    '../src/pages/tax-credits-and-benefits-screening-refund-exclusion.tsx',
   ]) {
     const content = readFileSync(new URL(rel, import.meta.url), 'utf8');
     assert.match(content, /^[\t\n\x20-\x7E]*$/, `${rel} must be pure 7-bit ASCII`);
