@@ -41,12 +41,12 @@ export const TOOL_VIDEOS = {
     shows:
       'A benefits navigator in Philadelphia helps a parent of two. Starting from the Tools page, the navigator opens the 40-program screener. It runs federal, Pennsylvania and Philadelphia rules for one parent, two children, $2,300 monthly pay, $1,100 rent and heat paid. It checks the tax consent form too. Results estimate $3,002.87 a month in benefits and $11,628.76 a year in tax credits. The page compares household rules and opens the SNAP worksheet with sources.',
   },
-  'free-tax-prep-roundtable': {
-    file: 'free-tax-prep-roundtable',
-    seconds: 121,
+  'free-tax-prep-navigator': {
+    file: 'free-tax-prep-navigator',
+    seconds: 56,
     narrated: true,
     shows:
-      'A VITA volunteer uses home-page search and quick jump to open training steps, plain guides and printable sheets. The site checks IRS publication fixes and blocks personal details in the browser. It shows dated tax numbers, IRS notices, e-file rejects and a refundable credit check under T.D. 10064. Volunteers also open desk calculators, a VIN plant lookup, handouts, site tools and a cited tax law helper.',
+      'A client hands a VITA volunteer an IRS letter, CP75. The volunteer looks up the number and sees what it means, its deadline, the steps and the papers to gather. Links lead to the IRS pages, and one click prints a sheet for the client. Then the volunteer finds the 2026 standard deduction for head of household, $24,150, with 2025 beside it and a link to the source.',
   },
   // Off the site since January 1, 2027: the practice site no longer opens with a choice of five roles. Its files stay, and it comes back once it is filmed again and the owner approves it.
   'vita-tax-preparation': {

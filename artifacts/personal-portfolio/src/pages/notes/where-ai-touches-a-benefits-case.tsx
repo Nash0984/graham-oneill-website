@@ -124,7 +124,7 @@ export default function WhereAiTouchesABenefitsCase() {
         The <Link href="/tools">tools on this site</Link> sit at these stages:
       </p>
       <ul>
-        <li>Apply: Tax Help and Benefits in One Visit, Pay Raise and Benefit Change Calculator, Benefits by Immigration Status, the Free Tax Prep Roundtable, the VITA Tax Preparation Practice Site, and the application in the Community Partner Reporting System</li>
+        <li>Apply: Tax Help and Benefits in One Visit, Pay Raise and Benefit Change Calculator, Benefits by Immigration Status, the Free Tax Prep Navigator, the VITA Tax Preparation Practice Site, and the application in the Community Partner Reporting System</li>
         <li>Verify: the Medical Exemption Form Checker</li>
         <li>Interview and decide: the Tax and Benefits Policy Navigator and the Benefits Program Case System</li>
         <li>Notice: the Plain Language Benefits Glossary</li>

@@ -26,9 +26,9 @@ export function PartnerChangeReportingVideos() {
             captionId={`pcr-video-${id}`}
             caption={(
               <>
-                <strong>{title}.</strong> A parent of two answers one short form, with the rent and the bills they pay. The results
-                show five likely programs, the question staff would ask about the sixth, and the rule behind each answer. A voice
-                explains each step, with captions on screen. Read the transcript below.
+                <strong>{title}.</strong> A parent of two answers one question at a time, with the rent and the bills they
+                pay. The results show five programs the household may qualify for, the question staff would ask about the sixth,
+                and the reason for each result. A voice explains each step, with captions on screen. Read the transcript below.
               </>
             )}
           />
