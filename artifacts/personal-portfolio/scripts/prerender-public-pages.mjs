@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -170,7 +171,11 @@ export async function prerenderPublicPages({
     if (!address || typeof address === 'string') {
       throw new Error('The local preview server did not provide a network address.');
     }
-    const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || process.env.CHROMIUM_PATH;
+    const defaultShell = '/ms-playwright/chrome-headless-shell-linux64/chrome-headless-shell';
+    const executablePath =
+      process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ||
+      process.env.CHROMIUM_PATH ||
+      (existsSync(defaultShell) ? defaultShell : undefined);
     browser = await chromium.launch({
       ...(executablePath ? { executablePath } : {}),
       headless: true,

@@ -48,7 +48,7 @@ export const BENCHMARKS: Benchmark[] = [
   },
   {
     id: 'ex-parte', tier: 'automated', name: 'SNAP-to-Medicaid ex parte adopters', value: 64.64, shown: '64.64% mean ex parte rate',
-    detail: '+7.00 points against 57.65% for jurisdictions that did not adopt. Observational.',
+    detail: 'About +7.0 points (+6.99 from rounded means) against 57.65% for jurisdictions that did not adopt. Observational.',
     sources: ['note'],
   },
 ];

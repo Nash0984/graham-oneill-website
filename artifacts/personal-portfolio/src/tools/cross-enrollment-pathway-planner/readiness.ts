@@ -13,7 +13,7 @@ export interface Task { id: string; category: Exclude<CategoryId, 'all'>; when: 
 
 export const TASKS: Task[] = [
   { id: 'taylor', category: 'legal', when: 'December 28, 2026', text: 'Apply Taylor v. Kennedy: remove the four vacated limits from medically frail screens and forms.', source: 'taylor' },
-  { id: 'court-dates', category: 'legal', when: 'January 4 and 8, 2027', text: 'Watch the two refund rule cases: a League of United Latin American Citizens v. IRS hearing and Cambridge Economic Opportunity Committee v. IRS briefing.', source: 'refundRule' },
+  { id: 'court-dates', category: 'legal', when: 'January 4 and 8, 2027', text: 'Watch the January tax-form court dates: a League of United Latin American Citizens v. IRS hearing on the Form 1040 work-authorization question (January 4) and briefing in Cambridge Economic Opportunity Committee v. IRS on T.D. 10064 (January 4 and 8).', source: 'refundRule' },
   { id: 'refund-rule', category: 'legal', when: 'February 22, 2027', text: 'T.D. 10064 takes effect. Update filing and outreach guidance.', source: 'refundRule' },
   { id: 'snap-order', category: 'programs', when: 'March 23, 2027', text: 'Due date for proposed SNAP verification rules under Executive Order 14445. Review and prepare comments.', source: 'snapOrder' },
   { id: 'hold-harmless', category: 'programs', when: 'June 30, 2027', text: 'The CMS hold-harmless period ends. Have data matches working before it does.', source: 'holdHarmless' },

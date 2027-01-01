@@ -41,7 +41,7 @@ export default function FilingSeason2027AndTd10064() {
   return (
     <NotePage
       slug="filing-season-2027-and-td-10064"
-      checkedOn="December 28, 2026"
+      checkedOn="January 1, 2027"
       lede="A rule Treasury published on December 23, 2026 will make some people's tax refunds smaller this filing season. Others may give up credits they can still get because the rule is confusing. Free tax sites and agencies can help prevent that second loss."
       sources={[
         <Cite href={SOURCES.td10064}>Treasury and IRS, T.D. 10064, 91 FR 85190-85212 (December 23, 2026)</Cite>,
@@ -57,8 +57,7 @@ export default function FilingSeason2027AndTd10064() {
       ]}
       reading={[
         { label: 'Benefits by Immigration Status', href: '/tools/benefits-by-immigration-status' },
-        { label: 'Tax Help and Benefits in One Visit (12-month refund exclusion)', href: '/tools/tax-credits-and-benefits-screening' },
-        { label: 'Tax Help and Benefits in One Visit', href: '/tools/tax-credits-and-benefits-screening' },
+        { label: 'Tax Help and Benefits in One Visit (including the 12-month refund exclusion)', href: '/tools/tax-credits-and-benefits-screening' },
         APS_GUIDE.prworaReadiness,
         readingFor('missing-is-not-no'),
         readingFor('ai-oversight-and-review-capacity-in-tax-filing'),
@@ -89,7 +88,8 @@ export default function FilingSeason2027AndTd10064() {
       </p>
       <p>
         As of {STATUS_AS_OF}, two federal lawsuits ask a court to block the rule, and no court had ruled:{' '}
-        <Cite href={sourceFor('cambridge').url}>{sourceFor('cambridge').label}</Cite> and{' '}
+        <Cite href={sourceFor('cambridge').url}>{sourceFor('cambridge').label}</Cite> (seeking a stay ruling by January
+        15, 2027) and{' '}
         <Cite href={sourceFor('taxpayer-rights').url}>{sourceFor('taxpayer-rights').label}</Cite>. A third lawsuit,{' '}
         <Cite href={sourceFor('form-1040-question-case').url}>{sourceFor('form-1040-question-case').label}</Cite>, is about a
         question on Form 1040 and not this rule. Its hearing is set for {fillFacts('{{form-1040-question.hearing}}')}.
@@ -134,8 +134,9 @@ export default function FilingSeason2027AndTd10064() {
         </li>
         <li>
           <strong>Benefits agencies:</strong> tell workers this rule changes tax refunds, not who can get SNAP, Medicaid
-          or TANF. A federal tax refund still doesn't count as income in a federally funded program, or as a resource for
-          12 months after it arrives (<Cite href={SOURCES.usc26Section6409}>26 U.S.C. 6409</Cite>).
+          or TANF. A federal tax refund still doesn&apos;t count as income in a federally funded program, or as a
+          resource for 12 months after it arrives (<Cite href={SOURCES.usc26Section6409}>26 U.S.C. 6409</Cite>, which{' '}
+          <Cite href={SOURCES.td10064}>91 FR 85193</Cite> confirms remains unchanged).
         </li>
       </ul>
     </NotePage>

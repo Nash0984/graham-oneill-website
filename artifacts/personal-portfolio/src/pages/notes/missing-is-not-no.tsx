@@ -6,6 +6,7 @@ export default function MissingIsNotNo() {
   return (
     <NotePage
       slug="missing-is-not-no"
+      checkedOn="January 1, 2027"
       lede={
         <>
           A missing record tells you nothing about whether someone qualifies. CMS wrote that idea into the new Medicaid
@@ -23,6 +24,7 @@ export default function MissingIsNotNo() {
           CMS-2454-IFC, Medicaid Program; Community Engagement Requirement for Certain Individuals, 91 Fed. Reg. 33348
           (June 3, 2026)
         </Cite>,
+        <Cite href={SOURCES.taylorRuling}>Taylor v. Kennedy, No. 1:26-cv-03705-GLR (December 28, 2026)</Cite>,
         <Cite href={cfr42('435.557')}>42 CFR 435.557</Cite>,
         <><Cite href={cfr42('435.916')}>42 CFR 435.916</Cite> and <Cite href={cfr42('435.952')}>42 CFR 435.952</Cite></>,
         <Cite href={cfr7('273.2')}>7 CFR 273.2</Cite>,
@@ -34,7 +36,9 @@ export default function MissingIsNotNo() {
         P.L. 119-21 (<Cite href={SOURCES.cmsCommunityEngagement}>CMS-2454-IFC, 91 Fed. Reg. 33348, June 3, 2026</Cite>).
         People who are medically frail are excluded from the requirement. Agencies must try to confirm that status from
         reliable data, including claims from the last 12 months
-        (<Cite href={cfr42('435.557', '(f)(1)')}>42 CFR 435.557(f)(1)</Cite>).
+        (<Cite href={cfr42('435.557', '(f)(1)')}>42 CFR 435.557(f)(1)</Cite>). On December 28, 2026, a federal court
+        in <Cite href={SOURCES.taylorRuling}>Taylor v. Kennedy</Cite> vacated four limits in that rule, including the
+        12-month claims lookback, so older claims can count too.
       </p>
       <p>The preamble then draws a line:</p>
       <blockquote>

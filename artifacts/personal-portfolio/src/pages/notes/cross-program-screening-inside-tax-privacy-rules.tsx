@@ -89,8 +89,8 @@ export default function CrossProgramScreeningInsideTaxPrivacyRules() {
       <p>
         When a benefits office and a free tax site try to share a database, federal law stops the link. Under{' '}
         <Cite href={SOURCES.irc7216}>26 U.S.C. 7216(a)</Cite>, a preparer who knowingly or recklessly shares or uses tax
-        data for another job commits a crime. The fine goes up to $1,000, or up to $100,000 for identity theft under
-        section 6713(b). The law also allows up to one year in prison, plus court costs.
+        data for another job commits a crime. The fine goes up to $1,000, or up to $100,000 for identity theft (as
+        defined in section 6713(b)(2)). The law also allows up to one year in prison, plus court costs.
       </p>
       <p>
         A civil penalty under <Cite href={SOURCES.irc6713}>26 U.S.C. 6713</Cite> applies even for an honest mistake.

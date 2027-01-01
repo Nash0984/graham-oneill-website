@@ -1,5 +1,5 @@
 import { createRequire } from 'node:module';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'path';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
@@ -87,7 +87,16 @@ function formReaderFiles(): Plugin {
   };
 }
 
-const rawPort = process.env.PORT || '5174';
+function findPackageDir(name: string): string {
+  const candidates = [
+    path.resolve(import.meta.dirname, 'node_modules', name),
+    path.resolve(import.meta.dirname, '../../node_modules', name),
+  ];
+  return candidates.find((dir) => existsSync(dir)) ?? candidates[0];
+}
+
+const uswdsDir = findPackageDir('@uswds/uswds');
+const rawPort = process.env.PORT || '3000';
 const port = Number(rawPort);
 
 if (Number.isNaN(port) || port <= 0) {
@@ -110,7 +119,7 @@ export default defineConfig({
     alias: {
       '@': path.resolve(import.meta.dirname, 'src'),
       // Icons that USWDS component CSS points at (alert, radio tile, select arrow).
-      '@uswds-dist': path.resolve(import.meta.dirname, 'node_modules/@uswds/uswds/dist'),
+      '@uswds-dist': path.resolve(uswdsDir, 'dist'),
       // The copied qc_platform code imports node:fs, node:crypto and z3-solver; the browser build gets
       // stand-ins (src/tools/rules-engine) that fail loudly if a tool ever calls them.
       'node:fs': path.resolve(import.meta.dirname, 'src/tools/rules-engine/browser-file-system.js'),
@@ -143,7 +152,7 @@ export default defineConfig({
       // USWDS component partials, imported by src/styles/uswds-tools.scss.
       scss: {
         api: 'modern-compiler',
-        loadPaths: [path.resolve(import.meta.dirname, 'node_modules/@uswds/uswds/packages')],
+        loadPaths: [path.resolve(uswdsDir, 'packages')],
         quietDeps: true,
         silenceDeprecations: ['import', 'global-builtin'],
       },

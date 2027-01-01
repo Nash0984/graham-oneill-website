@@ -124,12 +124,12 @@ export default function WhereAiTouchesABenefitsCase() {
         The <Link href="/tools">tools on this site</Link> sit at these stages:
       </p>
       <ul>
-        <li>Apply: Tax Help and Benefits in One Visit, Pay Raise and Benefit Change Calculator, Benefits by Immigration Status, the Free Tax Prep Navigator, the VITA Tax Preparation Practice Site, and the application in the Community Partner Reporting System</li>
-        <li>Verify: the Medical Exemption Form Checker</li>
+        <li>Apply: Tax Help and Benefits in One Visit, Pay Raise and Benefit Change Calculator, Benefits by Immigration Status, Inside the Wall: Cross-Enrollment Pathway and Privacy Planner, the Free Tax Prep Navigator, the VITA Tax Preparation Practice Site, and the application in the Community Partner Reporting System</li>
+        <li>Verify: the Medical Exemption Form Checker and the 2027 Medicaid Rule Timeline Checker</li>
         <li>Interview and decide: the Tax and Benefits Policy Navigator and the Benefits Program Case System</li>
         <li>Notice: the Plain Language Benefits Glossary</li>
         <li>Report changes and renew: the Community Partner Reporting System</li>
-        <li>Appeal: the SNAP and Medicaid Denial and Hearing Deadlines</li>
+        <li>Appeal: SNAP and Medicaid Denial and Hearing Deadlines</li>
         <li>Quality control: the Benefits Quality Control System</li>
       </ul>
 

@@ -314,6 +314,7 @@ export const SOURCES = {
   gao24106126: 'https://www.gao.gov/products/gao-24-106126',
   gao26107522: 'https://www.gao.gov/products/gao-26-107522',
   tigta2025308020: 'https://www.tigta.gov/sites/default/files/reports/2025-08/202530802fr.pdf',
+  tigta2026100050: 'https://www.tigta.gov/sites/default/files/100/2026100050fr.pdf',
   snapStateActivityReports: 'https://www.fna.usda.gov/pd/snap-state-activity-reports',
   snapSarFy23: 'https://www.fna.usda.gov/sites/default/files/resource-files/snap-sar-fy23.pdf',
   snapBbceRule:

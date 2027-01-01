@@ -117,7 +117,7 @@ export default function ScreenInsideTheWallConsentAtTheHandoff() {
       <SummaryBox
         heading="Key points"
         items={[
-          'T.D. 10056 (October 1, 2026) opened over 60 million Trump Accounts inside a Treasury master trust under Public Law 119-21, sec. 70204 (26 U.S.C. 530A) and IRC 6103. Parents give consent when they claim the account.',
+          'T.D. 10056 (published September 30, 2026) opened over 60 million Trump Accounts inside a Treasury master trust under Public Law 119-21, sec. 70204 (26 U.S.C. 530A) and IRC 6103. Parents give consent when they claim the account.',
           'T.D. 10064 (December 23, 2026) treats the refunded part of four credits as federal public benefits under the 1996 federal welfare law (PRWORA): Earned Income Tax Credit, Additional Child Tax Credit, American Opportunity Tax Credit, and Adoption Tax Credit. It adds no new data-sharing rules.',
           'Agencies do not need new federal laws to offer pre-screened benefits where use rules exist: IRS EITC notices (IRC 6103), SNAP checks for sister programs (7 CFR 272.1(c)), and state Easy Enrollment on state tax data.',
         ]}

@@ -6,7 +6,7 @@ export default function AiOversightAndReviewCapacityInTaxFiling() {
   return (
     <NotePage
       slug="ai-oversight-and-review-capacity-in-tax-filing"
-      checkedOn="December 28, 2026"
+      checkedOn="January 1, 2027"
       lede="Automated refund holds run in milliseconds, while the teams who review false flags have shrunk. Before expanding audit and review AI, tax agencies need fixed rule checks up front, public error tests, and enough staff to clear flagged returns."
       sources={[
         <Cite href={SOURCES.irsEtaac}>IRS, Electronic Tax Administration Advisory Committee</Cite>,
@@ -16,6 +16,7 @@ export default function AiOversightAndReviewCapacityInTaxFiling() {
         <Cite href={SOURCES.gao24106126}>GAO-24-106126, IRS audit rate disparities by race</Cite>,
         <Cite href={SOURCES.gao26107522}>GAO-26-107522, IRS artificial intelligence inventory and workforce (March 2026)</Cite>,
         <Cite href={SOURCES.tigta2025308020}>TIGTA, Report 2025-308-020, EITC audit disparities (May 9, 2025)</Cite>,
+        <Cite href={SOURCES.tigta2026100050}>TIGTA, Report 2026-100-050, Identity theft case resolution delays (September 21, 2026)</Cite>,
       ]}
       reading={[
         readingFor('electronic-tax-administration-and-fed-state-data'),
@@ -43,7 +44,9 @@ export default function AiOversightAndReviewCapacityInTaxFiling() {
         <Cite href={SOURCES.irsacPub5316}>IRSAC Pub. 5316</Cite>). In the committee's June 2026 report, about 54% of
         returns flagged for identity theft (nearly 1.3 million returns) were legitimate. In FY 2024, identity-theft
         victims waited an average of 676 days to get their cases resolved (
-        <Cite href={SOURCES.etaacPub3415}>2026 report, p. 43</Cite>).
+        <Cite href={SOURCES.etaacPub3415}>2026 report, p. 43</Cite>), and a September 2026 audit found IRS identity-theft
+        victim assistance cases still averaged 582 days (nearly 20 months) to resolve across FY 2023 through FY 2025 (
+        <Cite href={SOURCES.tigta2026100050}>TIGTA Report 2026-100-050</Cite>).
       </p>
       <p>
         IRS staffing moved the same way. <Cite href={SOURCES.gao26107522}>GAO-26-107522</Cite> (March 2026) found 126

@@ -23,7 +23,7 @@ export default function PrivacyStatement() {
           send me your information. I learn who you are only if you email me.
         </>
       }
-      updated={{ iso: '2026-12-31', words: 'December 31, 2026' }}
+      updated={{ iso: '2027-01-01', words: 'January 1, 2027' }}
       sections={SECTIONS}
       testId="nav-privacy-index"
     >
@@ -47,8 +47,8 @@ export default function PrivacyStatement() {
       </p>
 
       <h2 id="what-your-browser-keeps">What your browser keeps</h2>
-      <p>These stay on your device so a tool still works after you reload the page. I can't see them. The two calculators
-        ({META.benefitCliffExplorer.title} and {META.denialCureAndHearing.title}) keep
+      <p>These stay on your device so a tool still works after you reload the page. I can't see them. Three tools
+        ({META.benefitCliffExplorer.title}, {META.denialCureAndHearing.title} and {META.medicaidTimeline.title}) keep
         nothing.</p>
       <NoteTable
         caption="Information this site stores in your browser"

@@ -20,10 +20,11 @@ export default function SnapCostShiftsSamplingNoiseAndAssetTests() {
   return (
     <NotePage
       slug="snap-cost-shifts-sampling-noise-and-asset-tests"
-      checkedOn="December 28, 2026"
+      checkedOn="January 1, 2027"
       lede="Two federal SNAP cost shifts now run on different clocks: a higher agency share of administrative costs started October 1, 2026, and error-rate benefit sharing starts in fiscal year 2030. Sampling noise, agency-error claims and asset-test complexity all shape what agencies pay."
       sources={[
         <><Cite href={SOURCES.pl11921}>P.L. 119-21, secs. 10105 and 10106</Cite> and <Cite href={SOURCES.hr11270}>H.R. 11270, secs. 4102 and 4107(b)</Cite></>,
+        <Cite href={SOURCES.snapIntegrityOrder}>Executive Order, Protecting the Integrity of the Supplemental Nutrition Assistance Program (December 23, 2026)</Cite>,
         <Cite href={SOURCES.snapFy2025Release}>USDA FNA (formerly FNS), FY 2025 SNAP payment error rates</Cite>,
         <Cite href={SOURCES.kffSnapBenefits}>KFF / USDA FNS, FY 2025 total SNAP program benefits</Cite>,
         <><Cite href={SOURCES.snapStateActivityReports}>USDA FNA, SNAP State Activity Reports</Cite> and <Cite href={SOURCES.snapSarFy23}>FY 2023 report PDF</Cite></>,
@@ -127,6 +128,21 @@ export default function SnapCostShiftsSamplingNoiseAndAssetTests() {
         agencies crossing a tier). Notably, 39 of the 40 no-asset BBCE agencies currently align vehicle exclusions
         through non-cash BBCE rather than a standalone vehicle rule; losing that link without a separate rule moves
         agencies into the group with the highest asset-error shares.
+      </p>
+
+      <h2 id="december-2026-verification-order">What the December 23, 2026 SNAP executive order sets in motion</h2>
+      <p>
+        Alongside H.R. 11270, the White House issued an{' '}
+        <Cite href={SOURCES.snapIntegrityOrder}>executive order on December 23, 2026</Cite> directing two rounds of
+        federal rulemaking. Within 90 days (by March 23, 2027), USDA and the Office of Personnel Management are directed
+        to propose rules limiting applicant self-attestation, defining state negligence recovery, expanding quality
+        control samples and requiring annual exams for eligibility staff. Within 180 days (by June 21, 2027), USDA is
+        directed to propose state-plan rules for checking immigration status through the Systematic Alien Verification
+        for Entitlements (SAVE) system.
+      </p>
+      <p>
+        None of those directives change SNAP eligibility or verification rules today. They require notice-and-comment
+        rulemaking before agencies have to change intake or quality control procedures.
       </p>
     </NotePage>
   );

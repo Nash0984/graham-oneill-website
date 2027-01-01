@@ -72,7 +72,7 @@ export const META = {
       'Find SNAP and Medicaid deadlines to keep benefits during an appeal, reopen a denied case, gather alternate proof and print a hearing request.',
   },
   crossEnrollmentPathwayPlanner: {
-    title: 'Cross-Enrollment Pathway and Privacy Planner',
+    title: 'Inside the Wall: Cross-Enrollment Pathway and Privacy Planner',
     description:
       'Check tax privacy rules for cross-enrollment, model Medicaid ex parte renewal gains, compare conversion rates and track 2027 deadlines.',
   },

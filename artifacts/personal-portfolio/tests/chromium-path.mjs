@@ -8,7 +8,16 @@ export function resolveChromiumExecutablePath(env = process.env, fileExists = ex
     throw new Error(`Configured Chromium executable does not exist: ${configuredPath}`);
   }
 
-  return configuredPath || undefined;
+  if (configuredPath) {
+    return configuredPath;
+  }
+
+  const defaultShell = '/ms-playwright/chrome-headless-shell-linux64/chrome-headless-shell';
+  if (fileExists(defaultShell)) {
+    return defaultShell;
+  }
+
+  return undefined;
 }
 
 export const chromiumExecutablePath = resolveChromiumExecutablePath();

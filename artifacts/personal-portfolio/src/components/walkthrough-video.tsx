@@ -130,7 +130,11 @@ export function WalkthroughVideo({
         video.preload = 'metadata';
         video.load();
       }
+      const wasPlaying = !video.paused && !video.ended;
       player = new AblePlayer(video);
+      if (wasPlaying && video.paused) {
+        void video.play().catch(() => {});
+      }
     });
 
     return () => {

@@ -56,11 +56,11 @@ export function ExParteSimulator() {
         <Slider label="Target ex parte rate" range={RANGES.target} value={target} shown={`${target}%`} onChange={setTarget} testId="range-planner-target" />
         <Slider label="Completed redeterminations a year" range={RANGES.volume} value={volume} shown={volume.toLocaleString('en-US')} onChange={setVolume} testId="range-planner-volume" />
       </div>
-      <Toggle label="Adopt Permanent SNAP Gross-Income Reuse (+7.00 points)" checked={snapReuse} onChange={setSnapReuse} testId="checkbox-planner-reuse" />
+      <Toggle label="Adopt Permanent SNAP Gross-Income Reuse (about +7.0 points)" checked={snapReuse} onChange={setSnapReuse} testId="checkbox-planner-reuse" />
       <p className="planner-hint">
         <Cite source="medicaidVerify" /> and <Cite source="medicaidReasonable" />. The 15 adopters averaged 64.64% ex parte
-        against 57.65% for others. SNAP payment error rates showed no statistically significant difference (9.79% and
-        9.81%, p = 0.9790).
+        against 57.65% for others (about 7.0 points higher; 6.99 from rounded means). SNAP payment error rates showed no
+        statistically significant difference (9.79% and 9.81%, p = 0.9790).
       </p>
       <Toggle label="Enable Post-Taylor v. Kennedy (>12-Month Historical Claims Scan)" checked={historicalScan} onChange={setHistoricalScan} testId="checkbox-planner-scan" />
       <p className="planner-hint">
