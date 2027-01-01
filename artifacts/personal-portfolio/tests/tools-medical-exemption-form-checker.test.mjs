@@ -267,6 +267,9 @@ test('the front-facing copy says SNAP and Medicaid, not SNAP alone', () => {
   assert.match(offline, /<h1>Medical Exemption Form Checker<\/h1>/);
   assert.match(MODEL_FORM.title, /SNAP and Medicaid/);
   assert.ok(GLOSSARY.some((entry) => entry.term === 'Medicaid work rule'));
+  // The start day, January 1, 2027, has come (42 CFR 435.559(a)), and an exemption can run to December 31, 2028 (435.560(c)).
+  const workRule = GLOSSARY.find((entry) => entry.term === 'Medicaid work rule').meaning;
+  assert.match(workRule, /It started January 1, 2027, or earlier in States that chose to start sooner\. CMS can give a State more time, up to December 31, 2028\./);
   assert.ok(GLOSSARY.some((entry) => entry.term === 'Specified excluded individual'));
 });
 

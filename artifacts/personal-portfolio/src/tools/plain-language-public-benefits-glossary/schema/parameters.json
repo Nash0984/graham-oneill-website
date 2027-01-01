@@ -284,7 +284,7 @@
     "value_kind": "date_window",
     "show_on_card": true,
     "depends_on": [],
-    "render_template": "Agencies must start no later than {start_no_later_than_plain}. CMS may grant a temporary good faith effort exemption, which ends no later than {exemption_ends_no_later_than_plain}",
+    "render_template": "Agencies had to start by {start_no_later_than_plain}. CMS may grant a temporary good faith effort exemption, which ends no later than {exemption_ends_no_later_than_plain}",
     "source_adapter": "federal_register_api",
     "api_endpoint": "https://www.federalregister.gov/api/v1/documents/2026-11094.json",
     "fr_document_number": "2026-11094",
