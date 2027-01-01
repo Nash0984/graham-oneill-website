@@ -94,6 +94,12 @@ test('a change in force agrees with the answer it explains, from its own day', (
   }
 });
 
+test('a change in force reads right before and after its day, so its words never count down to it', () => {
+  for (const change of changes.filter(({ kind }) => kind === 'in-force')) {
+    assert.doesNotMatch(`${change.line} ${change.detail}`, /\b(until then|will start|starts soon)\b/i, change.id);
+  }
+});
+
 test('every change names real programs and statuses, says where it stands, links sources and gives no answer', () => {
   assert.equal(asOf, crosswalk.asOf);
   assert.equal(new Set(changes.map((change) => change.id)).size, changes.length);
