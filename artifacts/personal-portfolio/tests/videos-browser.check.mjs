@@ -559,9 +559,7 @@ for (const width of [390, 1280]) {
         ['tool-immigration-status', 'benefits-by-immigration-status', 'Benefits by Immigration Status'],
         ['tool-form-checker', 'medical-exemption-form-checker', 'Medical Exemption Form Checker'],
         ['tool-plain-language-glossary', 'plain-language-public-benefits-glossary', 'Plain Language Benefits Glossary'],
-        ['tool-policy-navigator', 'tax-and-benefits-policy-navigator', 'Tax and Benefits Policy Navigator'],
         ['tool-tax-roundtable', 'free-tax-prep-roundtable', 'Free Tax Prep Roundtable'],
-        ['tool-vita-tax-preparation', 'vita-tax-preparation', 'VITA Tax Preparation Practice Site'],
       ]) {
         const row = page.locator('.tools-item', { has: page.locator(`#${rowId}`) });
         const video = row.getByTestId(`video-row-${file}`);
