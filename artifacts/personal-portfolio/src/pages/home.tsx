@@ -115,7 +115,7 @@ export default function Home() {
 
       <section className="cta" aria-labelledby="cta-title">
         <h2 id="cta-title">Hiring or looking for a collaborator?</h2>
-        <p>I'm looking for a full-time senior leadership role across public programs, policy, advocacy or civic-technology delivery. Alongside that search, I advise agencies on rules and operations through Applied Policy Systems.</p>
+        <p>I'm looking for a full-time senior leadership role across public programs, policy, advocacy or civic technology. Alongside that search, I advise agencies on rules and operations through Applied Policy Systems.</p>
         <div className="actions">
           <Link className="button" href="/contact" data-testid="link-cta-contact">
             Get in touch
