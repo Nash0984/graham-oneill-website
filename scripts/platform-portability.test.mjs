@@ -15,6 +15,6 @@ test('no Replit workspace file is committed', () => {
 
 test('no manifest or lockfile names a @replit package', () => {
   const manifests = tracked.filter((file) => /(^|\/)(package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml)$/.test(file));
-  assert.ok(manifests.includes('package.json'));
+  assert.ok(manifests.includes('package.json') && manifests.includes('pnpm-lock.yaml'));
   assert.deepEqual(manifests.filter((file) => readFileSync(`${root}/${file}`, 'utf8').includes('@replit/')), []);
 });
