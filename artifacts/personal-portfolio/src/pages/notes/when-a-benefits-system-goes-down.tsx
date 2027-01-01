@@ -90,7 +90,9 @@ export default function WhenABenefitsSystemGoesDown() {
         </Cite>{' '}
         covering unemployment claims from July 1, 2018 through December 9, 2026. The governor declared a 105-county
         disaster and signed Executive Order 26-08, waiving the two-week filing limit so people could backdate claims.
-        Temporary certification opened December 19. Payments resumed December 22.
+        Temporary certification opened December 19. The Kansas Department of Labor reported on December 22 that it
+        had resumed issuing payments on Monday, December 21 (
+        <Cite href={SOURCES.kansasDec22}>Kansas Department of Labor</Cite>).
       </p>
       <p>
         When an agency disconnects a feed or takes a portal offline, the security step stops the attack. It also stops

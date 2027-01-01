@@ -351,5 +351,14 @@ test('the screen inside the wall note is plain ASCII, keeps verified citations a
   assert.ok(companion.includes(`notePath('${slug}')`), 'companion note links new note inline');
 });
 
+test('the Kansas outage note distinguishes the payment date from the report date', () => {
+  const source = noteSource('when-a-benefits-system-goes-down');
+  const prose = source.replace(/\s+/g, ' ');
+
+  assert.ok(prose.includes('reported on December 22 that it had resumed issuing payments on Monday, December 21'));
+  assert.ok(source.includes('<Cite href={SOURCES.kansasDec22}>Kansas Department of Labor</Cite>'));
+  assert.doesNotMatch(prose, /Payments resumed December 22/);
+});
+
 
 
