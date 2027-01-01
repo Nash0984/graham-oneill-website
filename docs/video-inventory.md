@@ -49,7 +49,7 @@ These seven follow one shared standard: 1920 by 1080 at 30 frames per second, sp
 | --- | --- | --- | --- |
 | `medical-exemption-form-checker` | its tool page and Tools | 42 | grahamoneill.com before and after pull request 275; the changed heading was filmed again |
 | `plain-language-public-benefits-glossary` | its tool page and Tools | 44 | grahamoneill.com after pull request 275 |
-| `partner-change-reporting/01-apply-once-for-six-programs` | Tools | 59 | verify.appliedpolicysystems.com on January 1, 2027, after its one-question-per-page redesign |
+| `partner-change-reporting/01-apply-once-for-six-programs-2027-01-01` | Tools | 59 | verify.appliedpolicysystems.com on January 1, 2027, after its one-question-per-page redesign |
 | `benefit-and-tax-rules-catalog` | Rules API guide | 42 | rules.appliedpolicysystems.com, catalog dated 2026-12-26 |
 | `tax-credits-and-benefits-screening` | its tool page and Tools | 62 | grahamoneill.com after pull request 285 |
 | `benefits-by-immigration-status` | its tool page and Tools | 62 | grahamoneill.com after pull request 290 |
@@ -79,6 +79,7 @@ On 2027-01-01 the owner asked for these two to come off the pages until they are
 
 ## Still to check
 
+- Since 2027-01-01, a video that replaces another gets a new file name that ends in its date, such as `01-apply-once-for-six-programs-2027-01-01`. Browsers and Cloudflare kept the old file for up to 7 days under the same name, so the live page went on playing it.
 - Checked 2026-12-29: the three older partner clips were retired in pull request 278 in favor of `partner-change-reporting/01-apply-once-for-six-programs`, and the narrated glossary walkthrough shipped in pull request 278. Both `tax-and-benefits-policy-navigator` and `vita-tax-preparation` remain un-narrated at 1280 by 800.
 
 - The program case clips show the app's own page names (`pa_medicaid`, a source package) and a case number, and the resident's outcome clip ends on the practice receipt. The resident sees no formal notice, because the case has no notice drafted in these clips.

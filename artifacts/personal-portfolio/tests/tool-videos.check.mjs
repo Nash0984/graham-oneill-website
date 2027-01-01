@@ -17,7 +17,7 @@ const programCaseVideoDir = path.join(videoDir, 'program-cases');
 
 test('every Partner Change Reporting walkthrough has its MP4, poster, captions and transcript', () => {
   const ids = PARTNER_CHANGE_REPORTING_VIDEOS.map(({ id }) => id);
-  assert.deepEqual(ids, ['01-apply-once-for-six-programs']);
+  assert.deepEqual(ids, ['01-apply-once-for-six-programs-2027-01-01']);
   assert.equal(new Set(ids).size, ids.length, 'walkthrough ids are unique');
 
   for (const { id } of PARTNER_CHANGE_REPORTING_VIDEOS) {
