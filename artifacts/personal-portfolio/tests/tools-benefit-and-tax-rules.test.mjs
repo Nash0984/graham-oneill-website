@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 
 import { RULE_BOOK, RuleBook } from '../src/tools/benefit-and-tax-rules/rule-book.js';
@@ -98,7 +99,17 @@ test(hasRulesClone
   if (!hasRulesClone) return;
   assert.equal(cloneCommit(), copiedFrom, `the rules clone at ${rulesClone} is not at the commit release.json names: check out ${copiedFrom} there, or copy the rules again`);
   for (const name of ENGINE_FILES) {
-    assert.deepEqual(fs.readFileSync(path.join(folder, name)), fs.readFileSync(path.join(rulesClone, name)), `${name} differs from the rules clone's engine`);
+    const bundler = path.join(rulesClone, 'rule-engine', 'browser-engine.js');
+    let expected;
+    if (name === 'rule-engine/rule-book.js' && fs.existsSync(bundler)) {
+      const script = 'import(process.argv[1]).then(({ buildBrowserEngine }) => process.stdout.write(buildBrowserEngine(process.cwd())))';
+      const built = spawnSync(process.execPath, ['--input-type=module', '-e', script, pathToFileURL(bundler).href], { cwd: rulesClone, maxBuffer: 64 * 1024 * 1024 });
+      assert.equal(built.status, 0, built.stderr.toString());
+      expected = built.stdout;
+    } else {
+      expected = fs.readFileSync(path.join(rulesClone, name));
+    }
+    assert.deepEqual(fs.readFileSync(path.join(folder, name)), expected, `${name} differs from the rules clone's engine`);
   }
 });
 

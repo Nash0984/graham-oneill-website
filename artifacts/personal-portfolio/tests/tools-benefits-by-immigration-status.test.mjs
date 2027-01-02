@@ -111,7 +111,7 @@ const HTTP_ONLY_AGENCY_HOSTS = new Set(['services.dpw.state.pa.us']);
 const ruleSources = (place) => [...place.rules.flatMap((rule) => rule.sources), ...(place.matchesFederal ?? []).flatMap((entry) => entry.sources)];
 
 test('every jurisdiction answer quotes a government source with the day it was read', () => {
-  assert.equal(jurisdictionRules.asOf, '2026-12-26');
+  assert.equal(jurisdictionRules.asOf, '2027-01-01');
   const sources = [...jurisdictionRules.federalOptions, ...jurisdictionRules.jurisdictions.filter((place) => place.rules).flatMap(ruleSources)];
   assert.ok(sources.length > 20);
   for (const source of sources) {
@@ -140,7 +140,7 @@ test('jurisdiction rules name real statuses, change only Medicaid, SNAP and TANF
   // Medicaid for green card holders, and the page says so.
   assert.deepEqual(jurisdictionRules.jurisdictions.filter((place) => !place.onlyRead).map((place) => place.name), ['California', 'District of Columbia', 'New Mexico', 'New York', 'New York City', 'Pennsylvania', 'Philadelphia', 'Texas', 'Virginia']);
   const partly = jurisdictionRules.jurisdictions.filter((place) => place.onlyRead);
-  assert.equal(partly.length, 33);
+  assert.equal(partly.length, 35);
   for (const place of partly) assert.deepEqual([place.onlyRead, place.rules.map((rule) => rule.id)], ['Medicaid and CHIP for green card holders', [`immigration.mcd.status-answer-lpr.${place.id}`]], place.name);
   assert.deepEqual(jurisdictionRules.leftOut.map((place) => place.name), ['American Samoa', 'The Northern Mariana Islands', 'Puerto Rico', 'The U.S. Virgin Islands']);
   // No rule of the release goes unseen: each one's jurisdiction is listed or left out with a reason.
@@ -192,7 +192,7 @@ test('the count after the five-year wait includes programs a jurisdiction opens 
   assert.ok(opening('tx').includes('snap'));
   for (const program of ['mcd', 'tanf']) assert.ok(!opening('tx').includes(program), `Texas ${program} asks for 40 work quarters even after the wait`);
   // North Dakota's manual (510-03-35-58) and South Carolina's notice of August 31, 2026 ask for 40 quarters too.
-  for (const id of ['nd', 'sc']) assert.ok(!opening(id).includes('mcd'), `${id} Medicaid asks for 40 work quarters even after the wait`);
+  for (const id of ['ms', 'nd', 'sc', 'sd']) assert.ok(!opening(id).includes('mcd'), `${id} Medicaid asks for 40 work quarters even after the wait`);
   assert.ok(opening('tx', 'par').includes('tanf'), 'Texas asks parolees for the five years and no work quarters');
   assert.ok(['snap', 'mcd', 'tanf'].every((program) => opening('').includes(program)), 'with no place, the federal answer decides');
   const flagged = jurisdictionRulesText.jurisdictions.flatMap((place) => (place.rules ?? []).filter((rule) => rule.opensAfterWait).map((rule) => rule.id));
@@ -251,7 +251,7 @@ test('work permit code A02 belongs to the lawful temporary resident status only,
   }
 });
 
-test('the federal table and the state and city rules are as of December 26, 2026', () => {
+test('the federal table is as of December 26, 2026 and the state and city rules are as of January 1, 2027', () => {
   assert.equal(crosswalk.asOf, '2026-12-26');
   assert.equal(crosswalk.sourcesCheckedOn, '2026-12-23');
   for (const source of crosswalk.programs.filter((program) => program.id !== 'ccdf').flatMap((program) => program.sources)) {
@@ -312,15 +312,15 @@ test('the Medicare, Marketplace credit, T.D. 10064 and California Medi-Cal rules
   }
 });
 
-test('the tool loads the rules of the pinned release: 101 rules, each with the SHA-256 the pin records', () => {
-  assert.equal(release.commit, 'a4d959c42466d5ef6bb841747ebb98606ed628f9');
-  assert.equal(release.manifestSha256, '2f4df3f7dcf873dda9496717e620eeb4dbff6f4540d32af89738ae78383dee68');
+test('the tool loads the rules of the pinned release: 103 rules, each with the SHA-256 the pin records', () => {
+  assert.equal(release.commit, 'c11c49ca5a0b1c4fec2210df5255674b7296d47b');
+  assert.equal(release.manifestSha256, '4cf28562bc41aa3d9dba6043af9421f808886c87a083bbe0a5e9bf7260217696');
   assert.deepEqual(release.prefixes, ['immigration']);
   assert.equal(RULES_SOURCE, 'bundled copy', 'the tests read the bundled copy');
   assert.doesNotMatch(readFileSync(new URL('../src/tools/benefits-by-immigration-status/rules.json', import.meta.url), 'utf8'), /[^\x00-\x7f]/u, 'the bundled file is plain ASCII, its marks written as escapes that parse back to the pinned text');
-  assert.equal(bundled.length, 101);
+  assert.equal(bundled.length, 103);
   assert.equal(bundled.filter((rule) => /\.status-answer$/u.test(rule.id)).length, 18, 'one federal rule per program');
-  assert.equal(bundled.filter((rule) => /\.status-answer-[a-z0-9-]+\.[a-z]{2}$/u.test(rule.id)).length, 82, 'the jurisdiction rules');
+  assert.equal(bundled.filter((rule) => /\.status-answer-[a-z0-9-]+\.[a-z]{2}$/u.test(rule.id)).length, 84, 'the jurisdiction rules');
   assert.deepEqual(bundled.filter((rule) => !/\.status-answer/u.test(rule.id)).map((rule) => rule.id), ['immigration.veteran-and-active-duty-exception'], 'a test the page does not run');
   assert.deepEqual(Object.keys(release.runningSha256).sort(), bundled.map((rule) => rule.id).sort());
   for (const rule of bundled) assert.equal(crypto.createHash('sha256').update(JSON.stringify(rule)).digest('hex'), release.runningSha256[rule.id], `${rule.id} is the pinned rule`);
@@ -357,7 +357,13 @@ test('for each jurisdiction with one answer of its own, the page words name the 
   for (const { id, name, rules: [text] } of partly) {
     const record = bundled.find((rule) => rule.id === text.id);
     // The row of CMS's list names who is covered under Medicaid, and "*" there means children up to 19 and not 21.
-    const row = record.versions[0].logic.cases[0].legal_basis.map((item) => item.quote).find((quote) => quote?.startsWith('|')).split('|').map((cell) => cell.trim()).filter(Boolean).at(-1);
+    const cmsQuote = record.versions[0].logic.cases[0].legal_basis.map((item) => item.quote).find((quote) => quote?.startsWith('|'));
+    if (!cmsQuote) {
+      assert.equal(text.word, 'After five years, only with 40 work quarters', name);
+      assert.match(text.rule, /40 qualifying quarters of work/u, name);
+      continue;
+    }
+    const row = cmsQuote.split('|').map((cell) => cell.trim()).filter(Boolean).at(-1);
     const children = /Children/u.test(row) ? `Children under ${row.endsWith('*') ? 19 : 21}` : '';
     const pregnant = /[Pp]regnant/u.test(row);
     const words = children ? `${children}${pregnant ? ' and pregnant people' : ''}` : 'Pregnant people';

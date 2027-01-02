@@ -736,7 +736,7 @@ for (const [label, width, height] of [['phone', 390, 844], ['desktop', 1280, 900
       await page.getByTestId('select-place').selectOption('nd');
       assert.match(await page.getByTestId('lead-mcd').innerText(), /Pregnant people, or others with 40 work quarters after five years/);
       await page.getByTestId('row-program-mcd').getByRole('button').first().click();
-      await page.getByTestId('row-program-mcd').getByRole('link', { name: /North Dakota Medicaid policy manual 510-03-35-58/ }).waitFor();
+      await page.getByTestId('row-program-mcd').getByRole('link', { name: /North Dakota Medicaid policy manual 510-03-35-58/ }).first().waitFor();
       await page.getByTestId('select-place').selectOption('');
       assert.equal(await page.getByTestId('text-place-only-read').count(), 0);
 
