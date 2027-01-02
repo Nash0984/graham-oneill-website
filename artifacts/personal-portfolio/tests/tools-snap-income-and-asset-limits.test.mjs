@@ -177,10 +177,9 @@ test('an agency that keeps the net income test under its own limit applies it, f
 
 test('the screen applies a net income test wherever the shared record says the agency does', () => {
   const says = JURISDICTIONS.map((entry) => entry.code).filter((code) => limitsRecord(code)?.net_income_test_applies === true);
-  assert.deepEqual(says, ['AL', 'AR', 'LA', 'NE', 'NM', 'OK', 'RI']);
-  // Georgia and Vermont are added from their own pages: the record says no for Georgia and leaves Vermont open.
   const applied = JURISDICTIONS.map((entry) => entry.code).filter((code) => limitsFor(code).netTest);
-  assert.deepEqual(applied, ['AL', 'AR', 'GA', 'LA', 'NE', 'NM', 'OK', 'RI', 'VT']);
+  assert.deepEqual(says, ['AL', 'AR', 'GA', 'LA', 'NE', 'NM', 'OK', 'RI', 'VT']);
+  assert.deepEqual(applied, says);
 });
 
 test('the page\'s count of jurisdictions with a limit above 130 percent is the shared records\' count', () => {

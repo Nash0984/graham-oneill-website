@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-26",
+  "asOf": "2027-01-01",
   "about": "Page words and quoted sources for the rules a jurisdiction sets on top of the federal answers, for Medicaid and CHIP, SNAP and TANF only. Each entry belongs to one rule of the pinned rules release (release.json), which holds the statuses it changes, the answer and the law; rules-release.js joins them by rule id. Where the release cites a source without its words, the quote here for the same link is shown. `onlyRead` marks a jurisdiction for which the release answers only what it names; the page says so and shows the federal answers for the rest. `notInRelease` marks a source this page read itself, shown after the release's own.",
   "programs": [
     "mcd",
@@ -857,6 +857,28 @@
       "notConfirmed": []
     },
     {
+      "id": "ms",
+      "name": "Mississippi",
+      "agency": "Mississippi Division of Medicaid",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.ms",
+          "word": "After five years, only with 40 work quarters",
+          "rule": "Mississippi asks green card holders who came on or after August 22, 1996 for 40 qualifying quarters of work, as well as the five-year wait, before full Medicaid, unless an exemption fits them. This page has not checked whether Mississippi pays for anyone else itself.",
+          "sources": [
+            {
+              "label": "Mississippi Division of Medicaid, Eligibility Policy and Procedures Manual 102.05.05 (effective October 2026)",
+              "url": "https://www.medicaid.ms.gov/sites/dom/files/Eligibility%20Manual/Chapter%20102%20Nonfinancial%20October2026.pdf",
+              "quote": "At the end of the 5-year disqualification period an alien classified as lawfully admitted for permanent residence (LPR) is potentially eligible for full Medicaid benefits only if the individual can be credited with 40 qualifying quarters (QQs) of earnings covered by Social Security or can be credited with 40 QQs which satisfy the requirement.",
+              "read": "2027-01-01"
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
       "id": "mt",
       "name": "Montana",
       "agency": "Montana Medicaid agency",
@@ -1542,6 +1564,28 @@
               "quote": "Completed the five-year waiting period plus 40 qualifying work quarters",
               "read": "2026-12-06",
               "notInRelease": true
+            }
+          ]
+        }
+      ],
+      "notConfirmed": []
+    },
+    {
+      "id": "sd",
+      "name": "South Dakota",
+      "agency": "South Dakota Department of Social Services",
+      "onlyRead": "Medicaid and CHIP for green card holders",
+      "rules": [
+        {
+          "id": "immigration.mcd.status-answer-lpr.sd",
+          "word": "After five years, only with 40 work quarters",
+          "rule": "South Dakota asks green card holders who came on or after August 22, 1996 for 40 qualifying quarters of work, as well as the five-year wait, before full Medicaid, unless an exemption fits them. This page has not checked whether South Dakota pays for anyone else itself.",
+          "sources": [
+            {
+              "label": "South Dakota Medicaid State Plan Amendment SD-26-0010, Citizenship and Non-Citizen Eligibility",
+              "url": "https://dss.sd.gov/docs/medicaid/medicaidstateplan/Approved/26-0010.pdf",
+              "quote": "The state requires Lawful Permanent Residents (LPRs) to have 40 qualifying work quarters under Title II of the Act.",
+              "read": "2027-01-01"
             }
           ]
         }

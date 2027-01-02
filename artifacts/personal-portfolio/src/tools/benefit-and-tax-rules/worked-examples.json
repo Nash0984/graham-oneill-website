@@ -3774,6 +3774,26 @@
    "expect": false
   }
  ],
+ "fr-wi-tanf-income-115fpl": [
+  {
+   "name": "Meets condition (100*gross_monthly_income <= 115*federal_poverty_level)",
+   "on": "2026-12-15",
+   "facts": {
+    "gross_monthly_income": 115000,
+    "federal_poverty_level": 100000
+   },
+   "expect": true
+  },
+  {
+   "name": "Fails condition (100*gross_monthly_income <= 115*federal_poverty_level)",
+   "on": "2026-12-15",
+   "facts": {
+    "gross_monthly_income": 115001,
+    "federal_poverty_level": 100000
+   },
+   "expect": false
+  }
+ ],
  "fr-wv-tanf-income-35fpl": [
   {
    "name": "three people at $991",
@@ -7957,8 +7977,22 @@
       "income_up_to_percent_of_poverty": 253,
       "five_point_disregard_applies": true,
       "income_up_to_percent_with_disregard": 258,
-      "immigration_status_rule": "citizen_or_lawfully_residing",
+      "immigration_status_rule": "federal_medicaid_status_rules",
       "other_insurance_rule": "Must have no other insurance; people under 253 percent who do have insurance and meet Medicaid's immigration rules get Medicaid instead.",
+      "cost": "Free.",
+      "months_covered_after_the_pregnancy": 12,
+      "apply_at": "HealthSource RI",
+      "takes_applications_only_before_the_birth": null
+     },
+     {
+      "program_name": "RIte Care for pregnant people (CHIP, lawfully present)",
+      "kind": "chip_for_pregnant_people",
+      "income_above_percent_of_poverty": 0,
+      "income_up_to_percent_of_poverty": 253,
+      "five_point_disregard_applies": true,
+      "income_up_to_percent_with_disregard": 258,
+      "immigration_status_rule": "only_people_medicaid_leaves_out_for_status",
+      "other_insurance_rule": "Must have no other insurance.",
       "cost": "Free.",
       "months_covered_after_the_pregnancy": 12,
       "apply_at": "HealthSource RI",
@@ -8733,7 +8767,8 @@
     ],
     "asset_limit_cents": null,
     "asset_limit_with_an_elderly_or_disabled_member_cents": null,
-    "net_income_test_applies": false
+    "net_income_test_applies": true,
+    "net_income_test_household_size_from": 3
    }
   }
  ],
@@ -8923,7 +8958,8 @@
     ],
     "asset_limit_cents": 300000,
     "asset_limit_with_an_elderly_or_disabled_member_cents": 475000,
-    "net_income_test_applies": true
+    "net_income_test_applies": true,
+    "net_income_test_household_size_from": 3
    }
   }
  ],
@@ -9534,7 +9570,8 @@
     ],
     "asset_limit_cents": null,
     "asset_limit_with_an_elderly_or_disabled_member_cents": null,
-    "net_income_test_applies": true
+    "net_income_test_applies": true,
+    "net_income_test_household_size_from": 3
    }
   }
  ],
@@ -9650,7 +9687,8 @@
     ],
     "asset_limit_cents": null,
     "asset_limit_with_an_elderly_or_disabled_member_cents": null,
-    "net_income_test_applies": null
+    "net_income_test_applies": true,
+    "net_income_test_household_size_from": 3
    }
   }
  ],
