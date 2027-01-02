@@ -19,7 +19,7 @@ export default function Contact() {
       <header className="page-head">
         <p className="eyebrow">Contact</p>
         <h1>Get in touch</h1>
-        <p className="lede">I'm glad to hear about program, policy and advocacy roles, partnerships or questions about the work.</p>
+        <p className="lede">I'm glad to hear about leadership, policy, advocacy or civic technology roles, partnerships or questions.</p>
       </header>
       <div className="contact-actions">
         <div className="actions">
@@ -48,8 +48,7 @@ export default function Contact() {
 
       <h2>Who I work with</h2>
       <p>
-        I work with agencies, nonprofits, funders and product teams that plan and run public programs and the partnerships behind
-        them.
+        I work with agencies, nonprofits, funders and product teams building and running public benefits and tax programs.
       </p>
     </>
   );

@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Applied Policy Systems LLC
-// SPDX-License-Identifier: LicenseRef-Proprietary
+// SPDX-License-Identifier: MIT
 
 /**
  * @file Computes the FNS-380 worksheet (lines 1-34), reads the initial-month proration from the snap.proration.* rule records, and computes the QC variance between the reviewer's and the State's figures, evaluated from rule records. `decide` has the Z3 solver decide every question the worksheet asks; the evaluator's steps are kept for display and must match Z3's answers. No policy number or formula lives here; all money is whole cents.

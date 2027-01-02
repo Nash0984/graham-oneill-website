@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Applied Policy Systems LLC
-// SPDX-License-Identifier: LicenseRef-Proprietary
+// SPDX-License-Identifier: MIT
 
 /**
  * @file Static checks run before a rule can be approved: citation and quote, dates, issuing jurisdiction, override authority, declared inputs; also finds overlapping versions.

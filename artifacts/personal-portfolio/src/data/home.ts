@@ -1,17 +1,17 @@
 import { claimText } from '@workspace/website-claims';
 
 /** Work featured on Home. Each one's full text lives once, on Work. */
-export const FEATURED_CASE_IDS = ['tax-and-benefits', 'national', 'yei'] as const;
+export const FEATURED_CASE_IDS = ['tax-and-benefits', 'sunbucks', 'national'] as const;
 
 /** How I lead. This is the only copy on the site; Work links here. Four short points so the page scans. */
 export const HOW_I_LEAD = [
   {
     title: 'Running programs and teams',
-    body: 'Every project gets one named owner, a milestone and a measure. In Maryland that covered about 20 projects and an office grown from zero to five staff.',
+    body: 'Every project gets one named owner and a clear measure. In Maryland that covered 20 benefits projects and a new office of five staff.',
   },
   {
     title: 'Building coalitions and campaigns',
-    body: `Led a national network of ${claimText('career.practitioner-network')} free tax practitioners and co-drafted a ${claimText('career.vita-petition')} VITA funding ask to Congress. Ran Philadelphia's citywide Earned Income Tax Credit campaign and set up Maryland's Benefits Access Work Group in two months.`,
+    body: `Led ${claimText('career.practitioner-network')} free tax practitioners, co-drafted a ${claimText('career.vita-petition')} VITA funding ask to Congress, ran Philly's EITC campaign and launched Maryland's Benefits Access Work Group.`,
   },
   {
     title: 'Working across partners',
@@ -19,6 +19,6 @@ export const HOW_I_LEAD = [
   },
   {
     title: 'Writing the rules',
-    body: 'Wrote Maryland\'s departmental reentry bill and its AI Policy Accuracy Standard, so the practical fix is in the text before anyone builds it.',
+    body: 'Wrote Maryland\'s reentry bill for pre-release SNAP and Medicaid, and its AI Policy Accuracy Standard so rules hold before anyone writes code.',
   },
 ];

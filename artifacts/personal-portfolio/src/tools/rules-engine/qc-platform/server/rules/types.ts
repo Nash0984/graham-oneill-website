@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Applied Policy Systems LLC
-// SPDX-License-Identifier: LicenseRef-Proprietary
+// SPDX-License-Identifier: MIT
 
 /**
  * @file Types and constants for rule records: evidence tiers, units, expressions, override authorities, evaluation results and the rule error. Free of Node APIs so the server and browser share it.

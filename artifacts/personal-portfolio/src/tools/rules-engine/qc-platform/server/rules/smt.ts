@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Applied Policy Systems LLC
-// SPDX-License-Identifier: LicenseRef-Proprietary
+// SPDX-License-Identifier: MIT
 
 /**
  * @file Turns the rules a result depends on, plus the facts of one case, into SMT-LIB 2 text. Comparisons take whole numbers as Int and percents or rates as Real. `compile` lists every missing fact and can name each rule and fact for an unsat core; rules/solve uses it to have Z3 decide the case. `proveResult` writes a script an outside solver can check: it re-derives the result and states that the claimed value is wrong, so the answer `unsat` proves the claim. Both carry a hash of the exact rules used.

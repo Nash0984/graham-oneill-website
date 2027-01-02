@@ -25,7 +25,7 @@ export default function Work() {
         <p className="eyebrow">Work</p>
         <h1>Selected work</h1>
         <p className="lede">
-          I've led programs, coalitions and policy campaigns in Maryland, in Philadelphia and nationally.
+          Programs, coalitions and rules I've built in Maryland, in Philadelphia and nationally.
           Each example separates what I did from what teams and partners delivered.{' '}
           <Link href="/#lead-title" data-testid="link-work-home-lead">See how I lead</Link>.
         </p>

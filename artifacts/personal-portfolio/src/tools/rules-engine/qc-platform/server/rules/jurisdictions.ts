@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Applied Policy Systems LLC
-// SPDX-License-Identifier: LicenseRef-Proprietary
+// SPDX-License-Identifier: MIT
 
 /**
  * @file The jurisdiction tree: every governing unit that can issue a rule (federal, State, territory, tribal nation, county, city), with its parents as data. Gives the chain of jurisdictions above one jurisdiction, nearest first, which rule resolution walks.

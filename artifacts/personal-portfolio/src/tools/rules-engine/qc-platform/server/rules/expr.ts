@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Applied Policy Systems LLC
-// SPDX-License-Identifier: LicenseRef-Proprietary
+// SPDX-License-Identifier: MIT
 
 /**
  * @file Evaluator for rule expression trees: arithmetic, comparison, lookup tables, and percentages in whole cents using BigInt with an explicit rounding mode.

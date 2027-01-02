@@ -7,7 +7,7 @@
 // it loads the bundled copy of the same release instead. If that fails too, every list is empty and RULES_LOADED is
 // false, and the screening says the rules could not load. Outside a browser (the tests) it reads the bundled copy.
 import RELEASE from './release.json' with { type: 'json' };
-import { loadPinned, recordsFromApi } from './pinned-pack.js';
+import { loadPinned, recordsFromApi, recordsFromBundledAsset } from './pinned-pack.js';
 import { RULE_FILES, splitRuleFiles } from './rules-for-the-browser.js';
 
 /** The pinned release's rules from the rules API, split into the seven lists the screening reads. */
@@ -17,28 +17,30 @@ export async function rulesFromApi(release, fetchRules = fetch) {
 
 /**
  * The bundled copy of the same release, written by scripts/rules-loading/copy-benefit-and-tax-rules.mjs. Vite turns a
- * plain import of a JSON file into a module in the build and in development; Node, which runs the tests, needs the
- * JSON import attribute, which browsers check against the module Vite sends. So each reads it its own way.
+ * plain import of a JSON file into a module in the build and in development; the two largest files
+ * (snap-worksheet-rules.json and tanf-rules.json) are served as static JSON assets and fetched only if the browser
+ * falls back to the bundled copy. Node, which runs the tests, needs the JSON import attribute, which browsers check
+ * against the module Vite sends. So each reads it its own way.
  */
 function bundledModules() {
   if (typeof window === 'undefined') {
     return Promise.all([
       import('./rules.json', { with: { type: 'json' } }),
-      import('./snap-worksheet-rules.json', { with: { type: 'json' } }),
+      import(/* @vite-ignore */ './snap-worksheet-rules.json', { with: { type: 'json' } }),
       import('./medicaid-and-chip-rules.json', { with: { type: 'json' } }),
       import('./wic-and-liheap-rules.json', { with: { type: 'json' } }),
       import('./school-meals-and-summer-ebt-rules.json', { with: { type: 'json' } }),
-      import('./tanf-rules.json', { with: { type: 'json' } }),
+      import(/* @vite-ignore */ './tanf-rules.json', { with: { type: 'json' } }),
       import('./state-eitc-rules.json', { with: { type: 'json' } }),
     ]);
   }
   return Promise.all([
     import('./rules.json'),
-    import('./snap-worksheet-rules.json'),
+    import('./snap-worksheet-rules.json?url').then(async ({ default: url }) => ({ default: await recordsFromBundledAsset(url) })),
     import('./medicaid-and-chip-rules.json'),
     import('./wic-and-liheap-rules.json'),
     import('./school-meals-and-summer-ebt-rules.json'),
-    import('./tanf-rules.json'),
+    import('./tanf-rules.json?url').then(async ({ default: url }) => ({ default: await recordsFromBundledAsset(url) })),
     import('./state-eitc-rules.json'),
   ]);
 }

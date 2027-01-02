@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Applied Policy Systems LLC
-// SPDX-License-Identifier: LicenseRef-Proprietary
+// SPDX-License-Identifier: MIT
 
 /**
  * @file Evaluates non-financial and resource SNAP eligibility for a household and its members from rule records, and returns pass/fail by rule id with a trace.

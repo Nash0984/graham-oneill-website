@@ -23,17 +23,17 @@ export const META = {
   home: {
     title: 'Home',
     description:
-      'I lead public programs, coalitions and teams on benefits, tax credits, renewals, payment accuracy and AI rules, turning law into daily practice.',
+      'I lead public benefits and tax programs, coalitions and product teams across SNAP, Medicaid, tax credits, renewals and eligibility software.',
   },
   work: {
     title: 'Selected work',
     description:
-      'Selected programs I led in Maryland, in Philadelphia and nationally, with my part set apart from what partners delivered.',
+      'Public benefits and tax programs I led in Maryland, in Philadelphia and nationally, with my part set apart from what partners delivered.',
   },
   tools: {
     title: 'Tools',
     description:
-      'Browser tools and connected systems for checking benefit and tax rules, forms, notices and cases.',
+      'Browser tools and connected systems I built for checking public benefit and tax rules, forms, notices and cases.',
   },
   taxCreditsAndBenefitsScreening: {
     // The page, Tools row and walkthrough share this display name; the route stays unchanged.
@@ -89,7 +89,7 @@ export const META = {
   publications: {
     title: 'Publications',
     description:
-      'Reports and papers I wrote, edited or contributed to, my talks and interviews, and notes I wrote here on benefits, taxes and AI.',
+      'Reports and papers I wrote or edited, my talks and interviews, and notes I wrote here on public benefits, tax policy and eligibility software.',
   },
   whereAiTouchesABenefitsCase: {
     title: note('where-ai-touches-a-benefits-case').title,
@@ -189,12 +189,12 @@ export const META = {
   resume: {
     title: 'Resume',
     description:
-      'My roles leading public programs, from the benefits phones to directing a benefits office, with the resume as a PDF or Word download.',
+      'My roles leading public benefits and tax programs, from the benefits phones to directing a benefits office, with PDF and Word downloads.',
   },
   contact: {
     title: 'Get in touch',
     description:
-      'Email me about a program, policy or advocacy role, a partnership or a question about the work.',
+      'Email me about a leadership, policy, advocacy or civic technology role in public benefits and tax programs, a partnership or a question.',
   },
   accessibility: {
     title: 'Accessibility statement',
@@ -220,7 +220,7 @@ const withSiteTitle = ({ title, description }: { title: string; description: str
 export const PORTFOLIO_METADATA = {
   origin: 'https://grahamoneill.com',
   siteName: SITE_NAME,
-  imageAlt: 'Graham O\'Neill. Policy, public programs, software. Tax and public benefits.',
+  imageAlt: 'Graham O\'Neill. Public benefits, tax policy and civic technology.',
   pages: {
     '/': { ...META.home, title: SITE_NAME },
     '/work': withSiteTitle(META.work),

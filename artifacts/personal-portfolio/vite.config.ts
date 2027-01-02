@@ -140,7 +140,6 @@ export default defineConfig({
           groups: [
             { name: 'ableplayer', test: /\/node_modules\/ableplayer\// },
             { name: 'glossary-data', test: /\/src\/tools\/plain-language-public-benefits-glossary\/(?:schema\/|lint_engine\.js)/ },
-            { name: 'snap-worksheet-rules', test: /\/src\/tools\/benefit-and-tax-rules\/snap-worksheet-rules\.json$/ },
             { name: 'qc-platform-snap-worksheet', test: /\/src\/tools\/rules-engine\// },
           ],
         },

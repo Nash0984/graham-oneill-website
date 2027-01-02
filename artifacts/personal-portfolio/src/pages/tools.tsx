@@ -405,13 +405,11 @@ export default function Tools() {
         <p className="eyebrow">Tools</p>
         <h1>Tools</h1>
         <p className="lede">
-          I build tools that help people use public programs and help staff apply their rules. Each answer links to its
-          source, with the day I last checked it. <Link href="/tools/source-changes" data-testid="link-source-changes">Source
-          changes</Link> lists each change to those sources.
+          Public benefit and tax rules only work when people and staff can check them. Every tool links to its source and check date.
         </p>
         <p>
-          The <Link href="/tools/rules-api-guide" data-testid="link-rules-api-guide">rules API guide</Link> shows how to
-          read the dated rules several tools use.
+          Track updates in <Link href="/tools/source-changes" data-testid="link-source-changes">Source changes</Link> or
+          read the <Link href="/tools/rules-api-guide" data-testid="link-rules-api-guide">rules API guide</Link>.
         </p>
       </header>
 

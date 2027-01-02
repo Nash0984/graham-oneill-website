@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Applied Policy Systems LLC
-// SPDX-License-Identifier: LicenseRef-Proprietary
+// SPDX-License-Identifier: MIT
 
 /**
  * @file Defines the reference data manifest: the archive that holds the large reference files in bucket storage and the SHA-256 and size of every file in it. Reads and checks the manifest text.

@@ -15,12 +15,12 @@ export default function Home() {
     <>
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-text">
-          <p className="eyebrow">Benefits access, tax and public programs</p>
+          <p className="eyebrow">Public benefits &middot; Tax policy &middot; Civic technology</p>
           <h1 id="hero-title">
-            I make <em>complex public programs</em> easier to use—and easier to run.
+            I make <em>public benefits</em> and tax programs easier to use and run.
           </h1>
           <p className="lede">
-            Across {claimText('career.experience-years')} in public service, legal research and benefits and tax work, I've led public programs and the teams and partners behind them. That includes Philadelphia's Earned Income Tax Credit campaign, national Volunteer Income Tax Assistance coalitions and directing Maryland's Office of Benefits Access.
+            Across {claimText('career.experience-years')} in public service, I've led public programs and the teams and partners behind them, from Maryland's Office of Benefits Access to national free tax coalitions. Reaching eligible families depends on more than outreach: it takes workable intake, renewals, notices and rules.
           </p>
           <div className="actions">
             <Link className="button" href="/work" data-testid="link-hero-work">
@@ -46,11 +46,6 @@ export default function Home() {
               />
             </picture>
           </div>
-          <div className="bridge" aria-hidden="true">
-            <span>Families</span>
-            <svg viewBox="0 0 120 24" className="bridge-line"><path d="M2 12 C 30 -4, 90 28, 118 12" /></svg>
-            <span>Agencies</span>
-          </div>
         </div>
       </section>
 
@@ -67,7 +62,10 @@ export default function Home() {
       </section>
 
       <section className="band" aria-labelledby="featured-title">
-        <h2 id="featured-title">Selected work</h2>
+        <div className="section-head">
+          <h2 id="featured-title">Selected work</h2>
+          <Link className="section-more" href="/work" data-testid="link-home-work">All 10 examples</Link>
+        </div>
         <ul className="stats stats-three">
           {featured.map((c) => (
             <li key={c.id} className={`stat accent-${c.accent}`} data-testid={`featured-${c.id}`}>
@@ -85,42 +83,70 @@ export default function Home() {
         </ul>
       </section>
 
-      <section className="home-tools" aria-labelledby="home-tools-title">
-        <div className="home-tools-head">
-          <h2 id="home-tools-title">Tools</h2>
-          <p>I also build software on the rules public programs use—eight free browser tools and six connected systems, with sources beside every result.</p>
-        </div>
-        <ul className="home-tools-grid">
-          <li className="home-tools-card">
-            <h3><Link href="/tools/tax-credits-and-benefits-screening">Tax Help and Benefits in One Visit</Link></h3>
-            <p>One tax-site intake estimates a refund, checks public benefits and prints a plan the family takes home.</p>
-          </li>
-          <li className="home-tools-card">
-            <h3><Link href="/tools/benefits-by-immigration-status">Benefits by Immigration Status</Link></h3>
-            <p>Reads the code on a green card, I-94 or work permit and shows which of 19 federal programs that status opens now, after a wait or not at all.</p>
-          </li>
-          <li className="home-tools-card">
-            <h3><Link href="/tools/medical-exemption-form-checker">Medical Exemption Form Checker</Link></h3>
-            <p>Shows whether a SNAP or Medicaid medical form is needed, and checks one against the federal rules.</p>
-          </li>
-          <li className="home-tools-card">
-            <h3><Link href="/tools/plain-language-public-benefits-glossary">Plain Language Benefits Glossary</Link></h3>
-            <p>Explains 267 benefit and tax terms in English or Spanish, checks notices and texts, decodes letters and builds IRS letter checklists.</p>
-          </li>
-        </ul>
-        <div className="actions">
-          <Link className="button" href="/tools" data-testid="link-home-tools">See all 14 tools</Link>
-        </div>
-      </section>
+      <div className="home-spread">
+        <section className="home-col" aria-labelledby="home-tools-title">
+          <div className="section-head">
+            <h2 id="home-tools-title">Tools</h2>
+            <Link className="section-more" href="/tools" data-testid="link-home-tools">All 14 tools</Link>
+          </div>
+          <p className="home-col-intro">I also build software on public benefit and tax rules: eight browser tools and six connected systems, every answer cited.</p>
+          <ul className="editorial-list">
+            <li>
+              <h3><Link href="/tools/tax-credits-and-benefits-screening">Tax Help and Benefits in One Visit</Link></h3>
+              <p>Estimate refunds, screen benefits and print a family plan.</p>
+            </li>
+            <li>
+              <h3><Link href="/tools/benefits-by-immigration-status">Benefits by Immigration Status</Link></h3>
+              <p>Match card codes to 19 federal programs under current law.</p>
+            </li>
+            <li>
+              <h3><Link href="/tools/medical-exemption-form-checker">Medical Exemption Form Checker</Link></h3>
+              <p>Check SNAP or Medicaid exemption forms against federal rules.</p>
+            </li>
+            <li>
+              <h3><Link href="/tools/plain-language-public-benefits-glossary">Plain Language Benefits Glossary</Link></h3>
+              <p>267 terms in English and Spanish, plus notice and letter checks.</p>
+            </li>
+          </ul>
+        </section>
+
+        <section className="home-col" aria-labelledby="home-publications-title">
+          <div className="section-head">
+            <h2 id="home-publications-title">Publications</h2>
+            <Link className="section-more" href="/publications" data-testid="link-home-publications">All publications</Link>
+          </div>
+          <p className="home-col-intro">Reports, talks and field notes on how rules, notices and software decide who keeps support.</p>
+          <ul className="editorial-list">
+            <li>
+              <h3><Link href="/notes/missing-is-not-no">Treatment of Missing Data in Medicaid and SNAP Eligibility</Link></h3>
+              <p>Why a blank record is not a denial, and the rule I build by.</p>
+            </li>
+            <li>
+              <h3><Link href="/notes/did-the-error-rate-move-or-did-the-ruler">Comparing SNAP Payment Error Rates Across Years</Link></h3>
+              <p>Why annual error rates mislead, and what to track week to week.</p>
+            </li>
+            <li>
+              <h3><Link href="/notes/cross-program-screening-inside-tax-privacy-rules">Tax Privacy Rules and Cross-Program Screening</Link></h3>
+              <p>How federal tax privacy shapes cross-enrollment and handoffs.</p>
+            </li>
+            <li>
+              <h3><Link href="/publications#published">Electronic Tax Administration Advisory Committee report</Link></h3>
+              <p>IRS Publication 3415 recommendations on e-file access and identity checks.</p>
+            </li>
+          </ul>
+        </section>
+      </div>
 
       <section className="cta" aria-labelledby="cta-title">
-        <h2 id="cta-title">Hiring or looking for a collaborator?</h2>
-        <p>I'm looking for a full-time senior leadership role across public programs, policy, advocacy or civic technology. Alongside that search, I advise agencies on rules and operations through Applied Policy Systems.</p>
+        <div className="cta-copy">
+          <h2 id="cta-title">Hiring or looking for a collaborator?</h2>
+          <p>I'm seeking a senior leadership role across public benefits, tax policy or civic technology, and advise agencies through Applied Policy Systems.</p>
+        </div>
         <div className="actions">
           <Link className="button" href="/contact" data-testid="link-cta-contact">
             Get in touch
           </Link>
-          <a className="button secondary" href={`${import.meta.env.BASE_URL}downloads/graham-oneill-resume.pdf`} data-testid="link-cta-resume-pdf">Download resume (PDF)</a>
+          <a className="button secondary" href={`${import.meta.env.BASE_URL}downloads/graham-oneill-resume.pdf`} data-testid="link-cta-resume-pdf">Resume (PDF)</a>
         </div>
       </section>
     </>

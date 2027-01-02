@@ -28,7 +28,7 @@ const SECTIONS = [
     id: 'published',
     title: 'Published by others',
     count: PUBLICATIONS.length,
-    intro: 'Reports and papers I wrote, edited or contributed to, published by other organizations.',
+    intro: 'External reports and peer-reviewed papers I wrote, edited or contributed to.',
     list: <div className="pub-card-list"><EntryList items={PUBLICATIONS} id="published" /></div>,
   },
   {
@@ -42,7 +42,7 @@ const SECTIONS = [
     id: 'notes',
     title: 'Notes on this site',
     count: NOTES.length,
-    intro: 'Short notes on SNAP, Medicaid, tax credits, reentry, testing and buying agency systems, and lessons from other countries.',
+    intro: 'Field notes on SNAP, Medicaid, tax privacy, vendor checks and eligibility software.',
     list: <div className="pub-card-list"><NoteList /></div>,
   },
 ];
@@ -54,7 +54,7 @@ export default function Publications() {
         <p className="eyebrow">Publications</p>
         <h1>Publications</h1>
         <p className="lede">
-          Reports, talks, press interviews and notes on benefits and tax policy. Each entry identifies my role.
+          Reports, talks and field notes on public benefits, tax policy and the rules, notices and software behind them. Each entry identifies my role.
         </p>
       </header>
       <PageWithIndex

@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Applied Policy Systems LLC
-// SPDX-License-Identifier: LicenseRef-Proprietary
+// SPDX-License-Identifier: MIT
 
 /**
  * @file Defines the governing-source record for a rule (which documents set, implement, change, explain or except it) and the check that the list is complete. Free of Node APIs so the rules screen runs the same check as the server.

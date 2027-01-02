@@ -37,7 +37,6 @@ export default function WhenABenefitsSystemGoesDown() {
         </>
       }
       reading={[
-        APS_GUIDE.recipientSecurity,
         readingFor('checks-to-write-into-a-vendor-contract'),
         readingFor('where-ai-touches-a-benefits-case'),
         readingFor('filing-season-2027-and-td-10064'),
@@ -108,8 +107,7 @@ export default function WhenABenefitsSystemGoesDown() {
         and state administrative costs and $159.3 million in household costs.
       </p>
       <p>
-        The two-year rollout timeline sits in the preamble, not in proposed <code>7 CFR 274.1(a)</code>. It&apos;s
-        preamble text, not a line in the regulation itself.
+        The two-year rollout timeline sits in the preamble, not in proposed <code>7 CFR 274.1(a)</code>.
       </p>
       <GoodPractice>
         A state doesn&apos;t have to wait for a final rule to block weak PINs, turn on card locks, or send purchase
@@ -145,7 +143,9 @@ export default function WhenABenefitsSystemGoesDown() {
       </p>
       <p>
         In a moment like that, caseworkers and tax preparers need accurate, sourced tools first. Households need plain
-        language and a person to talk to when a site goes down.
+        language and a person to talk to when a site goes down. For the procurement and contract requirements behind
+        these controls, see{' '}
+        <a href={APS_GUIDE.recipientSecurity.href}>{APS_GUIDE.recipientSecurity.label}</a>.
       </p>
     </NotePage>
   );

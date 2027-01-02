@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Applied Policy Systems LLC
-// SPDX-License-Identifier: LicenseRef-Proprietary
+// SPDX-License-Identifier: MIT
 
 /**
  * @file Holds all versions of all rules and resolves which one applies on a date: the rule from the jurisdiction nearest the one in scope wins, then the latest start date; also compares each rule with the rule it stands in for in a jurisdiction above.

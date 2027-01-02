@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Applied Policy Systems LLC
-// SPDX-License-Identifier: LicenseRef-Proprietary
+// SPDX-License-Identifier: MIT
 
 /**
  * @file Evaluates the rules a request depends on against supplied facts as of a date, with a full trace, and finds the smallest input change that flips a result. It can record each question it answered, so the Z3 solver (rules/solve) decides the same question and the two answers are compared.

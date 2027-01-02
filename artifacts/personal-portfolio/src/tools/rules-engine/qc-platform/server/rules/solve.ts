@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Applied Policy Systems LLC
-// SPDX-License-Identifier: LicenseRef-Proprietary
+// SPDX-License-Identifier: MIT
 
 /**
  * @file Decides a case with the Z3 solver: the rules a result depends on and the case's facts go to Z3 as SMT-LIB 2, Z3 returns each value, a second query proves no other value fits, and a false eligibility answer comes with the rules and facts that force it. Missing facts stop the case. Z3 runs in this process through the npm `z3-solver` package (WebAssembly), one query at a time.

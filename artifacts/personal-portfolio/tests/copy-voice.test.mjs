@@ -28,7 +28,7 @@ function textFiles(paths) {
 }
 
 test('portfolio narrative uses first person and keeps the approved positioning', () => {
-  assert.match(home, /I make <em>complex public programs<\/em> easier to use—and easier to run\./);
+  assert.match(home, /I make <em>public benefits<\/em> and tax programs easier to use and run\./);
   // The November 2026 plan names the tools and the rules they follow; "I also write code" was retired with it.
   assert.match(home, /I also build software/);
   // Nov 27, 2026: Graham asked that the site lead with program leadership, with software as a supporting skill.
@@ -70,7 +70,7 @@ test('portfolio metadata keeps neutral labels and page-specific descriptions', (
 test('portfolio resume and contact narrative keep Graham\'s first-person voice', () => {
   assert.match(resume, /<Link href="\/work">Selected work<\/Link> covers the decisions behind these roles/);
   assert.match(resume, /the <Link href="\/tools">tools<\/Link> are ready to try/);
-  assert.match(contact, /I'm glad to hear about program, policy and advocacy roles, partnerships or questions/);
+  assert.match(contact, /I'm glad to hear about leadership, policy, advocacy or civic technology roles, partnerships or questions/);
   assert.match(contact, /Please don't send tax returns or sensitive household information/);
 });
 
