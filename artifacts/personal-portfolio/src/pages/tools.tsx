@@ -117,7 +117,7 @@ const TOOLS: Tool[] = [
     href: '/tools/benefits-by-immigration-status',
     action: 'Look up a card',
     testId: 'link-tool-immigration-status-run',
-    answers: 'Checks the code on a green card, I-94 or work permit against rules for 19 federal programs after H.R. 1 (July 4, 2025) and T.D. 10064 (December 23, 2026), Treasury\'s tax credit rule. Seven jurisdictions add their own Medicaid and CHIP rules, and some add SNAP or TANF rules. In 33 more, it says which green card holders get Medicaid or CHIP with no five-year wait. New York City follows New York rules, and Philadelphia follows Pennsylvania rules. The answer starts with food, health and cash help, and a green card\'s date shows when the five-year wait ends.',
+    answers: 'Checks the code on a green card, I-94 or work permit against rules for 19 federal programs after H.R. 1 (July 4, 2025) and T.D. 10064 (December 23, 2026), Treasury\'s tax credit rule. Seven jurisdictions add their own Medicaid and CHIP rules, and some add SNAP or TANF rules. In 35 more, it says which green card holders get Medicaid or CHIP with no five-year wait. New York City follows New York rules, and Philadelphia follows Pennsylvania rules. The answer starts with food, health and cash help, and a green card\'s date shows when the five-year wait ends.',
     purpose: 'Gives each program its own answer and source.',
     forWhom: 'Caseworkers, benefits navigators, legal aid and community partners',
     where: IN_BROWSER,
