@@ -105,7 +105,7 @@ export default function Home() {
             </li>
             <li>
               <h3><Link href="/tools/plain-language-public-benefits-glossary">Plain Language Benefits Glossary</Link></h3>
-              <p>267 terms in English and Spanish, plus notice and letter checks.</p>
+              <p>267 terms, core ones also in Spanish, plus notice and letter checks.</p>
             </li>
           </ul>
         </section>

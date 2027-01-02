@@ -188,7 +188,7 @@ test('the page\'s count of jurisdictions with a limit above 130 percent is the s
   const records = JURISDICTIONS.map((entry) => limitsRecord(entry.code)).filter(Boolean);
   const above = records.filter((record) => record.groups.some((group) => group.gross_income_limit_percent_of_poverty > 130));
   assert.ok(page.includes(`${records.length} of the 50 States and DC let a household qualify`));
-  assert.ok(page.includes(`and ${above.length} of them set a limit above the federal 130 percent`));
+  assert.ok(page.includes(`${above.length} of them set a limit above the federal 130 percent`));
 });
 
 test('the asset limit is the agency\'s own, the federal one or none', () => {
