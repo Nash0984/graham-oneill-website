@@ -1,6 +1,6 @@
 # Portfolio software design record
 
-## Status qualification — 14 November 2026 review
+## Status qualification: 14 November 2026 review
 
 This is a preserved implementation/design checkpoint, not proof that the original exhaustive software assessment or the current two-site review is complete. The older “completed capability atlas” description below overstates that assessment's recorded status; use the corpus's [authoritative limitations](https://github.com/Nash0984/apsllccode/blob/main/docs/software-evidence-corpus/00-start-here/scope-and-status.md). Historical test counts and source identities below describe that checkpoint, not a newly executed or independently approved review.
 

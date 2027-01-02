@@ -5,7 +5,7 @@
     "email": "contact@grahamoneill.com",
     "linkedin": "linkedin.com/in/grahamoneill1"
   },
-  "summary": "Leader of public programs, coalitions and the teams behind them. Across {{claim:career.experience-years}} in public service and benefits and tax work, went from the benefits phones to directing Maryland's Office of Benefits Access, leading a national free tax network, serving on the IRS's electronic tax advisory committee and writing a departmental reentry bill.",
+  "summary": "Leader of public programs, coalitions and the teams behind them. Across {{claim:career.experience-years}} in public service and benefits and tax work, went from the benefits phones to directing Maryland's Office of Benefits Access, leading a national free tax network, serving on the IRS's electronic tax advisory committee and drafting Maryland's departmental interagency reentry bills (HB 224 and SB 97, withdrawn in February 2026).",
   "roles": [
     {
       "company": "{{claim:career.aps-company}}",
@@ -33,8 +33,7 @@
       "dates": "{{claim:career.prosperity-range}}",
       "bullets": [
         "Led Prosperity Now's Taxpayer Opportunity Network of {{claim:career.practitioner-network}} free tax practitioners, after serving on its steering committee; the only nonprofit at the IRS's monthly National Public Liaison meeting.",
-        "Co-drafted and recruited signers for a {{claim:career.vita-petition}} fiscal year 2024 VITA appropriations petition.",
-        "Later {{claim:career.practitioner-network-ownership}}."
+        "Co-drafted and recruited signers for a {{claim:career.vita-petition}} fiscal year 2024 VITA appropriations petition."
       ]
     },
     {
@@ -94,11 +93,11 @@
     "{{claim:career.nkcdc-board}}"
   ],
   "spacing": {
-    "sectionGap": 4.799999999999997,
-    "roleGap": 1.600000000000001,
-    "bulletGap": 0.20000000000000015,
-    "lineHeight": 9.600000000000005,
-    "bodyFontSize": 8.000000000000005,
+    "sectionGap": 5.1999999999999975,
+    "roleGap": 1.900000000000001,
+    "bulletGap": 0.30000000000000016,
+    "lineHeight": 9.800000000000004,
+    "bodyFontSize": 8.200000000000005,
     "headlineFontSize": 10.5
   }
 }

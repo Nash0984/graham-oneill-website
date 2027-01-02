@@ -47,7 +47,7 @@ if (errors.length) {
     for (const claim of pending) {
       const record = CLAIMS[claim.id];
       const basis = record.sources
-        .map((source) => [source.label, source.scope].filter(Boolean).join(" — "))
+        .map((source) => [source.label, source.scope].filter(Boolean).join(": "))
         .join("; ");
       console.log(`- ${claim.id}: ${record.display}`);
       console.log(`  Evidence basis: ${basis}`);

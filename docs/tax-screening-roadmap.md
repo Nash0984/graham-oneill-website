@@ -11,7 +11,7 @@ Written 2026-12-04. The tool is at `/tools/tax-credits-and-benefits-screening` (
   - **Phase 4:** IRC sec. 7216 consents to use/disclose, cross-enrollment links, and printable family plan/referral.
   - **Phase 5:** 16 hand-worked households and 320px/keyboard/browser test suites.
 - **Still open for future pull requests:**
-  - Child and Dependent Care Credit (`26 U.S.C. 21`, Pub. L. 119-21 sec. 70405) — awaits a runnable `cents` calculation rule in `Nash0984/rules-jawn` (only 5 text/bool fact-register records exist today) and per-spouse earned income fields on joint returns.
+  - Child and Dependent Care Credit (`26 U.S.C. 21`, Pub. L. 119-21 sec. 70405): awaits a runnable `cents` calculation rule in `Nash0984/rules-jawn` (only 5 text/bool fact-register records exist today) and per-spouse earned income fields on joint returns.
   - Extra standard deductions for age 65+ or blindness, qualifying-relative (`152(d)`) determinations, non-W-2 Form 1040 income types, and tax computation above `$100,000`.
 
 ## Direction from the owner

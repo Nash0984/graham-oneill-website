@@ -169,7 +169,7 @@ export const META = {
   contact: {
     title: 'Get in touch',
     description:
-      'Email me about a leadership, policy, advocacy or civic technology role in public benefits and tax programs, a partnership or a question.',
+      'Email me about a direct full-time leadership role, a scoped Q1 or Q2 contract sprint, or Standing Strategic Partner advisory work via Applied Policy Systems LLC.',
   },
   accessibility: {
     title: 'Accessibility statement',

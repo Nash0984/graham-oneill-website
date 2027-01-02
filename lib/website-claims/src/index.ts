@@ -215,18 +215,6 @@ export const CLAIMS = {
   "career.practitioner-network": ownerClaim("career.practitioner-network", "10,000+", {
     numericValue: 10000,
   }),
-  "career.practitioner-network-ownership": ownerClaim(
-    "career.practitioner-network-ownership",
-    "stepped in when Prosperity Now stepped back from the Taxpayer Opportunity Network and still administers the Free Tax Preparation Roundtable list",
-    {
-      formats: {
-        network: "Taxpayer Opportunity Network",
-        list: "Free Tax Preparation Roundtable list",
-        listSince: "at least 2011",
-      },
-      reviewedAt: "2026-12-29",
-    },
-  ),
   "career.vita-sites-growth": ownerClaim("career.vita-sites-growth", "from two to four", {
     numericValue: 4,
     formats: { digits: "from 2 to 4" },
@@ -289,8 +277,11 @@ export const CLAIMS = {
   "career.nkcdc-board": {
     ...ownerClaim(
       "career.nkcdc-board",
-      "New Kensington Community Development Corporation, board member 2015 to 2018, president from 2017",
-      { formats: { role: "Board member 2015 to 2018, president from 2017" } },
+      "New Kensington Community Development Corporation, Board President (July 2015 to August 2018)",
+      {
+        formats: { role: "Board President, July 2015 to August 2018" },
+        reviewedAt: "2027-01-02",
+      },
     ),
     sources: [
       ownerSource,
@@ -298,7 +289,7 @@ export const CLAIMS = {
         type: "public_source",
         label: "Generocity, Power Moves, July 14, 2017",
         url: "https://generocity.org/philly/2017/07/14/power-moves-stacy-holland-lenfest-foundation",
-        scope: "Names him as the board president in July 2017. The 2015 to 2018 board dates are owner-reported (December 25, 2026).",
+        scope: "Names him as the board president in July 2017. The July 2015 to August 2018 Board President dates are owner-reported (reconciled January 2, 2027).",
       },
     ],
   },

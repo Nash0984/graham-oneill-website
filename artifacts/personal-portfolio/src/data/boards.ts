@@ -3,8 +3,8 @@ import type { Entry } from './publications.ts';
 
 /**
  * The advisory committees and boards I serve on. Dec 6, 2026: these moved from the Writing page to Resume, which
- * lists the same three in its downloads, so each appears once on the site. The Taxpayer Opportunity Network and its
- * Free Tax Preparation Roundtable list live in the Prosperity Now role, where I led and then took on the network.
+ * lists the same three in its downloads, so each appears once on the site. The Taxpayer Opportunity Network lives in
+ * the Prosperity Now role on Resume.
  */
 export const BOARDS: Entry[] = [
   {

@@ -6,9 +6,9 @@ export interface ResumeSourceLink {
 }
 
 /**
- * Public pages for owner-reported claims that have no public source of their own: the network's archived page and
- * the list itself. They show that the network and list exist; the owner's word carries the claim. Dec 6, 2026: these
- * links moved here from the Writing page's boards list, so the Prosperity Now role keeps them.
+ * Public pages for owner-reported claims that have no public source of their own: the network's archived page.
+ * It shows that the network existed; the owner's word carries the claim. Dec 6, 2026: this link moved here from the
+ * Writing page's boards list, so the Prosperity Now role keeps it.
  */
 const CLAIM_PAGES: Partial<Record<ClaimId, ResumeSourceLink[]>> = {
   "career.practitioner-network": [
@@ -16,9 +16,6 @@ const CLAIM_PAGES: Partial<Record<ClaimId, ResumeSourceLink[]>> = {
       label: "Taxpayer Opportunity Network, archived page",
       url: "https://web.archive.org/web/20221111220606/https://prosperitynow.org/get-involved/taxpayer-opportunity-network",
     },
-  ],
-  "career.practitioner-network-ownership": [
-    { label: "Free Tax Preparation Roundtable list", url: "https://taxroundtable.groups.io/g/main" },
   ],
 };
 

@@ -155,8 +155,8 @@ export async function runReleaseLinkPreviewSmokeTest(
   const report = GROUPS.map(([group, label]) => {
     const checks = results.filter((result) => result.group === group).flatMap((result) => result.checks);
     return [`${label}:`, ...(checks.length
-      ? checks.map(({ ok, url, detail }) => `${ok ? "PASS" : "FAIL"} ${url} — ${detail}`)
-      : ["NOT RUN — no approved targets in this group"])].join("\n");
+      ? checks.map(({ ok, url, detail }) => `${ok ? "PASS" : "FAIL"} ${url} - ${detail}`)
+      : ["NOT RUN - no approved targets in this group"])].join("\n");
   }).join("\n\n");
   write(report);
   return results.every(({ checks }) => checks.every(({ ok }) => ok)) ? 0 : 1;

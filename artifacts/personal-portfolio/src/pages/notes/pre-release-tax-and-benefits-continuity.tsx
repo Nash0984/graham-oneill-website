@@ -55,7 +55,7 @@ export default function PreReleaseTaxAndBenefitsContinuity() {
         <Cite href={SOURCES.snapIntegrityOrder}>Executive order, Protecting the Integrity of the Supplemental Nutrition Assistance Program (December 23, 2026)</Cite>,
         <Cite href={SOURCES.cfr26_301_7216_3}>26 CFR 301.7216-3, use or disclosure with the taxpayer's consent</Cite>,
         <Cite href={SOURCES.irsPub4299}>IRS, Publication 4299, Privacy, Confidentiality, and Civil Rights (October 2026)</Cite>,
-        <Cite href={SOURCES.reentryBill}>House Bill 224 (2026), departmental reentry bill</Cite>,
+        <Cite href={SOURCES.reentryBill}>House Bill 224 (2026), departmental interagency reentry bill (companion Senate Bill 97; withdrawn February 2026)</Cite>,
       ]}
       reading={[
         readingFor('missing-is-not-no'),
@@ -65,9 +65,10 @@ export default function PreReleaseTaxAndBenefitsContinuity() {
     >
       <p>
         I started Prison Prep with the Philadelphia Department of Prisons so people in jail could file tax returns and
-        claim stimulus payments. Later I wrote a state's departmental reentry bill,{' '}
-        <Cite href={SOURCES.reentryBill}>House Bill 224 (2026)</Cite>, to open applications for SNAP, cash assistance and
-        Medicaid in the last 90 days inside. These are the federal rules that kind of work has to fit.
+        claim stimulus payments. Later we drafted a state's departmental interagency reentry bills,{' '}
+        <Cite href={SOURCES.reentryBill}>House Bill 224</Cite> and Senate Bill 97 (2026), to open applications for SNAP,
+        cash assistance and Medicaid in the last 90 days inside; the department withdrew both bills in February 2026, and
+        neither became law. These are the federal rules that kind of work has to fit.
       </p>
 
       <h2 id="each-program-runs-on-its-own-clock">Program timelines before and after release</h2>

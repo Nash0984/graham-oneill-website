@@ -102,9 +102,9 @@ test("checks the site through raw HTTP and separates Pages from custom-domain re
   }
   const [custom, pages] = report.split("\n\n");
   assert.match(custom, /^Custom domains:\n/);
-  assert.match(custom, /FAIL https:\/\/grahamoneill\.com\/work\/ — HTTP 200; cf-cache-status=HIT, age=3600, cf-ray=123abc-IAD; title: did not match/u);
+  assert.match(custom, /FAIL https:\/\/grahamoneill\.com\/work\/ - HTTP 200; cf-cache-status=HIT, age=3600, cf-ray=123abc-IAD; title: did not match/u);
   assert.match(pages, /^Pages deployment URLs:\n/);
-  assert.match(pages, /PASS https:\/\/0123abcd\.graham-oneill-website\.pages\.dev\/work\/ — HTTP 308; redirects to \/work/u);
+  assert.match(pages, /PASS https:\/\/0123abcd\.graham-oneill-website\.pages\.dev\/work\/ - HTTP 308; redirects to \/work/u);
   assert.equal(pages.match(/^PASS /gm)?.length, 3);
 });
 
@@ -130,7 +130,7 @@ test("rejects competing metadata even when the expected tag also exists", async 
   });
   assert.equal(exit, 1);
   assert.match(report, /description: expected 1, found 2; og:title: expected 1, found 2/u);
-  assert.match(report, /^PASS .*does-not-exist — HTTP 404/mu);
+  assert.match(report, /^PASS .*does-not-exist - HTTP 404/mu);
 });
 
 test("rejects a slash alias that advertises a different preferred URL or omits a preview tag", async () => {
@@ -177,7 +177,7 @@ test("refuses external, cross-target, wrong-path and temporary redirects", async
       assert.fail(`Unexpected request: ${url}`);
     });
     assert.equal(exit, 1);
-    assert.match(report, /FAIL https:\/\/grahamoneill\.com\/work\/ — HTTP (?:301|302|308); expected/u);
+    assert.match(report, /FAIL https:\/\/grahamoneill\.com\/work\/ - HTTP (?:301|302|308); expected/u);
     assert.doesNotMatch(report, /could not read HTTP response/u);
   }
 });
@@ -189,8 +189,8 @@ test("keeps non-HTML, private Pages, and timeout failures attached to their rout
     throw new DOMException("Not for the report", "TimeoutError");
   });
   assert.equal(exit, 1);
-  assert.match(report, /\/work — HTTP 200; expected HTML/u);
-  assert.match(report, /\/work\/ — HTTP 403; expected 200, 301 or 308/u);
-  assert.match(report, /\/does-not-exist — request timed out after 10000 ms/u);
+  assert.match(report, /\/work - HTTP 200; expected HTML/u);
+  assert.match(report, /\/work\/ - HTTP 403; expected 200, 301 or 308/u);
+  assert.match(report, /\/does-not-exist - request timed out after 10000 ms/u);
   assert.doesNotMatch(report, /Not for the report/u);
 });

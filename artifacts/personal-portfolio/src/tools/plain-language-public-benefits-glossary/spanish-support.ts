@@ -356,7 +356,7 @@ export const UI_COPY = {
     clearText: 'Clear text',
     checkAdverseLabel: 'Check for the 7 required adverse-action notice items (SNAP and Medicaid)',
     adverseHeading: '7-item adverse-action notice check',
-    adverseNote: 'This checks text patterns for the 7 federal notice items under 7 CFR 273.13, 7 CFR 273.15, and 42 CFR 431.206–431.230. Review the letter yourself before sending or acting on it.',
+    adverseNote: 'This checks text patterns for the 7 federal notice items under 7 CFR 273.13, 7 CFR 273.15, and 42 CFR 431.206-431.230. Review the letter yourself before sending or acting on it.',
   },
   es: {
     langLabel: 'Idioma de la página',
@@ -388,6 +388,6 @@ export const UI_COPY = {
     clearText: 'Borrar texto',
     checkAdverseLabel: 'Revisar los 7 elementos obligatorios de una carta de cambio adverso (SNAP y Medicaid)',
     adverseHeading: 'Revisión de los 7 elementos de aviso',
-    adverseNote: 'Esta revisión busca señales de los 7 elementos federales bajo 7 CFR 273.13, 7 CFR 273.15 y 42 CFR 431.206–431.230. Revise la carta completa antes de enviarla o responder.',
+    adverseNote: 'Esta revisión busca señales de los 7 elementos federales bajo 7 CFR 273.13, 7 CFR 273.15 y 42 CFR 431.206-431.230. Revise la carta completa antes de enviarla o responder.',
   },
 } as const;
