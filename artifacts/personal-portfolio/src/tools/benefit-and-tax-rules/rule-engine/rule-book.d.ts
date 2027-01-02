@@ -79,6 +79,10 @@ export function factsForEntity(
   entity: EntityType,
   options?: { unitId?: string | null; memberId?: string | null; baseFacts?: Facts; book?: RuleBook | null; day?: string | null },
 ): { unit: DerivedAssistanceUnit; facts: Facts; socialSecurity: SocialSecurityFeed[] };
+export function factsForMember(
+  derived: DerivedUnitsResult,
+  memberId: string,
+): { memberId: string; facts: Facts };
 export interface SocialSecurityFeed { rule: string; status: 'applied'; value: number | null; adds: string[] }
 export const SOCIAL_SECURITY_INCOME_FEEDS: Readonly<Record<string, readonly { rule: string; adds: readonly string[] }[]>>;
 export const SOCIAL_SECURITY_FEED_RULE_IDS: readonly string[];
@@ -102,6 +106,19 @@ export class RuleBook {
   rule(id: string): unknown;
   versionOn(id: string, day: string): unknown;
   value(id: string, facts: Facts, day: string): RuleValue;
+  evaluate(
+    expr: unknown,
+    env: {
+      facts: Facts;
+      day: string;
+      stack: string[];
+      trace?: TraceEntry[] | null;
+      cache?: Map<string, RuleValue> | null;
+      reads?: Record<string, unknown> | null;
+      item?: unknown;
+      rule?: unknown;
+    },
+  ): RuleValue | null | undefined;
   evaluateRoster(
     id: string,
     roster: HouseholdRoster,
