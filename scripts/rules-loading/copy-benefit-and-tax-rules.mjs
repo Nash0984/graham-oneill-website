@@ -23,7 +23,8 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import {
   ROOTS, ROOT_PREFIXES, RULE_FILES, splitRuleFiles,
@@ -91,6 +92,22 @@ function checkedOut() {
 const ENGINE_FILES = ['rule-engine/rule-book.js', 'rule-engine/rule-book.d.ts'];
 
 
+/**
+ * The engine as a release publishes it. Since rules-jawn PR of December 29, 2026 (commit 847c78b9), a release's engine is
+ * rule-book.js bundled with the files it imports by the clone's own rule-engine/browser-engine.js, and the release's
+ * engineSha256 is the SHA-256 of that bundle. The bundle is built in the clone's folder, as the release build is, so the
+ * file names esbuild writes in it match. A clone from before that commit has no browser-engine.js, and its rule-book.js is
+ * the engine as it stands.
+ */
+function cloneEngine() {
+  const bundler = path.join(clone, 'rule-engine', 'browser-engine.js');
+  if (!fs.existsSync(bundler)) return fs.readFileSync(path.join(clone, ENGINE_FILES[0]));
+  const script = "import(process.argv[1]).then(({ buildBrowserEngine }) => process.stdout.write(buildBrowserEngine(process.cwd())))";
+  const built = spawnSync(process.execPath, ['--input-type=module', '-e', script, pathToFileURL(bundler).href], { cwd: clone, maxBuffer: 64 * 1024 * 1024 });
+  if (built.status !== 0) throw new Error(`The clone's rule-engine/browser-engine.js could not bundle the engine: ${built.stderr.toString().slice(0, 500)}`);
+  return built.stdout;
+}
+
 /** The rules, engine and provenance from a local clone. */
 function fromClone() {
   if (!fs.existsSync(path.join(clone, 'rules'))) throw new Error(`Clone Nash0984/rules-jawn to ${clone} first, or use --from-api.`);
@@ -105,7 +122,7 @@ function fromClone() {
   const note = branch === 'main' ? null : `The commit is the head of ${branch}, an open pull request branch not yet on main. Copy again from main once it merges.`;
   return {
     records: [...byId.values()].map((entry) => entry.rule),
-    engine: Object.fromEntries(ENGINE_FILES.map((name) => [name, fs.readFileSync(path.join(clone, name))])),
+    engine: Object.fromEntries(ENGINE_FILES.map((name) => [name, name === ENGINE_FILES[0] ? cloneEngine() : fs.readFileSync(path.join(clone, name))])),
     release: { repository: 'Nash0984/rules-jawn', commit, branch, ...(note ? { note } : {}) },
     provenance: (ids) => ({ sourceFiles: Object.fromEntries(ids.map((id) => [byId.get(id).file, byId.get(id).hash])) }),
   };
