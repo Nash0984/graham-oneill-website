@@ -48,8 +48,8 @@ const CurePacketBuilder = lazy(() => import('./plain-language-public-benefits-gl
 // Five jobs on one page, as five tabs: look up a term, check text, decode a letter, check a text message, or get IRS
 // letter help. Each tab and the page language have URL parameters (?view=check, ?view=decode, ?view=text, ?view=cure,
 // ?lang=es, ?caper=1), so links and the Back button restore the exact view. Everything runs in the browser; nothing is sent.
-const TOOL_NAME = 'Plain Language Benefits Glossary';
-const TOOL_NAME_ES = 'Glosario de beneficios en lenguaje claro';
+const TOOL_NAME = 'Benefits Letters and Plain Language Tools';
+const TOOL_NAME_ES = 'Cartas de beneficios y herramientas en lenguaje claro';
 const OFFLINE_URL = `${import.meta.env.BASE_URL}${OFFLINE_FILE}`;
 const LOOKUP = 'lookup';
 const CHECK = 'check';
@@ -907,6 +907,11 @@ export default function PlainLanguagePublicBenefitsGlossary() {
         </div>
       </header>
       <div className="glossary-tabs" lang={uiLang}>
+        <p className="usa-hint glossary-task-guide" data-testid="text-glossary-task-guide">
+          {isEs
+            ? '¿Recibió una carta o mensaje? Use Entender una carta, Revisar un mensaje de texto o Ayuda con cartas del IRS. ¿Redacta un aviso o busca una regla? Use Buscar un término o Revisar texto.'
+            : 'Got a letter or text? Use Decode a letter, Check a text message, or IRS letter help. Writing or looking up rules? Use Look up a term or Check text.'}
+        </p>
         <ul role="tablist" aria-label={copy.tabsLabel}>
           {tab(LOOKUP, copy.tabLookup)}
           {tab(CHECK, copy.tabCheck)}

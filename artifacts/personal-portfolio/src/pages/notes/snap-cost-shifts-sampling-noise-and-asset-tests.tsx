@@ -35,7 +35,7 @@ export default function SnapCostShiftsSamplingNoiseAndAssetTests() {
       ]}
       reading={[
         readingFor('did-the-error-rate-move-or-did-the-ruler'),
-        readingFor('snap-paperwork-and-fair-hearing-rights'),
+        { label: 'SNAP and Medicaid Denial and Hearing Deadlines', href: '/tools/denial-cure-and-fair-hearing-calculator' },
         { label: 'Benefits Quality Control System', href: '/tools#tool-qc-review' },
         APS_GUIDE.accessMetrics,
       ]}

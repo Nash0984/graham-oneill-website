@@ -1,7 +1,6 @@
-import { Link } from 'wouter';
 import { claimText } from '@workspace/website-claims';
-import { APS_GUIDE, SOURCES, cfr7, cfr42, notePath, readingFor } from '@/data/notes';
-import { Cite, NotePage, NoteTable } from './note-parts';
+import { APS_GUIDE, SOURCES, cfr7, cfr42 } from '@/data/notes';
+import { Cite, GoodPractice, NotePage, NoteTable, ProcessList, Rule, SummaryBox } from './note-parts';
 
 /** Comparison of three operating models across tax preparation and public benefits privacy walls. */
 const MODELS = [
@@ -19,6 +18,75 @@ const MODELS = [
     'Client-carried handoff',
     'The tax site keeps tax work inside its privacy wall and gives finished papers to the filer. The filer chooses what to hand to a benefits office. Papers the filer supplies are not Federal Tax Information (FTI), which IRS Pub. 1075 defines as what comes from the IRS or an authorized secondary source.',
     'Works with clear walls',
+  ],
+];
+
+const AUTHORITY_ROWS = [
+  [
+    'Trump Accounts (auto account)',
+    <>
+      <Cite href={SOURCES.pl11921}>Public Law 119-21, sec. 70204 (26 U.S.C. 530A(b)(2)(C)(i))</Cite>;{' '}
+      <Cite href={SOURCES.td10056}>T.D. 10056 (91 FR 61705)</Cite>;{' '}
+      <Cite href={SOURCES.irc6103}>26 U.S.C. 6103(h)(1), (n)</Cite>
+    </>,
+    'Treasury can use IRS records to open a locked auto account inside a master trust without parent consent first. Congress put that step inside tax law.',
+    'When a parent claims the account, proves identity, signs 6103 consent, and accepts trustee terms to move the funds.',
+  ],
+  [
+    'Federal EITC (CP09 and CP27)',
+    <>
+      <Cite href={SOURCES.irc6103}>26 U.S.C. 6103</Cite>;{' '}
+      <Cite href={SOURCES.irsCp09}>IRS CP09</Cite>;{' '}
+      <Cite href={SOURCES.irsCp27}>IRS CP27</Cite>;{' '}
+      <Cite href={SOURCES.td10064}>T.D. 10064 (91 FR 85190)</Cite>
+    </>,
+    'The IRS already checks processed returns for missed Earned Income Tax Credit (EITC). It mails paper worksheets (Forms 15111 and 15112).',
+    'When the filer confirms eligibility, signs Schedule 3-A under penalty of perjury if needed, and confirms direct deposit.',
+  ],
+  [
+    'SNAP case records',
+    <Cite href={cfr7('272.1', '(c)')}>7 CFR 272.1(c)</Cite>,
+    'Federal rules let agencies use and share SNAP records to run other federal aid programs and state need-based programs with federal funding.',
+    'Before opening a live case in Medicaid, WIC, or LIHEAP, through a one-step claim prompt on a pre-screened offer.',
+  ],
+  [
+    'Medicaid case records',
+    <>
+      <Cite href={cfr42('431.302')}>42 CFR 431.302</Cite>;{' '}
+      <Cite href={SOURCES.hipaaPrivacy}>45 CFR Part 164</Cite>
+    </>,
+    'Agencies can usually use these records only to run Medicaid. Narrow exceptions apply, such as automatic WIC income approval.',
+    'Up front on the Medicaid form or renewal, before checking Medicaid records for SNAP or LIHEAP.',
+  ],
+  [
+    'State income tax returns',
+    <>
+      <Cite href={SOURCES.irc6103}>26 U.S.C. 6103(d)</Cite>;{' '}
+      <Cite href={SOURCES.irsPub1075}>IRS Publication 1075</Cite>
+    </>,
+    'Agencies cannot use IRS FTI to screen for benefits. They can screen state return data only if state law allows it.',
+    'At the handoff from the state tax office to the benefits office, like in state Easy Enrollment laws.',
+  ],
+];
+
+const BUILD_ROWS = [
+  [
+    'Federal EITC inside the IRS',
+    'IRS Individual Online Account (inside 26 U.S.C. 6103)',
+    'Replace paper CP09 and CP27 sheets with an online credit estimate, digital Schedule 3-A form when needed, and direct deposit check. Pilot prompts for W-2 workers without kids (ages 25 to 64, up to $664 for tax year 2026).',
+    'Needs no new law for filer notices. Keeps tax data inside 6103 instead of sending families to commercial sites.',
+  ],
+  [
+    'State benefits offices starting from SNAP',
+    '7 CFR 272.1(c) cross-program use rule',
+    'Screen active SNAP households inside the office for Medicaid, WIC, and LIHEAP. Hold a pre-screened offer with no reporting duty, and send a one-step claim prompt.',
+    'Avoids overpayment risk and change-reporting duties until the family checks current-month facts and claims aid.',
+  ],
+  [
+    'State tax offices with Easy Enrollment laws',
+    'State law on filer-supplied state return data (never IRS FTI)',
+    'Screen inside the tax office wall. Ask likely eligible filers to say yes and send checked income and household facts to the benefits office.',
+    'Data stays inside the tax office until the family clicks yes.',
   ],
 ];
 
@@ -46,44 +114,48 @@ export default function CrossProgramScreeningInsideTaxPrivacyRules() {
   return (
     <NotePage
       slug="cross-program-screening-inside-tax-privacy-rules"
-      checkedOn="December 30, 2026"
-      lede="Screening inside the privacy wall and asking for consent at the handoff is not just a legal workaround. Three kinds of field evidence show why it works: automatic data matches inside benefits offices, one-way texts from an existing benefit list, and strict walls between tax sites and benefits offices."
+      checkedOn="January 1, 2027"
+      lede="Screening inside the privacy wall and asking for consent at the handoff keeps data legal and families safe. Both federal privacy law and field results show why: automatic matching inside benefits offices, one-way texts from a benefit list, and strict walls between tax sites and benefits offices."
       sources={[
         <><Cite href={SOURCES.irc7216}>26 U.S.C. 7216</Cite> and <Cite href={SOURCES.irc6713}>26 U.S.C. 6713</Cite>, criminal and civil penalties for unauthorized disclosure or use of tax return information</>,
         <><Cite href={SOURCES.cfr26_301_7216_1}>26 CFR 301.7216-1</Cite> and <Cite href={SOURCES.cfr26_301_7216_3}>26 CFR 301.7216-3</Cite>, definitions and taxpayer consent rules</>,
         <><Cite href={SOURCES.irsRevProc201314}>IRS Revenue Procedure 2013-14</Cite> and <Cite href={SOURCES.irsPub4299}>IRS Publication 4299</Cite>, consent format and free tax site privacy rules</>,
         <><Cite href={SOURCES.irc6103}>26 U.S.C. 6103</Cite> and <Cite href={SOURCES.irsPub1075}>IRS Publication 1075 (Rev. 11-2021)</Cite>, Federal Tax Information confidentiality and safeguard guidelines</>,
-        <><Cite href={SOURCES.irc6107}>26 U.S.C. 6107(b)</Cite>, tax return preparer record retention</>,
+        <Cite href={SOURCES.irc6107}>26 U.S.C. 6107(b)</Cite>,
+        <Cite href={SOURCES.td10056}>Treasury and IRS, T.D. 10056, Trump Accounts temporary regulations, 91 FR 61705-61727 (September 30, 2026)</Cite>,
+        <Cite href={SOURCES.pl11921}>Public Law 119-21, sec. 70204 and sec. 71119</Cite>,
+        <Cite href={SOURCES.irsForm4547}>IRS, Instructions for Form 4547 (Rev. December 2026)</Cite>,
+        <Cite href={SOURCES.td10064}>Treasury and IRS, T.D. 10064, 91 FR 85190-85212 (December 23, 2026)</Cite>,
+        <><Cite href={SOURCES.irsEitcParticipation}>IRS EITC participation rates</Cite>, <Cite href={SOURCES.irsEitcStats}>EITC reports</Cite>, and <Cite href={SOURCES.irsRefundDeadline}>refund claim deadlines</Cite></>,
+        <><Cite href={SOURCES.irsCp09}>IRS CP09 (Form 15111)</Cite> and <Cite href={SOURCES.irsCp27}>IRS CP27 (Form 15112)</Cite></>,
+        <Cite href={SOURCES.privacyAct552a}>5 U.S.C. 552a, Privacy Act of 1974 and Computer Matching provisions</Cite>,
         <><Cite href={cfr7('272.1', '(c)')}>7 CFR 272.1(c)</Cite> and <Cite href={cfr7('272.1', '(f)')}>(f)</Cite>, SNAP disclosure and three-year record retention rules</>,
-        <><Cite href={SOURCES.usc42Section1396a}>42 U.S.C. 1396a(a)(7)</Cite> and <Cite href={cfr42('431.306', '(d)')}>42 CFR 431.306(d)</Cite>, Medicaid safeguarding and release of information</>,
-        <><Cite href={SOURCES.usc42Section602}>42 U.S.C. 602(a)(1)(A)(iv)</Cite> and <Cite href={SOURCES.cfr45_205_50}>45 CFR 205.50</Cite>, TANF safeguarding statute and legacy financial-assistance rule</>,
-        <Cite href={SOURCES.kffUnwindingTracker}>KFF, Medicaid Enrollment and Unwinding Tracker (final unwinding data, September 12, 2024)</Cite>,
-        <><Cite href={SOURCES.snapQcAnnualReports}>USDA FNA (formerly FNS), SNAP quality control annual reports</Cite>, <Cite href={SOURCES.snapFy2025Release}>FY 2025 payment error rates</Cite> and <Cite href={SOURCES.snapFy2025Caper}>FY 2025 CAPER report</Cite></>,
-        <><Cite href={SOURCES.cmsUnwindingLongTermCib}>CMS Informational Bulletin, long-term use of unwinding-related strategies (November 14, 2024)</Cite>, <Cite href={cfr42('435.948')}>42 CFR 435.948</Cite>, <Cite href={cfr42('435.952')}>435.952</Cite>, and <Cite href={SOURCES.ssa1137}>Social Security Act section 1137</Cite></>,
-        <><Cite href={SOURCES.pl11921}>Public Law 119-21, sec. 71119</Cite>, <Cite href={SOURCES.cmsCommunityEngagement}>91 FR 33348 (June 3, 2026 interim final rule)</Cite>, and <Cite href={SOURCES.cmsHoldHarmless}>CMS SMD 26-006 (November 13, 2026)</Cite></>,
-        <Cite href={SOURCES.taylorRuling}>Taylor v. Kennedy, No. 1:26-cv-03705-GLR (December 28, 2026)</Cite>,
-        <Cite href={SOURCES.cboCommunityEngagement}>CBO, letter on the House reconciliation bill (June 4, 2025)</Cite>,
-        <><Cite href={SOURCES.kffExpansionEnrollment}>KFF, Medicaid Expansion Enrollment (June 2025)</Cite> and <Cite href={SOURCES.kffHoldHarmless31}>KFF, hold-harmless election tracker (December 2026)</Cite></>,
+        <><Cite href={cfr7('273.2')}>7 CFR 273.2</Cite> and <Cite href={cfr7('273.10', '(c)')}>7 CFR 273.10(c)</Cite>, SNAP signed application and monthly income rules</>,
+        <><Cite href={SOURCES.usc42Section1396a}>42 U.S.C. 1396a(a)(7)</Cite>, <Cite href={cfr42('431.302')}>42 CFR 431.302</Cite>, and <Cite href={cfr42('431.306', '(d)')}>42 CFR 431.306(d)</Cite>, Medicaid safeguarding rules</>,
+        <Cite href={cfr42('435.603', '(h)')}>42 CFR 435.603(h), Medicaid MAGI current monthly income</Cite>,
+        <Cite href={SOURCES.hipaaPrivacy}>45 CFR Part 164, HIPAA Privacy Rule</Cite>,
+        <><Cite href={SOURCES.usc42Section602}>42 U.S.C. 602(a)(1)(A)(iv)</Cite> and <Cite href={SOURCES.cfr45_205_50}>45 CFR 205.50</Cite>, TANF safeguarding rules</>,
+        <Cite href={SOURCES.kffUnwindingTracker}>KFF, Medicaid Enrollment and Unwinding Tracker (September 12, 2024)</Cite>,
+        <><Cite href={SOURCES.snapQcAnnualReports}>USDA FNA (formerly FNS), SNAP quality control annual reports</Cite>, <Cite href={SOURCES.snapFy2025Release}>FY 2025 error rates</Cite>, and <Cite href={SOURCES.snapFy2025Caper}>FY 2025 CAPER report</Cite></>,
+        <><Cite href={SOURCES.cmsUnwindingLongTermCib}>CMS Informational Bulletin (November 14, 2024)</Cite>, <Cite href={cfr42('435.948')}>42 CFR 435.948</Cite>, <Cite href={cfr42('435.952')}>435.952</Cite>, and <Cite href={SOURCES.ssa1137}>Social Security Act section 1137</Cite></>,
+        <><Cite href={SOURCES.cmsCommunityEngagement}>91 FR 33348 (June 3, 2026 interim final rule)</Cite>, <Cite href={SOURCES.cmsHoldHarmless}>CMS SMD 26-006 (November 13, 2026)</Cite>, and <Cite href={SOURCES.taylorRuling}>Taylor v. Kennedy, No. 1:26-cv-03705-GLR (December 28, 2026)</Cite></>,
+        <><Cite href={SOURCES.cboCommunityEngagement}>CBO letter (June 4, 2025)</Cite>, <Cite href={SOURCES.kffExpansionEnrollment}>KFF Expansion Enrollment (June 2025)</Cite>, and <Cite href={SOURCES.kffHoldHarmless31}>KFF hold-harmless tracker (December 2026)</Cite></>,
       ]}
       reading={[
-        readingFor('screen-inside-the-wall-consent-at-the-handoff'),
-        readingFor('pre-release-tax-and-benefits-continuity'),
-        readingFor('snap-cost-shifts-sampling-noise-and-asset-tests'),
         { label: 'Inside the Wall: Cross-Enrollment Pathway and Privacy Planner', href: '/tools/cross-enrollment-pathway-planner' },
         { label: 'Tax Help and Benefits in One Visit', href: '/tools/tax-credits-and-benefits-screening' },
-        { label: 'Work: tax and benefits at one table', href: '/work#case-tax-and-benefits' },
-        { label: 'Work: from a Summer EBT text to SNAP enrollment', href: '/work#case-sunbucks' },
+        { label: 'Benefits by Immigration Status', href: '/tools/benefits-by-immigration-status' },
         APS_GUIDE.verifyFromData,
       ]}
     >
-      <p>
-        This note shares the field evidence for screening inside tax privacy walls. For the legal rule under T.D. 10056
-        and T.D. 10064, read{' '}
-        <Link href={notePath('screen-inside-the-wall-consent-at-the-handoff')}>
-          Screen Inside the Wall, Consent at the Handoff
-        </Link>
-        .
-      </p>
+      <SummaryBox
+        heading="Key points"
+        items={[
+          'Tax privacy law fails closed: 26 U.S.C. 7216, 6713, and 6103 block shared tax-and-benefits databases without separate written consent or clear legal authority.',
+          'T.D. 10056 opened over 60 million Trump Accounts inside a Treasury master trust under Public Law 119-21, sec. 70204. T.D. 10064 treats the refunded part of four credits as federal public benefits and adds no new sharing rules.',
+          'Agencies do not need new federal laws to offer pre-screened benefits where use rules exist: IRS EITC notices (IRC 6103), SNAP checks for sister programs (7 CFR 272.1(c)), and state Easy Enrollment on state tax data.',
+        ]}
+      />
 
       <h2 id="why-tax-privacy-law-fails-closed">Why tax privacy law fails closed</h2>
       <p>
@@ -114,9 +186,7 @@ export default function CrossProgramScreeningInsideTaxPrivacyRules() {
         <Cite href={SOURCES.irsRevProc201314}>Rev. Proc. 2013-14</Cite>, consent must come first, in writing, signed
         by hand or electronically, and given freely. Sites must use two separate forms: one for consent to use and one
         for consent to disclose. Each form needs required warning notices, and people cannot sign after the fact. A
-        site voids consent if it makes signing a condition for tax prep. Shared VITA sites can use these consents when
-        they keep staff and desks apart. Inside a benefits office, power imbalance creates real risk unless families
-        clearly see that signing never affects their benefits or tax prep.
+        site voids consent if it makes signing a condition for tax prep.
       </p>
       <p>
         Benefits privacy laws and state tax laws do not match. Benefits offices can often share records out with
@@ -140,6 +210,82 @@ export default function CrossProgramScreeningInsideTaxPrivacyRules() {
         caption="Comparison of three operating models across tax and benefits privacy rules"
         headers={['Operating model', 'Legal and practical effect', 'Status']}
         rows={MODELS}
+      />
+
+      <h2 id="two-rules-and-consent-at-the-handoff">Screen inside the wall, ask for consent at the handoff</h2>
+      <p>
+        Two Treasury rules in late 2026 show the exact legal line. On October 1, 2026, Treasury said it opened more
+        than 60 million Trump Accounts without parent consent first. Under{' '}
+        <Cite href={SOURCES.pl11921}>Public Law 119-21, sec. 70204</Cite> (26 U.S.C. 530A(b)(2)(C)(i)) and{' '}
+        <Cite href={SOURCES.td10056}>T.D. 10056</Cite>, those accounts stay locked inside a Treasury master trust.
+        Opening the account stayed inside tax work under <Cite href={SOURCES.irc6103}>26 U.S.C. 6103(h)(1) and (n)</Cite>.
+        Consent comes when a parent claims the account and moves it (<Cite href={SOURCES.irsForm4547}>Form 4547 instructions</Cite>).
+      </p>
+      <p>
+        On December 23, 2026, Treasury issued <Cite href={SOURCES.td10064}>T.D. 10064</Cite>, starting February 22, 2027.
+        It treats the refunded part of four credits as federal public benefits under PRWORA: Earned Income Tax Credit
+        (EITC), Additional Child Tax Credit, American Opportunity Tax Credit, and the refundable Adoption Tax Credit.
+        Filers must confirm status on Schedule 3-A. It adds no new data-sharing rules.
+      </p>
+      <p>
+        Benefits offices cannot copy automatic enrollment for SNAP or Medicaid. Under{' '}
+        <Cite href={SOURCES.irc6103}>26 U.S.C. 6103(l)(7)</Cite>, the IRS shares narrow data only for people who
+        already applied or get aid. Under <Cite href={cfr7('273.2')}>7 CFR 273.2</Cite>, SNAP needs a signed form.
+        Federal cross-agency matches also trigger <Cite href={SOURCES.privacyAct552a}>5 U.S.C. 552a(o)</Cite>.
+        Auto-enrolling a family also starts reporting duties and repayment risk.
+      </p>
+      <p>
+        Pre-screened offers fix that gap. An agency runs the check inside its own wall and holds a safe offer.
+        It then asks for consent when the family claims it. Last year's tax return uses yearly income, while SNAP (
+        <Cite href={cfr7('273.10', '(c)')}>7 CFR 273.10(c)</Cite>) and Medicaid MAGI (
+        <Cite href={cfr42('435.603', '(h)')}>42 CFR 435.603(h)</Cite>) check current-month income. Claiming an offer
+        still needs current-month facts and a signed form.
+      </p>
+      <NoteTable
+        caption="Use, sharing, and consent lines across tax and benefits records"
+        headers={['Program or record source', 'Governing law', 'Allowed internal use', 'Where consent enters']}
+        rows={AUTHORITY_ROWS}
+      />
+      <ProcessList
+        steps={[
+          {
+            heading: 'Federal EITC inside the IRS Online Account',
+            body: (
+              <>
+                In tax year 2023, about 1 in 5 eligible workers missed the EITC (
+                <Cite href={SOURCES.irsEitcParticipation}>IRS participation rates</Cite>). Move paper{' '}
+                <Cite href={SOURCES.irsCp09}>CP09</Cite> (Form 15111) and <Cite href={SOURCES.irsCp27}>CP27</Cite>{' '}
+                (Form 15112) sheets online inside 26 U.S.C. 6103. Show a credit estimate, digital Schedule 3-A, and
+                direct deposit check. Refund claims generally have 3 years from filing or 2 years from payment (
+                <Cite href={SOURCES.irsRefundDeadline}>IRS deadlines</Cite>).
+              </>
+            ),
+          },
+          {
+            heading: 'State benefits offices starting from SNAP',
+            body: (
+              <>
+                Use <Cite href={cfr7('272.1', '(c)')}>7 CFR 272.1(c)</Cite> to check active SNAP cases for Medicaid,
+                WIC, and LIHEAP inside the office wall. Send a one-step claim prompt instead of a blank form.
+              </>
+            ),
+          },
+          {
+            heading: 'State tax offices with Easy Enrollment laws',
+            body: (
+              <>
+                Where state law allows screening state return data (never IRS FTI under{' '}
+                <Cite href={SOURCES.irsPub1075}>Publication 1075</Cite>), check inside the tax office. Put plain
+                consent at the handoff.
+              </>
+            ),
+          },
+        ]}
+      />
+      <NoteTable
+        caption="Where agencies already hold authority to run pre-screened benefit offers"
+        headers={['Channel', 'Existing legal rule', 'What to build', 'Why it holds up']}
+        rows={BUILD_ROWS}
       />
 
       <h2 id="automated-matching-inside-human-services-agencies">Automatic matching inside benefits offices</h2>
@@ -184,31 +330,29 @@ export default function CrossProgramScreeningInsideTaxPrivacyRules() {
         <Cite href={SOURCES.pl11921}>Public Law 119-21 section 71119</Cite> and CMS rule{' '}
         <Cite href={SOURCES.cmsCommunityEngagement}>91 FR 33348</Cite>, 43 states and the District of Columbia face new
         Medicaid work and activity rules for expansion adults who do not have an exemption. Total expansion enrollment
-        was 19.8 million in June 2025 (<Cite href={SOURCES.kffExpansionEnrollment}>KFF data</Cite>). In June 2025, looking at the House
-        bill, <Cite href={SOURCES.cboCommunityEngagement}>CBO expected</Cite> about 18.5 million people a year to come under
-        the rule, some of whom would be exempt. By December 11, 2026, 31 places (30
-        states plus DC) chose the six-month pause in <Cite href={SOURCES.cmsHoldHarmless}>SMD 26-006</Cite> (
-        <Cite href={SOURCES.kffHoldHarmless31}>KFF tracker</Cite>) through June 30, 2027. Those offices still check
-        the rules starting January 1, 2027, but they can hold off denials and cutoffs for work rules on applications
-        and renewals started through June 30, 2027. That gives them six months to build strong wage and SNAP matches.
-        On December 28, 2026, a federal court in <Cite href={SOURCES.taylorRuling}>Taylor v. Kennedy</Cite> vacated four
-        limits on who counts as medically frail, including the 12-month lookback for claims.
+        was 19.8 million in June 2025 (<Cite href={SOURCES.kffExpansionEnrollment}>KFF data</Cite>). In June 2025, looking
+        at the House bill, <Cite href={SOURCES.cboCommunityEngagement}>CBO expected</Cite> about 18.5 million people a
+        year to come under the rule, some of whom would be exempt. By December 11, 2026, 31 places (30 states plus DC)
+        chose the six-month pause in <Cite href={SOURCES.cmsHoldHarmless}>SMD 26-006</Cite> (
+        <Cite href={SOURCES.kffHoldHarmless31}>KFF tracker</Cite>) through June 30, 2027. On December 28, 2026, a federal
+        court in <Cite href={SOURCES.taylorRuling}>Taylor v. Kennedy</Cite> vacated four limits on who counts as medically
+        frail, including the 12-month lookback for claims.
       </p>
 
       <h2 id="one-way-outreach-from-sun-bucks-to-snap">One-way outreach from Summer EBT to SNAP</h2>
       <p>
         One-way texts work in real agency operations, even when schedules slip. We ran a text campaign that reached families on
-        Summer Electronic Benefits Transfer (Summer EBT, summer food aid for school-age kids) who did not get SNAP yet. Each text offered a short check and
-        help to apply.
+        Summer Electronic Benefits Transfer (Summer EBT, summer food aid for school-age kids) who did not get SNAP yet. Each
+        text offered a short check and help to apply.
       </p>
       <p>
         The raw list had {claimText('results.sunbucks-list-before')} contacts. Removing duplicates and current SNAP
         households left {claimText('results.sunbucks-list-after')} phone numbers. Launch moved from May to the start
         of the school year, after summer benefits went out. More than {claimText('results.sunbucks-households')} texts
         went through. That was about two-thirds of the vendor&apos;s 260,000-household goal. More than{' '}
-        {claimText('results.sunbucks-enrolled').replace('+', '')} households joined SNAP across every local area in the state. The
-        impact report estimated {claimText('results.sunbucks-benefits')} in federal food aid, though it did not name a
-        time period.
+        {claimText('results.sunbucks-enrolled').replace('+', '')} households joined SNAP across every local area in the
+        state. The impact report estimated {claimText('results.sunbucks-benefits')} in federal food aid, though it did
+        not name a time period.
       </p>
       <p>
         The practical lesson was clear: agree on one metric before launch. The vendor goal counted finished
@@ -226,11 +370,11 @@ export default function CrossProgramScreeningInsideTaxPrivacyRules() {
         headers={['Control', 'How it works']}
         rows={CONTROLS}
       />
-      <p>
-        Helping families join more than one program does not mean tearing down privacy walls. Reuse data the agency
-        already holds legally. Send clear one-way offers at the right time. Match retention rules to each record type.
-        Then let the household choose what crosses the line.
-      </p>
+      <GoodPractice>
+        Confirm legal use authority before reading a record. Hold pre-screened offers with zero reporting risk before
+        claim, and check current-month income when claimed. Put plain consent right at the handoff, and keep records
+        inside statutory privacy walls.
+      </GoodPractice>
     </NotePage>
   );
 }

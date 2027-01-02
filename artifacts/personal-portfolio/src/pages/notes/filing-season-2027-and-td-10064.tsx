@@ -60,7 +60,7 @@ export default function FilingSeason2027AndTd10064() {
         { label: 'Tax Help and Benefits in One Visit (including the 12-month refund exclusion)', href: '/tools/tax-credits-and-benefits-screening' },
         APS_GUIDE.prworaReadiness,
         readingFor('missing-is-not-no'),
-        readingFor('ai-oversight-and-review-capacity-in-tax-filing'),
+        readingFor('electronic-tax-administration-and-fed-state-data'),
       ]}
     >
       <p>

@@ -32,8 +32,9 @@ export default function RulesApiGuide() {
       lede={
         <>
           The rules API gives software the dated benefit and tax rules behind several of my tools, with the law each rule comes
-          from. You can try it today without a key. It has no license for reuse yet,
-          so <a href={`mailto:${EMAIL}`}>write to me</a> before you build on it.
+          from. You can try it today without a key. The code is open source under Apache-2.0 and the rule records under{' '}
+          <code>rules/</code> are released under CC0 1.0 in the{' '}
+          <a href={RULES_API.repoUrl}>rules-jawn project on GitHub</a>.
         </>
       }
       updated={RULES_API.checkedOn}
@@ -42,7 +43,7 @@ export default function RulesApiGuide() {
     >
       <p>
         This guide is for civic technology teams, agency staff and researchers who want to check a rule, compare
-        jurisdictions or see how a rule works before talking about using it. To look around without writing code, open
+        jurisdictions or run the engine locally. To look around without writing code, open
         the <a href={`${RULES_API.origin}/`}>rule catalog</a>.
       </p>
 
@@ -96,18 +97,19 @@ export default function RulesApiGuide() {
           [<code>GET /v1/decisions</code>, 'Which programs can give a result, where, and what each result leaves out'],
         ]}
       />
-      <p>Some addresses change rules or run larger tests. The ones that change rules need a staff sign-in and aren't public.</p>
+      <p>Some addresses change rules or run larger tests. The ones that change rules need a staff sign-in and aren't enabled on the public read-only catalog.</p>
 
       <h2 id="coverage">What it covers</h2>
       <p>
-        The release checked for this guide held {RULES_API.rules} rules on food, health, cash, housing, child care and
-        energy help, tax credits and more. They come from {RULES_API.jurisdictions} jurisdictions: the federal government, the
-        50 states, the District of Columbia, 5 territories, and Chicago, Cook County, New York City and Philadelphia.
+        The release checked for this guide (<code>v{RULES_API.version}</code>) held {RULES_API.rules} rules on food, health,
+        cash, housing, child care and energy help, tax credits and more. They come from {RULES_API.jurisdictions} jurisdictions:
+        the federal government, the 50 states, the District of Columbia, 5 territories, and Chicago, Cook County, New York City
+        and Philadelphia.
       </p>
       <p>
-        Coverage is uneven. A rule in the list doesn't mean its whole program is there. The API can give a result for a program
-        in {RULES_API.programResults} combinations of program and jurisdiction, and each is a partial check that lists what it
-        leaves out.
+        Coverage is uneven. A rule in the list doesn't mean its whole program is there. In <code>GET /v1/decisions</code>,{' '}
+        {RULES_API.completeResults} combinations of program and jurisdiction are marked complete for scope and{' '}
+        {RULES_API.programResults} more are marked partial, each listing what it leaves out.
       </p>
 
       <h2 id="sources-and-dates">Sources and dates</h2>
@@ -149,12 +151,12 @@ export default function RulesApiGuide() {
         </li>
         <li><strong>Size:</strong> a search returns up to 200 rules a page, and a request can hold up to 64 KB.</li>
         <li>
-          <strong>Reliability:</strong> there's no promise of uptime or support, and addresses can still change. The release notes
-          mark this version as a pre-release.
+          <strong>Reliability:</strong> the live endpoint is a personal public catalog (release <code>v{RULES_API.version}</code>)
+          with no promise of uptime or SLA support, and optional endpoints may still evolve.
         </li>
         <li>
-          <strong>AI assistants:</strong> this standalone rules API's MCP server exists in the private code and isn't open to
-          the public (separate from the Tax and Benefits Policy Navigator on its own site).
+          <strong>AI assistants:</strong> this rules API includes an open-source MCP server you can run locally from the
+          repository with <code>npm run mcp-server</code> (separate from the Tax and Benefits Policy Navigator hosted on its own site).
         </li>
       </ul>
 
@@ -171,16 +173,17 @@ export default function RulesApiGuide() {
           [<code>rule_refused</code>, '422', 'Add the facts listed in missingFacts, or fix their type'],
         ]}
       />
-      <p>An error also carries a link to more help. That link opens only for people with access to the private code.</p>
+      <p>An error also carries a link to more help in the public <a href={RULES_API.repoUrl}>rules-jawn repository</a>.</p>
 
       <h2 id="work-with-me">License and working together</h2>
       <p>
-        The code and rule records are private, and I haven't published a license. That means this guide doesn't give permission
-        to copy, republish or build a product on them.
+        The engine, HTTP API, browser interface, and tooling in{' '}
+        <a href={RULES_API.repoUrl}>Nash0984/rules-jawn</a> are licensed under the Apache License 2.0 (<code>LICENSE</code>).
+        The rule records under <code>rules/</code> are dedicated to the public domain under CC0 1.0 (<code>LICENSE-CC0</code>).
       </p>
       <p>
-        If you'd like to use the rules, compare them with yours or work together on a program,
-        email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Tell me the program, the jurisdiction and what you want to build.
+        If you'd like to use the rules, compare them with yours or work together on a program, open an issue in the repository
+        or email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Tell me the program, the jurisdiction and what you want to build.
       </p>
     </ReadingPage>
   );

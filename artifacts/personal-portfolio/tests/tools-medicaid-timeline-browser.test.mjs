@@ -52,6 +52,20 @@ test('each choice changes the dates on the page and nothing is sent off the site
     assert.match(await text('checks'), /does not apply/);
     assert.match(await text('retro'), /^2 months /);
 
+    await page.getByTestId('select-mrt-category').selectOption('expansion');
+    await page.getByTestId('select-mrt-person').selectOption('enrollee');
+    await page.getByTestId('select-mrt-state').selectOption('AK');
+    assert.equal(await page.getByTestId('select-mrt-mode').inputValue(), 'good-faith');
+    assert.match(await text('checks'), /July 1, 2027/);
+    assert.match(await page.getByTestId('text-mrt-state-note').textContent(), /Alaska/);
+
+    await page.getByTestId('select-mrt-state').selectOption('NE');
+    assert.equal(await page.getByTestId('select-mrt-mode').inputValue(), 'early');
+    assert.match(await text('checks'), /May 1, 2026/);
+
+    await page.getByTestId('select-mrt-state').selectOption('TX');
+    assert.match(await text('checks'), /has not adopted ACA adult Medicaid expansion/);
+
     assert.deepEqual(sent, []);
     assert.deepEqual(errors, []);
   } finally {

@@ -52,14 +52,14 @@ export const META = {
       'See if a person needs a SNAP or Medicaid medical exemption form, check a form or a photo of it against the federal work rules, and print a model form or letter.',
   },
   plainLanguagePublicBenefitsGlossary: {
-    title: 'Plain Language Benefits Glossary',
+    title: 'Benefits Letters and Plain Language Tools',
     description:
       'Look up 267 benefit and tax terms in English or Spanish, check notices for 7 required items, decode a letter, check a text, or get IRS letter help.',
   },
   benefitCliffExplorer: {
     title: 'Pay Raise and Benefit Change Calculator',
     description:
-      'SNAP and tax credits only (leaves out Medicaid and child care): see how a pay raise or extra shift changes SNAP and federal and state tax credits.',
+      'See how a raise or extra shift changes SNAP and tax credits, and flag when pay crosses adult or parent Medicaid income limits.',
   },
   denialCureAndHearing: {
     title: 'SNAP and Medicaid Denial and Hearing Deadlines',
@@ -94,12 +94,7 @@ export const META = {
   whereAiTouchesABenefitsCase: {
     title: note('where-ai-touches-a-benefits-case').title,
     description:
-      'Follow one SNAP or Medicaid case from application to quality control and see where AI can help at each stage, with the rule that protects access.',
-  },
-  fiveQuestionsBeforeAnAiTool: {
-    title: note('five-questions-before-an-ai-tool-touches-a-benefits-case').title,
-    description:
-      'Five tests I use for any AI tool before it touches a benefit case, each tied to the rule behind it.',
+      'Seven stages of a SNAP or Medicaid case from application to quality control, plus five questions before any AI tool touches a case.',
   },
   missingIsNotNo: {
     title: note('missing-is-not-no').title,
@@ -124,7 +119,7 @@ export const META = {
   electronicTaxAdministrationAndFedStateData: {
     title: note('electronic-tax-administration-and-fed-state-data').title,
     description:
-      'Rejected e-file returns and late data for state tax agencies keep coming back in IRS advisory reports. Who pays, and what I would fix first.',
+      'Twenty years of IRS advisory reports on rejected returns, late state data, new preparer ID rules, and automated hold review capacity.',
   },
   checksToWriteIntoAVendorContract: {
     title: note('checks-to-write-into-a-vendor-contract').title,
@@ -141,35 +136,15 @@ export const META = {
     description:
       'Four lessons from Estonia, Singapore, South Korea and Canada after the December 2026 Kansas attack, with one step for US benefits offices.',
   },
-  aiOversightTax: {
-    title: note('ai-oversight-and-review-capacity-in-tax-filing').title,
-    description:
-      'Why scaling automated IRS refund holds while review staff shrink hurts eligible filers, and three checks to build before expanding audit AI.',
-  },
   snapCostShifts: {
     title: note('snap-cost-shifts-sampling-noise-and-asset-tests').title,
     description:
       'How P.L. 119-21 and H.R. 11270 shift SNAP costs to agencies, how sample error swings work, and why adding back asset tests can raise error rates.',
   },
-  snapPaperworkRights: {
-    title: note('snap-paperwork-and-fair-hearing-rights').title,
-    description:
-      'A plain-language guide to what papers a SNAP office must check, what to do if you cannot get a paper, and how to ask for a fair hearing in 90 days.',
-  },
   crossProgramScreeningWall: {
     title: note('cross-program-screening-inside-tax-privacy-rules').title,
     description:
-      'Why tax privacy rules require a wall, what automatic matching and one-way SNAP texts do inside it, and four software rules at the boundary.',
-  },
-  screenInsideTheWall: {
-    title: note('screen-inside-the-wall-consent-at-the-handoff').title,
-    description:
-      'How T.D. 10056 and T.D. 10064 draw the privacy line between screening and applying, and three places agencies can offer pre-screened benefits.',
-  },
-  whenABenefitsSystemGoesDown: {
-    title: note('when-a-benefits-system-goes-down').title,
-    description:
-      'What December 2026 unemployment outages, USDA SNAP EBT rulemaking, and international systems show about keeping claims, logins, and funds safe.',
+      'How tax privacy law draws the wall between screening and applying, what automatic matching and SNAP texts do, and four software controls.',
   },
   taxChangesAtIntake: {
     title: note('2026-tax-changes-at-benefit-intake').title,
@@ -236,7 +211,6 @@ export const PORTFOLIO_METADATA = {
     '/tools/source-changes': withSiteTitle(META.sourceChanges),
     '/tools/rules-api-guide': withSiteTitle(META.rulesApiGuide),
     '/notes/where-ai-touches-a-benefits-case': withSiteTitle(META.whereAiTouchesABenefitsCase),
-    '/notes/five-questions-before-an-ai-tool-touches-a-benefits-case': withSiteTitle(META.fiveQuestionsBeforeAnAiTool),
     '/notes/missing-is-not-no': withSiteTitle(META.missingIsNotNo),
     '/notes/did-the-error-rate-move-or-did-the-ruler': withSiteTitle(META.didTheErrorRateMove),
     '/notes/filing-season-2027-and-td-10064': withSiteTitle(META.filingSeason2027AndTd10064),
@@ -245,12 +219,8 @@ export const PORTFOLIO_METADATA = {
     '/notes/checks-to-write-into-a-vendor-contract': withSiteTitle(META.checksToWriteIntoAVendorContract),
     '/notes/test-cases-for-missing-wages-in-snap-and-medicaid': withSiteTitle(META.testCasesForMissingWages),
     '/notes/international-lessons-on-benefits-ai-and-data-security': withSiteTitle(META.internationalLessons),
-    '/notes/ai-oversight-and-review-capacity-in-tax-filing': withSiteTitle(META.aiOversightTax),
     '/notes/snap-cost-shifts-sampling-noise-and-asset-tests': withSiteTitle(META.snapCostShifts),
-    '/notes/snap-paperwork-and-fair-hearing-rights': withSiteTitle(META.snapPaperworkRights),
     '/notes/cross-program-screening-inside-tax-privacy-rules': withSiteTitle(META.crossProgramScreeningWall),
-    '/notes/screen-inside-the-wall-consent-at-the-handoff': withSiteTitle(META.screenInsideTheWall),
-    '/notes/when-a-benefits-system-goes-down': withSiteTitle(META.whenABenefitsSystemGoesDown),
     '/notes/2026-tax-changes-at-benefit-intake': withSiteTitle(META.taxChangesAtIntake),
     '/notes/medicaid-to-aca-churn-and-2027-ptc-rules': withSiteTitle(META.medicaidToAcaChurn),
     '/notes/taxpayer-assistance-and-service-act-for-low-income-filers': withSiteTitle(META.tasActLowIncome),

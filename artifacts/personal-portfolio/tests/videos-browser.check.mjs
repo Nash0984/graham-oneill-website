@@ -558,7 +558,7 @@ for (const width of [390, 1280]) {
         ['tool-screening', 'tax-credits-and-benefits-screening', 'Tax Help and Benefits in One Visit'],
         ['tool-immigration-status', 'benefits-by-immigration-status', 'Benefits by Immigration Status'],
         ['tool-form-checker', 'medical-exemption-form-checker', 'Medical Exemption Form Checker'],
-        ['tool-plain-language-glossary', 'plain-language-public-benefits-glossary', 'Plain Language Benefits Glossary'],
+        ['tool-plain-language-glossary', 'plain-language-public-benefits-glossary', 'Benefits Letters and Plain Language Tools'],
         ['tool-tax-roundtable', 'free-tax-prep-navigator', 'Free Tax Prep Navigator'],
       ]) {
         const row = page.locator('.tools-item', { has: page.locator(`#${rowId}`) });
@@ -604,7 +604,7 @@ test('every individual tool page uses the shared accessible video player with de
       ['/tools/tax-credits-and-benefits-screening', 'tax-credits-and-benefits-screening', 'Tax Help and Benefits in One Visit'],
       ['/tools/benefits-by-immigration-status', 'benefits-by-immigration-status', 'Benefits by Immigration Status'],
       ['/tools/medical-exemption-form-checker', 'medical-exemption-form-checker', 'Medical Exemption Form Checker'],
-      ['/tools/plain-language-public-benefits-glossary', 'plain-language-public-benefits-glossary', 'Plain Language Benefits Glossary'],
+      ['/tools/plain-language-public-benefits-glossary', 'plain-language-public-benefits-glossary', 'Benefits Letters and Plain Language Tools'],
     ]) {
       await page.goto(`${baseURL}${route}`);
       await page.locator('#tool-about-title').click();

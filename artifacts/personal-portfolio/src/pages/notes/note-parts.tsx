@@ -3,7 +3,7 @@ import { Link, useLocation } from 'wouter';
 import { PageWithIndex, type PageIndexItem } from '@/components/on-this-page';
 import { useFragmentScroll } from '@/hooks/use-fragment-scroll';
 import { LinkLabelWithArrow } from '@/components/link-label-with-arrow';
-import { NOTES, NOTES_CHECKED_ON, note, notePath, type NoteSlug, type Reading } from '@/data/notes';
+import { NOTES, NOTES_CHECKED_ON, RELATED_NOTES, note, notePath, type NoteSlug, type Reading } from '@/data/notes';
 import './notes.css';
 
 export function Cite({ href, children }: { href: string; children: ReactNode }) {
@@ -146,12 +146,18 @@ export function NotePage({ slug, lede, sources, reading, checkedOn = NOTES_CHECK
       <nav className="article-more" aria-labelledby="article-more-title">
         <h2 id="article-more-title">More notes</h2>
         <ul>
-          {NOTES.filter((item) => item.slug !== slug).map((item) => (
-            <li key={item.slug}>
-              <Link href={notePath(item.slug)}>{item.title}</Link>
-            </li>
-          ))}
+          {RELATED_NOTES[slug].map((relatedSlug) => {
+            const item = note(relatedSlug);
+            return (
+              <li key={item.slug}>
+                <Link href={notePath(relatedSlug)}>{item.title}</Link>
+              </li>
+            );
+          })}
         </ul>
+        <p className="article-more-all">
+          <Link href="/publications#notes">All {NOTES.length} notes on Publications</Link>
+        </p>
       </nav>
     </article>
   );

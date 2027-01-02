@@ -168,16 +168,13 @@ test('video walkthrough captions pass resident plain-language checks', () => {
   }
 });
 
-test('all 19 notes have zero hard plain-language findings and stay within readability targets', () => {
+test('all 14 notes have zero hard plain-language findings and stay within readability targets', () => {
   const noteFiles = NOTES.map((n) => `${n.slug}.tsx`).sort();
-  assert.equal(noteFiles.length, 19, 'expected 19 notes in NOTES');
+  assert.equal(noteFiles.length, 14, 'expected 14 notes in NOTES');
 
   const targets = {
-    'snap-paperwork-and-fair-hearing-rights.tsx': { maxFk: 6.5, maxAvgWords: 18 },
-    'ai-oversight-and-review-capacity-in-tax-filing.tsx': { maxFk: 8.0, maxAvgWords: 18 },
     'snap-cost-shifts-sampling-noise-and-asset-tests.tsx': { maxFk: 8.0, maxAvgWords: 18 },
     'cross-program-screening-inside-tax-privacy-rules.tsx': { maxFk: 8.0, maxAvgWords: 18 },
-    'screen-inside-the-wall-consent-at-the-handoff.tsx': { maxFk: 8.0, maxAvgWords: 18 },
     '2026-tax-changes-at-benefit-intake.tsx': { maxFk: 9.0, maxAvgWords: 18 },
     'medicaid-to-aca-churn-and-2027-ptc-rules.tsx': { maxFk: 9.0, maxAvgWords: 18 },
     'taxpayer-assistance-and-service-act-for-low-income-filers.tsx': { maxFk: 9.0, maxAvgWords: 18 },

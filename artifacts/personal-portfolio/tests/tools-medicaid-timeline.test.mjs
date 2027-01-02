@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { followingRenewal, timeline } from '../src/tools/medicaid-timeline/timeline.ts';
+import { followingRenewal, stateTimeline, timeline } from '../src/tools/medicaid-timeline/timeline.ts';
 
 const base = { person: 'enrollee', category: 'expansion', mode: 'january', renewalMonth: 7 };
 
@@ -32,9 +32,21 @@ test('hold harmless protects renewals started through June 30, 2027 and no later
   assert.match(timeline({ ...base, person: 'applicant', mode: 'hold-harmless' }).coverageCanEnd, /on or after July 1, 2027 can be/);
 });
 
-test('early renewal months warn that the renewal may have started in 2026', () => {
-  assert.match(timeline({ ...base, renewalMonth: 2 }).checksStart, /may have started in 2026/);
-  assert.doesNotMatch(timeline({ ...base, renewalMonth: 4 }).checksStart, /2026/);
+test('verified state timeline records cover good-faith delays, early SPAs, non-expansion, and agency choice', () => {
+  assert.equal(stateTimeline('AK').startsOn, 'July 1, 2027');
+  assert.match(timeline({ ...base, mode: 'good-faith', stateCode: 'AK' }).checksStart, /July 1, 2027/);
+  assert.equal(stateTimeline('AZ').startsOn, 'April 1, 2027 at the earliest');
+  assert.match(timeline({ ...base, mode: 'good-faith', stateCode: 'AZ' }).checksStart, /April 1, 2027/);
+  assert.equal(stateTimeline('VA').startsOn, 'March 1, 2027');
+  assert.match(timeline({ ...base, mode: 'good-faith', stateCode: 'VA' }).coverageCanEnd, /hold-harmless protection.*June 30, 2027/);
+  assert.equal(stateTimeline('NE').startsOn, 'May 1, 2026');
+  assert.match(timeline({ ...base, mode: 'early', stateCode: 'NE' }).checksStart, /May 1, 2026/);
+  assert.equal(stateTimeline('MT').startsOn, 'July 1, 2026');
+  assert.match(timeline({ ...base, mode: 'early', stateCode: 'MT' }).checksStart, /July 1, 2026/);
+  assert.equal(stateTimeline('TX').rule, 'non-expansion');
+  assert.match(timeline({ ...base, stateCode: 'TX' }).checksStart, /has not adopted ACA adult Medicaid expansion/);
+  assert.match(timeline({ ...base, stateCode: 'GA' }).checksStart, /Georgia Pathways to Coverage/);
+  assert.equal(stateTimeline('PA').rule, 'choose-agency-mode');
 });
 
 test('no page or tool says the Medicaid work rule is still to come', () => {
@@ -45,16 +57,21 @@ test('no page or tool says the Medicaid work rule is still to come', () => {
   }
 });
 
+test('early renewal months warn that the renewal may have started in 2026', () => {
+  assert.match(timeline({ ...base, renewalMonth: 2 }).checksStart, /may have started in 2026/);
+  assert.doesNotMatch(timeline({ ...base, renewalMonth: 4 }).checksStart, /2026/);
+});
+
 test('every end-of-coverage answer for an expansion adult names the notice and the 30 days', () => {
   for (const person of ['applicant', 'enrollee']) {
-    for (const mode of ['january', 'hold-harmless', 'early']) {
+    for (const mode of ['january', 'hold-harmless', 'good-faith', 'early']) {
       assert.match(timeline({ ...base, person, mode }).coverageCanEnd, /notice and 30 calendar days/);
     }
   }
 });
 
 test('the checker sends nothing and keeps nothing', () => {
-  for (const file of ['../src/pages/medicaid-timeline.tsx', '../src/tools/medicaid-timeline/timeline.ts']) {
+  for (const file of ['../src/pages/medicaid-timeline.tsx', '../src/tools/medicaid-timeline/timeline.ts', '../src/tools/medicaid-timeline/state-timelines.json']) {
     const source = readFileSync(new URL(file, import.meta.url), 'utf8');
     assert.doesNotMatch(source, /fetch\(|XMLHttpRequest|sendBeacon|WebSocket|localStorage|sessionStorage|document\.cookie/);
     assert.match(source, /^[\t\n\x20-\x7E]*$/, `${file} is plain ASCII`);

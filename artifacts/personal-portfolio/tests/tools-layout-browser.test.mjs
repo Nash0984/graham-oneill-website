@@ -13,7 +13,7 @@ test('the glossary jurisdiction picker lists places by name, federal first', asy
   const { page, context } = await site.openPage();
   try {
     await page.goto(`${site.baseURL}/tools/plain-language-public-benefits-glossary`);
-    await page.getByRole('heading', { level: 1, name: 'Plain Language Benefits Glossary' }).waitFor();
+    await page.getByRole('heading', { level: 1, name: 'Benefits Letters and Plain Language Tools' }).waitFor();
     const labels = await page.getByTestId('select-lookup-jurisdiction').locator('option').allTextContents();
     assert.deepEqual(labels.slice(0, 2), ['All jurisdictions', 'Federal (US)']);
     const places = labels.slice(2);
@@ -31,7 +31,7 @@ test('the glossary date and immigration-status rules use the visitor’s local d
     // It is January 1 in UTC, but still December 31 in Los Angeles.
     await page.clock.setFixedTime(new Date('2027-01-01T01:00:00.000Z'));
     await page.goto(`${site.baseURL}/tools/plain-language-public-benefits-glossary`);
-    await page.getByRole('heading', { level: 1, name: 'Plain Language Benefits Glossary' }).waitFor();
+    await page.getByRole('heading', { level: 1, name: 'Benefits Letters and Plain Language Tools' }).waitFor();
     assert.equal(await page.getByTestId('input-lookup-date').inputValue(), '2026-12-31');
 
     await page.goto(`${site.baseURL}/tools/benefits-by-immigration-status?step=table`);

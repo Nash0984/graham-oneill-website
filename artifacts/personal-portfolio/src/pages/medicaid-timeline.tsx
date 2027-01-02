@@ -5,7 +5,7 @@ import { Link } from 'wouter';
 import { ToolAbout, ToolBar } from '@/components/tool-parts';
 import { META } from '@/data/site';
 import { SOURCES, notePath, readingFor } from '@/data/notes';
-import { timeline, type Category, type Mode, type Person } from '@/tools/medicaid-timeline/timeline.ts';
+import { STATE_OPTIONS, stateTimeline, timeline, type Category, type Mode, type Person } from '@/tools/medicaid-timeline/timeline.ts';
 
 const TOOL_NAME = META.medicaidTimeline.title;
 const NOTE = readingFor('medicaid-to-aca-churn-and-2027-ptc-rules');
@@ -30,11 +30,26 @@ function Select({ label, value, onChange, testId, children }: {
 }
 
 export default function MedicaidTimeline() {
+  const [stateCode, setStateCode] = useState('ALL');
   const [person, setPerson] = useState<Person>('enrollee');
   const [category, setCategory] = useState<Category>('expansion');
   const [mode, setMode] = useState<Mode>('hold-harmless');
   const [month, setMonth] = useState(7);
-  const result = timeline({ person, category, mode, renewalMonth: month });
+  const stateInfo = stateTimeline(stateCode);
+
+  const handleStateChange = (nextCode: string) => {
+    setStateCode(nextCode);
+    const info = stateTimeline(nextCode);
+    if (info?.rule === 'good-faith') {
+      setMode('good-faith');
+    } else if (info?.rule === 'early') {
+      setMode('early');
+    } else if (mode === 'good-faith' || mode === 'early') {
+      setMode('hold-harmless');
+    }
+  };
+
+  const result = timeline({ person, category, mode, renewalMonth: month, stateCode });
   const cards = [
     { id: 'checks', heading: 'When community engagement checks start', text: result.checksStart },
     { id: 'end', heading: 'When coverage can end', text: result.coverageCanEnd },
@@ -57,7 +72,7 @@ export default function MedicaidTimeline() {
         <p className="eyebrow"><Link href="/tools">Tools</Link></p>
         <h1>{TOOL_NAME}</h1>
         <p className="lede">
-          Choose a case type to see when 2027 community engagement checks start, when coverage can end, how renewals
+          Choose a state or case type to see when 2027 community engagement checks start, when coverage can end, how renewals
           change and how far back coverage reaches.
         </p>
         <p>Runs in your browser. Nothing you choose is sent. It is a planning aid. The agency decides each case.</p>
@@ -65,6 +80,21 @@ export default function MedicaidTimeline() {
 
       <div className="mrt-layout">
         <form id="mrt-inputs" aria-label="Case type" onSubmit={(event) => { event.preventDefault(); }}>
+          <Select label="State or DC (optional)" value={stateCode} onChange={handleStateChange} testId="select-mrt-state">
+            <option value="ALL">General federal rules (pick agency mode below)</option>
+            {STATE_OPTIONS.map((place) => <option key={place.code} value={place.code}>{place.name}</option>)}
+          </Select>
+          {stateInfo && (
+            <p className="usa-hint" data-testid="text-mrt-state-note">
+              {stateInfo.note}
+              {stateInfo.sourceUrl && stateInfo.sourceLabel && (
+                <>
+                  {' '}
+                  Source: <a href={stateInfo.sourceUrl}>{stateInfo.sourceLabel}</a>.
+                </>
+              )}
+            </p>
+          )}
           <Select label="Applicant or current enrollee" value={person} onChange={(value) => { setPerson(value as Person); }} testId="select-mrt-person">
             <option value="applicant">New applicant</option>
             <option value="enrollee">Current enrollee</option>
@@ -76,6 +106,7 @@ export default function MedicaidTimeline() {
           <Select label="How the agency is enforcing" value={mode} onChange={(value) => { setMode(value as Mode); }} testId="select-mrt-mode">
             <option value="january">Enforcing from January 1, 2027</option>
             <option value="hold-harmless">Hold harmless through June 30, 2027</option>
+            <option value="good-faith">Approved good-faith delay</option>
             <option value="early">Early-start pilot</option>
           </Select>
           {person === 'enrollee' && (
@@ -109,9 +140,10 @@ export default function MedicaidTimeline() {
         </p>
         <p>
           A good faith exemption delays the requirement itself. As of December 11, 2026, 21 states had asked for one
-          (<a href={SOURCES.bpcWorkRequirements}>Bipartisan Policy Center</a>). CMS approved 2 requests later in December
-          (<a href={SOURCES.kffWorkTracker}>KFF tracker</a>). If your agency has an approved exemption, the check dates
-          above do not apply until it ends. The renewal and retroactive coverage changes still apply.
+          (<a href={SOURCES.bpcWorkRequirements}>Bipartisan Policy Center</a>). Verified dates loaded in the state picker
+          cover Alaska (starts July 1, 2027), Arizona (no earlier than April 1, 2027), Virginia (phases in March 1, 2027
+          with hold harmless through June 30, 2027), Nebraska (early start May 1, 2026) and Montana (early start July 1, 2026).
+          The renewal and retroactive coverage changes still apply in expansion states.
         </p>
         <p>
           On December 28, 2026, a federal court vacated four limits on who counts as medically frail
@@ -127,8 +159,9 @@ export default function MedicaidTimeline() {
         <p>
           The dates come from <a href={SOURCES.pl11921}>Public Law 119-21, secs. 71107, 71112 and 71119</a>, the CMS
           community engagement rule (<a href={SOURCES.cmsCommunityEngagement}>91 FR 33348</a>), the CMS renewal letter
-          (<a href={SOURCES.cmsSixMonthRenewals}>SMD 26-001</a>) and <a href={SOURCES.cmsHoldHarmless}>SMD 26-006</a>.
-          Sources checked December 31, 2026. Some American Indian and other Native people keep 12-month renewals.
+          (<a href={SOURCES.cmsSixMonthRenewals}>SMD 26-001</a>), <a href={SOURCES.cmsHoldHarmless}>SMD 26-006</a>, and
+          the verified state start-date records pinned from Nash0984/rules-jawn.
+          Sources checked January 1, 2027. Some American Indian and other Native people keep 12-month renewals.
         </p>
       </ToolAbout>
     </div>

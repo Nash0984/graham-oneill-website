@@ -1,0 +1,236 @@
+{
+  "checkedOn": "2027-01-01",
+  "sourceRepository": "Nash0984/rules-jawn",
+  "states": {
+    "AL": {
+      "rule": "non-expansion",
+      "note": "This state has not adopted ACA adult Medicaid expansion, so the federal expansion-adult community engagement and 6-month renewal rules do not apply unless the state expands."
+    },
+    "AK": {
+      "rule": "good-faith",
+      "exemptionThrough": "June 30, 2027",
+      "startsOn": "July 1, 2027",
+      "startsIso": "2027-07-01",
+      "holdHarmlessThroughJune": false,
+      "sourceLabel": "Alaska Department of Health H.R. 1 FAQ (Dec. 21, 2026) and CMS approval letter",
+      "sourceUrl": "https://health.alaska.gov/en/education/hr-1-ak-impacts/hr-1-medicaid-frequently-asked-questions/",
+      "note": "CMS approved a good-faith exemption for Alaska through June 30, 2027. The community engagement requirement starts July 1, 2027."
+    },
+    "AZ": {
+      "rule": "good-faith",
+      "exemptionThrough": "March 31, 2027",
+      "startsOn": "April 1, 2027 at the earliest",
+      "startsIso": "2027-04-01",
+      "holdHarmlessThroughJune": false,
+      "sourceLabel": "AHCCCS notice on Medicaid work requirements (Dec. 23, 2026)",
+      "sourceUrl": "https://www.azahcccs.gov/shared/News/GeneralNews/ArizonaMedicaidWorkRequirementsWillNotBegininJanuaryEarliestStartDateisApril1.html",
+      "note": "CMS approved a good-faith exemption for Arizona through March 31, 2027. Requirements do not begin before April 1, 2027, on a date AHCCCS will announce."
+    },
+    "AR": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "CA": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "CO": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "CT": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "DE": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "DC": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "FL": {
+      "rule": "non-expansion",
+      "note": "This state has not adopted ACA adult Medicaid expansion, so the federal expansion-adult community engagement and 6-month renewal rules do not apply unless the state expands."
+    },
+    "GA": {
+      "rule": "non-expansion",
+      "note": "This state has not adopted ACA adult Medicaid expansion, so the federal expansion-adult community engagement and 6-month renewal rules do not apply unless the state expands. Georgia runs a separate Section 1115 waiver (Georgia Pathways to Coverage) with its own qualifying-hours rule."
+    },
+    "HI": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "ID": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "IL": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "IN": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "IA": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "KS": {
+      "rule": "non-expansion",
+      "note": "This state has not adopted ACA adult Medicaid expansion, so the federal expansion-adult community engagement and 6-month renewal rules do not apply unless the state expands."
+    },
+    "KY": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "LA": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "ME": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "MD": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "MA": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "MI": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "MN": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "MS": {
+      "rule": "non-expansion",
+      "note": "This state has not adopted ACA adult Medicaid expansion, so the federal expansion-adult community engagement and 6-month renewal rules do not apply unless the state expands."
+    },
+    "MO": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "MT": {
+      "rule": "early",
+      "startsOn": "July 1, 2026",
+      "startsIso": "2026-07-01",
+      "sourceLabel": "CMS approval of Montana SPA MT-26-0008 (Nov. 4, 2026)",
+      "sourceUrl": "https://www.medicaid.gov/medicaid/spa/downloads/MT-26-0008.pdf",
+      "note": "Montana started community engagement on July 1, 2026 under CMS-approved State Plan Amendment MT-26-0008."
+    },
+    "NE": {
+      "rule": "early",
+      "startsOn": "May 1, 2026",
+      "startsIso": "2026-05-01",
+      "sourceLabel": "CMS approval of Nebraska SPA NE-26-0002 (Sept. 4, 2026)",
+      "sourceUrl": "https://www.medicaid.gov/medicaid/spa/downloads/NE-26-0002.pdf",
+      "note": "Nebraska started community engagement on May 1, 2026 under CMS-approved State Plan Amendment NE-26-0002."
+    },
+    "NV": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "NH": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "NJ": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "NM": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "NY": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "NC": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "ND": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "OH": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "OK": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "OR": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "PA": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "RI": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "SC": {
+      "rule": "non-expansion",
+      "note": "This state has not adopted ACA adult Medicaid expansion, so the federal expansion-adult community engagement and 6-month renewal rules do not apply unless the state expands."
+    },
+    "SD": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "TN": {
+      "rule": "non-expansion",
+      "note": "This state has not adopted ACA adult Medicaid expansion, so the federal expansion-adult community engagement and 6-month renewal rules do not apply unless the state expands."
+    },
+    "TX": {
+      "rule": "non-expansion",
+      "note": "This state has not adopted ACA adult Medicaid expansion, so the federal expansion-adult community engagement and 6-month renewal rules do not apply unless the state expands."
+    },
+    "UT": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "VT": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "VA": {
+      "rule": "good-faith",
+      "exemptionThrough": "February 28, 2027",
+      "startsOn": "March 1, 2027",
+      "startsIso": "2027-03-01",
+      "holdHarmlessThroughJune": true,
+      "sourceLabel": "Virginia DMAS, Federal Work Requirements",
+      "sourceUrl": "https://www.dmas.virginia.gov/news-updates/new-federal-requirements/federal-work-requirements",
+      "note": "Virginia DMAS phases in the requirement beginning March 1, 2027, with hold-harmless protection on denials and closures through June 30, 2027."
+    },
+    "WA": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "WV": {
+      "rule": "choose-agency-mode",
+      "note": "Expansion adult coverage runs here. Pick how the agency is enforcing below (hold harmless through June 30, 2027 under SMD 26-006, or enforcing from January 1, 2027) based on current agency guidance."
+    },
+    "WI": {
+      "rule": "non-expansion",
+      "note": "This state has not adopted ACA adult Medicaid expansion, so the federal expansion-adult community engagement and 6-month renewal rules do not apply unless the state expands."
+    },
+    "WY": {
+      "rule": "non-expansion",
+      "note": "This state has not adopted ACA adult Medicaid expansion, so the federal expansion-adult community engagement and 6-month renewal rules do not apply unless the state expands."
+    }
+  }
+}

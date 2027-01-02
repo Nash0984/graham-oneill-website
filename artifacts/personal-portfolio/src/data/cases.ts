@@ -126,7 +126,6 @@ export const CASES: CaseStudy[] = [
       'The tools on this site follow the same three rules. Each result cites its rule, and a tool says it can\'t tell when no rule covers the question.',
     reading: [
       readingFor('where-ai-touches-a-benefits-case'),
-      readingFor('five-questions-before-an-ai-tool-touches-a-benefits-case'),
       readingFor('missing-is-not-no'),
     ],
   },

@@ -5,8 +5,7 @@
 //   pnpm run videos:record                (every tool)
 //   pnpm run videos:record -- benefits-by-immigration-status
 //
-// SITE_URL changes where the site is read from (default http://127.0.0.1:4173). NAVIGATOR_URL is a copy of the
-// Tax and Benefits Policy Navigator for its video, which the Tools page links on its own host.
+// SITE_URL changes where the site is read from (default http://127.0.0.1:4173).
 // Video needs Playwright's ffmpeg: `pnpm exec playwright install chromium ffmpeg`.
 //
 // A video marked `film: true` is made the new way: 1920 by 1080 screencast footage and a step log (recorder.mjs), a
@@ -29,15 +28,13 @@ import { video as screening } from './tax-credits-and-benefits-screening.mjs';
 import { video as immigration } from './benefits-by-immigration-status.mjs';
 import { video as formChecker } from './medical-exemption-form-checker.mjs';
 import { video as glossary } from './plain-language-public-benefits-glossary.mjs';
-import { video as navigator } from './tax-and-benefits-policy-navigator.mjs';
 import { video as taxPrepNavigator } from './free-tax-prep-navigator.mjs';
-import { video as vitaPractice } from './vita-tax-preparation.mjs';
 
 /** Longest a video should run before the recording warns, and the length it may never pass. Viewers of a product walkthrough give it 1 to 3 minutes. */
 export const TARGET_SECONDS = 150;
 export const MAX_SECONDS = 180;
 
-export const VIDEOS = [screening, immigration, formChecker, glossary, navigator, taxPrepNavigator, vitaPractice];
+export const VIDEOS = [screening, immigration, formChecker, glossary, taxPrepNavigator];
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const outDir = path.resolve(here, '../../public/videos');
