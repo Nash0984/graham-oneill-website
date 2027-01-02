@@ -37,7 +37,7 @@ export default function SnapCostShiftsSamplingNoiseAndAssetTests() {
         readingFor('did-the-error-rate-move-or-did-the-ruler'),
         { label: 'SNAP and Medicaid Denial and Hearing Deadlines', href: '/tools/denial-cure-and-fair-hearing-calculator' },
         { label: 'Benefits Quality Control System', href: '/tools#tool-qc-review' },
-        APS_GUIDE.accessMetrics,
+        APS_GUIDE.snapFy2027Triage,
       ]}
     >
       <h2 id="two-cost-shifts-on-different-clocks">Two cost shifts on different clocks</h2>

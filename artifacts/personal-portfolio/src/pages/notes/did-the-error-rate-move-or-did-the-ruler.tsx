@@ -26,7 +26,7 @@ export default function DidTheErrorRateMoveOrDidTheRuler() {
       }
       reading={[
         { label: 'Benefits Quality Control System', href: '/tools#tool-qc-review' },
-        APS_GUIDE.accessMetrics,
+        APS_GUIDE.snapFy2027Triage,
       ]}
       sources={[
         <Cite href={SOURCES.snapQcAnnualReports}>FNS, SNAP quality control annual reports</Cite>,

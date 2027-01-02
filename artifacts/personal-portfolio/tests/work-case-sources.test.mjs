@@ -13,6 +13,10 @@ test("Maryland cases link the public record of the work they describe", () => {
   assert.equal(byId.reentry.source.href, "https://mgaleg.maryland.gov/2026RS/bills/hb/hb0224f.pdf");
 });
 
+test("rules-and-tools links its public repository", () => {
+  assert.equal(byId["rules-and-tools"].source.href, "https://github.com/Nash0984/rules-jawn");
+});
+
 test("a case with no public record keeps no source line", () => {
   assert.equal(byId["ai-rules"].source, undefined);
 });

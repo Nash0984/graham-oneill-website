@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
-import { EMAIL, LINKEDIN } from '@/data/site';
+import { EMAIL, GITHUB, LINKEDIN } from '@/data/site';
 
 export default function Contact() {
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
@@ -30,6 +30,9 @@ export default function Contact() {
           </a>
           <a className="button secondary" href={LINKEDIN} data-testid="link-linkedin">
             Connect on LinkedIn <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+          <a className="button secondary" href={GITHUB} data-testid="link-github">
+            View GitHub <ArrowUpRight size={16} aria-hidden="true" />
           </a>
           {typeof navigator !== 'undefined' && navigator.clipboard && (
             <button type="button" className="button secondary" onClick={copy} data-testid="button-copy-email">

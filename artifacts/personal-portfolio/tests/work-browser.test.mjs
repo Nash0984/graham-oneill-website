@@ -252,35 +252,36 @@ for (const viewport of [
       await page.goto(`${baseURL}/work`);
       await page.getByRole('heading', { level: 1 }).waitFor();
       const cases = page.locator('ol.cases > li');
-      assert.equal(await cases.count(), 10);
+      assert.equal(await cases.count(), 11);
       assert.equal(await page.getByRole('searchbox').count(), 0);
       assert.equal(await page.getByRole('radio').count(), 0);
       // Nov 29, 2026: Graham asked for one list. Topic buttons and headings made it look like three keywords covered his work.
       assert.equal(await page.locator('ol.cases').count(), 1);
       assert.equal(await page.locator('nav.jump').count(), 0);
       assert.deepEqual(await page.locator('.case-index').allInnerTexts(),
-        ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10']);
+        ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11']);
       // Each case title is the heading right under the page title, so no heading level is skipped.
-      // The 11th level-2 heading names the list of titles.
-      assert.equal(await page.getByRole('heading', { level: 2 }).count(), 11);
+      // The 12th level-2 heading names the list of titles.
+      assert.equal(await page.getByRole('heading', { level: 2 }).count(), 12);
+      assert.equal(await page.getByRole('heading', { level: 2, name: 'Shared rules as code and public-benefits tools' }).isVisible(), true);
       assert.equal(await page.getByRole('heading', { level: 2, name: 'Tax and benefits at one table' }).isVisible(), true);
       assert.equal(await page.getByTestId('card-case-yei').isVisible(), true);
 
       // Each example shows its summary upfront and opens What I did + Outcome on demand via native <details>.
-      assert.equal(await page.locator('.cases details.case-more').count(), 10);
+      assert.equal(await page.locator('.cases details.case-more').count(), 11);
       assert.equal(await page.getByText('Free tax sites and benefits offices served the same families, but separately and often months apart.').isVisible(), true);
-      const firstDetails = page.getByTestId('details-case-tax-and-benefits');
+      const firstDetails = page.getByTestId('details-case-rules-and-tools');
       await firstDetails.locator('summary').click();
       assert.equal(await firstDetails.getByRole('heading', { level: 3, name: 'What I did' }).isVisible(), true);
 
-      // The list of titles links to all 10 examples, in page order.
+      // The list of titles links to all 11 examples, in page order.
       const index = page.getByTestId('nav-work-index');
       assert.equal(await index.getByRole('heading', { level: 2, name: 'On this page' }).isVisible(), true);
       const hrefs = await index.getByRole('link').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
       const ids = await page.locator('ol.cases > li').evaluateAll((cards) => cards.map((card) => `#case-${card.dataset.caseId}`));
       assert.deepEqual(hrefs, ids);
       const indexBox = await index.boundingBox();
-      const firstCardBox = await page.getByTestId('card-case-tax-and-benefits').boundingBox();
+      const firstCardBox = await page.getByTestId('card-case-rules-and-tools').boundingBox();
       if (viewport.label === 'phone') {
         assert.ok(indexBox.y + indexBox.height <= firstCardBox.y, 'on a phone the list sits above the first example');
       } else {
@@ -420,6 +421,7 @@ const INDEXED_PAGES = [
   { path: '/notes/test-cases-for-missing-wages-in-snap-and-medicaid', index: 'nav-note-index', sections: '.article-body > h2' },
   { path: '/notes/international-lessons-on-benefits-ai-and-data-security', index: 'nav-note-index', sections: '.article-body > h2' },
   { path: '/notes/snap-cost-shifts-sampling-noise-and-asset-tests', index: 'nav-note-index', sections: '.article-body > h2' },
+  { path: '/notes/shared-rules-infrastructure-and-benefits-outreach', index: 'nav-note-index', sections: '.article-body > h2' },
 ];
 
 for (const viewport of [
@@ -542,6 +544,7 @@ test('every page names its menu tab, marks it current, and titles the browser ta
     ['/notes/test-cases-for-missing-wages-in-snap-and-medicaid', 'Publications'],
     ['/notes/international-lessons-on-benefits-ai-and-data-security', 'Publications'],
     ['/notes/snap-cost-shifts-sampling-noise-and-asset-tests', 'Publications'],
+    ['/notes/shared-rules-infrastructure-and-benefits-outreach', 'Publications'],
     ['/resume', 'Resume'],
     ['/contact', 'Contact'],
   ];
@@ -1834,7 +1837,7 @@ test('old Writing and Articles addresses lead to Publications and each note, and
     await page.getByRole('heading', { level: 2, name: 'Notes on this site' }).waitFor();
     assert.equal(here(), '/publications#notes');
     assert.equal(await page.locator('#site-nav a[aria-current="page"]').textContent(), 'Publications');
-    assert.equal(await page.locator('#notes ~ .pub-card-list li').count(), 14);
+    assert.equal(await page.locator('#notes ~ .pub-card-list li').count(), 15);
     await page.goto(`${baseURL}/writing`);
     await page.getByRole('heading', { level: 1, name: 'Publications' }).waitFor();
     assert.equal(here(), '/publications');
@@ -1848,7 +1851,7 @@ test('old Writing and Articles addresses lead to Publications and each note, and
     assert.equal(new URL(page.url()).hash, '#notes');
     await page.goto(`${baseURL}/resume`);
     await page.getByRole('heading', { level: 1 }).waitFor();
-    assert.equal(await page.locator('#boards ~ ul > li').count(), 3);
+    assert.equal(await page.locator('#boards ~ ul > li').count(), 5);
   } finally {
     await page.close();
   }

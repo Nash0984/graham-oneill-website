@@ -182,7 +182,7 @@ test("generated resume is one page and leads with the approved positioning", asy
   assert.equal(resumeData.roles.length, 8);
   assert.equal(renderedResumeData.roles[5].title, "Benefits Access Coordinator");
   assert.equal(resumeData.roles[7].company, "Earlier work");
-  assert.match(renderedResumeData.education.join(" "), /Current IRS VITA\/TCE Advanced certification/);
+  assert.match(renderedResumeData.education.join(" "), /IRS VITA\/TCE Advanced certification; first certified in 2016/);
 });
 
 test("generated Word resume is a valid ZIP-based DOCX package", () => {

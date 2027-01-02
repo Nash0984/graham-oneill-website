@@ -19,6 +19,6 @@ export const HOW_I_LEAD = [
   },
   {
     title: 'Writing the rules',
-    body: 'Drafted Maryland\'s departmental interagency reentry bills for pre-release SNAP, cash assistance and Medicaid (HB 224 and SB 97, withdrawn in February 2026), and its AI Policy Accuracy Standard so rules hold before anyone writes code.',
+    body: 'Drafted Maryland\'s departmental interagency reentry bills for pre-release SNAP, cash assistance and Medicaid (HB 224 and SB 97, withdrawn in February 2026), drafted its AI Policy Accuracy Standard, and turn cited program rules into open eligibility tools.',
   },
 ];

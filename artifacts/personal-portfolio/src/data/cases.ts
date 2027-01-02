@@ -1,6 +1,7 @@
 import type { Accent } from './site';
 import { claimText, getClaim } from '@workspace/website-claims';
 import { APS_GUIDE, readingFor, type Reading } from './notes.ts';
+import { RULES_API } from './rules-api.ts';
 
 export interface CaseStudy {
   id: string;
@@ -18,6 +19,8 @@ export interface CaseStudy {
   source?: { label: string; href: string };
   /** A second public source, when the case covers two pieces of work. */
   secondSource?: { label: string; href: string };
+  /** Related tools on this site or public code repositories connected to the work. */
+  tools?: Reading[];
   /** My notes, or the firm's guides, that go further on what the example is about. */
   reading?: Reading[];
 }
@@ -28,6 +31,39 @@ const prisonPrepSource = getClaim('results.prison-prep-returns').sources[0];
 
 /** Each case appears once on the site. Work lists them in this order, most recent work first; Home links to three. */
 export const CASES: CaseStudy[] = [
+  {
+    id: 'rules-and-tools',
+    accent: 'rust',
+    kicker: `Applied Policy Systems, ${claimText('career.aps-range', 'years')}`,
+    title: 'Shared rules as code and public-benefits tools',
+    figure: {
+      num: RULES_API.rules,
+      label: `dated, cited program rules across ${RULES_API.jurisdictions} jurisdictions in an open rules API`,
+    },
+    context: 'Agencies, free tax sites and software tools often code the same eligibility rules separately, so answers drift when statutes and thresholds change.',
+    idea: 'Keep program rules in one dated, cited code library and build every browser tool, screening step and notice check on top of it.',
+    did: [
+      'Published the open rules library and live Worker API under Apache-2.0 and CC0-1.0 licenses with effective dates and source quotes on rules.',
+      'Built eight browser tools on this site that keep household answers in the browser, including immigration crosswalks, medical exemption checks, benefit cliff math and hearing deadlines.',
+      'Shipped connected web systems for policy navigation, volunteer tax practice, community partner reporting, quality control review and free tax site discovery.',
+      'Aligned every tool with the same core rules: fixed code runs the math, missing records pause for human review, and every result links its rule.',
+    ],
+    outcome: `As checked on ${RULES_API.checkedOn.words}, release ${RULES_API.version} serves ${RULES_API.rules} rules across ${RULES_API.jurisdictions} jurisdictions, with ${RULES_API.rulesWithSourceLink} rules linked to a source.`,
+    source: {
+      label: 'Nash0984/rules-jawn public rules library on GitHub',
+      href: RULES_API.repoUrl,
+    },
+    secondSource: {
+      label: 'Public GitHub repositories (Nash0984)',
+      href: 'https://github.com/Nash0984',
+    },
+    tools: [
+      { label: 'Try all tools and connected systems', href: '/tools' },
+      { label: 'Rules API guide', href: '/tools/rules-api-guide' },
+      { label: 'Nash0984/tax-benefits-policy-system', href: 'https://github.com/Nash0984/tax-benefits-policy-system' },
+    ],
+    reading: [readingFor('shared-rules-infrastructure-and-benefits-outreach')],
+  },
   {
     id: 'tax-and-benefits',
     accent: 'green',
@@ -46,8 +82,17 @@ export const CASES: CaseStudy[] = [
       `Designed Maryland's dual tax-and-benefits navigator model and grew VITA sites ${claimText('career.vita-sites-growth')}.`,
       'Wrote the funding application and navigator training.',
     ],
-    outcome: `The navigators served Baltimore City, Baltimore County, Prince George's County and Washington County, funded with a ${claimText('results.navigator-cash-award')} Maryland cash award.`,
+    outcome: `The ${claimText('results.navigator-cohort-year')} navigators served Baltimore City, Baltimore County, Prince George's County and Washington County, funded with a ${claimText('results.navigator-cash-award')} Maryland cash award, and filed ${claimText('results.navigator-returns')} returns for ${claimText('results.navigator-refunds')} in refunds and credits. In September 2026, after my departure, Maryland DHS added ${claimText('results.navigator-year2-jurisdictions', 'addedWord')} counties to reach ${claimText('results.navigator-year2-count')} navigators across ${claimText('results.navigator-year2-jurisdictions')} jurisdictions.`,
     source: { label: navigatorSource.label, href: navigatorSource.url! },
+    tools: [
+      { label: 'Tax Help and Benefits in One Visit', href: '/tools/tax-credits-and-benefits-screening' },
+      { label: 'Inside the Wall: Cross-Enrollment Pathway and Privacy Planner', href: '/tools/cross-enrollment-pathway-planner' },
+      { label: 'Nash0984/vita-tax-preparation', href: 'https://github.com/Nash0984/vita-tax-preparation' },
+    ],
+    reading: [
+      readingFor('cross-program-screening-inside-tax-privacy-rules'),
+      readingFor('shared-rules-infrastructure-and-benefits-outreach'),
+    ],
   },
   {
     id: 'sunbucks',
@@ -71,6 +116,11 @@ export const CASES: CaseStudy[] = [
       label: getClaim('results.sunbucks-households').sources[0].label,
       href: getClaim('results.sunbucks-households').sources[0].url!,
     },
+    tools: [
+      { label: 'Inside the Wall: Cross-Enrollment Pathway and Privacy Planner', href: '/tools/cross-enrollment-pathway-planner' },
+      { label: 'Benefits Letters and Plain Language Tools', href: '/tools/plain-language-public-benefits-glossary' },
+    ],
+    reading: [readingFor('cross-program-screening-inside-tax-privacy-rules')],
   },
   {
     id: 'renewals',
@@ -88,6 +138,15 @@ export const CASES: CaseStudy[] = [
       label: 'Maryland DHS budget testimony on churn and renewals work with Code for America, February 26, 2026',
       href: 'https://dbm.maryland.gov/budget/FY2027Testimony/N00I00.pdf',
     },
+    tools: [
+      { label: '2027 Medicaid Rule Timeline Checker', href: '/tools/medicaid-timeline' },
+      { label: 'Medical Exemption Form Checker', href: '/tools/medical-exemption-form-checker' },
+      { label: 'Nash0984/partner-change-reporting', href: 'https://github.com/Nash0984/partner-change-reporting' },
+    ],
+    reading: [
+      readingFor('medicaid-to-aca-churn-and-2027-ptc-rules'),
+      APS_GUIDE.medicaidCommunityEngagement,
+    ],
   },
   {
     id: 'payment-accuracy',
@@ -100,16 +159,25 @@ export const CASES: CaseStudy[] = [
     did: [
       'Held listening sessions with 52 caseworkers and supervisors in eight local offices before buying anything, and reviewed the federal error cases firsthand.',
       'Found that earned income, shelter costs, household composition and the time limit for adults without dependents were the leading causes of errors.',
-      'Took the strategy to a Georgetown economist and wrote the department\'s proposal. Arnold Ventures approved a Georgetown-led project in November 2025, with Code for America as the data and engineering team.',
-      'Wrote a request to USDA for electronic earnings verification.',
+      `Took the strategy to a Georgetown economist and wrote the department's proposal. Arnold Ventures approved a ${claimText('results.mdhs-arnold-award')} Georgetown-led project in November 2025, with Code for America and U.S. Digital Response supporting data and engineering.`,
+      `Authored an awarded ${claimText('results.mdhs-fns-grant')} request to USDA for electronic earnings verification.`,
     ],
     outcome:
       'USDA publishes each year\'s SNAP payment error rate the following June, so I set measures that move sooner: list quality, call volume, form turnaround and how fast supervisors heard about errors.',
     source: {
-      label: 'Maryland DHS on its payment accuracy partners, including Georgetown and Code for America, June 25, 2026',
+      label: 'Maryland DHS on its payment accuracy partners, including Georgetown, Code for America and U.S. Digital Response, June 25, 2026',
       href: 'https://dhs.maryland.gov/maryland-delivers-nation-leading-turnaround-in-snap-payment-accuracy',
     },
-    reading: [readingFor('did-the-error-rate-move-or-did-the-ruler')],
+    tools: [
+      { label: 'Benefits Quality Control System', href: '/tools#tool-qc-review' },
+      { label: 'Nash0984/qc_platform', href: 'https://github.com/Nash0984/qc_platform' },
+      { label: 'SNAP and Medicaid Denial and Hearing Deadlines', href: '/tools/denial-cure-and-fair-hearing-calculator' },
+    ],
+    reading: [
+      readingFor('did-the-error-rate-move-or-did-the-ruler'),
+      readingFor('snap-cost-shifts-sampling-noise-and-asset-tests'),
+      APS_GUIDE.snapFy2027Triage,
+    ],
   },
   {
     id: 'ai-rules',
@@ -124,9 +192,15 @@ export const CASES: CaseStudy[] = [
     ],
     outcome:
       'The tools on this site follow the same three rules. Each result cites its rule, and a tool says it can\'t tell when no rule covers the question.',
+    tools: [
+      { label: 'Benefits Letters and Plain Language Tools', href: '/tools/plain-language-public-benefits-glossary' },
+      { label: 'Rules API guide', href: '/tools/rules-api-guide' },
+    ],
     reading: [
       readingFor('where-ai-touches-a-benefits-case'),
       readingFor('missing-is-not-no'),
+      readingFor('checks-to-write-into-a-vendor-contract'),
+      APS_GUIDE.guardrails,
     ],
   },
   {
@@ -141,13 +215,25 @@ export const CASES: CaseStudy[] = [
     context: 'The people who run free tax sites know what breaks for filers, but they rarely sit where tax rules get made.',
     idea: 'Turn what free tax sites see each season into concrete asks, like a funding letter, a briefing or a committee seat, so the fixes come from the field.',
     did: [
-      'Sat in the IRS\'s monthly National Public Liaison meeting as the only nonprofit represented.',
+      'Sat in the IRS\'s monthly National Public Liaison meeting as the only nonprofit represented, and served on both IRS Direct File national stakeholder committees.',
+      'Advised the IRS as a Strategic Operating Plan Initiative 1.9 subject-matter expert and brought field input to Treasury, FDIC and CFPB.',
       'Brought together United Way, Code for America, ideas42 and others for the IRS Direct File briefing in June 2023.',
-      `Helped draft the sign-on letter asking Congress for ${claimText('career.vita-petition')} in VITA funding, and recruited organizations to sign it.`,
+      `Led the VITA Leadership Institute cohort of ${claimText('results.vli-sites')} that grew returns ${claimText('results.vli-return-growth')} (${claimText('results.vli-return-growth', 'counts')}), delivering ${claimText('results.vli-eitc')} in EITC refunds and ${claimText('results.vli-refunds')} in total refunds.`,
+      `Helped draft the sign-on letter asking Congress for ${claimText('career.vita-petition')} in VITA funding, recruited organizations to sign it, and advised Philadelphia Councilmember Rue Landau's staff on the City's 2024 tax preparer fee-disclosure bill (Bill 240087).`,
       `Joined the IRS Electronic Tax Administration Advisory Committee in ${claimText('career.etac-start')}.`,
     ],
     outcome: 'The committee\'s 2025 and 2026 reports to Congress carry our subgroup\'s work and my contributions on e-file access, identity checks and federal-state tax data.',
     source: { label: etaacSource.label, href: etaacSource.url! },
+    tools: [
+      { label: 'Free Tax Prep Navigator', href: '/tools#tool-tax-roundtable' },
+      { label: 'Nash0984/tax-roundtable-companion-site', href: 'https://github.com/Nash0984/tax-roundtable-companion-site' },
+      { label: 'Benefits by Immigration Status', href: '/tools/benefits-by-immigration-status' },
+    ],
+    reading: [
+      readingFor('electronic-tax-administration-and-fed-state-data'),
+      readingFor('taxpayer-assistance-and-service-act-for-low-income-filers'),
+      readingFor('filing-season-2027-and-td-10064'),
+    ],
   },
   {
     id: 'reentry',
@@ -168,6 +254,10 @@ export const CASES: CaseStudy[] = [
       href: 'https://mgaleg.maryland.gov/2026RS/bills/hb/hb0224f.pdf',
     },
     secondSource: { label: prisonPrepSource.label, href: prisonPrepSource.url! },
+    tools: [
+      { label: 'Tax Help and Benefits in One Visit', href: '/tools/tax-credits-and-benefits-screening' },
+    ],
+    reading: [readingFor('pre-release-tax-and-benefits-continuity')],
   },
   {
     id: 'chop',
@@ -188,6 +278,9 @@ export const CASES: CaseStudy[] = [
       label: getClaim('results.chop-return-count').sources[0].label,
       href: getClaim('results.chop-return-count').sources[0].url!,
     },
+    tools: [
+      { label: 'Tax Help and Benefits in One Visit', href: '/tools/tax-credits-and-benefits-screening' },
+    ],
   },
   {
     id: 'virtual',
@@ -209,6 +302,9 @@ export const CASES: CaseStudy[] = [
       label: 'GetYourRefund archived partner list',
       href: 'https://web.archive.org/web/20201202182908/https://www.getyourrefund.org/about-us',
     },
+    tools: [
+      { label: 'Nash0984/vita-tax-preparation', href: 'https://github.com/Nash0984/vita-tax-preparation' },
+    ],
   },
   {
     id: 'yei',
@@ -231,6 +327,9 @@ export const CASES: CaseStudy[] = [
       label: getClaim('results.yepi-refunds').sources[0].label,
       href: getClaim('results.yepi-refunds').sources[0].url!,
     },
-    reading: [APS_GUIDE.vendorQuestions],
+    tools: [
+      { label: 'Pay Raise and Benefit Change Calculator', href: '/tools/benefit-cliff-explorer' },
+    ],
+    reading: [APS_GUIDE.guardrails],
   },
 ];

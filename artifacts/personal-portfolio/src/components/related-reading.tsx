@@ -7,10 +7,20 @@ import type { Reading } from '@/data/notes';
  * One line of related reading under a Work example or a tool. My notes open on this site; the firm's guides
  * open on the Applied Policy Systems site and carry the outward arrow.
  */
-export function RelatedReading({ items, className, testId }: { items: readonly Reading[]; className?: string; testId?: string }) {
+export function RelatedReading({
+  items,
+  heading = 'Related reading',
+  className,
+  testId,
+}: {
+  items: readonly Reading[];
+  heading?: string;
+  className?: string;
+  testId?: string;
+}) {
   return (
     <p className={className} data-testid={testId}>
-      <span>Related reading</span>{' '}
+      <span>{heading}</span>{' '}
       {items.map((item, index) => (
         <Fragment key={item.href}>
           {index > 0 && ' | '}

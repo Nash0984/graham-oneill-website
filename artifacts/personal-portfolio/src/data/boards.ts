@@ -3,7 +3,7 @@ import type { Entry } from './publications.ts';
 
 /**
  * The advisory committees and boards I serve on. Dec 6, 2026: these moved from the Writing page to Resume, which
- * lists the same three in its downloads, so each appears once on the site. The Taxpayer Opportunity Network lives in
+ * lists the same five in its downloads, so each appears once on the site. The Taxpayer Opportunity Network lives in
  * the Prosperity Now role on Resume.
  */
 export const BOARDS: Entry[] = [
@@ -26,6 +26,15 @@ export const BOARDS: Entry[] = [
       label: 'Launch announcement, April 24, 2023',
       href: 'https://www.ntu.org/foundation/detail/ntuf-launches-cross-ideological-coalition-to-advise-on-irs-80-billion-budget-boost',
     },
+  },
+  {
+    title: 'Code for America, GetCTC and GetYourRefund advisory board',
+    href: 'https://www.getyourrefund.org',
+    meta: claimText('career.cfa-advisory-board', 'role'),
+  },
+  {
+    title: 'Cash Working Group',
+    meta: claimText('career.cash-working-group', 'role'),
   },
   {
     title: 'New Kensington Community Development Corporation',

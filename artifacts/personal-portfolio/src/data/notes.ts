@@ -127,6 +127,16 @@ export const NOTES = [
     summary: 'What the December 2026 tax law changes for VITA sites, Low Income Taxpayer Clinics and low-income filers, and when.',
     basedOn: { date: 'December 2026', material: 'my reading of the enacted text of H.R. 11373' },
   },
+  {
+    slug: 'shared-rules-infrastructure-and-benefits-outreach',
+    title: 'Shared Rules Infrastructure and Benefits Outreach',
+    kind: 'Essay',
+    summary: 'Five rules for pairing dated eligibility code with paid community navigators so eligible families reach and keep support.',
+    basedOn: {
+      date: 'January 2027',
+      material: 'my synthesis on rules-as-code infrastructure and community outreach across tax and benefits programs',
+    },
+  },
 ] as const satisfies readonly Note[];
 
 export type NoteSlug = (typeof NOTES)[number]['slug'];
@@ -137,11 +147,13 @@ export const RELATED_NOTES: Record<NoteSlug, readonly NoteSlug[]> = {
     'checks-to-write-into-a-vendor-contract',
     'missing-is-not-no',
     'test-cases-for-missing-wages-in-snap-and-medicaid',
+    'shared-rules-infrastructure-and-benefits-outreach',
   ],
   'missing-is-not-no': [
     'test-cases-for-missing-wages-in-snap-and-medicaid',
     'where-ai-touches-a-benefits-case',
     'medicaid-to-aca-churn-and-2027-ptc-rules',
+    'shared-rules-infrastructure-and-benefits-outreach',
   ],
   'did-the-error-rate-move-or-did-the-ruler': [
     'snap-cost-shifts-sampling-noise-and-asset-tests',
@@ -183,6 +195,7 @@ export const RELATED_NOTES: Record<NoteSlug, readonly NoteSlug[]> = {
     'did-the-error-rate-move-or-did-the-ruler',
     'checks-to-write-into-a-vendor-contract',
     'missing-is-not-no',
+    'shared-rules-infrastructure-and-benefits-outreach',
   ],
   'cross-program-screening-inside-tax-privacy-rules': [
     'pre-release-tax-and-benefits-continuity',
@@ -205,6 +218,12 @@ export const RELATED_NOTES: Record<NoteSlug, readonly NoteSlug[]> = {
     'filing-season-2027-and-td-10064',
     '2026-tax-changes-at-benefit-intake',
   ],
+  'shared-rules-infrastructure-and-benefits-outreach': [
+    'missing-is-not-no',
+    'cross-program-screening-inside-tax-privacy-rules',
+    'snap-cost-shifts-sampling-noise-and-asset-tests',
+    'international-lessons-on-benefits-ai-and-data-security',
+  ],
 };
 
 export function note(slug: NoteSlug): Note {
@@ -218,21 +237,37 @@ export const notePath = (slug: NoteSlug) => `/notes/${slug}` as const;
 /** The firm's guides on the Applied Policy Systems site that these pages and Tools link to. */
 const APS_GUIDES = 'https://appliedpolicysystems.com/guides';
 export const APS_GUIDE = {
-  guardrails: { label: 'Guardrails for AI in SNAP and Medicaid Eligibility', href: `${APS_GUIDES}/guardrails-that-protect-access` },
-  accessMetrics: { label: 'Access Measures for AI Tools in Benefits Programs', href: `${APS_GUIDES}/access-metrics-for-ai-tools` },
-  vendorQuestions: { label: 'Questions for AI Vendors in SNAP and Medicaid', href: `${APS_GUIDES}/questions-to-ask-an-ai-vendor` },
-  verifyFromData: { label: 'Verification Requirements in SNAP and Medicaid', href: `${APS_GUIDES}/verify-what-the-rules-require` },
-  prworaReadiness: {
-    label: 'Agency Readiness for the PRWORA Refundable Credit Rule',
-    href: `${APS_GUIDES}/prwora-final-rule-operational-readiness`,
+  guardrails: {
+    label: 'AI Guardrails, Access Measures, and Contracts',
+    href: `${APS_GUIDES}/guardrails-that-protect-access`,
+  },
+  vendorContractChecks: {
+    label: 'Vendor Contract Checks for SNAP and Medicaid Systems',
+    href: `${APS_GUIDES}/checks-to-write-into-a-vendor-contract`,
   },
   recipientSecurity: {
     label: 'Recipient-Side Security, Vendor Continuity, and Fair AI: Checkable Requirements for State Benefits Systems',
     href: `${APS_GUIDES}/recipient-security-vendor-continuity-and-fair-ai`,
   },
-  stateAccessOptions: {
-    label: 'Jurisdiction Options in Public Benefits Programs',
-    href: `${APS_GUIDES}/state-access-options`,
+  missingWagesTests: {
+    label: 'Test Cases for Missing Wages in SNAP and Medicaid',
+    href: `${APS_GUIDES}/sample-test-cases-for-missing-wages`,
+  },
+  verifyFromData: {
+    label: 'Verification Requirements in SNAP and Medicaid',
+    href: `${APS_GUIDES}/verify-what-the-rules-require`,
+  },
+  prworaReadiness: {
+    label: 'Agency Readiness for the PRWORA Refundable Credit Rule',
+    href: `${APS_GUIDES}/prwora-final-rule-operational-readiness`,
+  },
+  medicaidCommunityEngagement: {
+    label: 'Agency Readiness for Medicaid Community Engagement Rules',
+    href: `${APS_GUIDES}/medicaid-community-engagement-operational-readiness`,
+  },
+  snapFy2027Triage: {
+    label: 'SNAP FY 2027 Triage: Lowering Error Rates Under a 75 Percent Admin Share',
+    href: `${APS_GUIDES}/snap-fy2027-admin-match-and-error-rate-triage`,
   },
 } as const;
 
