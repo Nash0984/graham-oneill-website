@@ -28,6 +28,15 @@ export const BOARDS: Entry[] = [
     },
   },
   {
+    title: 'Code for America, GetCTC and GetYourRefund advisory board',
+    href: 'https://www.getyourrefund.org',
+    meta: claimText('career.cfa-advisory-board', 'role'),
+  },
+  {
+    title: 'Cash Working Group',
+    meta: claimText('career.cash-working-group', 'role'),
+  },
+  {
     title: 'New Kensington Community Development Corporation',
     href: 'https://generocity.org/philly/2017/07/14/power-moves-stacy-holland-lenfest-foundation',
     meta: claimText('career.nkcdc-board', 'role'),

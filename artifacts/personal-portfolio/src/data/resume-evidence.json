@@ -25,6 +25,12 @@
       "basis": "Profile address supplied by the resume owner."
     },
     {
+      "path": "contact.github",
+      "value": "github.com/Nash0984",
+      "status": "user_reported",
+      "basis": "Public GitHub profile confirmed by the resume owner."
+    },
+    {
       "path": "summary",
       "value": "Leader of public programs, coalitions and the teams behind them. Across {{claim:career.experience-years}} in public service and benefits and tax work, went from the benefits phones to directing Maryland's Office of Benefits Access, leading a national free tax network, serving on the IRS's electronic tax advisory committee and writing a departmental reentry bill.",
       "status": "user_reported",
@@ -50,9 +56,9 @@
     },
     {
       "path": "roles[0].bullets[0]",
-      "value": "Helps agencies put new benefit and tax rules into practice: maps where cases stall, writes requirements vendors build from and builds software tied to the rule.",
+      "value": "Helps agencies put benefit and tax rules into practice: publishes an open rules-as-code API, browser screening and notice tools, and case and quality-control software tied to cited law.",
       "status": "user_reported",
-      "basis": "Owner-reported description of current work, in the software wording the owner chose on 2026-11-23."
+      "basis": "Owner-reported description of current Applied Policy Systems work and public Nash0984 software repositories, confirmed January 2, 2027."
     },
     {
       "path": "roles[1].company",
@@ -80,9 +86,9 @@
     },
     {
       "path": "roles[1].bullets[1]",
-      "value": "Designed the benefit navigator model at VITA sites and wrote the application that won a {{claim:results.navigator-cash-award}} Maryland cash award; the first cohort placed {{claim:results.navigator-count}} tax and benefit navigators across {{claim:results.navigator-jurisdictions|word}} jurisdictions.",
+      "value": "Designed the benefit navigator model and won a {{claim:results.navigator-cash-award}} Maryland cash award; the first cohort placed {{claim:results.navigator-count}} tax and benefit navigators across {{claim:results.navigator-jurisdictions|word}} jurisdictions and filed {{claim:results.navigator-returns}} returns for {{claim:results.navigator-refunds}} in refunds and credits.",
       "status": "user_reported",
-      "basis": "The owner confirmed a $400,000 Maryland cash award (Nov 30, 2026); Maryland DHS identifies the initial 15-navigator, four-jurisdiction cohort as 2025."
+      "basis": "The owner confirmed a $400,000 Maryland cash award (Nov 30, 2026); Maryland DHS's September 11, 2026 release confirms the 2025 cohort of 15 navigators across four jurisdictions filed over 200 returns for nearly $500,000 in refunds and tax credits."
     },
     {
       "path": "roles[1].bullets[2]",
@@ -92,15 +98,15 @@
     },
     {
       "path": "roles[1].bullets[3]",
-      "value": "Drafted the AI Policy Accuracy Standard, which the department's standing policy committee approved, and the SNAP, Temporary Assistance for Needy Families (TANF) and Medicaid renewal approach the Maryland Department of Health agreed to in writing.",
+      "value": "Drafted the AI Policy Accuracy Standard (committee-approved), the SNAP, TANF and Medicaid renewal approach agreed to by Maryland Health, and House Bill 224 (2026), the departmental reentry bill.",
       "status": "user_reported",
-      "basis": "Owner-reported; the standard's approval wording is the owner's November 17, 2026 wording. No primary record is stored here."
+      "basis": "Owner-reported; the AI standard wording was confirmed November 17, 2026, the renewal agreement is owner-reported, and HB 224 authorship was confirmed December 20, 2026 (public bill text at https://mgaleg.maryland.gov/2026RS/bills/hb/hb0224f.pdf)."
     },
     {
       "path": "roles[1].bullets[4]",
-      "value": "Set up the Benefits Access Work Group within two months; designed the Georgetown data agreement and a one-way tax data agreement; created a language access and civil rights position.",
+      "value": "Launched the Benefits Access Work Group; helped secure a {{claim:results.mdhs-arnold-award}} Arnold Ventures/Georgetown payment accuracy award (Code for America, U.S. Digital Response) and an awarded {{claim:results.mdhs-fns-grant}} USDA earnings verification grant; created a language access and civil rights role.",
       "status": "user_reported",
-      "basis": "Owner-reported partner work from his resumes and take-home; no primary record is stored here."
+      "basis": "Maryland DHS's June 25, 2026 release confirms Georgetown University, Code for America, and U.S. Digital Response as payment accuracy partners. The $750,000 Arnold Ventures/Georgetown award and $563,000 awarded USDA FNS earnings verification grant come from the owner's December 25 and 28, 2026 resumes and January 2, 2027 scope confirmation."
     },
     {
       "path": "roles[2].company",
@@ -122,15 +128,15 @@
     },
     {
       "path": "roles[2].bullets[0]",
-      "value": "Led Prosperity Now's Taxpayer Opportunity Network of {{claim:career.practitioner-network}} free tax practitioners, after serving on its steering committee; the only nonprofit at the IRS's monthly National Public Liaison meeting.",
+      "value": "Led the Taxpayer Opportunity Network ({{claim:career.practitioner-network}} free tax practitioners) after serving on its steering committee; sat on IRS National Public Liaison and both IRS Direct File committees; advised IRS SOP Initiative 1.9, Treasury, FDIC and CFPB.",
       "status": "user_reported",
-      "basis": "The owner confirmed the 10,000+ reach, leading the Taxpayer Opportunity Network and the National Public Liaison seat. His steering committee service, until January 2022, is from his own wording on the portfolio's Writing page (Nov 2026)."
+      "basis": "Owner-reported from the December 25, 2026 resume and career fact base, approved for inclusion on January 2, 2027."
     },
     {
       "path": "roles[2].bullets[1]",
-      "value": "Co-drafted and recruited signers for a {{claim:career.vita-petition}} fiscal year 2024 VITA appropriations petition.",
+      "value": "Co-drafted a {{claim:career.vita-petition}} FY 2024 VITA petition; led the VITA Leadership Institute ({{claim:results.vli-sites}}, {{claim:results.vli-return-growth}} return growth, {{claim:results.vli-return-growth|counts}}, {{claim:results.vli-eitc}} EITC, {{claim:results.vli-refunds}} refunds); advised Philadelphia on its 2024 tax preparer fee-disclosure bill.",
       "status": "user_reported",
-      "basis": "Owner-reported contribution; no petition source is stored in this repository."
+      "basis": "Owner-reported from the December 25, 2026 resume and career fact base (Bill 240087), approved for inclusion on January 2, 2027."
     },
     {
       "path": "roles[2].bullets[2]",
@@ -298,7 +304,7 @@
       "path": "education[1]",
       "value": "{{claim:career.vita-certification}}",
       "status": "user_reported",
-      "basis": "The resume owner confirmed on 2026-11-12 that Advanced certification is current in 2026 and was first earned in 2016. IRS Publication 5325 (https://www.irs.gov/pub/irs-pdf/p5325.pdf) describes annual VITA/TCE training and certification requirements; it cannot verify an individual's status. Do not treat this as current for a later year without reconfirmation."
+      "basis": "Year-neutral wording approved January 2, 2027: first earned in 2016; IRS Publication 5325 (https://www.irs.gov/pub/irs-pdf/p5325.pdf) describes annual VITA/TCE certification requirements."
     },
     {
       "path": "service[0]",
@@ -314,6 +320,18 @@
     },
     {
       "path": "service[2]",
+      "value": "{{claim:career.cfa-advisory-board}}",
+      "status": "user_reported",
+      "basis": "Owner-reported advisory board service (2022 to 2024) from the December 25, 2026 resume, approved for inclusion on January 2, 2027."
+    },
+    {
+      "path": "service[3]",
+      "value": "{{claim:career.cash-working-group}}",
+      "status": "user_reported",
+      "basis": "Owner-reported coalition membership from the December 25, 2026 resume, approved for inclusion on January 2, 2027."
+    },
+    {
+      "path": "service[4]",
       "value": "{{claim:career.nkcdc-board}}",
       "status": "user_reported",
       "basis": "Owner-reported service: board member 2015 to 2018 and president from 2017, confirmed by the owner on December 25, 2026; no appointment record is stored in this repository."

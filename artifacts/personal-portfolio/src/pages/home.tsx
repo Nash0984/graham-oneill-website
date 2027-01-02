@@ -64,7 +64,7 @@ export default function Home() {
       <section className="band" aria-labelledby="featured-title">
         <div className="section-head">
           <h2 id="featured-title">Selected work</h2>
-          <Link className="section-more" href="/work" data-testid="link-home-work">All 10 examples</Link>
+          <Link className="section-more" href="/work" data-testid="link-home-work">All {CASES.length} examples</Link>
         </div>
         <ul className="stats stats-three">
           {featured.map((c) => (
@@ -100,8 +100,8 @@ export default function Home() {
               <p>Match card codes to 19 federal programs under current law.</p>
             </li>
             <li>
-              <h3><Link href="/tools/medical-exemption-form-checker">Medical Exemption Form Checker</Link></h3>
-              <p>Check SNAP or Medicaid exemption forms against federal rules.</p>
+              <h3><Link href="/tools/medicaid-timeline">2027 Medicaid Rule Timeline Checker</Link></h3>
+              <p>Track when 2027 Medicaid work rules, renewals and deadlines take effect.</p>
             </li>
             <li>
               <h3><Link href="/tools/plain-language-public-benefits-glossary">Benefits Letters and Plain Language Tools</Link></h3>
@@ -118,16 +118,16 @@ export default function Home() {
           <p className="home-col-intro">Reports, talks and field notes on how rules, notices and software decide who keeps support.</p>
           <ul className="editorial-list">
             <li>
-              <h3><Link href="/notes/missing-is-not-no">Treatment of Missing Data in Medicaid and SNAP Eligibility</Link></h3>
-              <p>Why a blank record is not a denial, and the rule I build by.</p>
+              <h3><Link href="/notes/shared-rules-infrastructure-and-benefits-outreach">Shared Rules Infrastructure and Benefits Outreach</Link></h3>
+              <p>Five rules for pairing dated eligibility code with paid community navigators.</p>
             </li>
             <li>
-              <h3><Link href="/notes/did-the-error-rate-move-or-did-the-ruler">Comparing SNAP Payment Error Rates Across Years</Link></h3>
-              <p>Why annual error rates mislead, and what to track week to week.</p>
+              <h3><Link href="/notes/filing-season-2027-and-td-10064">Immigration Status and Tax Credit Refunds in 2027</Link></h3>
+              <p>Who can lose refundable credits under Treasury's December 2026 rule.</p>
             </li>
             <li>
-              <h3><Link href="/notes/cross-program-screening-inside-tax-privacy-rules">Cross-Program Screening Inside Tax Privacy Rules</Link></h3>
-              <p>How federal tax privacy shapes cross-enrollment and handoffs.</p>
+              <h3><Link href="/notes/snap-cost-shifts-sampling-noise-and-asset-tests">SNAP Cost Shifts, Sampling Noise and Asset Tests</Link></h3>
+              <p>How new federal cost shifts, sampling error and asset limits affect agencies.</p>
             </li>
             <li>
               <h3><Link href="/publications#published">Electronic Tax Administration Advisory Committee report</Link></h3>

@@ -93,7 +93,7 @@ test('public VITA references distinguish an acknowledgment from webinar hosting'
 
 test('the portfolio page list preserves distinct metadata descriptions', () => {
   const descriptions = Object.values(PORTFOLIO_METADATA.pages).map(({ description }) => description);
-  assert.deepEqual(descriptions, ['home', 'work', 'tools', 'taxCreditsAndBenefitsScreening', 'benefitsByImmigrationStatus', 'medicalExemptionFormChecker', 'plainLanguagePublicBenefitsGlossary', 'benefitCliffExplorer', 'denialCureAndHearing', 'crossEnrollmentPathwayPlanner', 'medicaidTimeline', 'sourceChanges', 'rulesApiGuide', 'whereAiTouchesABenefitsCase', 'missingIsNotNo', 'didTheErrorRateMove', 'filingSeason2027AndTd10064', 'preReleaseTaxAndBenefitsContinuity', 'electronicTaxAdministrationAndFedStateData', 'checksToWriteIntoAVendorContract', 'testCasesForMissingWages', 'internationalLessons', 'snapCostShifts', 'crossProgramScreeningWall', 'taxChangesAtIntake', 'medicaidToAcaChurn', 'tasActLowIncome', 'publications', 'resume', 'contact', 'accessibility', 'privacy'].map((page) => META[page].description));
+  assert.deepEqual(descriptions, ['home', 'work', 'tools', 'taxCreditsAndBenefitsScreening', 'benefitsByImmigrationStatus', 'medicalExemptionFormChecker', 'plainLanguagePublicBenefitsGlossary', 'benefitCliffExplorer', 'denialCureAndHearing', 'crossEnrollmentPathwayPlanner', 'medicaidTimeline', 'sourceChanges', 'rulesApiGuide', 'whereAiTouchesABenefitsCase', 'missingIsNotNo', 'didTheErrorRateMove', 'filingSeason2027AndTd10064', 'preReleaseTaxAndBenefitsContinuity', 'electronicTaxAdministrationAndFedStateData', 'checksToWriteIntoAVendorContract', 'testCasesForMissingWages', 'internationalLessons', 'snapCostShifts', 'crossProgramScreeningWall', 'taxChangesAtIntake', 'medicaidToAcaChurn', 'tasActLowIncome', 'sharedRulesAndOutreach', 'publications', 'resume', 'contact', 'accessibility', 'privacy'].map((page) => META[page].description));
   assert.equal(PORTFOLIO_METADATA.notFound.description, META.notFound.description);
 });
 
@@ -136,6 +136,7 @@ test('portfolio source spells Resume without accent marks', () => {
 
 test('Work lists the case studies most recent first as one plain list', () => {
   assert.deepEqual(CASES.map(({ id }) => id), [
+    'rules-and-tools',
     'tax-and-benefits',
     'sunbucks',
     'renewals',

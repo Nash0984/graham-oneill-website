@@ -52,6 +52,7 @@ export function CaseCard({ c, index }: { c: CaseStudy; index: number }) {
                     )}
                   </p>
                 )}
+                {c.tools && <RelatedReading heading="Related tools" items={c.tools} className="case-reading" testId={`tools-${c.id}`} />}
                 {c.reading && <RelatedReading items={c.reading} className="case-reading" testId={`reading-${c.id}`} />}
               </div>
             </details>

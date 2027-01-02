@@ -168,9 +168,9 @@ test('video walkthrough captions pass resident plain-language checks', () => {
   }
 });
 
-test('all 14 notes have zero hard plain-language findings and stay within readability targets', () => {
+test('all 15 notes have zero hard plain-language findings and stay within readability targets', () => {
   const noteFiles = NOTES.map((n) => `${n.slug}.tsx`).sort();
-  assert.equal(noteFiles.length, 14, 'expected 14 notes in NOTES');
+  assert.equal(noteFiles.length, 15, 'expected 15 notes in NOTES');
 
   const targets = {
     'snap-cost-shifts-sampling-noise-and-asset-tests.tsx': { maxFk: 8.0, maxAvgWords: 18 },
@@ -178,6 +178,7 @@ test('all 14 notes have zero hard plain-language findings and stay within readab
     '2026-tax-changes-at-benefit-intake.tsx': { maxFk: 9.0, maxAvgWords: 18 },
     'medicaid-to-aca-churn-and-2027-ptc-rules.tsx': { maxFk: 9.0, maxAvgWords: 18 },
     'taxpayer-assistance-and-service-act-for-low-income-filers.tsx': { maxFk: 9.0, maxAvgWords: 18 },
+    'shared-rules-infrastructure-and-benefits-outreach.tsx': { maxFk: 9.0, maxAvgWords: 18 },
   };
 
   const problems = [];

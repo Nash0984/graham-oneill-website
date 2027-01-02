@@ -8,7 +8,7 @@ import { writeResumeEvidenceReport } from "./resume-evidence-report.mjs";
 
 const PAGE_W = 612;
 const PAGE_H = 792;
-const MARGIN = 34;
+const MARGIN = 28;
 const CONTENT_W = PAGE_W - MARGIN * 2;
 const TARGET_Y = PAGE_H - MARGIN;
 
@@ -31,7 +31,7 @@ interface ResumeSpacing {
 interface ResumeData {
   name: string;
   headline: string;
-  contact: { email: string; linkedin: string };
+  contact: { email: string; linkedin: string; github: string };
   summary: string;
   roles: ResumeRole[];
   skills: string[];
@@ -109,10 +109,10 @@ function renderPdf(
   let y = MARGIN;
 
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(22);
+  doc.setFontSize(20);
   doc.setTextColor(35, 37, 34);
-  doc.text(data.name, MARGIN, y + 20);
-  y += 32;
+  doc.text(data.name, MARGIN, y + 18);
+  y += 26;
 
   y = writeWrapped(
     doc,
@@ -124,7 +124,7 @@ function renderPdf(
     spacing.lineHeight,
     "bold",
   );
-  const contact = `${data.contact.email}  |  ${data.contact.linkedin}`;
+  const contact = `${data.contact.email}  |  ${data.contact.linkedin}  |  ${data.contact.github}`;
   y = writeWrapped(doc, contact, MARGIN, y, CONTENT_W, 8.2, 9.5);
   y += 2;
 
@@ -199,6 +199,7 @@ function renderPdf(
 
   y += spacing.sectionGap;
   y = sectionHeading(doc, "Education and certification", y);
+  const metaListSize = Math.max(7.8, Math.min(8.4, spacing.bodyFontSize));
   for (const item of data.education) {
     y = writeWrapped(
       doc,
@@ -206,7 +207,7 @@ function renderPdf(
       MARGIN,
       y,
       CONTENT_W,
-      8.4,
+      metaListSize,
       spacing.lineHeight - 0.2,
     );
   }
@@ -221,7 +222,7 @@ function renderPdf(
       MARGIN,
       y,
       CONTENT_W,
-      8.4,
+      metaListSize,
       spacing.lineHeight - 0.2,
     );
   }
@@ -231,6 +232,7 @@ function renderPdf(
 
 function makeDocx(data: Omit<ResumeData, "spacing">, spacing: ResumeSpacing) {
   const bodySize = ptToHalfPt(spacing.bodyFontSize);
+  const metaListSize = ptToHalfPt(Math.max(7.8, Math.min(8.4, spacing.bodyFontSize)));
   const lineSpacing = ptToTwip(spacing.lineHeight);
   const after = (points: number) => ptToTwip(points);
   const text = (value: string, options: { bold?: boolean; italic?: boolean; size?: number; color?: string } = {}) =>
@@ -262,7 +264,7 @@ function makeDocx(data: Omit<ResumeData, "spacing">, spacing: ResumeSpacing) {
     });
 
   const children: Paragraph[] = [
-    para([text(data.name, { bold: true, size: ptToHalfPt(21) })], {
+    para([text(data.name, { bold: true, size: ptToHalfPt(20) })], {
       after: 1,
       alignment: AlignmentType.CENTER,
     }),
@@ -271,7 +273,7 @@ function makeDocx(data: Omit<ResumeData, "spacing">, spacing: ResumeSpacing) {
       alignment: AlignmentType.CENTER,
     }),
     para(
-      [text(`${data.contact.email}  |  ${data.contact.linkedin}`, { size: ptToHalfPt(8.2) })],
+      [text(`${data.contact.email}  |  ${data.contact.linkedin}  |  ${data.contact.github}`, { size: ptToHalfPt(8.2) })],
       { after: 6, alignment: AlignmentType.CENTER },
     ),
     heading("Profile"),
@@ -310,11 +312,11 @@ function makeDocx(data: Omit<ResumeData, "spacing">, spacing: ResumeSpacing) {
   }
   children.push(heading("Education and certification"));
   for (const item of data.education) {
-    children.push(para([text(item, { size: ptToHalfPt(8.4) })], { after: 1 }));
+    children.push(para([text(item, { size: metaListSize })], { after: 1 }));
   }
   children.push(heading("Boards and committees"));
   for (const item of data.service) {
-    children.push(para([text(item, { size: ptToHalfPt(8.4) })], { after: 1 }));
+    children.push(para([text(item, { size: metaListSize })], { after: 1 }));
   }
 
   return new Document({
@@ -357,7 +359,7 @@ async function main() {
   let pdf = new jsPDF({ unit: "pt", format: "letter" });
   let finalY = renderPdf(pdf, data, spacing);
 
-  while (finalY > TARGET_Y && spacing.bodyFontSize > 8.2) {
+  while (finalY > TARGET_Y && spacing.bodyFontSize > 7.6) {
     spacing = {
       ...spacing,
       bodyFontSize: spacing.bodyFontSize - 0.2,

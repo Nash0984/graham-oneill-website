@@ -19,6 +19,6 @@ export const HOW_I_LEAD = [
   },
   {
     title: 'Writing the rules',
-    body: 'Wrote Maryland\'s reentry bill for pre-release SNAP and Medicaid, and its AI Policy Accuracy Standard so rules hold before anyone writes code.',
+    body: 'Wrote Maryland\'s reentry bill for pre-release SNAP and Medicaid, drafted its AI Policy Accuracy Standard, and turn cited program rules into open eligibility tools.',
   },
 ];
