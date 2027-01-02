@@ -16,7 +16,7 @@ test('7-item adverse-action checklist toggles via checkbox and ?caper=1 deep lin
   page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()); });
   try {
     await page.goto(`${site.baseURL}/tools/plain-language-public-benefits-glossary?view=check&caper=1`);
-    await page.getByRole('heading', { level: 1, name: 'Plain Language Benefits Glossary' }).waitFor();
+    await page.getByRole('heading', { level: 1, name: 'Benefits Letters and Plain Language Tools' }).waitFor();
     assert.equal(await page.getByTestId('checkbox-adverse-action').isChecked(), true);
     await page.getByTestId('section-adverse-action-checklist').waitFor();
 
@@ -44,7 +44,7 @@ test('decode tab explains SNAP EN, PR PAN ES, and jumps from IRS CP75 to cure ta
   page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()); });
   try {
     await page.goto(`${site.baseURL}/tools/plain-language-public-benefits-glossary?view=decode`);
-    await page.getByRole('heading', { level: 1, name: 'Plain Language Benefits Glossary' }).waitFor();
+    await page.getByRole('heading', { level: 1, name: 'Benefits Letters and Plain Language Tools' }).waitFor();
     assert.equal(await page.getByTestId('tab-decode').getAttribute('aria-selected'), 'true');
 
     await page.getByTestId('button-decode-sample-snapEn').click();
@@ -77,7 +77,7 @@ test('Spanish page toggle (?lang=es) localizes UI, keeps fallback badge, and car
   page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()); });
   try {
     await page.goto(`${site.baseURL}/tools/plain-language-public-benefits-glossary?lang=es`);
-    await page.getByRole('heading', { level: 1, name: 'Glosario de beneficios en lenguaje claro' }).waitFor();
+    await page.getByRole('heading', { level: 1, name: 'Cartas de beneficios y herramientas en lenguaje claro' }).waitFor();
     assert.equal(await page.getByTestId('button-lang-es').getAttribute('aria-pressed'), 'true');
     assert.equal(await page.getByTestId('tab-decode').textContent(), 'Entender una carta');
 
@@ -121,7 +121,7 @@ test('all five glossary tabs have no horizontal overflow across 320, 390, 768, a
       await page.setViewportSize({ width, height: 900 });
       for (const view of views) {
         await page.goto(`${site.baseURL}/tools/plain-language-public-benefits-glossary${view === 'lookup' ? '' : `?view=${view}`}`);
-        await page.getByRole('heading', { level: 1, name: 'Plain Language Benefits Glossary' }).waitFor();
+        await page.getByRole('heading', { level: 1, name: 'Benefits Letters and Plain Language Tools' }).waitFor();
         if (view === 'decode') await page.getByTestId('panel-decode').waitFor();
         if (view === 'cure') await page.getByTestId('panel-cure-builder').waitFor();
         if (view === 'text') await page.getByTestId('input-text-message').waitFor();

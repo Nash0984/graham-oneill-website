@@ -32,7 +32,6 @@ export default function TaxpayerAssistanceAndServiceAct() {
       reading={[
         readingFor('electronic-tax-administration-and-fed-state-data'),
         readingFor('filing-season-2027-and-td-10064'),
-        readingFor('ai-oversight-and-review-capacity-in-tax-filing'),
         readingFor('2026-tax-changes-at-benefit-intake'),
       ]}
     >

@@ -4,17 +4,20 @@
  */
 export const RULES_API = {
   origin: 'https://rules.appliedpolicysystems.com',
-  checkedOn: { iso: '2026-12-30', words: 'December 30, 2026' },
-  release: '1826d6a01d961bcfd7597fb4cd83c33ccb74c6fb',
-  rules: '7,746',
+  repoUrl: 'https://github.com/Nash0984/rules-jawn',
+  version: '1.2.0',
+  checkedOn: { iso: '2027-01-01', words: 'January 1, 2027' },
+  release: 'c11c49ca5a0b1c4fec2210df5255674b7296d47b',
+  rules: '7,781',
   jurisdictions: 61,
-  /** Pairs of a program and a jurisdiction that GET /v1/decisions marks "partial"; no pair is marked complete. */
-  programResults: 52,
+  /** Pairs of a program and a jurisdiction that GET /v1/decisions marks "partial", plus those marked "complete_for_scope". */
+  programResults: 256,
+  completeResults: 5,
   /** Rules whose record links to at least one source, and rules that hold a quote from one. */
-  rulesWithSourceLink: '7,249',
-  rulesWithQuote: '6,920',
+  rulesWithSourceLink: '7,372',
+  rulesWithQuote: '6,955',
   /** Rules whose active versions have all ended before `checkedOn`, such as a past year's income limit. Retired rules are not counted. */
-  rulesEnded: '930',
+  rulesEnded: '1,024',
 } as const;
 
 export const EXPLAIN_PATH = '/v1/rules/snap.exp.entitled/explain?on=2027-02-01';

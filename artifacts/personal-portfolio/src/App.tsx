@@ -49,7 +49,6 @@ const AccessibilityStatement = lazyPage(() => import('@/pages/accessibility-stat
 const PrivacyStatement = lazyPage(() => import('@/pages/privacy-statement'));
 // Each note loads in its own small chunk.
 const WhereAiTouchesABenefitsCase = lazyPage(() => import('@/pages/notes/where-ai-touches-a-benefits-case'));
-const FiveQuestionsBeforeAnAiTool = lazyPage(() => import('@/pages/notes/five-questions-before-an-ai-tool-touches-a-benefits-case'));
 const MissingIsNotNo = lazyPage(() => import('@/pages/notes/missing-is-not-no'));
 const DidTheErrorRateMove = lazyPage(() => import('@/pages/notes/did-the-error-rate-move-or-did-the-ruler'));
 const FilingSeason2027AndTd10064 = lazyPage(() => import('@/pages/notes/filing-season-2027-and-td-10064'));
@@ -58,12 +57,8 @@ const ChecksToWriteIntoAVendorContract = lazyPage(() => import('@/pages/notes/ch
 const TestCasesForMissingWages = lazyPage(() => import('@/pages/notes/test-cases-for-missing-wages-in-snap-and-medicaid'));
 const InternationalLessons = lazyPage(() => import('@/pages/notes/international-lessons-on-benefits-ai-and-data-security'));
 const ElectronicTaxAdministrationAndFedStateData = lazyPage(() => import('@/pages/notes/electronic-tax-administration-and-fed-state-data'));
-const AiOversightAndReviewCapacityInTaxFiling = lazyPage(() => import('@/pages/notes/ai-oversight-and-review-capacity-in-tax-filing'));
 const SnapCostShiftsSamplingNoiseAndAssetTests = lazyPage(() => import('@/pages/notes/snap-cost-shifts-sampling-noise-and-asset-tests'));
-const SnapPaperworkAndFairHearingRights = lazyPage(() => import('@/pages/notes/snap-paperwork-and-fair-hearing-rights'));
 const CrossProgramScreeningInsideTaxPrivacyRules = lazyPage(() => import('@/pages/notes/cross-program-screening-inside-tax-privacy-rules'));
-const ScreenInsideTheWallConsentAtTheHandoff = lazyPage(() => import('@/pages/notes/screen-inside-the-wall-consent-at-the-handoff'));
-const WhenABenefitsSystemGoesDown = lazyPage(() => import('@/pages/notes/when-a-benefits-system-goes-down'));
 const TaxChangesAtBenefitIntake = lazyPage(() => import('@/pages/notes/2026-tax-changes-at-benefit-intake'));
 const MedicaidToAcaChurn = lazyPage(() => import('@/pages/notes/medicaid-to-aca-churn-and-2027-ptc-rules'));
 const TaxpayerAssistanceAndServiceAct = lazyPage(() => import('@/pages/notes/taxpayer-assistance-and-service-act-for-low-income-filers'));
@@ -82,10 +77,40 @@ const OLD_ADDRESSES = [
   ['/notes/', '/publications#notes'],
   ['/tools/look-up-benefits-by-immigration-status', '/tools/benefits-by-immigration-status'],
   ['/tools/look-up-benefits-by-immigration-status/', '/tools/benefits-by-immigration-status'],
-  ['/notes/ai-oversight-and-shared-infrastructure-in-tax-filing', '/notes/ai-oversight-and-review-capacity-in-tax-filing'],
-  ['/notes/ai-oversight-and-shared-infrastructure-in-tax-filing/', '/notes/ai-oversight-and-review-capacity-in-tax-filing'],
-  ['/notes/snap-paperwork-error-rates-and-fair-hearing-rights', '/notes/snap-paperwork-and-fair-hearing-rights'],
-  ['/notes/snap-paperwork-error-rates-and-fair-hearing-rights/', '/notes/snap-paperwork-and-fair-hearing-rights'],
+  ['/notes/ai-oversight-and-shared-infrastructure-in-tax-filing', '/notes/electronic-tax-administration-and-fed-state-data'],
+  ['/notes/ai-oversight-and-shared-infrastructure-in-tax-filing/', '/notes/electronic-tax-administration-and-fed-state-data'],
+  ['/notes/snap-paperwork-error-rates-and-fair-hearing-rights', '/tools/denial-cure-and-fair-hearing-calculator'],
+  ['/notes/snap-paperwork-error-rates-and-fair-hearing-rights/', '/tools/denial-cure-and-fair-hearing-calculator'],
+  ['/notes/five-questions-before-an-ai-tool-touches-a-benefits-case', '/notes/where-ai-touches-a-benefits-case'],
+  ['/notes/five-questions-before-an-ai-tool-touches-a-benefits-case/', '/notes/where-ai-touches-a-benefits-case'],
+  ['/writing/five-questions-before-an-ai-tool-touches-a-benefits-case', '/notes/where-ai-touches-a-benefits-case'],
+  ['/writing/five-questions-before-an-ai-tool-touches-a-benefits-case/', '/notes/where-ai-touches-a-benefits-case'],
+  ['/articles/five-questions-before-an-ai-tool-touches-a-benefits-case', '/notes/where-ai-touches-a-benefits-case'],
+  ['/articles/five-questions-before-an-ai-tool-touches-a-benefits-case/', '/notes/where-ai-touches-a-benefits-case'],
+  ['/notes/ai-oversight-and-review-capacity-in-tax-filing', '/notes/electronic-tax-administration-and-fed-state-data'],
+  ['/notes/ai-oversight-and-review-capacity-in-tax-filing/', '/notes/electronic-tax-administration-and-fed-state-data'],
+  ['/writing/ai-oversight-and-review-capacity-in-tax-filing', '/notes/electronic-tax-administration-and-fed-state-data'],
+  ['/writing/ai-oversight-and-review-capacity-in-tax-filing/', '/notes/electronic-tax-administration-and-fed-state-data'],
+  ['/articles/ai-oversight-and-review-capacity-in-tax-filing', '/notes/electronic-tax-administration-and-fed-state-data'],
+  ['/articles/ai-oversight-and-review-capacity-in-tax-filing/', '/notes/electronic-tax-administration-and-fed-state-data'],
+  ['/notes/snap-paperwork-and-fair-hearing-rights', '/tools/denial-cure-and-fair-hearing-calculator'],
+  ['/notes/snap-paperwork-and-fair-hearing-rights/', '/tools/denial-cure-and-fair-hearing-calculator'],
+  ['/writing/snap-paperwork-and-fair-hearing-rights', '/tools/denial-cure-and-fair-hearing-calculator'],
+  ['/writing/snap-paperwork-and-fair-hearing-rights/', '/tools/denial-cure-and-fair-hearing-calculator'],
+  ['/articles/snap-paperwork-and-fair-hearing-rights', '/tools/denial-cure-and-fair-hearing-calculator'],
+  ['/articles/snap-paperwork-and-fair-hearing-rights/', '/tools/denial-cure-and-fair-hearing-calculator'],
+  ['/notes/screen-inside-the-wall-consent-at-the-handoff', '/notes/cross-program-screening-inside-tax-privacy-rules'],
+  ['/notes/screen-inside-the-wall-consent-at-the-handoff/', '/notes/cross-program-screening-inside-tax-privacy-rules'],
+  ['/writing/screen-inside-the-wall-consent-at-the-handoff', '/notes/cross-program-screening-inside-tax-privacy-rules'],
+  ['/writing/screen-inside-the-wall-consent-at-the-handoff/', '/notes/cross-program-screening-inside-tax-privacy-rules'],
+  ['/articles/screen-inside-the-wall-consent-at-the-handoff', '/notes/cross-program-screening-inside-tax-privacy-rules'],
+  ['/articles/screen-inside-the-wall-consent-at-the-handoff/', '/notes/cross-program-screening-inside-tax-privacy-rules'],
+  ['/notes/when-a-benefits-system-goes-down', '/notes/international-lessons-on-benefits-ai-and-data-security'],
+  ['/notes/when-a-benefits-system-goes-down/', '/notes/international-lessons-on-benefits-ai-and-data-security'],
+  ['/writing/when-a-benefits-system-goes-down', '/notes/international-lessons-on-benefits-ai-and-data-security'],
+  ['/writing/when-a-benefits-system-goes-down/', '/notes/international-lessons-on-benefits-ai-and-data-security'],
+  ['/articles/when-a-benefits-system-goes-down', '/notes/international-lessons-on-benefits-ai-and-data-security'],
+  ['/articles/when-a-benefits-system-goes-down/', '/notes/international-lessons-on-benefits-ai-and-data-security'],
 ] as const;
 
 /** An old /articles or /writing address for a note leads to the note's own page. */
@@ -108,7 +133,6 @@ const pages: Record<PublicPath, PreloadablePage> = {
   '/tools/source-changes': SourceChanges,
   '/tools/rules-api-guide': RulesApiGuide,
   '/notes/where-ai-touches-a-benefits-case': WhereAiTouchesABenefitsCase,
-  '/notes/five-questions-before-an-ai-tool-touches-a-benefits-case': FiveQuestionsBeforeAnAiTool,
   '/notes/missing-is-not-no': MissingIsNotNo,
   '/notes/did-the-error-rate-move-or-did-the-ruler': DidTheErrorRateMove,
   '/notes/filing-season-2027-and-td-10064': FilingSeason2027AndTd10064,
@@ -117,12 +141,8 @@ const pages: Record<PublicPath, PreloadablePage> = {
   '/notes/checks-to-write-into-a-vendor-contract': ChecksToWriteIntoAVendorContract,
   '/notes/test-cases-for-missing-wages-in-snap-and-medicaid': TestCasesForMissingWages,
   '/notes/international-lessons-on-benefits-ai-and-data-security': InternationalLessons,
-  '/notes/ai-oversight-and-review-capacity-in-tax-filing': AiOversightAndReviewCapacityInTaxFiling,
   '/notes/snap-cost-shifts-sampling-noise-and-asset-tests': SnapCostShiftsSamplingNoiseAndAssetTests,
-  '/notes/snap-paperwork-and-fair-hearing-rights': SnapPaperworkAndFairHearingRights,
   '/notes/cross-program-screening-inside-tax-privacy-rules': CrossProgramScreeningInsideTaxPrivacyRules,
-  '/notes/screen-inside-the-wall-consent-at-the-handoff': ScreenInsideTheWallConsentAtTheHandoff,
-  '/notes/when-a-benefits-system-goes-down': WhenABenefitsSystemGoesDown,
   '/notes/2026-tax-changes-at-benefit-intake': TaxChangesAtBenefitIntake,
   '/notes/medicaid-to-aca-churn-and-2027-ptc-rules': MedicaidToAcaChurn,
   '/notes/taxpayer-assistance-and-service-act-for-low-income-filers': TaxpayerAssistanceAndServiceAct,

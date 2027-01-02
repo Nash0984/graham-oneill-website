@@ -116,6 +116,24 @@ test('comparePayChange, findSnapCutoff, buildWageLadder, and buildCliffCurve wor
   const curve = buildCliffCurve(PA_BASE, 1500, 30, 16, 3600);
   assert.ok(curve.length >= 6);
   assert.ok(curve.at(-1).hourlyWageCents >= 3600);
+
+  const paMedicaidCross = comparePayChange(PA_BASE, 1500, 30, 2200, 35);
+  assert.equal(paMedicaidCross.medicaid.currentAdultPass, true);
+  assert.equal(paMedicaidCross.medicaid.proposedAdultPass, false);
+  assert.equal(paMedicaidCross.flags.medicaidAdultLost, true);
+  assert.equal(paMedicaidCross.medicaid.proposedChildPass, true);
+  assert.equal(
+    paMedicaidCross.proposed.netAnnualCents,
+    paMedicaidCross.proposed.wagesCents
+      - paMedicaidCross.proposed.federalTaxOwedCents
+      + paMedicaidCross.proposed.totalCreditsAnnualCents
+      + paMedicaidCross.proposed.snapAnnualCents
+      - paMedicaidCross.proposed.ficaCents,
+  );
+
+  const txMedicaid = comparePayChange(txBase, 1000, 30, 1800, 30);
+  assert.equal(txMedicaid.medicaid.adultLimitMonthlyCents, null);
+  assert.equal(txMedicaid.flags.medicaidAdultLost, false);
 });
 
 test('Cliff Explorer sources and files use official HTTPS URLs and pure 7-bit ASCII', () => {

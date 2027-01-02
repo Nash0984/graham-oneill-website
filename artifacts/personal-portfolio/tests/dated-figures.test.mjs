@@ -11,7 +11,6 @@ const ACA_NOTE = 'src/pages/notes/medicaid-to-aca-churn-and-2027-ptc-rules.tsx';
 const FIGURES = [
   { file: TIMELINE, words: '30 states and DC had chosen', reviewBy: '2027-02-15' },
   { file: TIMELINE, words: '21 states had asked for one', reviewBy: '2027-02-15' },
-  { file: TIMELINE, words: 'CMS approved 2 requests', reviewBy: '2027-02-15' },
   { file: TIMELINE, words: 'vacated four limits', reviewBy: '2027-03-01' },
   { file: 'src/tools/medicaid-timeline/timeline.ts', words: 'Renewals started through June 30, 2027', reviewBy: '2027-06-01' },
   { file: ACA_NOTE, words: 'December 16, 2026 through January 31, 2027', reviewBy: '2027-02-01' },

@@ -325,7 +325,7 @@ const FRAGMENT_ENTRIES = [
   { label: 'Tools by link', path: '/tools', link: 'link-index-tool-qc-review', target: 'tool-qc-review' },
   { label: 'Publications by link', path: '/publications', link: 'link-jump-notes', target: 'notes' },
   { label: 'Resume by link', path: '/resume', link: 'link-index-boards', target: 'boards' },
-  { label: 'Note section by address', path: '/notes/five-questions-before-an-ai-tool-touches-a-benefits-case#the-test', target: 'the-test' },
+  { label: 'Note section by address', path: '/notes/where-ai-touches-a-benefits-case#five-evaluation-criteria', target: 'five-evaluation-criteria' },
   { label: 'Glossary by address', path: '/tools/plain-language-public-benefits-glossary#program-12', target: 'program-12' },
   { label: 'Glossary by link', path: '/tools/plain-language-public-benefits-glossary', link: 'link-program-12', target: 'program-12' },
 ];
@@ -411,7 +411,6 @@ const INDEXED_PAGES = [
   { path: '/publications', index: 'nav-publications-index', sections: '.entry-section > h2' },
   { path: '/resume', index: 'nav-resume-index', sections: '.resume-section > h2' },
   { path: '/notes/where-ai-touches-a-benefits-case', index: 'nav-note-index', sections: '.article-body > h2' },
-  { path: '/notes/five-questions-before-an-ai-tool-touches-a-benefits-case', index: 'nav-note-index', sections: '.article-body > h2' },
   { path: '/notes/missing-is-not-no', index: 'nav-note-index', sections: '.article-body > h2' },
   { path: '/notes/did-the-error-rate-move-or-did-the-ruler', index: 'nav-note-index', sections: '.article-body > h2' },
   { path: '/notes/filing-season-2027-and-td-10064', index: 'nav-note-index', sections: '.article-body > h2' },
@@ -420,9 +419,7 @@ const INDEXED_PAGES = [
   { path: '/notes/checks-to-write-into-a-vendor-contract', index: 'nav-note-index', sections: '.article-body > h2' },
   { path: '/notes/test-cases-for-missing-wages-in-snap-and-medicaid', index: 'nav-note-index', sections: '.article-body > h2' },
   { path: '/notes/international-lessons-on-benefits-ai-and-data-security', index: 'nav-note-index', sections: '.article-body > h2' },
-  { path: '/notes/ai-oversight-and-review-capacity-in-tax-filing', index: 'nav-note-index', sections: '.article-body > h2' },
   { path: '/notes/snap-cost-shifts-sampling-noise-and-asset-tests', index: 'nav-note-index', sections: '.article-body > h2' },
-  { path: '/notes/snap-paperwork-and-fair-hearing-rights', index: 'nav-note-index', sections: '.article-body > h2' },
 ];
 
 for (const viewport of [
@@ -536,7 +533,6 @@ test('every page names its menu tab, marks it current, and titles the browser ta
     ['/tools/rules-api-guide', 'Tools'],
     ['/publications', 'Publications'],
     ['/notes/where-ai-touches-a-benefits-case', 'Publications'],
-    ['/notes/five-questions-before-an-ai-tool-touches-a-benefits-case', 'Publications'],
     ['/notes/missing-is-not-no', 'Publications'],
     ['/notes/did-the-error-rate-move-or-did-the-ruler', 'Publications'],
     ['/notes/filing-season-2027-and-td-10064', 'Publications'],
@@ -545,9 +541,7 @@ test('every page names its menu tab, marks it current, and titles the browser ta
     ['/notes/checks-to-write-into-a-vendor-contract', 'Publications'],
     ['/notes/test-cases-for-missing-wages-in-snap-and-medicaid', 'Publications'],
     ['/notes/international-lessons-on-benefits-ai-and-data-security', 'Publications'],
-    ['/notes/ai-oversight-and-review-capacity-in-tax-filing', 'Publications'],
     ['/notes/snap-cost-shifts-sampling-noise-and-asset-tests', 'Publications'],
-    ['/notes/snap-paperwork-and-fair-hearing-rights', 'Publications'],
     ['/resume', 'Resume'],
     ['/contact', 'Contact'],
   ];
@@ -1840,7 +1834,7 @@ test('old Writing and Articles addresses lead to Publications and each note, and
     await page.getByRole('heading', { level: 2, name: 'Notes on this site' }).waitFor();
     assert.equal(here(), '/publications#notes');
     assert.equal(await page.locator('#site-nav a[aria-current="page"]').textContent(), 'Publications');
-    assert.equal(await page.locator('#notes ~ .pub-card-list li').count(), 19);
+    assert.equal(await page.locator('#notes ~ .pub-card-list li').count(), 14);
     await page.goto(`${baseURL}/writing`);
     await page.getByRole('heading', { level: 1, name: 'Publications' }).waitFor();
     assert.equal(here(), '/publications');

@@ -87,7 +87,7 @@ export default function Home() {
         <section className="home-col" aria-labelledby="home-tools-title">
           <div className="section-head">
             <h2 id="home-tools-title">Tools</h2>
-            <Link className="section-more" href="/tools" data-testid="link-home-tools">All 14 tools</Link>
+            <Link className="section-more" href="/tools" data-testid="link-home-tools">8 browser tools and 6 systems</Link>
           </div>
           <p className="home-col-intro">I also build software on public benefit and tax rules: eight browser tools and six connected systems, every answer cited.</p>
           <ul className="editorial-list">
@@ -104,7 +104,7 @@ export default function Home() {
               <p>Check SNAP or Medicaid exemption forms against federal rules.</p>
             </li>
             <li>
-              <h3><Link href="/tools/plain-language-public-benefits-glossary">Plain Language Benefits Glossary</Link></h3>
+              <h3><Link href="/tools/plain-language-public-benefits-glossary">Benefits Letters and Plain Language Tools</Link></h3>
               <p>267 terms, core ones also in Spanish, plus notice and letter checks.</p>
             </li>
           </ul>
@@ -126,7 +126,7 @@ export default function Home() {
               <p>Why annual error rates mislead, and what to track week to week.</p>
             </li>
             <li>
-              <h3><Link href="/notes/cross-program-screening-inside-tax-privacy-rules">Tax Privacy Rules and Cross-Program Screening</Link></h3>
+              <h3><Link href="/notes/cross-program-screening-inside-tax-privacy-rules">Cross-Program Screening Inside Tax Privacy Rules</Link></h3>
               <p>How federal tax privacy shapes cross-enrollment and handoffs.</p>
             </li>
             <li>

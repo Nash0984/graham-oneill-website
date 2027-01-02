@@ -34,26 +34,12 @@ export const TOOL_VIDEOS = {
     shows:
       'An agency writer in Pennsylvania checks a notice that ends a family\'s SNAP. It reads at grade 18.4 in one 39-word sentence. Each hard phrase comes with plain words and a source, and one click swaps six of them. After the writer edits the notice, it reads at grade 3.5 with no warnings left.',
   },
-  // Off the site since January 1, 2027: the rebuilt navigator gives different totals. Its files stay, and it comes back once it is filmed again and the owner approves it.
-  'tax-and-benefits-policy-navigator': {
-    file: 'tax-and-benefits-policy-navigator',
-    seconds: 82,
-    shows:
-      'A benefits navigator in Philadelphia helps a parent of two. Starting from the Tools page, the navigator opens the 40-program screener. It runs federal, Pennsylvania and Philadelphia rules for one parent, two children, $2,300 monthly pay, $1,100 rent and heat paid. It checks the tax consent form too. Results estimate $3,002.87 a month in benefits and $11,628.76 a year in tax credits. The page compares household rules and opens the SNAP worksheet with sources.',
-  },
   'free-tax-prep-navigator': {
     file: 'free-tax-prep-navigator',
     seconds: 56,
     narrated: true,
     shows:
       'A client hands a VITA volunteer an IRS letter, CP75. The volunteer looks up the number and sees what it means, its deadline, the steps and the papers to gather. Links lead to the IRS pages, and one click prints a sheet for the client. Then the volunteer finds the 2026 standard deduction for head of household, $24,150, with 2025 beside it and a link to the source.',
-  },
-  // Off the site since January 1, 2027: the practice site no longer opens with a choice of five roles. Its files stay, and it comes back once it is filmed again and the owner approves it.
-  'vita-tax-preparation': {
-    file: 'vita-tax-preparation',
-    seconds: 70,
-    shows:
-      'A site coordinator opens the practice site from the Tools page and checks the five roles. The tour opens Pat Practice-Single with a 900-70 practice Social Security number and Pennsylvania wages. Reviewers check the queue, where preparers cannot approve their own returns and IRS sending stays off. It ends with returning-client lookup, dated rules, draft 2026 forms and the coordinator view.',
   },
 } satisfies Record<string, ToolVideo>;
 

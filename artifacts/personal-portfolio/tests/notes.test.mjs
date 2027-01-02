@@ -18,7 +18,6 @@ test('each note has its own page, route, link preview and sitemap entry, and old
   const sitemap = read('../public/sitemap.xml');
   assert.deepEqual(NOTES.map(({ slug }) => slug), [
     'where-ai-touches-a-benefits-case',
-    'five-questions-before-an-ai-tool-touches-a-benefits-case',
     'missing-is-not-no',
     'did-the-error-rate-move-or-did-the-ruler',
     'filing-season-2027-and-td-10064',
@@ -27,12 +26,8 @@ test('each note has its own page, route, link preview and sitemap entry, and old
     'checks-to-write-into-a-vendor-contract',
     'test-cases-for-missing-wages-in-snap-and-medicaid',
     'international-lessons-on-benefits-ai-and-data-security',
-    'ai-oversight-and-review-capacity-in-tax-filing',
     'snap-cost-shifts-sampling-noise-and-asset-tests',
-    'snap-paperwork-and-fair-hearing-rights',
     'cross-program-screening-inside-tax-privacy-rules',
-    'screen-inside-the-wall-consent-at-the-handoff',
-    'when-a-benefits-system-goes-down',
     '2026-tax-changes-at-benefit-intake',
     'medicaid-to-aca-churn-and-2027-ptc-rules',
     'taxpayer-assistance-and-service-act-for-low-income-filers',
@@ -52,12 +47,19 @@ test('each note has its own page, route, link preview and sitemap entry, and old
       assert.match(redirects, new RegExp(`^/${old}/${slug}/ /notes/${slug} 301$`, 'm'), `/${old}/${slug}/ redirects`);
     }
   }
-  for (const [oldSlug, newSlug] of [
-    ['ai-oversight-and-shared-infrastructure-in-tax-filing', 'ai-oversight-and-review-capacity-in-tax-filing'],
-    ['snap-paperwork-error-rates-and-fair-hearing-rights', 'snap-paperwork-and-fair-hearing-rights'],
+  for (const [oldSlug, target] of [
+    ['five-questions-before-an-ai-tool-touches-a-benefits-case', '/notes/where-ai-touches-a-benefits-case'],
+    ['ai-oversight-and-review-capacity-in-tax-filing', '/notes/electronic-tax-administration-and-fed-state-data'],
+    ['ai-oversight-and-shared-infrastructure-in-tax-filing', '/notes/electronic-tax-administration-and-fed-state-data'],
+    ['screen-inside-the-wall-consent-at-the-handoff', '/notes/cross-program-screening-inside-tax-privacy-rules'],
+    ['when-a-benefits-system-goes-down', '/notes/international-lessons-on-benefits-ai-and-data-security'],
+    ['snap-paperwork-and-fair-hearing-rights', '/tools/denial-cure-and-fair-hearing-calculator'],
+    ['snap-paperwork-error-rates-and-fair-hearing-rights', '/tools/denial-cure-and-fair-hearing-calculator'],
   ]) {
-    assert.match(redirects, new RegExp(`^/notes/${oldSlug} /notes/${newSlug} 301$`, 'm'), `/notes/${oldSlug} redirects`);
-    assert.match(redirects, new RegExp(`^/notes/${oldSlug}/ /notes/${newSlug} 301$`, 'm'), `/notes/${oldSlug}/ redirects`);
+    assert.match(redirects, new RegExp(`^/notes/${oldSlug} ${target} 301$`, 'm'), `/notes/${oldSlug} redirects`);
+    assert.match(redirects, new RegExp(`^/notes/${oldSlug}/ ${target} 301$`, 'm'), `/notes/${oldSlug}/ redirects`);
+    assert.match(app, new RegExp(`\\['/notes/${oldSlug}', '${target}'\\]`), `App.tsx redirects /notes/${oldSlug}`);
+    assert.match(app, new RegExp(`\\['/notes/${oldSlug}/', '${target}'\\]`), `App.tsx redirects /notes/${oldSlug}/`);
   }
 });
 
@@ -66,7 +68,8 @@ test('each note has its own page, route, link preview and sitemap entry, and old
 // what he wrote here ("things that are published versus things that I've just written"), with no tab or heading
 // called Articles or Writing. He tapped Build it on one Publications tab: Published by others, Talks and media, and
 // Notes on this site. The boards moved to Resume, so each appears on one page.
-test('Publications keeps published work apart from notes, the boards are on Resume, and each note is dated by its own work', () => {
+test('Publications keeps published work apart from notes, the boards are on Resume, and each note is dated by its own work', async () => {
+  const { RELATED_NOTES } = await import('../src/data/notes.ts');
   assert.deepEqual(NAV.map(({ href }) => href), ['/', '/work', '/tools', '/publications', '/resume', '/contact']);
   assert.deepEqual(NAV.find(({ key }) => key === 'publications').also, ['/notes']);
   assert.doesNotMatch(JSON.stringify(NAV), /Articles|Writing/);
@@ -94,7 +97,15 @@ test('Publications keeps published work apart from notes, the boards are on Resu
   assert.doesNotMatch(read('../public/sitemap.xml'), /grahamoneill\.com\/(?:articles|writing)/);
   assert.match(read('../src/pages/notes/note-parts.tsx'), /<Link href="\/publications#notes">Publications<\/Link>/);
   assert.ok([...PUBLICATIONS, ...BOARDS, ...TALKS].every(({ href }) => !href?.startsWith('/')));
-  assert.deepEqual(NOTES.map(({ basedOn }) => basedOn.date), ['December 2025', 'October 2026', 'December 2025', 'May 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026']);
+  assert.deepEqual(NOTES.map(({ basedOn }) => basedOn.date), ['December 2025', 'December 2025', 'May 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026']);
+  const validSlugs = new Set(NOTES.map(({ slug }) => slug));
+  for (const { slug } of NOTES) {
+    const related = RELATED_NOTES[slug];
+    assert.ok(Array.isArray(related) && related.length >= 3 && related.length <= 4, `${slug} lists 3-4 related notes`);
+    for (const target of related) {
+      assert.ok(validSlugs.has(target) && target !== slug, `${slug} related note ${target} is valid and distinct`);
+    }
+  }
 });
 
 test('every piece cites primary sources over HTTPS and keeps the site rules', () => {
@@ -141,7 +152,6 @@ test('Work examples 04, 05 and 10 link to the pieces and the firm\'s vendor guid
   assert.deepEqual(reading('payment-accuracy'), [notePath('did-the-error-rate-move-or-did-the-ruler')]);
   assert.deepEqual(reading('ai-rules'), [
     notePath('where-ai-touches-a-benefits-case'),
-    notePath('five-questions-before-an-ai-tool-touches-a-benefits-case'),
     notePath('missing-is-not-no'),
   ]);
   assert.deepEqual(reading('yei'), [APS_GUIDE.vendorQuestions.href]);
@@ -151,7 +161,7 @@ test('Work examples 04, 05 and 10 link to the pieces and the firm\'s vendor guid
 test('Tools uses its own related-reading list for firm guides and my pieces', () => {
   const tools = read('../src/pages/tools.tsx');
   assert.match(tools, /const READING = new Map<string, Reading\[\]>/);
-  assert.match(tools, /readingFor\('five-questions-before-an-ai-tool-touches-a-benefits-case'\)/);
+  assert.match(tools, /readingFor\('where-ai-touches-a-benefits-case'\)/);
   assert.match(tools, /APS_GUIDE\.(verifyFromData|guardrails|accessMetrics)/);
   assert.doesNotMatch(tools, /same tool lists on the Applied Policy Systems|same guides as/);
   assert.match(tools, /data-testid="link-tools-blueprint"/);
@@ -221,19 +231,22 @@ test('the field note on lessons from abroad is plain ASCII, links the firm\'s gu
   ]) assert.ok(prose.includes(fact), fact);
 });
 
-test('the three December 2026 Drive-inspired notes and moved sections are plain ASCII and keep their sourced facts and caveats', () => {
+test('the merged December 2026 notes are plain ASCII and keep their sourced facts and caveats', () => {
   const checks = [
     [
-      'ai-oversight-and-review-capacity-in-tax-filing',
-      'aiOversightTax',
+      'electronic-tax-administration-and-fed-state-data',
+      'electronicTaxAdministrationAndFedStateData',
       [
         "It isn't a position of the committee or the IRS.",
         'TIGTA Report 2025-308-020',
         '(May 9, 2025)',
         '$11.2 billion',
         '$12.3 billion',
-        '676 days',
         '53% between FY 2023 and FY 2024',
+        '36.7% (103 of 281)',
+        '0 for 13',
+        '0 for 4',
+        'H.R. 11373',
       ],
     ],
     [
@@ -251,16 +264,6 @@ test('the three December 2026 Drive-inspired notes and moved sections are plain 
         '0.20 to 0.56 percentage points',
       ],
     ],
-    [
-      'snap-paperwork-and-fair-hearing-rights',
-      'snapPaperworkRights',
-      [
-        '7 CFR 273.2',
-        '7 CFR 273.15(h)',
-        'orally (by phone or in person) or in writing',
-        'within 90 days',
-      ],
-    ],
   ];
   for (const [slug, metaKey, facts] of checks) {
     const source = noteSource(slug);
@@ -273,21 +276,18 @@ test('the three December 2026 Drive-inspired notes and moved sections are plain 
       assert.ok(prose.includes(fact), `${slug} missing: ${fact}`);
     }
   }
-  const oversight = noteSource('ai-oversight-and-review-capacity-in-tax-filing');
-  assert.doesNotMatch(oversight, /582 calendar days|257,000|August 2025|<code>ComputedCreditAmt<\/code>/);
-  const paperwork = noteSource('snap-paperwork-and-fair-hearing-rights');
-  assert.doesNotMatch(paperwork, /7\.22%|10\.58%|10\.62%|10 of the 53/);
-  const etaac = noteSource('electronic-tax-administration-and-fed-state-data').replace(/\s+/g, ' ');
-  assert.ok(etaac.includes('36.7% (103 of 281)'));
-  assert.ok(etaac.includes('0 for 13'));
-  assert.ok(etaac.includes('0 for 4'));
+  const etaac = noteSource('electronic-tax-administration-and-fed-state-data');
+  assert.doesNotMatch(etaac, /257,000|August 2025|<code>ComputedCreditAmt<\/code>/);
   const td = noteSource('filing-season-2027-and-td-10064').replace(/\s+/g, ' ');
   assert.ok(td.includes('26 U.S.C. 6695(g)'));
   assert.ok(td.includes('separate the computed federal credit amount'));
   assert.doesNotMatch(td, /<code>ComputedCreditAmt<\/code>|<code>PRWORARefundableAmt<\/code>/);
+  const blueprint = noteSource('where-ai-touches-a-benefits-case').replace(/\s+/g, ' ');
+  assert.ok(blueprint.includes('id="five-evaluation-criteria"'));
+  assert.ok(blueprint.includes('29 CFR 1607.4(D)'));
 });
 
-test('the cross-program screening note is plain ASCII, jurisdiction-neutral, and keeps its verified citations and caveats', () => {
+test('the cross-program screening note is plain ASCII, jurisdiction-neutral, and keeps both merged notes\' verified citations and caveats', () => {
   const slug = 'cross-program-screening-inside-tax-privacy-rules';
   const source = noteSource(slug);
   const entry = NOTES.find((item) => item.slug === slug);
@@ -312,23 +312,6 @@ test('the cross-program screening note is plain ASCII, jurisdiction-neutral, and
     "claimText('results.sunbucks-households')",
     "claimText('results.sunbucks-enrolled')",
     "claimText('results.sunbucks-benefits')",
-  ]) {
-    assert.ok(prose.includes(fact), `${slug} missing: ${fact}`);
-  }
-  assert.doesNotMatch(prose, /44 states|permanent Section 1902\(e\)\(14\)\(A\)|zero penalty|Bottom Line Up Front/i);
-});
-
-test('the screen inside the wall note is plain ASCII, keeps verified citations and qualifiers, and cross-links PR 331 both ways', () => {
-  const slug = 'screen-inside-the-wall-consent-at-the-handoff';
-  const companionSlug = 'cross-program-screening-inside-tax-privacy-rules';
-  const source = noteSource(slug);
-  const companion = noteSource(companionSlug);
-  const entry = NOTES.find((item) => item.slug === slug);
-  for (const text of [source, entry.title, entry.summary, entry.basedOn.material, META.screenInsideTheWall.description]) {
-    assert.match(text, /^[\t\n\x20-\x7E]*$/, `${slug} must be pure 7-bit ASCII`);
-  }
-  const prose = source.replace(/\s+/g, ' ');
-  for (const fact of [
     'T.D. 10056',
     'T.D. 10064',
     'Adoption Tax Credit',
@@ -344,20 +327,7 @@ test('the screen inside the wall note is plain ASCII, keeps verified citations a
   ]) {
     assert.ok(prose.includes(fact), `${slug} missing: ${fact}`);
   }
-  assert.doesNotMatch(prose, /pre-validated offer|SOURCES\.irc530a|role="region"/i);
-  assert.ok(source.includes(`readingFor('${companionSlug}')`), 'links companion note in related reading');
-  assert.ok(source.includes(`notePath('${companionSlug}')`), 'links companion note inline');
-  assert.ok(companion.includes(`readingFor('${slug}')`), 'companion note links new note in related reading');
-  assert.ok(companion.includes(`notePath('${slug}')`), 'companion note links new note inline');
-});
-
-test('the Kansas outage note distinguishes the payment date from the report date', () => {
-  const source = noteSource('when-a-benefits-system-goes-down');
-  const prose = source.replace(/\s+/g, ' ');
-
-  assert.ok(prose.includes('reported on December 22 that it had resumed issuing payments on Monday, December 21'));
-  assert.ok(source.includes('<Cite href={SOURCES.kansasDec22}>Kansas Department of Labor</Cite>'));
-  assert.doesNotMatch(prose, /Payments resumed December 22/);
+  assert.doesNotMatch(prose, /44 states|permanent Section 1902\(e\)\(14\)\(A\)|zero penalty|Bottom Line Up Front|pre-validated offer|SOURCES\.irc530a|role="region"/i);
 });
 
 

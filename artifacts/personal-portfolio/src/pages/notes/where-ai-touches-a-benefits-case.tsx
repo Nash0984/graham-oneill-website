@@ -1,5 +1,5 @@
 import { Link } from 'wouter';
-import { APS_GUIDE, SOURCES, cfr7, cfr29, cfr42 } from '@/data/notes';
+import { APS_GUIDE, SOURCES, cfr7, cfr29, cfr42, readingFor } from '@/data/notes';
 import { Cite, NotePage, NoteTable } from './note-parts';
 
 const STAGES = [
@@ -92,15 +92,19 @@ export default function WhereAiTouchesABenefitsCase() {
   return (
     <NotePage
       slug="where-ai-touches-a-benefits-case"
+      checkedOn="January 1, 2027"
       lede={
         <>
           AI can save time at every stage of a SNAP or Medicaid case, and every one of those uses needs a guardrail
-          that keeps an eligible person from losing help.
+          that keeps an eligible person from losing help. This blueprint maps the seven stages of a case and the five
+          questions a vendor or team must answer before launch.
         </>
       }
       reading={[
+        readingFor('checks-to-write-into-a-vendor-contract'),
         APS_GUIDE.guardrails,
         APS_GUIDE.verifyFromData,
+        APS_GUIDE.vendorQuestions,
       ]}
       sources={[
         <Cite href={cfr7('273.2')}>7 CFR 273.2, SNAP application processing</Cite>,
@@ -127,7 +131,7 @@ export default function WhereAiTouchesABenefitsCase() {
         <li>Apply: Tax Help and Benefits in One Visit, Pay Raise and Benefit Change Calculator, Benefits by Immigration Status, Inside the Wall: Cross-Enrollment Pathway and Privacy Planner, the Free Tax Prep Navigator, the VITA Tax Preparation Practice Site, and the application in the Community Partner Reporting System</li>
         <li>Verify: the Medical Exemption Form Checker and the 2027 Medicaid Rule Timeline Checker</li>
         <li>Interview and decide: the Tax and Benefits Policy Navigator and the Benefits Program Case System</li>
-        <li>Notice: the Plain Language Benefits Glossary</li>
+        <li>Notice: Benefits Letters and Plain Language Tools</li>
         <li>Report changes and renew: the Community Partner Reporting System</li>
         <li>Appeal: SNAP and Medicaid Denial and Hearing Deadlines</li>
         <li>Quality control: the Benefits Quality Control System</li>
@@ -156,6 +160,42 @@ export default function WhereAiTouchesABenefitsCase() {
           sound model for the jurisdictions that run these programs.
         </li>
       </ol>
+
+      <h2 id="five-evaluation-criteria">Five questions before a tool touches a case</h2>
+      <p>
+        Before an agency adopts any AI tool for a benefits workflow, the vendor or project team should answer five
+        questions plainly:
+      </p>
+      <ol>
+        <li>
+          <strong>Safe failure: what happens when it's wrong?</strong> When the tool is unsure, the case must go to a
+          caseworker, never to a denial, closure, or extra paper request. Test how it handles missing facts and blurry
+          pay stubs.
+        </li>
+        <li>
+          <strong>Traceable results: can it show its work?</strong> Every answer must point to the rule it used and the
+          data it read so the agency can audit actions for an appeal (<Cite href={SOURCES.fnsAutomation}>FNS automation
+          guidance</Cite>).
+        </li>
+        <li>
+          <strong>No repeat requests for proof: does it ask for things the agency already knows?</strong> Agencies must
+          check electronic records first (<Cite href={cfr42('435.952', '(c)')}>42 CFR 435.952(c)</Cite>;{' '}
+          <Cite href={cfr7('273.2', '(f)(5)(i)')}>7 CFR 273.2(f)(5)(i)</Cite>). A tool that adds requests adds closures.
+        </li>
+        <li>
+          <strong>Equal results across groups: who does it miss?</strong> Track closures, overrides, and appeal
+          reversals by language, age, disability, household type, and county. A rate below 80% of the best group's rate
+          is a warning sign under the four-fifths rule (<Cite href={cfr29('1607.4', '(D)')}>29 CFR 1607.4(D)</Cite>).
+        </li>
+        <li>
+          <strong>A person who decides: can staff say no?</strong> A merit system employee decides eligibility (
+          <Cite href={cfr7('272.4', '(a)(2)')}>7 CFR 272.4(a)(2)</Cite>) and needs real power to override the tool,
+          with override rates tracked. Human review does not lower a tool's high-impact risk (<Cite href={SOURCES.ombM2521}>OMB M-25-21</Cite>).
+        </li>
+      </ol>
+      <p>
+        If a team can answer all five plainly, build it. If not, the tool isn't ready for a benefits case yet.
+      </p>
     </NotePage>
   );
 }

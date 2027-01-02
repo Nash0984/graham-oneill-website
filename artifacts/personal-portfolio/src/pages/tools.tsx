@@ -66,7 +66,7 @@ const TOOLS: Tool[] = [
     href: '/tools/medicaid-timeline',
     action: 'Check 2027 dates',
     testId: 'link-tool-medicaid-timeline-run',
-    answers: 'Shows when 2027 Medicaid community engagement checks start, when coverage can end, which renewal begins the 6-month schedule and how far back new coverage reaches.',
+    answers: 'Shows when 2027 Medicaid community engagement checks start, when coverage can end, which renewal begins the 6-month schedule and how far back new coverage reaches, including verified state delays and early starts.',
     purpose: 'Puts the four dates that drive a case on one screen.',
     forWhom: 'Benefits navigators, caseworkers, legal aid and community partners',
     where: IN_BROWSER,
@@ -86,16 +86,16 @@ const TOOLS: Tool[] = [
   },
   {
     id: 'tool-plain-language-glossary',
-    name: 'Plain Language Benefits Glossary',
+    name: META.plainLanguagePublicBenefitsGlossary.title,
     group: 'notices',
     href: '/tools/plain-language-public-benefits-glossary',
-    action: 'Look up a term',
+    action: 'Check a letter or term',
     testId: 'link-tool-plain-language-glossary-run',
     answers: 'Explains 267 benefit and tax terms with source rules, with Spanish for the interface and core terms. Checks notices, texts and received letters, and prints IRS letter checklists.',
     purpose: 'Helps people answer a letter or rejected return, and agencies write clearer notices.',
     forWhom: 'Residents, VITA volunteers, navigators and agency writers',
     where: IN_BROWSER,
-    more: <ToolRowVideo video={TOOL_VIDEOS['plain-language-public-benefits-glossary']} name="Plain Language Benefits Glossary" />,
+    more: <ToolRowVideo video={TOOL_VIDEOS['plain-language-public-benefits-glossary']} name={META.plainLanguagePublicBenefitsGlossary.title} />,
   },
   {
     id: 'tool-screening',
@@ -130,7 +130,7 @@ const TOOLS: Tool[] = [
     href: '/tools/benefit-cliff-explorer',
     action: 'Compare a pay change',
     testId: 'link-tool-benefit-cliff-explorer-run',
-    answers: 'Compares current pay with a raise or extra shift in the 50 States and DC. Counts SNAP, federal and state tax credits and 7.65% payroll tax. Leaves out Medicaid and child care.',
+    answers: 'Compares current pay with a raise or extra shift in the 50 States and DC. Counts SNAP, federal and state tax credits and 7.65% payroll tax, and flags when pay crosses adult or parent Medicaid income limits. Leaves out Medicaid dollar values and child care.',
     purpose: 'Shows the dollar change, how much of each extra $100 stays and the wage where SNAP stops.',
     forWhom: 'Workers weighing extra shifts, benefits navigators, workforce coaches and policy staff',
     where: IN_BROWSER,
@@ -204,7 +204,7 @@ const TOOLS: Tool[] = [
     external: true,
     action: 'Open the practice site',
     testId: 'link-tool-vita-tax-preparation-run',
-    answers: 'Walks a practice return through five roles, from intake to quality review and Form 8879 signing. Covers 2025 and 2026 rules and drafts Pennsylvania PA-40 returns.',
+    answers: 'Walks a practice return across preparer, quality reviewer, coordinator and taxpayer roles through Form 8879 signing. Covers 2025 and 2026 rules and drafts Pennsylvania PA-40 returns.',
     purpose: 'Separates preparation, review and consent, so no account signs off on its own return.',
     forWhom: 'Free tax-site coordinators, preparers, quality reviewers, and public-sector digital teams',
     where: OWN_SITE,
@@ -212,7 +212,7 @@ const TOOLS: Tool[] = [
       <details className="tools-tip">
         <summary>Before you open it</summary>
         <p id="tool-vita-tax-preparation-note">
-          Pick one of five practice accounts: taxpayer, spouse, preparer, quality reviewer, or site coordinator.
+          Sign in with a practice username and password for the role you are testing, such as preparer, quality reviewer, site coordinator or taxpayer.
           Every sample household uses a 900-70 number, and the site rejects real-looking SSNs. It sends nothing to the
           IRS or any tax agency. It sleeps after 5 to 10 idle minutes (reload once if the first request wakes it) and
           clears visitor edits on wake and every 6 hours awake.
@@ -308,18 +308,18 @@ const READING = new Map<string, Reading[]>([
   ['tool-form-checker', [readingFor('missing-is-not-no'), APS_GUIDE.verifyFromData]],
   ['tool-benefit-cliff-explorer', [readingFor('test-cases-for-missing-wages-in-snap-and-medicaid'), readingFor('did-the-error-rate-move-or-did-the-ruler')]],
   ['tool-immigration-status', [readingFor('filing-season-2027-and-td-10064'), APS_GUIDE.prworaReadiness]],
-  ['tool-denial-cure-hearing', [readingFor('missing-is-not-no'), readingFor('snap-paperwork-and-fair-hearing-rights'), APS_GUIDE.verifyFromData]],
-  ['tool-plain-language-glossary', [readingFor('snap-paperwork-and-fair-hearing-rights'), readingFor('electronic-tax-administration-and-fed-state-data')]],
+  ['tool-denial-cure-hearing', [readingFor('missing-is-not-no'), APS_GUIDE.verifyFromData]],
+  ['tool-plain-language-glossary', [readingFor('missing-is-not-no'), readingFor('electronic-tax-administration-and-fed-state-data')]],
   ['tool-medicaid-timeline', [readingFor('medicaid-to-aca-churn-and-2027-ptc-rules'), readingFor('missing-is-not-no')]],
   ['tool-pathway-planner', [readingFor('cross-program-screening-inside-tax-privacy-rules')]],
-  ['tool-policy-navigator', [readingFor('five-questions-before-an-ai-tool-touches-a-benefits-case'), APS_GUIDE.guardrails]],
+  ['tool-policy-navigator', [readingFor('where-ai-touches-a-benefits-case'), APS_GUIDE.guardrails]],
   ['tool-tax-roundtable', [readingFor('filing-season-2027-and-td-10064')]],
   ['tool-vita-tax-preparation', [readingFor('filing-season-2027-and-td-10064'), APS_GUIDE.verifyFromData]],
   ['tool-partner-change-reporting', [readingFor('missing-is-not-no')]],
   ['tool-qc-review', [
     readingFor('did-the-error-rate-move-or-did-the-ruler'),
     readingFor('checks-to-write-into-a-vendor-contract'),
-    readingFor('five-questions-before-an-ai-tool-touches-a-benefits-case'),
+    readingFor('where-ai-touches-a-benefits-case'),
     APS_GUIDE.guardrails,
     APS_GUIDE.accessMetrics,
   ]],
@@ -414,6 +414,7 @@ export default function Tools() {
       </header>
 
       <PageWithIndex items={INDEX} testId="nav-tools-index">
+        <h2 className="tools-tier-head" id="browser-tools">Browser tools on this site (8)</h2>
         <p className="eyebrow tools-group-head">Notices and deadlines (in your browser)</p>
         <ul className="tools-list" aria-label="Notices and deadlines">
           {noticeTools.map(renderTool)}
@@ -426,7 +427,8 @@ export default function Tools() {
         <ul className="tools-list" aria-label="Planning for offices">
           {officeTools.map(renderTool)}
         </ul>
-        <p className="eyebrow tools-group-head tools-group-head-next">Reference systems and walkthroughs (not for real cases)</p>
+        <h2 className="tools-tier-head tools-tier-head-next" id="system-prototypes">System prototypes and recorded walkthroughs (6)</h2>
+        <p className="eyebrow tools-group-head">Reference systems and walkthroughs (not for real cases)</p>
         <ul className="tools-list" aria-label="Reference systems and walkthroughs">
           {separateTools.map(renderTool)}
         </ul>

@@ -16,7 +16,14 @@ import { stateEitc } from '../tax-credits-and-benefits-screening/state-eitc.js';
 import { JURISDICTIONS } from '../tax-credits-and-benefits-screening/jurisdictions.js';
 import { ALASKA, NEW_YORK } from '../tax-credits-and-benefits-screening/snap-answers.js';
 import { utilityAllowance } from '../tax-credits-and-benefits-screening/snap-rules.js';
+import { RULES, MEDICAID_AND_CHIP_RULES } from '../benefit-and-tax-rules/rule-files.js';
+import { RuleBook } from '../benefit-and-tax-rules/rule-book.js';
+import { BENEFIT_RULES_DAY } from '../tax-credits-and-benefits-screening/households-by-program.js';
 import SOURCES_FILE from './sources.json' with { type: 'json' };
+
+const MEDICAID_BOOK = new RuleBook([...RULES, ...MEDICAID_AND_CHIP_RULES]);
+const MEDICAID_DISREGARD_POINTS = 5;
+const PERCENT_TIMES_MONTHS = 1200;
 
 export { SNAP_RULES_DAY, TAX_RULES_DAY };
 export const CHECKED_ON = SOURCES_FILE.checkedOn;
@@ -200,9 +207,87 @@ export function evaluateSnapshot(
   };
 }
 
+export interface MedicaidThresholdCheck {
+  familySize: number;
+  adultGroupLabel: string | null;
+  adultLimitPctFpl: number | null;
+  adultLimitMonthlyCents: number | null;
+  adultLimitAnnualCents: number | null;
+  currentAdultPass: boolean | null;
+  proposedAdultPass: boolean | null;
+  adultCrossed: boolean;
+  childLimitPctFpl: number | null;
+  childLimitMonthlyCents: number | null;
+  proposedChildPass: boolean | null;
+}
+
+/** Checks adult/parent and child Medicaid/CHIP income thresholds using the pinned rule book, without adding a dollar value. */
+export function checkMedicaidThreshold(
+  base: CliffBaseParams,
+  currentWagesCents: number,
+  proposedWagesCents: number,
+): MedicaidThresholdCheck {
+  const code = base.jurisdiction.toLowerCase();
+  const adults = base.filingStatus === 'married_filing_jointly' ? 2 : 1;
+  const children = base.filingStatus === 'head_of_household' ? Math.max(1, base.children) : base.children;
+  const familySize = adults + children;
+  const family = { household_size: familySize, x_is_pregnant: false, x_children_expected_to_deliver: 0 };
+  const place = { lives_in_alaska: code === 'ak', lives_in_hawaii: code === 'hi' };
+  const standards = MEDICAID_BOOK.value(`medicaid.magi-income-standards.${code}`, {}, BENEFIT_RULES_DAY) as Record<string, number | null>;
+  const guidelineCents = Number(MEDICAID_BOOK.value('medicaid.magi.poverty-guideline-for-family-size', { ...family, ...place }, BENEFIT_RULES_DAY));
+
+  const adultCandidates: { pct: number; label: string }[] = [];
+  if (Number.isInteger(standards.medicaid_adult_group)) {
+    adultCandidates.push({ pct: standards.medicaid_adult_group as number, label: 'expansion adult' });
+  }
+  if (children > 0 && Number.isInteger(standards.medicaid_parents_and_caretaker_relatives)) {
+    adultCandidates.push({ pct: standards.medicaid_parents_and_caretaker_relatives as number, label: 'parent or caretaker' });
+  }
+  adultCandidates.sort((a, b) => b.pct - a.pct);
+  const adultStandard = adultCandidates[0] ?? null;
+
+  const passes = (wagesCents: number, pct: number): boolean => MEDICAID_BOOK.value('medicaid.magi-income-at-or-under-standard', {
+    magi_income: Math.round(wagesCents / MONTHS_PER_YEAR),
+    income_standard_percent_fpl: pct,
+    group_has_highest_income_standard: true,
+    ...family,
+    ...place,
+  }, BENEFIT_RULES_DAY) === true;
+
+  const adultLimitPctFpl = adultStandard ? adultStandard.pct + MEDICAID_DISREGARD_POINTS : null;
+  const adultLimitMonthlyCents = adultLimitPctFpl !== null ? Math.floor((adultLimitPctFpl * guidelineCents) / PERCENT_TIMES_MONTHS) : null;
+  const adultLimitAnnualCents = adultLimitMonthlyCents !== null ? adultLimitMonthlyCents * MONTHS_PER_YEAR : null;
+  const currentAdultPass = adultStandard ? passes(currentWagesCents, adultStandard.pct) : null;
+  const proposedAdultPass = adultStandard ? passes(proposedWagesCents, adultStandard.pct) : null;
+
+  let childStandardPct: number | null = null;
+  if (children > 0) {
+    const childCandidates = [standards.medicaid_children_6_to_18, standards.chip_children].filter((value): value is number => Number.isInteger(value));
+    if (childCandidates.length > 0) childStandardPct = Math.max(...childCandidates);
+  }
+  const childLimitPctFpl = childStandardPct !== null ? childStandardPct + MEDICAID_DISREGARD_POINTS : null;
+  const childLimitMonthlyCents = childLimitPctFpl !== null ? Math.floor((childLimitPctFpl * guidelineCents) / PERCENT_TIMES_MONTHS) : null;
+  const proposedChildPass = childStandardPct !== null ? passes(proposedWagesCents, childStandardPct) : null;
+
+  return {
+    familySize,
+    adultGroupLabel: adultStandard?.label ?? null,
+    adultLimitPctFpl,
+    adultLimitMonthlyCents,
+    adultLimitAnnualCents,
+    currentAdultPass,
+    proposedAdultPass,
+    adultCrossed: currentAdultPass === true && proposedAdultPass === false,
+    childLimitPctFpl,
+    childLimitMonthlyCents,
+    proposedChildPass,
+  };
+}
+
 export interface PayComparison {
   current: SnapshotResult;
   proposed: SnapshotResult;
+  medicaid: MedicaidThresholdCheck;
   grossDeltaAnnualCents: number;
   grossDeltaMonthlyCents: number;
   netDeltaAnnualCents: number;
@@ -218,6 +303,7 @@ export interface PayComparison {
     snapGrossCliff: boolean;
     snapLost: boolean;
     steepPhaseout: boolean;
+    medicaidAdultLost: boolean;
   };
 }
 
@@ -230,6 +316,7 @@ export function comparePayChange(
 ): PayComparison {
   const current = evaluateSnapshot(base, currentHourlyCents, currentHours);
   const proposed = evaluateSnapshot(base, proposedHourlyCents, proposedHours);
+  const medicaid = checkMedicaidThreshold(base, current.wagesCents, proposed.wagesCents);
   const grossDeltaAnnualCents = proposed.wagesCents - current.wagesCents;
   const netDeltaAnnualCents = proposed.netAnnualCents - current.netAnnualCents;
   const monthlyPayAndSnapDeltaCents = proposed.monthlyPayAndSnapCents - current.monthlyPayAndSnapCents;
@@ -247,6 +334,7 @@ export function comparePayChange(
   return {
     current,
     proposed,
+    medicaid,
     grossDeltaAnnualCents,
     grossDeltaMonthlyCents: Math.round(grossDeltaAnnualCents / MONTHS_PER_YEAR),
     netDeltaAnnualCents,
@@ -262,6 +350,7 @@ export function comparePayChange(
       snapGrossCliff: snapLost && proposed.snapFailedTest === 'gross',
       snapLost,
       steepPhaseout: grossDeltaAnnualCents > 0 && effectiveLossRatePct >= 50,
+      medicaidAdultLost: medicaid.adultCrossed,
     },
   };
 }

@@ -13,7 +13,6 @@ Written 2026-12-04. The tool is at `/tools/tax-credits-and-benefits-screening` (
 - **Still open for future pull requests:**
   - Child and Dependent Care Credit (`26 U.S.C. 21`, Pub. L. 119-21 sec. 70405) — awaits a runnable `cents` calculation rule in `Nash0984/rules-jawn` (only 5 text/bool fact-register records exist today) and per-spouse earned income fields on joint returns.
   - Extra standard deductions for age 65+ or blindness, qualifying-relative (`152(d)`) determinations, non-W-2 Form 1040 income types, and tax computation above `$100,000`.
-  - Reconciling the 1,474 differing rows in `docs/loaded-rules/values-that-differ-from-sources.csv` that await owner review.
 
 ## Direction from the owner
 

@@ -712,7 +712,8 @@ export default function BenefitCliffExplorer() {
               </dl>
 
               <p className="usa-hint">
-                Not included here: Medicaid and child care subsidies (CCDF) can end sharply at separate income limits.
+                Medicaid has no dollar value in the cash totals above, but adult and child income limits are checked below.
+                Child care subsidies (CCDF) are not included and can end sharply at separate income limits.
                 Annual tax credits arrive once a year at filing, not in monthly paychecks.
               </p>
 
@@ -738,6 +739,20 @@ export default function BenefitCliffExplorer() {
                 </div>
               )}
 
+              {computed.comparison.flags.medicaidAdultLost && computed.comparison.medicaid.adultLimitMonthlyCents !== null && (
+                <div className="usa-alert usa-alert--warning cliff-alert" role="status" data-testid="alert-medicaid-cliff">
+                  <div className="usa-alert__body">
+                    <h3 className="usa-alert__heading">Crosses adult Medicaid income limit</h3>
+                    <p className="usa-alert__text">
+                      Proposed pay passes {computed.comparison.current.placeName}&apos;s {computed.comparison.medicaid.adultGroupLabel} Medicaid limit of {money(computed.comparison.medicaid.adultLimitMonthlyCents)}/mo ({computed.comparison.medicaid.adultLimitPctFpl}% of the poverty guideline, including the 5-point disregard).
+                      {computed.comparison.medicaid.proposedChildPass === true && computed.comparison.medicaid.childLimitMonthlyCents !== null
+                        ? ` Children in the home remain under the child Medicaid or CHIP limit of ${money(computed.comparison.medicaid.childLimitMonthlyCents)}/mo.`
+                        : ''}
+                    </p>
+                  </div>
+                </div>
+              )}
+
               <div className="cliff-cutoff" data-testid="text-cliff-cutoff">
                 {computed.cutoff.currentlyEligible ? (
                   computed.cutoff.cutoffAnnualCents !== null ? (
@@ -756,6 +771,21 @@ export default function BenefitCliffExplorer() {
                     {computed.comparison.current.snapFailedTest ? ` (${computed.comparison.current.snapFailedTest} test)` : ''}.
                   </p>
                 )}
+                <p data-testid="text-medicaid-cutoff">
+                  {computed.comparison.medicaid.adultLimitMonthlyCents !== null ? (
+                    <>
+                      <strong>Medicaid income limit ({computed.comparison.medicaid.adultGroupLabel}):</strong>{' '}
+                      {money(computed.comparison.medicaid.adultLimitMonthlyCents)}/mo ({money(computed.comparison.medicaid.adultLimitAnnualCents ?? 0)}/yr, {computed.comparison.medicaid.adultLimitPctFpl}% of poverty with the 5-point disregard).
+                      {computed.comparison.medicaid.childLimitMonthlyCents !== null && (
+                        <> Child Medicaid or CHIP limit: {money(computed.comparison.medicaid.childLimitMonthlyCents)}/mo.</>
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      <strong>Medicaid income limit:</strong> {computed.comparison.current.placeName} has no expansion adult Medicaid group for adults without dependent children.
+                    </>
+                  )}
+                </p>
               </div>
 
               <h3 id={compareCaptionId}>Current vs. proposed annual breakdown</h3>
@@ -899,8 +929,8 @@ export default function BenefitCliffExplorer() {
           facts={[
             { term: 'Sources checked', detail: <><Sources sources={ALL_SOURCES} /></> },
             { term: 'Rule dates', detail: `Tax rules for ${writtenDay(TAX_RULES_DAY)}; SNAP rules for ${writtenDay(SNAP_RULES_DAY)}` },
-            { term: 'Covers', detail: 'W-2 hourly wages (with optional 1.5x overtime over 40 hrs/wk), SNAP (50 States and DC), federal Earned Income Tax Credit (EITC) and Child Tax Credit (CTC), refundable State EITCs, and 7.65% employee payroll tax (FICA)' },
-            { term: 'Leaves out', detail: 'Medicaid, child care subsidies (CCDF), TANF, housing vouchers, State income tax, non-wage income, and State EITCs that only cut tax owed' },
+            { term: 'Covers', detail: 'W-2 hourly wages (with optional 1.5x overtime over 40 hrs/wk), SNAP (50 States and DC), adult/parent and child Medicaid income-limit flags, federal Earned Income Tax Credit (EITC) and Child Tax Credit (CTC), refundable State EITCs, and 7.65% employee payroll tax (FICA)' },
+            { term: 'Leaves out', detail: 'Medicaid dollar value, non-tax-household disability Medicaid rules, child care subsidies (CCDF), TANF, housing vouchers, State income tax, non-wage income, and State EITCs that only cut tax owed' },
             { term: 'Privacy', detail: 'Math runs in your browser and your answers stay on your device. While online, the page loads pinned public tax and SNAP rules from the site\'s read-only rules API.' },
           ]}
         />

@@ -30,26 +30,14 @@ export const NOTES = [
     slug: 'where-ai-touches-a-benefits-case',
     title: 'AI Use Across the Stages of a SNAP or Medicaid Case',
     kind: 'Service blueprint',
-    summary: 'One SNAP or Medicaid case from application to quality control: where AI can help at each stage, and the rule that protects access.',
-    // The three rules come from the AI Policy Accuracy Standard (drafts dated December 17, 2025, in Drive).
-    basedOn: { date: 'December 2025', material: 'the AI Policy Accuracy Standard I drafted' },
-  },
-  {
-    slug: 'five-questions-before-an-ai-tool-touches-a-benefits-case',
-    title: 'Evaluation Criteria for AI Tools in Eligibility Work',
-    kind: 'Essay',
-    summary: 'Five tests I use for any AI tool before it touches a benefit case.',
-    // The questions come from the five requirements in my October 2026 city AI standard, collected in Drive on
-    // November 5, 2026 ("Government AI standards master document").
-    basedOn: { date: 'October 2026', material: 'my notes on what a city AI standard should require' },
+    summary: 'Seven stages of a SNAP or Medicaid case from application to quality control, plus five questions before any AI tool touches a case.',
+    basedOn: { date: 'December 2025', material: 'the AI Policy Accuracy Standard I drafted and my city AI notes' },
   },
   {
     slug: 'missing-is-not-no',
     title: 'Treatment of Missing Data in Medicaid and SNAP Eligibility',
     kind: 'Explainer',
     summary: 'Why a blank record does not mean someone fails Medicaid or SNAP rules, and the rule I use to build benefit systems.',
-    // The design rule (no adverse action on a tool's say alone; no answer without a source) is from the AI Policy
-    // Accuracy Standard, December 2025. The CMS rule it discusses came out June 3, 2026.
     basedOn: { date: 'December 2025', material: 'the AI Policy Accuracy Standard I drafted' },
   },
   {
@@ -57,8 +45,6 @@ export const NOTES = [
     title: 'Comparing SNAP Payment Error Rates Across Years',
     kind: 'Essay',
     summary: 'Why SNAP payment error rates are hard to compare across years, and how I read them now.',
-    // My research on SNAP verification and payment error rates, in Drive since May 8, 2026 ("The SNAP Verification
-    // Paradox" and the policy validation PDFs). Its national figures were rechecked against FNS for this piece.
     basedOn: { date: 'May 2026', material: 'my research on SNAP verification and payment error rates' },
   },
   {
@@ -79,15 +65,14 @@ export const NOTES = [
     slug: 'electronic-tax-administration-and-fed-state-data',
     title: 'E-File Rejections and State Access to Federal Tax Data',
     kind: 'Essay',
-    summary: 'Why rejected returns and late data for state tax agencies keep coming back in IRS advisory reports, and what I would fix first.',
-    basedOn: { date: 'December 2026', material: 'my review of 20 years of public ETAAC reports' },
+    summary: 'Twenty years of IRS advisory reports on rejected returns, late state data, new preparer ID rules, and review staff limits.',
+    basedOn: { date: 'December 2026', material: 'my review of 20 years of ETAAC reports and public IRS oversight reports' },
   },
   {
     slug: 'checks-to-write-into-a-vendor-contract',
     title: 'Vendor Contract Checks for SNAP and Medicaid Systems',
     kind: 'Checklist',
     summary: 'Eight checks to run before an agency accepts an eligibility system or call center, each with its SNAP and Medicaid rule, and a checklist that prints on one page.',
-    // The eight controls come from my agency requirements brief, in Drive, dated December 2026.
     basedOn: { date: 'December 2026', material: 'the vendor contract requirements I drafted' },
   },
   {
@@ -95,7 +80,6 @@ export const NOTES = [
     title: 'Test Cases for Missing Wages in SNAP and Medicaid',
     kind: 'Test cases',
     summary: 'Thirteen cases that show whether a system counts a blank wage box as zero, each with the result to expect, and a test sheet that prints on one page.',
-    // The cases are the firm's, published on the Applied Policy Systems site on December 25, 2026.
     basedOn: { date: 'December 2026', material: 'the test cases I prepared for my firm' },
   },
   {
@@ -106,13 +90,6 @@ export const NOTES = [
     basedOn: { date: 'December 2026', material: 'my research on benefits, AI and security in other countries' },
   },
   {
-    slug: 'ai-oversight-and-review-capacity-in-tax-filing',
-    title: 'AI Oversight and Review Capacity in Tax Filing',
-    kind: 'Essay',
-    summary: 'Why scaling automated IRS refund holds while review staff shrink hurts eligible filers, and three checks to build before expanding audit AI.',
-    basedOn: { date: 'December 2026', material: 'my review of public IRS, GAO, TIGTA, IRSAC and ETAAC oversight reports' },
-  },
-  {
     slug: 'snap-cost-shifts-sampling-noise-and-asset-tests',
     title: 'SNAP Cost Shifts, Sampling Noise and Asset Tests',
     kind: 'Research note',
@@ -120,42 +97,18 @@ export const NOTES = [
     basedOn: { date: 'December 2026', material: 'my 53-jurisdiction SNAP payment error rate and verification study' },
   },
   {
-    slug: 'snap-paperwork-and-fair-hearing-rights',
-    title: 'SNAP Paperwork and Fair Hearing Rights',
-    kind: 'Explainer',
-    summary: 'A plain-language guide to what papers a SNAP office must check, what to do if you cannot get a paper, and how to ask for a fair hearing in 90 days.',
-    basedOn: { date: 'December 2026', material: 'a plain-language resident guide to SNAP verification rules and fair hearing rights' },
-  },
-  {
     slug: 'cross-program-screening-inside-tax-privacy-rules',
     title: 'Cross-Program Screening Inside Tax Privacy Rules',
     kind: 'Research note',
-    summary: 'Why tax privacy rules require a wall, what automatic matching and one-way SNAP texts do inside it, and four software rules at the boundary.',
+    summary: 'How tax privacy rules draw the wall between screening and applying, what automatic matching and one-way SNAP texts do inside it, and four software controls.',
     basedOn: {
       date: 'December 2026',
-      material: 'my review of tax privacy law, 51-jurisdiction renewal data, SNAP outreach and boundary software controls',
+      material: 'my review of tax privacy law, T.D. 10056 and T.D. 10064, 51-jurisdiction renewal data, SNAP outreach and boundary controls',
     },
-  },
-  {
-    slug: 'screen-inside-the-wall-consent-at-the-handoff',
-    title: 'Screen Inside the Wall, Consent at the Handoff',
-    kind: 'Policy note',
-    summary: 'How T.D. 10056 and T.D. 10064 draw the privacy line between screening and applying, and three places agencies can offer pre-screened benefits.',
-    basedOn: {
-      date: 'December 2026',
-      material: 'my review of T.D. 10056, T.D. 10064 and cross-program privacy rules',
-    },
-  },
-  {
-    slug: 'when-a-benefits-system-goes-down',
-    title: 'When a Benefits System Goes Down',
-    kind: 'Essay',
-    summary: 'What December 2026 unemployment outages and international systems show about keeping claims, logins, and funds safe.',
-    basedOn: { date: 'December 2026', material: 'my review of December 2026 UI outages, USDA rulemaking, and international benefits systems' },
   },
   {
     slug: '2026-tax-changes-at-benefit-intake',
-    title: 'What New 2026 Tax Forms Change at Benefit and VITA Intake',
+    title: 'New 2026 Tax Forms at Benefit and VITA Intake',
     kind: 'Policy note',
     summary: 'What new 2026 W-2 codes, the $2,000 Form 1099-NEC threshold and Trump Accounts mean at a benefits or tax intake desk.',
     basedOn: { date: 'December 2026', material: 'my review of the 2026 tax form instructions and benefit income rules' },
@@ -177,6 +130,82 @@ export const NOTES = [
 ] as const satisfies readonly Note[];
 
 export type NoteSlug = (typeof NOTES)[number]['slug'];
+
+/** Curated 3-4 related notes shown at the bottom of each note page. */
+export const RELATED_NOTES: Record<NoteSlug, readonly NoteSlug[]> = {
+  'where-ai-touches-a-benefits-case': [
+    'checks-to-write-into-a-vendor-contract',
+    'missing-is-not-no',
+    'test-cases-for-missing-wages-in-snap-and-medicaid',
+  ],
+  'missing-is-not-no': [
+    'test-cases-for-missing-wages-in-snap-and-medicaid',
+    'where-ai-touches-a-benefits-case',
+    'medicaid-to-aca-churn-and-2027-ptc-rules',
+  ],
+  'did-the-error-rate-move-or-did-the-ruler': [
+    'snap-cost-shifts-sampling-noise-and-asset-tests',
+    'checks-to-write-into-a-vendor-contract',
+    'missing-is-not-no',
+  ],
+  'filing-season-2027-and-td-10064': [
+    '2026-tax-changes-at-benefit-intake',
+    'taxpayer-assistance-and-service-act-for-low-income-filers',
+    'electronic-tax-administration-and-fed-state-data',
+    'medicaid-to-aca-churn-and-2027-ptc-rules',
+  ],
+  'pre-release-tax-and-benefits-continuity': [
+    'cross-program-screening-inside-tax-privacy-rules',
+    'international-lessons-on-benefits-ai-and-data-security',
+    '2026-tax-changes-at-benefit-intake',
+  ],
+  'electronic-tax-administration-and-fed-state-data': [
+    'taxpayer-assistance-and-service-act-for-low-income-filers',
+    'filing-season-2027-and-td-10064',
+    '2026-tax-changes-at-benefit-intake',
+  ],
+  'checks-to-write-into-a-vendor-contract': [
+    'where-ai-touches-a-benefits-case',
+    'test-cases-for-missing-wages-in-snap-and-medicaid',
+    'international-lessons-on-benefits-ai-and-data-security',
+  ],
+  'test-cases-for-missing-wages-in-snap-and-medicaid': [
+    'missing-is-not-no',
+    'checks-to-write-into-a-vendor-contract',
+    'where-ai-touches-a-benefits-case',
+  ],
+  'international-lessons-on-benefits-ai-and-data-security': [
+    'checks-to-write-into-a-vendor-contract',
+    'pre-release-tax-and-benefits-continuity',
+    'cross-program-screening-inside-tax-privacy-rules',
+  ],
+  'snap-cost-shifts-sampling-noise-and-asset-tests': [
+    'did-the-error-rate-move-or-did-the-ruler',
+    'checks-to-write-into-a-vendor-contract',
+    'missing-is-not-no',
+  ],
+  'cross-program-screening-inside-tax-privacy-rules': [
+    'pre-release-tax-and-benefits-continuity',
+    '2026-tax-changes-at-benefit-intake',
+    'filing-season-2027-and-td-10064',
+    'medicaid-to-aca-churn-and-2027-ptc-rules',
+  ],
+  '2026-tax-changes-at-benefit-intake': [
+    'filing-season-2027-and-td-10064',
+    'taxpayer-assistance-and-service-act-for-low-income-filers',
+    'cross-program-screening-inside-tax-privacy-rules',
+  ],
+  'medicaid-to-aca-churn-and-2027-ptc-rules': [
+    'missing-is-not-no',
+    'filing-season-2027-and-td-10064',
+    'cross-program-screening-inside-tax-privacy-rules',
+  ],
+  'taxpayer-assistance-and-service-act-for-low-income-filers': [
+    'electronic-tax-administration-and-fed-state-data',
+    'filing-season-2027-and-td-10064',
+    '2026-tax-changes-at-benefit-intake',
+  ],
+};
 
 export function note(slug: NoteSlug): Note {
   const found = NOTES.find((item) => item.slug === slug);

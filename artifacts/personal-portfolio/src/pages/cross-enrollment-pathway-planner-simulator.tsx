@@ -38,7 +38,6 @@ export function ExParteSimulator() {
   const [target, setTarget] = useState<number>(RANGES.target.initial);
   const [volume, setVolume] = useState<number>(RANGES.volume.initial);
   const [snapReuse, setSnapReuse] = useState(false);
-  const [historicalScan, setHistoricalScan] = useState(false);
   const result = simulate({ baseline, target, volume, snapReuse });
   const fewer = result.gainPoints >= 0 ? 'fewer' : 'more';
   const cards = [
@@ -62,16 +61,12 @@ export function ExParteSimulator() {
         against 57.65% for others (about 7.0 points higher; 6.99 from rounded means). SNAP payment error rates showed no
         statistically significant difference (9.79% and 9.81%, p = 0.9790).
       </p>
-      <Toggle label="Enable Post-Taylor v. Kennedy (>12-Month Historical Claims Scan)" checked={historicalScan} onChange={setHistoricalScan} testId="checkbox-planner-scan" />
       <p className="planner-hint">
-        The December 28, 2026 order vacated the 12-month claims lookback cap, the extra work-impairment test, the 5-year
-        substance use recovery cutoff and limits on self-attestation in <Cite source="communityRule" />. <Cite source="taylor" />.
+        Note: the December 28, 2026 order in <Cite source="taylor" /> vacated the 12-month claims lookback cap, the extra
+        work-impairment test, the 5-year substance use recovery cutoff and limits on self-attestation in{' '}
+        <Cite source="communityRule" />. No study measures how many additional ex parte renewals result from that order, so
+        the calculator figures below do not adjust for it.
       </p>
-      {historicalScan && (
-        <p className="planner-note" data-testid="text-planner-scan">
-          Older claims can now count toward a medically frail finding. No study measures the effect, so the figures below do not change.
-        </p>
-      )}
 
       <h3>Observational Estimate</h3>
       {Math.abs(result.gainPoints) > LARGE_CHANGE_POINTS && (

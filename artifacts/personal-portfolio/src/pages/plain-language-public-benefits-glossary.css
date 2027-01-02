@@ -12,6 +12,7 @@
 }
 
 /* GOV.UK tabs: single scrollable row above 40em so 5 tabs never wrap awkwardly; stacked links on a phone. */
+.glossary-task-guide { margin: 0 0 0.75rem; }
 .glossary-tabs > ul { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: .25rem; margin: 0; padding: 0; border-bottom: 1px solid var(--rule); list-style: none; scrollbar-width: thin; }
 .glossary-tabs > ul li { flex: 0 0 auto; margin: 0 0 -1px; }
 .glossary-tabs [role="tab"] { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1rem; border: 1px solid transparent; border-bottom: 0; color: var(--link); font-size: 1.0625rem; text-decoration: underline; text-underline-offset: .2em; white-space: nowrap; }
