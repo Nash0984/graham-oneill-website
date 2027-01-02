@@ -32,4 +32,7 @@ test('the statements and the guide show the public address and follow the site c
     assert.match(source, /mailto:\$\{EMAIL\}/, `${page} gives the contact address`);
     assert.doesNotMatch(source, /Maryland|synthetic|\btenant\b|\bJAWN\b|\bdemos?\b|[\u2013\u2014]/i, `${page} breaks a site rule`);
   }
+  const guide = read('../src/pages/rules-api-guide.tsx');
+  assert.match(guide, /open a pull request in the repository/);
+  assert.doesNotMatch(guide, /open an issue/i);
 });

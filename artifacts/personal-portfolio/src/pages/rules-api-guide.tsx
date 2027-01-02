@@ -182,7 +182,7 @@ export default function RulesApiGuide() {
         The rule records under <code>rules/</code> are dedicated to the public domain under CC0 1.0 (<code>LICENSE-CC0</code>).
       </p>
       <p>
-        If you'd like to use the rules, compare them with yours or work together on a program, open an issue in the repository
+        If you'd like to use the rules, compare them with yours or work together on a program, open a pull request in the repository
         or email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Tell me the program, the jurisdiction and what you want to build.
       </p>
     </ReadingPage>
