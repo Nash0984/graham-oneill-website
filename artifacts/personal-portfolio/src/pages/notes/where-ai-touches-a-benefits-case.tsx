@@ -104,7 +104,7 @@ export default function WhereAiTouchesABenefitsCase() {
         readingFor('checks-to-write-into-a-vendor-contract'),
         APS_GUIDE.guardrails,
         APS_GUIDE.verifyFromData,
-        APS_GUIDE.vendorQuestions,
+        APS_GUIDE.recipientSecurity,
       ]}
       sources={[
         <Cite href={cfr7('273.2')}>7 CFR 273.2, SNAP application processing</Cite>,

@@ -1,21 +1,67 @@
+import { Fragment } from 'react';
 import { Link } from 'wouter';
 import { PUBLICATIONS, TALKS } from '@/data/publications';
-import { NOTES, notePath } from '@/data/notes';
+import { NOTES, note, notePath, type NoteSlug } from '@/data/notes';
 import { EntryList } from '@/components/entry-list';
 import { PageWithIndex } from '@/components/on-this-page';
 
-/** The notes I wrote for this site. Each opens here and is dated by the work it grew out of. */
+const NOTE_GROUPS: ReadonlyArray<{ title: string; slugs: readonly NoteSlug[] }> = [
+  {
+    title: 'Rules, AI and payment accuracy',
+    slugs: [
+      'shared-rules-infrastructure-and-benefits-outreach',
+      'international-lessons-on-benefits-ai-and-data-security',
+      'snap-cost-shifts-sampling-noise-and-asset-tests',
+      'test-cases-for-missing-wages-in-snap-and-medicaid',
+      'checks-to-write-into-a-vendor-contract',
+      'did-the-error-rate-move-or-did-the-ruler',
+      'missing-is-not-no',
+      'where-ai-touches-a-benefits-case',
+    ],
+  },
+  {
+    title: 'Tax administration, privacy and cross-enrollment',
+    slugs: [
+      'taxpayer-assistance-and-service-act-for-low-income-filers',
+      '2026-tax-changes-at-benefit-intake',
+      'cross-program-screening-inside-tax-privacy-rules',
+      'electronic-tax-administration-and-fed-state-data',
+      'filing-season-2027-and-td-10064',
+    ],
+  },
+  {
+    title: 'Health coverage and reentry continuity',
+    slugs: [
+      'medicaid-to-aca-churn-and-2027-ptc-rules',
+      'pre-release-tax-and-benefits-continuity',
+    ],
+  },
+];
+
+/** The notes I wrote for this site, grouped by topic and newest first inside each group. */
 function NoteList() {
   return (
-    <ul className="plain-list entries">
-      {NOTES.map((item) => (
-        <li key={item.slug} data-testid={`entry-note-${item.slug}`}>
-          <Link className="entry-title" href={notePath(item.slug)}>{item.title}</Link>
-          <p className="meta">{item.kind}, {item.basedOn.date}</p>
-          <p className="entry-idea">{item.summary}</p>
-        </li>
+    <>
+      {NOTE_GROUPS.map((group) => (
+        <Fragment key={group.title}>
+          <h3 className="notes-group-title">{group.title}</h3>
+          <div className="pub-card-list">
+            <ul className="plain-list entries">
+              {group.slugs.map((slug) => {
+                const item = note(slug);
+                return (
+                  <li key={item.slug} data-testid={`entry-note-${item.slug}`}>
+                    <Link className="entry-title" href={notePath(slug)}>{item.title}</Link>
+                    <p className="meta">{item.kind}, {item.basedOn.date}</p>
+                    <p className="entry-idea">{item.summary}</p>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </Fragment>
       ))}
-    </ul>
+    </>
   );
 }
 
@@ -42,8 +88,8 @@ const SECTIONS = [
     id: 'notes',
     title: 'Notes on this site',
     count: NOTES.length,
-    intro: 'Field notes on SNAP, Medicaid, tax privacy, vendor checks and eligibility software.',
-    list: <div className="pub-card-list"><NoteList /></div>,
+    intro: 'Field notes on SNAP, Medicaid, tax privacy, vendor checks and eligibility software, grouped by topic and newest first.',
+    list: <NoteList />,
   },
 ];
 

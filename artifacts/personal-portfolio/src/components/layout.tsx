@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'wouter';
-import { EMAIL, LINKEDIN, NAV, SITE_NAME } from '@/data/site';
+import { EMAIL, GITHUB, LINKEDIN, NAV, SITE_NAME } from '@/data/site';
 import { useFragmentScroll } from '@/hooks/use-fragment-scroll';
 import { BackToTop } from '@/components/back-to-top';
 
@@ -137,6 +137,9 @@ export function Layout({ children }: { children: ReactNode }) {
             </li>
             <li>
               <a href={LINKEDIN} data-testid="link-footer-linkedin">LinkedIn</a>
+            </li>
+            <li>
+              <a href={GITHUB} data-testid="link-footer-github">GitHub</a>
             </li>
             <li>
               <Link href="/accessibility" data-testid="link-footer-accessibility">Accessibility</Link>

@@ -62,6 +62,7 @@ const CrossProgramScreeningInsideTaxPrivacyRules = lazyPage(() => import('@/page
 const TaxChangesAtBenefitIntake = lazyPage(() => import('@/pages/notes/2026-tax-changes-at-benefit-intake'));
 const MedicaidToAcaChurn = lazyPage(() => import('@/pages/notes/medicaid-to-aca-churn-and-2027-ptc-rules'));
 const TaxpayerAssistanceAndServiceAct = lazyPage(() => import('@/pages/notes/taxpayer-assistance-and-service-act-for-low-income-filers'));
+const SharedRulesInfrastructureAndBenefitsOutreach = lazyPage(() => import('@/pages/notes/shared-rules-infrastructure-and-benefits-outreach'));
 
 type PublicPath = keyof typeof PORTFOLIO_METADATA.pages;
 
@@ -146,6 +147,7 @@ const pages: Record<PublicPath, PreloadablePage> = {
   '/notes/2026-tax-changes-at-benefit-intake': TaxChangesAtBenefitIntake,
   '/notes/medicaid-to-aca-churn-and-2027-ptc-rules': MedicaidToAcaChurn,
   '/notes/taxpayer-assistance-and-service-act-for-low-income-filers': TaxpayerAssistanceAndServiceAct,
+  '/notes/shared-rules-infrastructure-and-benefits-outreach': SharedRulesInfrastructureAndBenefitsOutreach,
   '/tools/medicaid-timeline': MedicaidTimeline,
   '/publications': Publications,
   '/resume': Resume,

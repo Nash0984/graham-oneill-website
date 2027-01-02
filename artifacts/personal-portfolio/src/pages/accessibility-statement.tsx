@@ -21,7 +21,7 @@ export default function AccessibilityStatement() {
           text. If something here doesn't work for you, <a href={`mailto:${EMAIL}`}>email me</a> and I'll work to fix it.
         </>
       }
-      updated={{ iso: '2027-01-01', words: 'January 1, 2027' }}
+      updated={{ iso: '2027-01-02', words: 'January 2, 2027' }}
       sections={SECTIONS}
       testId="nav-accessibility-index"
     >
@@ -52,8 +52,8 @@ export default function AccessibilityStatement() {
       <h2 id="how-it-was-tested">How I tested the site</h2>
       <ul>
         <li>
-          <strong>Automated check:</strong> The site now has 32 pages, and an automated axe-core scan finds no WCAG
-          2.0, 2.1 or 2.2 Level A or AA errors across all 32 pages at phone and desktop widths. Automated scans catch
+          <strong>Automated check:</strong> The site now has 33 pages, and an automated axe-core scan finds no WCAG
+          2.0, 2.1 or 2.2 Level A or AA errors across all 33 pages at phone and desktop widths. Automated scans catch
           only part of accessibility barriers and do not replace testing by people.
         </li>
         <li>
@@ -77,7 +77,7 @@ export default function AccessibilityStatement() {
 
       <h2 id="what-the-site-needs">What the site needs</h2>
       <p>
-        I tested the site in Chrome. The 24 reading and directory pages ship as static HTML and work with
+        I tested the site in Chrome. The 25 reading and directory pages ship as static HTML and work with
         JavaScript turned off; the 8 interactive browser tools need JavaScript turned on. If your device is set to reduce
         motion, the site turns its animations off.
       </p>

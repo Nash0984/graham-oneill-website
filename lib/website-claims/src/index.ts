@@ -263,7 +263,8 @@ export const CLAIMS = {
   }),
   "career.vita-certification": ownerClaim(
     "career.vita-certification",
-    "Current IRS VITA/TCE Advanced certification; first certified in 2016",
+    "IRS VITA/TCE Advanced certification; first certified in 2016",
+    { reviewedAt: "2027-01-02" },
   ),
   "career.ntuf-board": {
     ...ownerClaim(
@@ -414,6 +415,105 @@ export const CLAIMS = {
       sourceScope:
         "The September 2026 release identifies the prior year's initial cohort of 15 navigators across four jurisdictions as the 2025 cohort.",
       reviewedAt: "2026-11-13",
+    },
+  ),
+  "results.navigator-returns": publicClaim(
+    "results.navigator-returns",
+    "more than 200",
+    mdhsNavigatorSource,
+    {
+      numericValue: 200,
+      status: "source_verified",
+      sourceScope:
+        "The September 11, 2026 release reports that the 2025 Class 3 navigator cohort filed over 200 returns.",
+      reviewedAt: "2027-01-02",
+    },
+  ),
+  "results.navigator-refunds": publicClaim(
+    "results.navigator-refunds",
+    "nearly $500,000",
+    mdhsNavigatorSource,
+    {
+      numericValue: 500000,
+      status: "source_verified",
+      sourceScope:
+        "The September 11, 2026 release reports nearly $500,000 in refunds and tax credits from returns filed by the 2025 cohort.",
+      reviewedAt: "2027-01-02",
+    },
+  ),
+  "results.navigator-year2-count": publicClaim(
+    "results.navigator-year2-count",
+    "40",
+    mdhsNavigatorSource,
+    {
+      numericValue: 40,
+      status: "source_verified",
+      sourceScope:
+        "The September 11, 2026 release reports Maryland DHS expanded the Benefit Navigator Corps to 40 navigators for the second year (after the owner's tenure ended in March 2026).",
+      reviewedAt: "2027-01-02",
+    },
+  ),
+  "results.navigator-year2-jurisdictions": publicClaim(
+    "results.navigator-year2-jurisdictions",
+    "10",
+    mdhsNavigatorSource,
+    {
+      numericValue: 10,
+      status: "source_verified",
+      formats: { addedWord: "six" },
+      sourceScope:
+        "The September 11, 2026 release reports six new counties joined for a total of 10 local department of social services jurisdictions.",
+      reviewedAt: "2027-01-02",
+    },
+  ),
+  "results.mdhs-arnold-award": ownerClaim(
+    "results.mdhs-arnold-award",
+    "$750,000",
+    { numericValue: 750000, reviewedAt: "2027-01-02" },
+  ),
+  "results.mdhs-fns-grant": ownerClaim(
+    "results.mdhs-fns-grant",
+    "$563,000",
+    { numericValue: 563000, reviewedAt: "2027-01-02" },
+  ),
+  "results.vli-sites": ownerClaim(
+    "results.vli-sites",
+    "10 VITA sites",
+    { numericValue: 10, reviewedAt: "2027-01-02" },
+  ),
+  "results.vli-return-growth": ownerClaim(
+    "results.vli-return-growth",
+    "13%",
+    {
+      numericValue: 13,
+      formats: { counts: "12,238 to 13,890" },
+      reviewedAt: "2027-01-02",
+    },
+  ),
+  "results.vli-eitc": ownerClaim(
+    "results.vli-eitc",
+    "$7.4 million",
+    { numericValue: 7400000, reviewedAt: "2027-01-02" },
+  ),
+  "results.vli-refunds": ownerClaim(
+    "results.vli-refunds",
+    "$21 million",
+    { numericValue: 21000000, reviewedAt: "2027-01-02" },
+  ),
+  "career.cfa-advisory-board": ownerClaim(
+    "career.cfa-advisory-board",
+    "Code for America, GetCTC and GetYourRefund advisory board (2022 to 2024)",
+    {
+      formats: { role: "Member, 2022 to 2024" },
+      reviewedAt: "2027-01-02",
+    },
+  ),
+  "career.cash-working-group": ownerClaim(
+    "career.cash-working-group",
+    "Cash Working Group, national Child Tax Credit and cash-support coalition",
+    {
+      formats: { role: "Member, national Child Tax Credit and cash-support coalition" },
+      reviewedAt: "2027-01-02",
     },
   ),
   "results.yepi-tax-year": publicClaim("results.yepi-tax-year", "2017", cityEitcSource, {

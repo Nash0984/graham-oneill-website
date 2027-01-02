@@ -54,6 +54,10 @@ export default function Resume() {
           <a href={`https://${resumeContent.contact.linkedin}`}>
             LinkedIn <ExternalLink size={14} aria-hidden="true" />
           </a>
+          <span aria-hidden="true"> | </span>
+          <a href={`https://${resumeContent.contact.github}`}>
+            GitHub <ExternalLink size={14} aria-hidden="true" />
+          </a>
         </p>
       </header>
 

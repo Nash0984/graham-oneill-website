@@ -310,7 +310,11 @@ const READING = new Map<string, Reading[]>([
   ['tool-immigration-status', [readingFor('filing-season-2027-and-td-10064'), APS_GUIDE.prworaReadiness]],
   ['tool-denial-cure-hearing', [readingFor('missing-is-not-no'), APS_GUIDE.verifyFromData]],
   ['tool-plain-language-glossary', [readingFor('missing-is-not-no'), readingFor('electronic-tax-administration-and-fed-state-data')]],
-  ['tool-medicaid-timeline', [readingFor('medicaid-to-aca-churn-and-2027-ptc-rules'), readingFor('missing-is-not-no')]],
+  ['tool-medicaid-timeline', [
+    readingFor('medicaid-to-aca-churn-and-2027-ptc-rules'),
+    readingFor('missing-is-not-no'),
+    APS_GUIDE.medicaidCommunityEngagement,
+  ]],
   ['tool-pathway-planner', [readingFor('cross-program-screening-inside-tax-privacy-rules')]],
   ['tool-policy-navigator', [readingFor('where-ai-touches-a-benefits-case'), APS_GUIDE.guardrails]],
   ['tool-tax-roundtable', [readingFor('filing-season-2027-and-td-10064')]],
@@ -321,7 +325,7 @@ const READING = new Map<string, Reading[]>([
     readingFor('checks-to-write-into-a-vendor-contract'),
     readingFor('where-ai-touches-a-benefits-case'),
     APS_GUIDE.guardrails,
-    APS_GUIDE.accessMetrics,
+    APS_GUIDE.snapFy2027Triage,
   ]],
 ]);
 

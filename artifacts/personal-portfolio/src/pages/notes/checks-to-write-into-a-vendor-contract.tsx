@@ -69,7 +69,7 @@ export default function ChecksToWriteIntoAVendorContract() {
       slug="checks-to-write-into-a-vendor-contract"
       checkedOn={CHECKED_ON}
       lede="A contract for an eligibility system or a call center should say how the agency will check the work. These eight checks for SNAP and Medicaid each come with the federal rule and a test to run before you accept anything."
-      reading={[TEST_CASES, readingFor('where-ai-touches-a-benefits-case'), APS_GUIDE.vendorQuestions]}
+      reading={[TEST_CASES, readingFor('where-ai-touches-a-benefits-case'), APS_GUIDE.guardrails]}
       sources={[
         <><Cite href={cfr7('272.4')}>7 CFR 272.4</Cite>, <Cite href={cfr7('272.10')}>7 CFR 272.10</Cite>, <Cite href={cfr7('273.2')}>7 CFR 273.2</Cite>, <Cite href={cfr7('273.9')}>7 CFR 273.9</Cite>, <Cite href={cfr7('273.10')}>7 CFR 273.10</Cite>, <Cite href={cfr7('273.12')}>7 CFR 273.12</Cite> and <Cite href={cfr7('275.12')}>7 CFR 275.12</Cite></>,
         <><Cite href={cfr42('431.10')}>42 CFR 431.10</Cite>, <Cite href={cfr42('431.812')}>42 CFR 431.812</Cite>, <Cite href={cfr42('433.112')}>42 CFR 433.112</Cite>, <Cite href={cfr42('435.4')}>42 CFR 435.4</Cite>, <Cite href={cfr42('435.559')}>42 CFR 435.559</Cite>, <Cite href={cfr42('435.560')}>42 CFR 435.560</Cite>, <Cite href={cfr42('435.603')}>42 CFR 435.603</Cite>, <Cite href={cfr42('435.916')}>42 CFR 435.916</Cite> and <Cite href={cfr42('435.952')}>42 CFR 435.952</Cite></>,
@@ -286,7 +286,7 @@ export default function ChecksToWriteIntoAVendorContract() {
       <p>
         These checks apply whether or not the vendor uses AI. If the tool does use it, ask
         my <Link href={`${notePath('where-ai-touches-a-benefits-case')}#five-evaluation-criteria`}>five evaluation criteria</Link> first,
-        then my firm's <a href={APS_GUIDE.vendorQuestions.href}>14 questions for an AI vendor</a>.
+        then my firm's <a href={APS_GUIDE.guardrails.href}>AI guardrails, access measures, and vendor questions</a>.
         For sign-in security, EBT card controls, system outages, and human review of denials, see my firm's{' '}
         <a href={APS_GUIDE.recipientSecurity.href}>17 requirements for state benefits systems</a>.
       </p>

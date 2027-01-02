@@ -5,6 +5,7 @@ import type { SiteMetadata } from '../../../../lib/website-metadata/page-metadat
 export const SITE_NAME = claimText('identity.founder-name');
 export const EMAIL = 'contact@grahamoneill.com';
 export const LINKEDIN = 'https://www.linkedin.com/in/grahamoneill1';
+export const GITHUB = 'https://github.com/Nash0984';
 
 export const NAV = [
   { href: '/', label: 'Home', key: 'home' },
@@ -161,6 +162,11 @@ export const META = {
     description:
       'What the December 2026 Taxpayer Assistance and Service Act changes for low-income filers, VITA sites and clinics, and when.',
   },
+  sharedRulesAndOutreach: {
+    title: note('shared-rules-infrastructure-and-benefits-outreach').title,
+    description:
+      'Five rules I use to pair dated eligibility code with paid community navigators so eligible families reach and keep support.',
+  },
   resume: {
     title: 'Resume',
     description:
@@ -224,6 +230,7 @@ export const PORTFOLIO_METADATA = {
     '/notes/2026-tax-changes-at-benefit-intake': withSiteTitle(META.taxChangesAtIntake),
     '/notes/medicaid-to-aca-churn-and-2027-ptc-rules': withSiteTitle(META.medicaidToAcaChurn),
     '/notes/taxpayer-assistance-and-service-act-for-low-income-filers': withSiteTitle(META.tasActLowIncome),
+    '/notes/shared-rules-infrastructure-and-benefits-outreach': withSiteTitle(META.sharedRulesAndOutreach),
     '/publications': withSiteTitle(META.publications),
     '/resume': withSiteTitle(META.resume),
     '/contact': withSiteTitle(META.contact),

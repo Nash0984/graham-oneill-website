@@ -31,6 +31,7 @@ test('each note has its own page, route, link preview and sitemap entry, and old
     '2026-tax-changes-at-benefit-intake',
     'medicaid-to-aca-churn-and-2027-ptc-rules',
     'taxpayer-assistance-and-service-act-for-low-income-filers',
+    'shared-rules-infrastructure-and-benefits-outreach',
   ]);
   for (const { slug, title } of NOTES) {
     const path = notePath(slug);
@@ -86,6 +87,8 @@ test('Publications keeps published work apart from notes, the boards are on Resu
   assert.deepEqual(BOARDS.map(({ title }) => title), [
     'IRS Electronic Tax Administration Advisory Committee',
     'National Taxpayers Union Foundation, Taxpayers First advisory board',
+    'Code for America, GetCTC and GetYourRefund advisory board',
+    'Cash Working Group',
     'New Kensington Community Development Corporation',
   ]);
   for (const old of ['/articles', '/writing']) assert.equal(PORTFOLIO_METADATA.pages[old], undefined);
@@ -97,7 +100,7 @@ test('Publications keeps published work apart from notes, the boards are on Resu
   assert.doesNotMatch(read('../public/sitemap.xml'), /grahamoneill\.com\/(?:articles|writing)/);
   assert.match(read('../src/pages/notes/note-parts.tsx'), /<Link href="\/publications#notes">Publications<\/Link>/);
   assert.ok([...PUBLICATIONS, ...BOARDS, ...TALKS].every(({ href }) => !href?.startsWith('/')));
-  assert.deepEqual(NOTES.map(({ basedOn }) => basedOn.date), ['December 2025', 'December 2025', 'May 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026']);
+  assert.deepEqual(NOTES.map(({ basedOn }) => basedOn.date), ['December 2025', 'December 2025', 'May 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'December 2026', 'January 2027']);
   const validSlugs = new Set(NOTES.map(({ slug }) => slug));
   for (const { slug } of NOTES) {
     const related = RELATED_NOTES[slug];
@@ -144,25 +147,34 @@ test('Missing is not no keeps CMS\'s words apart from my design rule', () => {
   assert.match(source, /It's preamble text, not a line in the regulation\s+itself\. Everything past this point is my design rule, not a CMS requirement\./);
 });
 
-test('Work examples 04, 05 and 10 link to the pieces and the firm\'s vendor guide', () => {
+test('Work examples link to matching notes, tools and firm guides', () => {
   const reading = (id) => CASES.find((c) => c.id === id).reading.map(({ href }) => href);
-  assert.equal(CASES.findIndex((c) => c.id === 'payment-accuracy'), 3);
-  assert.equal(CASES.findIndex((c) => c.id === 'ai-rules'), 4);
-  assert.equal(CASES.findIndex((c) => c.id === 'yei'), 9);
-  assert.deepEqual(reading('payment-accuracy'), [notePath('did-the-error-rate-move-or-did-the-ruler')]);
+  assert.equal(CASES.findIndex((c) => c.id === 'rules-and-tools'), 0);
+  assert.equal(CASES.findIndex((c) => c.id === 'payment-accuracy'), 4);
+  assert.equal(CASES.findIndex((c) => c.id === 'ai-rules'), 5);
+  assert.equal(CASES.findIndex((c) => c.id === 'yei'), 10);
+  assert.deepEqual(reading('rules-and-tools'), [notePath('shared-rules-infrastructure-and-benefits-outreach')]);
+  assert.deepEqual(reading('payment-accuracy'), [
+    notePath('did-the-error-rate-move-or-did-the-ruler'),
+    notePath('snap-cost-shifts-sampling-noise-and-asset-tests'),
+    APS_GUIDE.snapFy2027Triage.href,
+  ]);
   assert.deepEqual(reading('ai-rules'), [
     notePath('where-ai-touches-a-benefits-case'),
     notePath('missing-is-not-no'),
+    notePath('checks-to-write-into-a-vendor-contract'),
+    APS_GUIDE.guardrails.href,
   ]);
-  assert.deepEqual(reading('yei'), [APS_GUIDE.vendorQuestions.href]);
-  assert.equal(CASES.filter((c) => c.reading).length, 3);
+  assert.deepEqual(reading('yei'), [APS_GUIDE.guardrails.href]);
+  assert.ok(CASES.filter((c) => c.tools?.length).length === 11, 'every case links related tools or repositories');
+  assert.ok(CASES.filter((c) => c.reading?.length).length >= 9, 'policy cases link related notes or guides');
 });
 
 test('Tools uses its own related-reading list for firm guides and my pieces', () => {
   const tools = read('../src/pages/tools.tsx');
   assert.match(tools, /const READING = new Map<string, Reading\[\]>/);
   assert.match(tools, /readingFor\('where-ai-touches-a-benefits-case'\)/);
-  assert.match(tools, /APS_GUIDE\.(verifyFromData|guardrails|accessMetrics)/);
+  assert.match(tools, /APS_GUIDE\.(verifyFromData|guardrails|snapFy2027Triage|medicaidCommunityEngagement)/);
   assert.doesNotMatch(tools, /same tool lists on the Applied Policy Systems|same guides as/);
   assert.match(tools, /data-testid="link-tools-blueprint"/);
   for (const guide of Object.values(APS_GUIDE)) {
@@ -200,7 +212,8 @@ test('the vendor contract note has eight checks, a matching checklist, and marks
   assert.doesNotMatch(source, /4\.333|2\.167/);
   assert.ok(source.includes('APS_GUIDE.recipientSecurity.href'), 'links the 17 requirements guide');
   assert.ok(APS_GUIDE.recipientSecurity.href.endsWith('/recipient-security-vendor-continuity-and-fair-ai'));
-  assert.ok(APS_GUIDE.stateAccessOptions.href.endsWith('/state-access-options'));
+  assert.ok(APS_GUIDE.snapFy2027Triage.href.endsWith('/snap-fy2027-admin-match-and-error-rate-triage'));
+  assert.ok(APS_GUIDE.medicaidCommunityEngagement.href.endsWith('/medicaid-community-engagement-operational-readiness'));
 });
 
 // Dec 26, 2026: Graham asked for this field note in plain 7-bit ASCII, with one link at most to the firm's guides.
@@ -328,6 +341,33 @@ test('the cross-program screening note is plain ASCII, jurisdiction-neutral, and
     assert.ok(prose.includes(fact), `${slug} missing: ${fact}`);
   }
   assert.doesNotMatch(prose, /44 states|permanent Section 1902\(e\)\(14\)\(A\)|zero penalty|Bottom Line Up Front|pre-validated offer|SOURCES\.irc530a|role="region"/i);
+});
+
+test('the shared rules infrastructure and benefits outreach note is plain ASCII with verified citations', () => {
+  const slug = 'shared-rules-infrastructure-and-benefits-outreach';
+  const source = noteSource(slug);
+  const entry = NOTES.find((item) => item.slug === slug);
+  for (const text of [source, entry.title, entry.summary, entry.basedOn.material, META.sharedRulesAndOutreach.description]) {
+    assert.match(text, /^[\t\n\x20-\x7E]*$/, `${slug} must be pure 7-bit ASCII`);
+  }
+  const prose = source.replace(/\s+/g, ' ');
+  for (const fact of [
+    '42 CFR 435.916(a)(2)',
+    '7 CFR 273.2(f)(5)(i)',
+    '42 CFR 435.952(c)',
+    '7 CFR 273.2(f)(9)(iv)',
+    '26 U.S.C. 6103',
+    'IRS Publication 1075',
+    '26 U.S.C. 7216',
+    '26 CFR 301.7216-3',
+    'P.L. 119-21, sec. 10106',
+    'H.R. 11270, sec. 4102',
+    '7 CFR 273.13',
+    '7 CFR 273.15',
+    '42 CFR 431.211',
+  ]) {
+    assert.ok(prose.includes(fact), `${slug} missing: ${fact}`);
+  }
 });
 
 
