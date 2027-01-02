@@ -315,7 +315,7 @@ export default function DecodeNoticeTab({
                       <ul className="decode-inline-list">
                         {decoded.keyFacts.dates.map((item) => (
                           <li key={`${item.role}-${item.matched}`}>
-                            <strong>{item.matched}</strong> — {item.label}
+                            <strong>{item.matched}</strong>: {item.label}
                             {item.relativeToAsOf && <> ({item.relativeToAsOf})</>}
                           </li>
                         ))}
@@ -347,8 +347,7 @@ export default function DecodeNoticeTab({
                               </a>
                             ) : (
                               <strong>{item.label}</strong>
-                            )}{' '}
-                            — {item.plain}
+                            )}: {item.plain}
                           </li>
                         ))}
                       </ul>
@@ -370,8 +369,7 @@ export default function DecodeNoticeTab({
                     </a>
                   ) : (
                     <strong>{decoded.statePortal.label}</strong>
-                  )}{' '}
-                  — {decoded.statePortal.note}
+                  )}: {decoded.statePortal.note}
                 </p>
               </div>
             )}
@@ -463,7 +461,7 @@ export default function DecodeNoticeTab({
                     <li key={`${card.badge}-${card.matched}-${idx}`}>
                       <p className="glossary-finding-head">
                         <span className="decode-mark-tag">[{badgeLabels[card.badge]}]</span>{' '}
-                        <q lang={textLang}>{card.matched}</q> — {card.plain}
+                        <q lang={textLang}>{card.matched}</q>: {card.plain}
                       </p>
                       <p>{card.detail}</p>
                       {card.citation && card.url && (

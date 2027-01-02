@@ -70,7 +70,10 @@ test('portfolio metadata keeps neutral labels and page-specific descriptions', (
 test('portfolio resume and contact narrative keep Graham\'s first-person voice', () => {
   assert.match(resume, /<Link href="\/work">Selected work<\/Link> covers the decisions behind these roles/);
   assert.match(resume, /the <Link href="\/tools">tools<\/Link> are ready to try/);
-  assert.match(contact, /I'm glad to hear about leadership, policy, advocacy or civic technology roles, partnerships or questions/);
+  assert.match(contact, /I'm glad to hear about direct full-time leadership roles, scoped Q1 and Q2 contract sprints, or Standing Strategic Partner advisory work/);
+  assert.match(contact, /Scoped Q1\/Q2 contract sprints or sprint-to-permanency/);
+  assert.match(contact, /Standing Strategic Partner advisory continuity/);
+  assert.match(contact, /Applied Policy Systems LLC/);
   assert.match(contact, /Please don't send tax returns or sensitive household information/);
 });
 
@@ -371,4 +374,38 @@ test('the tax and benefits visit explains cross-enrollment and distinguishes the
   assert.deepEqual(named(listed), Object.fromEntries(rowIds.map((id) => [id, rowNames[id]])));
   assert.ok(page.includes('href={`/tools#${tool.id}`}'), 'each line links to its Tools row');
   for (const source of [page, blueprint, JSON.stringify(META)]) assert.doesNotMatch(source, /tax credits and SNAP screening/i);
+});
+
+test('January 2, 2027 career guardrails and zero-dash policy hold across pages and claims', () => {
+  const resumeData = readFileSync(new URL('../src/data/resume-data.json', import.meta.url), 'utf8');
+  const publishedBundle = JSON.stringify({ CASES, HOW_I_LEAD, PUBLICATIONS, BOARDS, resumeData });
+  assert.doesNotMatch(publishedBundle, /Free Tax Preparation Roundtable|taxroundtable\.groups\.io/i);
+
+  const reentry = CASES.find(({ id }) => id === 'reentry');
+  assert.match(reentry.did.join(' '), /House Bill 224 and Senate Bill 97/);
+  assert.match(reentry.did.join(' '), /withdrawn in February 2026/);
+  assert.match(reentry.outcome, /withdrew House Bill 224 and Senate Bill 97 in February 2026/);
+  assert.match(HOW_I_LEAD[3].body, /HB 224 and SB 97, withdrawn in February 2026/);
+  assert.match(resumeData, /HB 224 and SB 97, withdrawn in February 2026/);
+
+  const briefs = PUBLICATIONS.find(({ title }) => title === 'Innovations to Improve Access & Build a More Equitable Tax System');
+  assert.ok(briefs, '2023 Innovation Briefs entry exists');
+  assert.ok(briefs.meta.includes('Conceived the series, chose six ideas, and recruited the authors; the authors wrote the briefs.'));
+
+  assert.ok(getClaim('career.nkcdc-board').display.includes('July 2015 to August 2018'));
+  const nkcdcBoard = BOARDS.find(({ title }) => title === 'New Kensington Community Development Corporation');
+  assert.ok(nkcdcBoard && nkcdcBoard.meta.includes('July 2015 to August 2018'));
+
+  for (const file of textFiles([
+    'src/pages',
+    'src/components',
+    'src/data',
+    'index.html',
+    'scripts/generate-resume-files.ts',
+    'scripts/resume-evidence-report.mjs',
+    'scripts/check-resume-evidence.mjs',
+    '../../lib',
+  ])) {
+    assert.doesNotMatch(readFileSync(file, 'utf8'), /[\u2013\u2014]|&mdash;|&ndash;/i, `${file} contains an em or en dash`);
+  }
 });

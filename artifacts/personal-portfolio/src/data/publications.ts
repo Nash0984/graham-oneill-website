@@ -26,7 +26,7 @@ export const PUBLICATIONS: Entry[] = [
   {
     title: 'Innovations to Improve Access & Build a More Equitable Tax System',
     href: 'https://www.taxequityfunders.org/wp-content/uploads/2023/09/Innovation-Briefs-FINAL-Sept-2023.pdf',
-    meta: 'Tax Equity Funders Network and Prosperity Now, September 2023. Conceived the series, chose six ideas and recruited the authors',
+    meta: 'Tax Equity Funders Network and Prosperity Now, September 2023. Conceived the series, chose six ideas, and recruited the authors; the authors wrote the briefs.',
     idea: 'Six ideas for easier, cheaper tax filing, some ready soon and some further off, so funders can see what to back next.',
   },
   {

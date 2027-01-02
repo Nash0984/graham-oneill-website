@@ -27,7 +27,7 @@ function renderSources(record) {
     const label = source.url?.startsWith("https://")
       ? `<a href="${escapeHtml(source.url)}">${escapeHtml(source.label)}</a>`
       : escapeHtml(source.label);
-    return `<li>${label}${source.scope ? ` — ${escapeHtml(source.scope)}` : ""}</li>`;
+    return `<li>${label}${source.scope ? `: ${escapeHtml(source.scope)}` : ""}</li>`;
   }).join("\n")}</ul>`;
 }
 

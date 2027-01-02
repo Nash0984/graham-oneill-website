@@ -32,9 +32,9 @@
     },
     {
       "path": "summary",
-      "value": "Leader of public programs, coalitions and the teams behind them. Across {{claim:career.experience-years}} in public service and benefits and tax work, went from the benefits phones to directing Maryland's Office of Benefits Access, leading a national free tax network, serving on the IRS's electronic tax advisory committee and writing a departmental reentry bill.",
+      "value": "Leader of public programs, coalitions and the teams behind them. Across {{claim:career.experience-years}} in public service and benefits and tax work, went from the benefits phones to directing Maryland's Office of Benefits Access, leading a national free tax network, serving on the IRS's electronic tax advisory committee and drafting Maryland's departmental interagency reentry bills (HB 224 and SB 97, withdrawn in February 2026).",
       "status": "user_reported",
-      "basis": "Owner-reported experience and work areas; no primary employment records are stored here. ETAAC service has a public IRS source; the reentry bill is owner-reported (\"I did write it\", December 20, 2026)."
+      "basis": "Owner-reported experience and work areas; no primary employment records are stored here. ETAAC service has a public IRS source; drafting Maryland's departmental interagency reentry bills (HB 224 and SB 97, 2026 session, withdrawn in February 2026) is owner-reported (\"I did write it\", December 20, 2026)."
     },
     {
       "path": "roles[0].company",
@@ -98,9 +98,9 @@
     },
     {
       "path": "roles[1].bullets[3]",
-      "value": "Drafted the AI Policy Accuracy Standard (committee-approved), the SNAP, TANF and Medicaid renewal approach agreed to by Maryland Health, and House Bill 224 (2026), the departmental reentry bill.",
+      "value": "Drafted the AI Policy Accuracy Standard (committee-approved), the SNAP, TANF and Medicaid renewal approach agreed to by Maryland Health, and Maryland's departmental interagency reentry bills (HB 224 and SB 97, withdrawn in February 2026).",
       "status": "user_reported",
-      "basis": "Owner-reported; the AI standard wording was confirmed November 17, 2026, the renewal agreement is owner-reported, and HB 224 authorship was confirmed December 20, 2026 (public bill text at https://mgaleg.maryland.gov/2026RS/bills/hb/hb0224f.pdf)."
+      "basis": "Owner-reported; the AI standard wording was confirmed November 17, 2026, the renewal agreement is owner-reported, and drafting Maryland's departmental interagency reentry bills (HB 224 and SB 97, 2026 session, withdrawn in February 2026) was confirmed December 20, 2026 (public bill text at https://mgaleg.maryland.gov/2026RS/bills/hb/hb0224f.pdf)."
     },
     {
       "path": "roles[1].bullets[4]",
@@ -137,12 +137,6 @@
       "value": "Co-drafted a {{claim:career.vita-petition}} FY 2024 VITA petition; led the VITA Leadership Institute ({{claim:results.vli-sites}}, {{claim:results.vli-return-growth}} return growth, {{claim:results.vli-return-growth|counts}}, {{claim:results.vli-eitc}} EITC, {{claim:results.vli-refunds}} refunds); advised Philadelphia on its 2024 tax preparer fee-disclosure bill.",
       "status": "user_reported",
       "basis": "Owner-reported from the December 25, 2026 resume and career fact base (Bill 240087), approved for inclusion on January 2, 2027."
-    },
-    {
-      "path": "roles[2].bullets[2]",
-      "value": "Later {{claim:career.practitioner-network-ownership}}.",
-      "status": "user_reported",
-      "basis": "The owner confirmed on 2026-12-29 that he stepped in when Prosperity Now stepped back from the Taxpayer Opportunity Network and still administers the Free Tax Preparation Roundtable list."
     },
     {
       "path": "roles[3].company",
@@ -334,7 +328,7 @@
       "path": "service[4]",
       "value": "{{claim:career.nkcdc-board}}",
       "status": "user_reported",
-      "basis": "Owner-reported service: board member 2015 to 2018 and president from 2017, confirmed by the owner on December 25, 2026; no appointment record is stored in this repository."
+      "basis": "Owner-reported service: Board President from July 2015 to August 2018, reconciled by the owner on January 2, 2027. Generocity (July 14, 2017) names him as board president in July 2017; no appointment record is stored in this repository."
     }
   ]
 }

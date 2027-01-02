@@ -94,7 +94,7 @@ export const NOTES = [
     title: 'SNAP Cost Shifts, Sampling Noise and Asset Tests',
     kind: 'Research note',
     summary: 'How P.L. 119-21 and H.R. 11270 shift SNAP costs to agencies, how sample error swings work, and why adding back asset tests can raise error rates.',
-    basedOn: { date: 'December 2026', material: 'my 53-jurisdiction SNAP payment error rate and verification study' },
+    basedOn: { date: 'December 2026', material: 'my pre-publication 53-jurisdiction SNAP payment error rate working analysis' },
   },
   {
     slug: 'cross-program-screening-inside-tax-privacy-rules',

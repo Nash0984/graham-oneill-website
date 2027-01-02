@@ -222,7 +222,7 @@ export const CASES: CaseStudy[] = [
       `Helped draft the sign-on letter asking Congress for ${claimText('career.vita-petition')} in VITA funding, recruited organizations to sign it, and advised Philadelphia Councilmember Rue Landau's staff on the City's 2024 tax preparer fee-disclosure bill (Bill 240087).`,
       `Joined the IRS Electronic Tax Administration Advisory Committee in ${claimText('career.etac-start')}.`,
     ],
-    outcome: `The committee's 2025 and 2026 reports to Congress carry my contributions. When Prosperity Now stepped back from the network, I stepped in so its history stays intact, and still administer the Free Tax Preparation Roundtable, an email list running since ${claimText('career.practitioner-network-ownership', 'listSince')}.`,
+    outcome: 'The committee\'s 2025 and 2026 reports to Congress carry our subgroup\'s work and my contributions on e-file access, identity checks and federal-state tax data.',
     source: { label: etaacSource.label, href: etaacSource.url! },
     tools: [
       { label: 'Free Tax Prep Navigator', href: '/tools#tool-tax-roundtable' },
@@ -245,12 +245,12 @@ export const CASES: CaseStudy[] = [
     did: [
       'Conceived Prison Prep with the Philadelphia Department of Prisons so people in jail could file returns and claim stimulus payments.',
       'Ran it unfunded on GetYourRefund as drop-off tax prep with local low-income taxpayer clinics.',
-      'Wrote Maryland\'s departmental reentry bill, House Bill 224 (2026), so people can apply for SNAP, cash assistance and Medicaid in their last 90 days inside.',
-      'Built the bill around three departments: corrections staff help gather the birth certificate, Social Security card and proof documents, and the agencies share data so benefits can start on release.',
+      'Drafted Maryland\'s departmental interagency reentry bills, House Bill 224 and Senate Bill 97 (2026, withdrawn in February 2026), to open SNAP, cash assistance and Medicaid applications in a person\'s last 90 days inside.',
+      'Structured the draft bills across three departments so corrections staff would help gather birth certificates, Social Security cards and proof documents, and agencies could share data before release.',
     ],
-    outcome: `The result is an interagency partnership among the departments of Human Services, Health, and Public Safety and Correctional Services, which the Governor's office confirmed. In Philadelphia, Campaign for Working Families completed ${claimText('results.prison-prep-returns')} stimulus-only returns in a few visits to correctional facilities. Code for America called it the most efficient in-person effort it saw in 2021.`,
+    outcome: `The result is an interagency partnership among the departments of Human Services, Health, and Public Safety and Correctional Services, which the Governor's office confirmed; the department withdrew House Bill 224 and Senate Bill 97 in February 2026, so neither bill became law. In Philadelphia, Campaign for Working Families completed ${claimText('results.prison-prep-returns')} stimulus-only returns in a few visits to correctional facilities. Code for America called it the most efficient in-person effort it saw in 2021.`,
     source: {
-      label: 'Text of House Bill 224 (2026), the departmental reentry bill',
+      label: 'Text of House Bill 224 (2026 departmental reentry bill, companion Senate Bill 97; withdrawn February 2026)',
       href: 'https://mgaleg.maryland.gov/2026RS/bills/hb/hb0224f.pdf',
     },
     secondSource: { label: prisonPrepSource.label, href: prisonPrepSource.url! },

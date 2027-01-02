@@ -140,7 +140,7 @@ export default function Home() {
       <section className="cta" aria-labelledby="cta-title">
         <div className="cta-copy">
           <h2 id="cta-title">Hiring or looking for a collaborator?</h2>
-          <p>I'm seeking a senior leadership role across public benefits, tax policy or civic technology, and advise agencies through Applied Policy Systems.</p>
+          <p>I'm open to direct full-time leadership roles, scoped Q1/Q2 contract sprints or sprint-to-permanency, and Standing Strategic Partner advisory work through Applied Policy Systems LLC.</p>
         </div>
         <div className="actions">
           <Link className="button" href="/contact" data-testid="link-cta-contact">

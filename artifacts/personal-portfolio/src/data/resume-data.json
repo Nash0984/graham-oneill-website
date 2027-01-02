@@ -6,7 +6,7 @@
     "linkedin": "linkedin.com/in/grahamoneill1",
     "github": "github.com/Nash0984"
   },
-  "summary": "Leader of public programs, coalitions and the teams behind them. Across {{claim:career.experience-years}} in public service and benefits and tax work, went from the benefits phones to directing Maryland's Office of Benefits Access, leading a national free tax network, serving on the IRS's electronic tax advisory committee and writing a departmental reentry bill.",
+  "summary": "Leader of public programs, coalitions and the teams behind them. Across {{claim:career.experience-years}} in public service and benefits and tax work, went from the benefits phones to directing Maryland's Office of Benefits Access, leading a national free tax network, serving on the IRS's electronic tax advisory committee and drafting Maryland's departmental interagency reentry bills (HB 224 and SB 97, withdrawn in February 2026).",
   "roles": [
     {
       "company": "{{claim:career.aps-company}}",
@@ -24,7 +24,7 @@
         "Built the new Office of Benefits Access from no staff to five and ran about 20 projects; grew the department's Volunteer Income Tax Assistance (VITA) sites {{claim:career.vita-sites-growth}}.",
         "Designed the benefit navigator model and won a {{claim:results.navigator-cash-award}} Maryland cash award; the first cohort placed {{claim:results.navigator-count}} tax and benefit navigators across {{claim:results.navigator-jurisdictions|word}} jurisdictions and filed {{claim:results.navigator-returns}} returns for {{claim:results.navigator-refunds}} in refunds and credits.",
         "Replanned Summer Electronic Benefits Transfer to Supplemental Nutrition Assistance Program (SNAP) outreach with mRelief: more than {{claim:results.sunbucks-households}} texts delivered; {{claim:results.sunbucks-enrolled}} households enrolled in SNAP, bringing in {{claim:results.sunbucks-benefits}} in estimated federal food assistance.",
-        "Drafted the AI Policy Accuracy Standard (committee-approved), the SNAP, TANF and Medicaid renewal approach agreed to by Maryland Health, and House Bill 224 (2026), the departmental reentry bill.",
+        "Drafted the AI Policy Accuracy Standard (committee-approved), the SNAP, TANF and Medicaid renewal approach agreed to by Maryland Health, and Maryland's departmental interagency reentry bills (HB 224 and SB 97, withdrawn in February 2026).",
         "Launched the Benefits Access Work Group; helped secure a {{claim:results.mdhs-arnold-award}} Arnold Ventures/Georgetown payment accuracy award (Code for America, U.S. Digital Response) and an awarded {{claim:results.mdhs-fns-grant}} USDA earnings verification grant; created a language access and civil rights role."
       ]
     },
@@ -34,8 +34,7 @@
       "dates": "{{claim:career.prosperity-range}}",
       "bullets": [
         "Led the Taxpayer Opportunity Network ({{claim:career.practitioner-network}} free tax practitioners) after serving on its steering committee; sat on IRS National Public Liaison and both IRS Direct File committees; advised IRS SOP Initiative 1.9, Treasury, FDIC and CFPB.",
-        "Co-drafted a {{claim:career.vita-petition}} FY 2024 VITA petition; led the VITA Leadership Institute ({{claim:results.vli-sites}}, {{claim:results.vli-return-growth}} return growth, {{claim:results.vli-return-growth|counts}}, {{claim:results.vli-eitc}} EITC, {{claim:results.vli-refunds}} refunds); advised Philadelphia on its 2024 tax preparer fee-disclosure bill.",
-        "Later {{claim:career.practitioner-network-ownership}}."
+        "Co-drafted a {{claim:career.vita-petition}} FY 2024 VITA petition; led the VITA Leadership Institute ({{claim:results.vli-sites}}, {{claim:results.vli-return-growth}} return growth, {{claim:results.vli-return-growth|counts}}, {{claim:results.vli-eitc}} EITC, {{claim:results.vli-refunds}} refunds); advised Philadelphia on its 2024 tax preparer fee-disclosure bill."
       ]
     },
     {
@@ -97,11 +96,11 @@
     "{{claim:career.nkcdc-board}}"
   ],
   "spacing": {
-    "sectionGap": 4.799999999999997,
-    "roleGap": 1.600000000000001,
-    "bulletGap": 0.20000000000000015,
-    "lineHeight": 9.600000000000005,
-    "bodyFontSize": 8.000000000000005,
+    "sectionGap": 5.1999999999999975,
+    "roleGap": 1.900000000000001,
+    "bulletGap": 0.30000000000000016,
+    "lineHeight": 9.800000000000004,
+    "bodyFontSize": 8.200000000000005,
     "headlineFontSize": 10.5
   }
 }

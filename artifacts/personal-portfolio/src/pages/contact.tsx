@@ -19,7 +19,9 @@ export default function Contact() {
       <header className="page-head">
         <p className="eyebrow">Contact</p>
         <h1>Get in touch</h1>
-        <p className="lede">I'm glad to hear about leadership, policy, advocacy or civic technology roles, partnerships or questions.</p>
+        <p className="lede">
+          I'm glad to hear about direct full-time leadership roles, scoped Q1 and Q2 contract sprints, or Standing Strategic Partner advisory work.
+        </p>
       </header>
       <div className="contact-actions">
         <div className="actions">
@@ -43,16 +45,24 @@ export default function Contact() {
           {copied ? 'Email address copied' : copyState === 'failed' ? `Copying didn't work in this browser. The address is ${EMAIL}.` : ''}
         </p>
         <p className="contact-note">Please don't send tax returns or sensitive household information.</p>
-        <p className="contact-note">
-          For an agency project, you can also reach my firm,{' '}
-          <a href="https://appliedpolicysystems.com/contact" data-testid="link-firm-contact">Applied Policy Systems</a>.
-        </p>
       </div>
 
       <h2>Who I work with</h2>
       <p>
-        I work with agencies, nonprofits, funders and product teams building and running public benefits and tax programs.
+        I work with agencies, nonprofits, funders and product teams building and running public benefits and tax programs across three lanes:
       </p>
+      <ul>
+        <li>
+          <strong>Direct full-time leadership roles:</strong> Leading public benefits, tax policy, benefits access or civic technology teams and coalitions.
+        </li>
+        <li>
+          <strong>Scoped Q1/Q2 contract sprints or sprint-to-permanency:</strong> Time-boxed 2027 readiness, vendor guardrail or cross-enrollment sprints, standalone or leading into a permanent role.
+        </li>
+        <li>
+          <strong>Standing Strategic Partner advisory continuity:</strong> Ongoing policy-to-operations counsel and rule review through{' '}
+          <a href="https://appliedpolicysystems.com/contact" data-testid="link-firm-contact">Applied Policy Systems LLC</a>.
+        </li>
+      </ul>
     </>
   );
 }
