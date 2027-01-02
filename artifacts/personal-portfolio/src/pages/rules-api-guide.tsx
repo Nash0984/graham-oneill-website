@@ -34,7 +34,7 @@ export default function RulesApiGuide() {
           The rules API gives software the dated benefit and tax rules behind several of my tools, with the law each rule comes
           from. You can try it today without a key. The code is open source under Apache-2.0 and the rule records under{' '}
           <code>rules/</code> are released under CC0 1.0 in the{' '}
-          <a href={RULES_API.repoUrl}>rules-jawn project on GitHub</a>.
+          <a href={RULES_API.repoUrl}>rules engine repository on GitHub</a>.
         </>
       }
       updated={RULES_API.checkedOn}
@@ -173,12 +173,12 @@ export default function RulesApiGuide() {
           [<code>rule_refused</code>, '422', 'Add the facts listed in missingFacts, or fix their type'],
         ]}
       />
-      <p>An error also carries a link to more help in the public <a href={RULES_API.repoUrl}>rules-jawn repository</a>.</p>
+      <p>An error also carries a link to more help in the public <a href={RULES_API.repoUrl}>rules engine repository</a>.</p>
 
       <h2 id="work-with-me">License and working together</h2>
       <p>
         The engine, HTTP API, browser interface, and tooling in{' '}
-        <a href={RULES_API.repoUrl}>Nash0984/rules-jawn</a> are licensed under the Apache License 2.0 (<code>LICENSE</code>).
+        <a href={RULES_API.repoUrl}>the public rules engine repository</a> are licensed under the Apache License 2.0 (<code>LICENSE</code>).
         The rule records under <code>rules/</code> are dedicated to the public domain under CC0 1.0 (<code>LICENSE-CC0</code>).
       </p>
       <p>
